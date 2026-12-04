@@ -1,0 +1,64 @@
+:root {
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #111312;
+  color: #f0f1ea;
+  line-height: 1.5;
+  color-scheme: dark;
+  --line: #3c403b;
+  --quiet: #b5bbb1;
+  --accent: #ffab74;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffe6ce; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.studio { max-width: 78rem; margin: auto; padding: 2.6rem 2rem 2rem; }
+.heading { display: flex; justify-content: space-between; align-items: end; gap: 1.1rem; margin-bottom: 1.55rem; }
+h1 { margin: 0; font-size: clamp(2.1rem, 5.2vw, 3.6rem); letter-spacing: -.045em; line-height: 1.09; }
+.heading p { margin: .65rem 0 0; color: var(--quiet); font-size: 1rem; }
+.privacy { color: var(--quiet); max-width: 11rem; font-size: .875rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: .9rem; align-items: start; }
+.monitor, .controls { border: 1px solid var(--line); background: #1b1e1b; border-radius: .9rem; overflow: hidden; }
+.viewport { position: relative; aspect-ratio: 16 / 9; background: #262b29; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; }
+.view-status, .view-guide { position: absolute; border-radius: 99px; background: #111512e8; color: #f5f7ed; padding: .36rem .65rem; font-size: .875rem; }
+.view-status { top: .8rem; left: .8rem; display: flex; align-items: center; gap: .45rem; }
+#source-dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); }
+#source-dot.live { background: #abdc98; }
+.view-guide { bottom: .8rem; left: 50%; transform: translateX(-50%); text-align: center; width: max-content; max-width: 90%; }
+.monitor-bar { padding: .78rem .95rem; display: flex; gap: .55rem; justify-content: space-between; align-items: center; min-height: 3.35rem; font-size: .9rem; }
+.monitor-bar p { margin: 0; color: var(--quiet); }
+#frame-rate { color: #e5e8de; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.controls { padding: .8rem; }
+.garment-card { border: 1px solid #454943; border-radius: .65rem; background: #292d29; overflow: hidden; }
+.product { display: grid; place-items: center; background: radial-gradient(ellipse at 55% 35%,#57605a,#323834 73%); padding: .4rem; aspect-ratio: 1.56; }
+.product img { display: block; width: 75%; height: 9.15rem; object-fit: contain; filter: drop-shadow(0 .46rem .49rem #14171495); }
+.garment-label { display: flex; align-items: baseline; justify-content: space-between; gap: .35rem; padding: .65rem .72rem; }
+h2 { margin: 0; font-size: 1rem; font-weight: 650; }
+.garment-label span, .model-meta { color: var(--quiet); font-size: .875rem; }
+.source-controls { display: grid; gap: .5rem; margin: .8rem 0 .7rem; }
+button { min-height: 2.7rem; border: 1px solid transparent; border-radius: .53rem; cursor: pointer; padding: .5rem .7rem; transition: background .15s; }
+button:disabled { cursor: wait; opacity: .55; }
+.primary { background: var(--accent); color: #211710; font-weight: 720; }
+.primary:hover:not(:disabled) { background: #ffc19a; }
+.secondary { background: #303530; border-color: #4c5249; color: #f1f2ea; }
+.secondary:hover:not(:disabled) { background: #41483f; }
+.switch-row { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 2.75rem; border-top: 1px solid var(--line); padding: .25rem .1rem; font-size: .925rem; cursor: pointer; }
+.switch-row input { margin: 0; accent-color: var(--accent); width: 1.12rem; height: 1.12rem; cursor: pointer; }
+.model-meta { display: grid; gap: .2rem; border-top: 1px solid var(--line); padding: .65rem .1rem .1rem; line-height: 1.45; }
+@media (max-width: 850px) {
+  .studio { padding: 1.3rem 1rem; }
+  .layout { grid-template-columns: minmax(0, 1fr) 15rem; }
+}
+@media (max-width: 650px) {
+  .heading { display: block; }
+  .privacy { display: block; margin-top: .55rem; max-width: none; }
+  .layout { grid-template-columns: 1fr; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .7rem; }
+  .garment-card { grid-row: span 3; }
+  .garment-label { flex-wrap: wrap; gap: 0 .45rem; }
+  .product img { height: 6.3rem; width: 93%; }
+  .source-controls { margin: 0; }
+  .model-meta { grid-column: 1 / -1; }
+}

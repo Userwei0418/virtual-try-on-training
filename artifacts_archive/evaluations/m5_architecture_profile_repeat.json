@@ -1,0 +1,35 @@
+{
+  "mode": "untrained_architecture",
+  "config": {
+    "flow_base_ch": 32,
+    "gen_base_ch": 48,
+    "flow_divisor": 2,
+    "generator_divisor": 2
+  },
+  "fusion_max_error_fp32": 1.1920928955078125e-07,
+  "layouts": {
+    "channels_last": {
+      "model_ms": {
+        "p50": 39.56510394345969,
+        "p95": 54.75164155941456,
+        "p99": 57.29587287409231
+      },
+      "frames": 90
+    },
+    "contiguous": {
+      "model_ms": {
+        "p50": 34.267104463651776,
+        "p95": 59.04159168712795,
+        "p99": 112.76378578506409
+      },
+      "frames": 90
+    }
+  },
+  "device": "mps",
+  "dtype": "float16",
+  "torch": "2.15.0",
+  "size": [
+    384,
+    576
+  ]
+}

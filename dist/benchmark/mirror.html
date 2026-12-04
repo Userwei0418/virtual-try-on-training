@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>试衣镜 · 三姿态计时</title>
+<style>
+body { margin: 36px auto; width: min(960px, 94vw); color: #e9eee9; background: #141a18; font: 16px/1.6 system-ui; }
+button { color: #14201a; background: #bde8a1; border: 0; padding: 10px 18px; border-radius: 8px; font: inherit; }
+#frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+img { width: 100%; height: auto; }
+</style>
+<h1>试衣镜 · 三姿态计时</h1>
+<p>使用相同的试衣镜渲染器、姿态模型、分割模型、遮挡模型和样衣原图。按输入画幅输出。</p>
+<button id="run">运行浏览器对照</button>
+<button id="save" disabled>下载浏览器对照结果</button>
+<p id="status" role="status">等待运行</p>
+<div id="frames"></div>
+<script type="module" src="./mirror.js"></script>
+</html>

@@ -1,0 +1,30 @@
+{
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "load_ms": 543.9000000953674,
+  "warmup_ms": 571.5999999046326,
+  "median_ms": 429.89999985694885,
+  "rows": {
+    "contrast": {
+      "tracked": true,
+      "arms": 0,
+      "material": true,
+      "fused": true,
+      "ms": 400.7000000476837
+    },
+    "turn40": {
+      "tracked": true,
+      "arms": 1,
+      "material": true,
+      "fused": true,
+      "ms": 530.6000001430511
+    },
+    "crossed": {
+      "tracked": true,
+      "arms": 2,
+      "material": true,
+      "fused": true,
+      "ms": 429.89999985694885
+    }
+  }
+}

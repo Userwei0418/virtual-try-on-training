@@ -1,0 +1,5 @@
+artifacts_archive/**/*.zip filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/**/*.tar.zst filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/**/*.pt filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/**/*.safetensors filter=lfs diff=lfs merge=lfs -text

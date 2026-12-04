@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>试衣对照 · 浏览器实时镜与 FASHN VTON</title>
+<style>:root { color-scheme: dark; --ink: #eef1e9; --muted: #aeb9b5; --line: #38433e; --accent: #bde8a1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #151c19; color: var(--ink); font: 16px/1.58 system-ui, sans-serif; }
+main { width: min(1160px, calc(100% - 48px)); margin: 46px auto 72px; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 30px; align-items: center; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: 18px; }
+a { color: var(--accent); text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1 { margin: 14px 0 4px; font-size: clamp(32px, 5.5vw, 62px); letter-spacing: -.055em; line-height: 1.15; }
+h2 { margin: 26px 0 10px; font-size: 22px; }
+p { margin: 8px 0; color: var(--muted); }
+.metrics { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.metrics > div { display: grid; flex: 1 1 210px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.metrics strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.metrics span, .sample figcaption { color: var(--muted); font-size: 13px; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+figure { margin: 0; }
+figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; margin: 0 0 6px; font-size: 13px; }
+figcaption span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sample figcaption { margin: 4px 0 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.row img { aspect-ratio: 2 / 3; object-fit: contain; background: #202724; }
+footer { max-width: 850px; padding-top: 8px; }
+footer a + a { margin-left: 10px; }
+@media (max-width: 600px) {
+  main { width: calc(100% - 24px); margin-top: 20px; }
+  header { grid-template-columns: 1fr; gap: 14px; }
+  .sample { width: 100px; }
+  .row { gap: 5px; }
+  figcaption { display: block; }
+  figcaption span { display: block; }
+}
+</style>
+</head>
+<body><main>
+<header>
+<div>
+<nav><a href="../">试衣镜</a><a href="https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk?hl=zh-cn">Colab 笔记本</a></nav>
+<h1>同一件上衣，三种姿态</h1>
+<p>固定样衣和输入，比较衣料质感、侧身贴合与抬手遮挡。点击任意结果查看原图。</p>
+<div class="metrics">
+<div><strong>326.0 ms</strong><span>试衣镜 · 本机 Chrome 158 / Apple M5</span></div>
+<div><strong>26.90 s</strong><span>FASHN VTON 1.5 · Colab / NVIDIA L4</span></div>
+</div>
+</div>
+<figure class="sample">
+<a href="inputs/garment.png" target="_blank" rel="noopener"><img src="inputs/garment.png" alt="本次两种方案共用的石墨灰示例上衣"></a>
+<figcaption>共用样衣</figcaption>
+</figure>
+</header>
+<section aria-labelledby="front"><h2 id="front">正面</h2><div class="row"><figure><figcaption>输入原图 <span>576 × 864</span></figcaption><a href="inputs/front.png" target="_blank" rel="noopener" aria-label="放大输入原图"><img src="inputs/front.png" alt="输入原图" loading="lazy"></a></figure><figure><figcaption>Chrome 试衣镜 <span>380.3 ms</span></figcaption><a href="results/mirror-front.png" target="_blank" rel="noopener" aria-label="放大Chrome 试衣镜"><img src="results/mirror-front.png" alt="Chrome 试衣镜" loading="lazy"></a></figure><figure><figcaption>FASHN VTON <span>26.19 s</span></figcaption><a href="results/fashn-front.png" target="_blank" rel="noopener" aria-label="放大FASHN VTON"><img src="results/fashn-front.png" alt="FASHN VTON" loading="lazy"></a></figure></div><p>试衣镜在领口和肩部露出原蓝衫。FASHN 的领口、袖口和下摆连续，保留了橙色山峰图案。</p></section><section aria-labelledby="side"><h2 id="side">侧身</h2><div class="row"><figure><figcaption>输入原图 <span>576 × 864</span></figcaption><a href="inputs/side.png" target="_blank" rel="noopener" aria-label="放大输入原图"><img src="inputs/side.png" alt="输入原图" loading="lazy"></a></figure><figure><figcaption>Chrome 试衣镜 <span>326.0 ms</span></figcaption><a href="results/mirror-side.png" target="_blank" rel="noopener" aria-label="放大Chrome 试衣镜"><img src="results/mirror-side.png" alt="Chrome 试衣镜" loading="lazy"></a></figure><figure><figcaption>FASHN VTON <span>26.96 s</span></figcaption><a href="results/fashn-side.png" target="_blank" rel="noopener" aria-label="放大FASHN VTON"><img src="results/fashn-side.png" alt="FASHN VTON" loading="lazy"></a></figure></div><p>试衣镜下摆明显缩短，蓝衫仍露出一大片。FASHN 的衣身和褶皱沿转身方向延伸。</p></section><section aria-labelledby="arm"><h2 id="arm">抬手遮挡</h2><div class="row"><figure><figcaption>输入原图 <span>576 × 864</span></figcaption><a href="inputs/arm.png" target="_blank" rel="noopener" aria-label="放大输入原图"><img src="inputs/arm.png" alt="输入原图" loading="lazy"></a></figure><figure><figcaption>Chrome 试衣镜 <span>320.3 ms</span></figcaption><a href="results/mirror-arm.png" target="_blank" rel="noopener" aria-label="放大Chrome 试衣镜"><img src="results/mirror-arm.png" alt="Chrome 试衣镜" loading="lazy"></a></figure><figure><figcaption>FASHN VTON <span>26.90 s</span></figcaption><a href="results/fashn-arm.png" target="_blank" rel="noopener" aria-label="放大FASHN VTON"><img src="results/fashn-arm.png" alt="FASHN VTON" loading="lazy"></a></figure></div><p>试衣镜的前臂边缘能看到半透明重影。FASHN 让前臂自然盖住一部分印花，袖口也接得更完整。</p></section>
+<footer>
+<h2>计时口径</h2>
+<p>三张合成测试照，三帧各测一次，各预热一次。浏览器计时包含姿态、人体分割和 WebGL 合成及像素读回。摄像头模式复用异步更新的姿态与分割结果。FASHN 计时包含模型预处理、30 步推理及 GPU 同步，不含上传、下载、首次加载与保存文件。FASHN 原图输出 576 × 864。顶部为逐帧中位数。</p>
+<p>Colab 安装和下载 51.3 s，模型加载 10.5 s，首次预热 29.57 s。Chrome 加载 259 ms，首次预热 446 ms。</p>
+<p><a href="results/mirror-timings.json">浏览器计时记录</a> <a href="results/fashn-timings.json">Colab 计时与输入哈希</a></p>
+</footer>
+</main></body></html>

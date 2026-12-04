@@ -1,0 +1,391 @@
+import { coverRect, loadClassifier, toCanvasPoints } from "./geometry.js";
+import { createDemo, createRenderer } from "./render.js";
+import { createNeuralStream } from "./neural-stream.js";
+
+const ui = Object.fromEntries([
+  "stage", "video", "camera", "demo", "occlusion", "mirror", "source-dot", "source-status",
+  "guide", "status", "frame-rate", "tracker-status", "model-status", "sample-garment", "material-status",
+].map(id => [id, document.getElementById(id)]));
+const { width, height } = ui.stage;
+const demo = createDemo(width, height);
+const asset = name => new URL("./assets/" + name, import.meta.url).href;
+
+let mode = "demo";
+let stream = null;
+let sequence = 0;
+let poseWorker = null;
+let maskWorker = null;
+let poseReady = false;
+let maskReady = false;
+let poseBusy = false;
+let maskBusy = false;
+let posePoints = null;
+let lastLandmarks = null;
+let rendering = "mesh";
+let skin = null;
+let skinPixels = null;
+let clothing = null;
+let clothingPixels = null;
+let hasClothing = false;
+let videoTime = -1;
+let lastPoseAt = -Infinity;
+let lastMaskAt = -Infinity;
+let lastMaskRequest = -Infinity;
+let presentedFrame = 0;
+let drawnFrame = -1;
+let videoFrameCallback = null;
+let sourceStatusAt = -Infinity;
+let trackerFailure = false;
+let renderFrame;
+let demoStarted = performance.now();
+let frames = 0;
+let fpsStarted = performance.now();
+const neural = createNeuralStream(ui.stage, showStatus, (e2e, model) => {
+  countFrame(performance.now());
+  if (performance.now() - sourceStatusAt > 300) {
+    sourceStatusAt = performance.now();
+    showStatus(`神经试衣 · 模型 ${model.toFixed(1)} ms · 本机往返 ${e2e.toFixed(1)} ms`);
+  }
+});
+
+function countFrame(now) {
+  frames++;
+  if (now - fpsStarted > 850) {
+    const fps = Math.round(frames * 1000 / (now - fpsStarted));
+    ui["frame-rate"].textContent = fps + " FPS";
+    fpsStarted = now;
+    frames = 0;
+  }
+}
+
+function showStatus(text) {
+  if (ui.status.textContent !== text) ui.status.textContent = text;
+}
+
+function setMode(next) {
+  mode = next;
+  ui["source-status"].textContent = next === "camera" ? "摄像头实时" : "示范动作";
+  ui["source-dot"].classList.toggle("live", next === "camera");
+  ui.camera.textContent = next === "camera" ? "关闭摄像头" : "打开摄像头";
+  ui.camera.disabled = next !== "camera" && !poseReady;
+  ui.guide.hidden = true;
+}
+
+function stopCamera() {
+  ++sequence;
+  if (videoFrameCallback !== null) ui.video.cancelVideoFrameCallback(videoFrameCallback);
+  videoFrameCallback = null;
+  presentedFrame = 0;
+  drawnFrame = -1;
+  stream?.getTracks().forEach(track => track.stop());
+  stream = null;
+  ui.video.srcObject = null;
+  posePoints = lastLandmarks = null;
+  neural.stop();
+  videoTime = -1;
+  lastMaskAt = lastPoseAt = -Infinity;
+  lastMaskRequest = -Infinity;
+  trackerFailure = false;
+  setMode("demo");
+}
+
+function countVideoFrames() {
+  if (mode !== "camera") return;
+  videoFrameCallback = ui.video.requestVideoFrameCallback((_now, metadata) => {
+    presentedFrame = metadata.presentedFrames;
+    countVideoFrames();
+  });
+}
+
+async function toggleCamera() {
+  if (mode === "camera") {
+    stopCamera();
+    showStatus("摄像头已关闭，正在播放示范。");
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    showStatus("请通过本机预览地址在 Chrome 打开，然后启用摄像头。");
+    return;
+  }
+  const request = ++sequence;
+  ui.camera.disabled = true;
+  showStatus("正在等待 Chrome 的摄像头权限…");
+  try {
+    const feed = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } },
+    });
+    if (request !== sequence) {
+      feed.getTracks().forEach(track => track.stop());
+      return;
+    }
+    stream = feed;
+    ui.video.srcObject = feed;
+    await ui.video.play();
+    if (request !== sequence) return;
+    for (const track of feed.getVideoTracks()) {
+      track.addEventListener("ended", () => {
+        if (stream !== feed) return;
+        stopCamera();
+        showStatus("摄像头连接已结束，正在播放示范。");
+      }, { once: true });
+    }
+    setMode("camera");
+    if (rendering === "neural") neural.start();
+    if (ui.video.requestVideoFrameCallback) countVideoFrames();
+    fpsStarted = performance.now();
+    frames = 0;
+    showStatus("摄像头已开启。请让双肩和腰部入镜。");
+  } catch (error) {
+    if (request !== sequence) return;
+    stopCamera();
+    const hint = {
+      NotAllowedError: "Chrome 摄像头权限未开启。请允许此站点访问摄像头后重试。",
+      NotFoundError: "未找到可用的摄像头。",
+      NotReadableError: "摄像头暂时不可用，可能正在被其他应用占用。",
+    }[error.name];
+    showStatus(hint ?? "无法启动摄像头，请检查 Chrome 的设备设置。");
+  }
+}
+
+function copyPersonMask(mask) {
+  if (!mask.categories) return;
+  if (!skin || skin.canvas.width !== mask.width || skin.canvas.height !== mask.height) {
+    const canvas = document.createElement("canvas");
+    canvas.width = mask.width;
+    canvas.height = mask.height;
+    skin = canvas.getContext("2d");
+    skinPixels = skin.createImageData(mask.width, mask.height);
+    const garmentCanvas = document.createElement("canvas");
+    garmentCanvas.width = mask.width;
+    garmentCanvas.height = mask.height;
+    clothing = garmentCanvas.getContext("2d");
+    clothingPixels = clothing.createImageData(mask.width, mask.height);
+  }
+  const skinAlpha = skinPixels.data;
+  const clothingAlpha = clothingPixels.data;
+  let clothingCount = 0;
+  for (let i = 0; i < mask.categories.length; i++) {
+    const isClothing = mask.categories[i] === 4;
+    skinAlpha[i * 4 + 3] = mask.categories[i] === 2 ? 255 : 0;
+    clothingAlpha[i * 4 + 3] = isClothing ? 255 : 0;
+    clothingCount += Number(isClothing);
+  }
+  skin.putImageData(skinPixels, 0, 0);
+  clothing.putImageData(clothingPixels, 0, 0);
+  hasClothing = clothingCount > mask.categories.length * .018;
+  lastMaskAt = performance.now();
+}
+
+function acceptPose(landmarks) {
+  lastLandmarks = landmarks;
+  const { video } = ui;
+  const frame = coverRect(video.videoWidth, video.videoHeight, width, height);
+  const next = landmarks ? toCanvasPoints(landmarks, frame) : null;
+  if (next && posePoints) {
+    for (let i = 0; i < next.length; i++) {
+      const previous = posePoints[i];
+      const distance = Math.hypot(next[i].x - previous.x, next[i].y - previous.y);
+      const blend = Math.min(.93, .63 + distance / 180);
+      for (const axis of ["x", "y", "z"]) next[i][axis] = previous[axis] + blend * (next[i][axis] - previous[axis]);
+    }
+  }
+  trackerFailure = false;
+  posePoints = next;
+}
+
+async function enqueue(worker, resolution, now, currentSequence, onError) {
+  const { video } = ui;
+  try {
+    const bitmap = await createImageBitmap(video, {
+      resizeWidth: resolution,
+      resizeHeight: Math.round(resolution * video.videoHeight / video.videoWidth),
+      resizeQuality: "low",
+    });
+    if (currentSequence !== sequence) {
+      bitmap.close();
+      onError();
+      return;
+    }
+    worker.postMessage({ type: "frame", bitmap, now, sequence: currentSequence }, [bitmap]);
+  } catch (error) {
+    onError();
+    console.warn("Could not submit camera frame", error);
+  }
+}
+
+function cameraFrame(now) {
+  const { video } = ui;
+  const frame = coverRect(video.videoWidth, video.videoHeight, width, height);
+  if (!poseBusy && video.currentTime !== videoTime && now - lastPoseAt > 24) {
+    videoTime = video.currentTime;
+    lastPoseAt = now;
+    poseBusy = true;
+    enqueue(poseWorker, 416, now, sequence, () => { poseBusy = false; });
+  }
+  if (rendering === "mesh" && posePoints && maskReady && !maskBusy && now - lastMaskRequest > 98) {
+    lastMaskRequest = now;
+    maskBusy = true;
+    enqueue(maskWorker, 288, now, sequence, () => { maskBusy = false; });
+  }
+  const fresh = now - lastMaskAt < 340;
+  return {
+    source: video, frame, points: posePoints, relight: true,
+    skinMask: fresh ? skin?.canvas : null,
+    clothingMask: fresh && hasClothing ? clothing?.canvas : null,
+    matteFrame: lastMaskAt,
+  };
+}
+
+function onFrame(now) {
+  requestAnimationFrame(onFrame);
+  const live = mode === "camera" && ui.video.readyState >= 2 && ui.video.videoWidth > 0;
+  if (live) {
+    const cameraFrameNumber = ui.video.requestVideoFrameCallback
+      ? presentedFrame
+      : Math.floor(ui.video.currentTime * 30);
+    if (cameraFrameNumber === drawnFrame) return;
+    drawnFrame = cameraFrameNumber;
+  }
+  const source = live ? cameraFrame(now) : demo((now - demoStarted) / 1000);
+  if (live && rendering === "neural") {
+    ui.guide.hidden = !!lastLandmarks;
+    neural.submit(ui.video, source.frame, lastLandmarks, ui.mirror.checked, now);
+    return;
+  }
+  if (live && rendering === "raw") {
+    const ctx = ui.stage.getContext("2d");
+    ctx.save();
+    if (ui.mirror.checked) {
+      ctx.translate(width, 0);
+      ctx.scale(-1, 1);
+    }
+    const { x, y, w, h } = source.frame;
+    ctx.drawImage(ui.video, x, y, w, h);
+    ctx.restore();
+    ui.guide.hidden = true;
+    countFrame(now);
+    return;
+  }
+  const state = renderFrame({
+    ...source, occlusion: ui.occlusion.checked, mirror: live && ui.mirror.checked,
+  });
+  const materialText = state.material
+    ? (state.fused ? "实拍光影与衣物轮廓已融合" : "实拍光影渲染就绪")
+    : "当前使用基础布料渲染";
+  if (ui["material-status"].textContent !== materialText) ui["material-status"].textContent = materialText;
+  ui.guide.hidden = !live || state.tracked;
+  if (live && now - sourceStatusAt > 300) {
+    sourceStatusAt = now;
+    if (trackerFailure) showStatus("姿态推理中断，请关闭摄像头后重试。");
+    else if (!state.tracked) showStatus("正在寻找上半身。");
+    else if (!ui.occlusion.checked) showStatus("已跟踪上半身 · 手臂遮挡已关闭。");
+    else if (state.arms) showStatus("已跟踪上半身 · 前方手臂已合成。");
+    else showStatus("已跟踪上半身 · 抬手横过胸前试试。");
+  }
+  countFrame(now);
+}
+
+function enableTracking() {
+  const workerUrl = new URL("./vision-worker.js", import.meta.url);
+  poseWorker = new Worker(workerUrl);
+  maskWorker = new Worker(workerUrl);
+  const updateTracker = () => {
+    if (poseReady) ui["tracker-status"].textContent = maskReady ? "姿态追踪与手臂分割就绪" : "姿态追踪就绪";
+  };
+  const poseFailed = message => {
+    console.error("Pose worker failed", message);
+    if (poseReady) {
+      trackerFailure = true;
+      posePoints = null;
+    } else {
+      ui["tracker-status"].textContent = "姿态追踪加载失败";
+      showStatus("示范可用。摄像头追踪未就绪，请刷新页面重试。");
+    }
+  };
+  poseWorker.onerror = event => poseFailed(event.message);
+  poseWorker.onmessage = ({ data }) => {
+    if (data.type === "ready") {
+      poseReady = true;
+      ui.camera.disabled = false;
+      updateTracker();
+      showStatus("可打开摄像头，或关闭遮挡开关对照示范。");
+      return;
+    }
+    poseBusy = false;
+    if (data.type === "error" && (data.sequence === sequence || data.sequence === undefined)) poseFailed(data.message);
+    if (data.type === "pose" && data.sequence === sequence) acceptPose(data.points);
+  };
+  const maskFailed = message => {
+    console.warn("Mask worker unavailable", message);
+    maskReady = false;
+    lastMaskAt = -Infinity;
+    updateTracker();
+  };
+  maskWorker.onerror = event => maskFailed(event.message);
+  maskWorker.onmessage = ({ data }) => {
+    if (data.type === "ready") {
+      maskReady = true;
+      updateTracker();
+      return;
+    }
+    maskBusy = false;
+    if (data.type === "error" && (data.sequence === sequence || data.sequence === undefined)) maskFailed(data.message);
+    if (data.type === "mask" && data.sequence === sequence) copyPersonMask(data);
+  };
+  poseWorker.postMessage({ type: "init", kind: "pose" });
+  maskWorker.postMessage({ type: "init", kind: "mask" });
+}
+
+async function boot() {
+  const garment = ui["sample-garment"];
+  const loadModel = fetch(asset("occlusion-model.json")).then(response => {
+    if (!response.ok) throw new Error("没有找到 Colab 导出的遮挡模型");
+    return response.json();
+  });
+  const [model] = await Promise.all([loadModel, garment.decode()]);
+  // Keep the photograph's original alpha while aligning it to the sample garment mesh.
+  const texture = document.createElement("canvas");
+  texture.width = 900;
+  texture.height = 820;
+  const textureContext = texture.getContext("2d");
+  const scaleX = 790 / 1190;
+  const scaleY = 705 / 1101;
+  textureContext.drawImage(garment, 55 - 62 * scaleX, 68 - 51 * scaleY,
+    garment.naturalWidth * scaleX, garment.naturalHeight * scaleY);
+  renderFrame = createRenderer(ui.stage, texture, loadClassifier(model));
+  ui["model-status"].textContent = "Colab 遮挡模型已加载 · 合成数据训练";
+  ui.demo.disabled = false;
+  requestAnimationFrame(onFrame);
+  enableTracking();
+}
+
+ui.camera.addEventListener("click", toggleCamera);
+ui.demo.addEventListener("click", () => {
+  stopCamera();
+  demoStarted = performance.now();
+  showStatus("正在播放示范。可关闭遮挡开关对照。");
+});
+document.getElementById("render-mode").addEventListener("change", event => {
+  rendering = event.target.value;
+  neural.stop();
+  fpsStarted = performance.now();
+  frames = 0;
+  ui["frame-rate"].textContent = "— FPS";
+  if (mode !== "camera") return;
+  if (rendering === "neural") {
+    ui.stage.getContext("2d").clearRect(0, 0, width, height);
+    neural.start();
+  } else {
+    showStatus(rendering === "raw" ? "正在查看原画面" : "正在使用旧版 2D 网格");
+  }
+});
+ui.occlusion.addEventListener("change", () => {
+  if (mode === "demo") showStatus(ui.occlusion.checked ? "示范 · 手臂遮挡已开启。" : "示范 · 手臂遮挡已关闭。");
+});
+window.addEventListener("pagehide", stopCamera);
+boot().catch(error => {
+  console.error(error);
+  showStatus(error.message || "试衣原型加载失败。");
+  ui["model-status"].textContent = "遮挡模型加载失败";
+});

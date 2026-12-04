@@ -1,0 +1,127 @@
+{
+  "status": "等待 H100 / A100 训练",
+  "teacher": {
+    "front": {
+      "seconds": 26.185808515000076,
+      "size": [
+        576,
+        864
+      ]
+    },
+    "side": {
+      "seconds": 26.95632393300002,
+      "size": [
+        576,
+        864
+      ]
+    },
+    "arm": {
+      "seconds": 26.897614356000076,
+      "size": [
+        576,
+        864
+      ]
+    }
+  },
+  "baseline": {
+    "front": {
+      "tracked": true,
+      "arms": 1,
+      "material": true,
+      "fused": true,
+      "ms": 380.30000019073486
+    },
+    "side": {
+      "tracked": true,
+      "arms": 1,
+      "material": true,
+      "fused": true,
+      "ms": 326
+    },
+    "arm": {
+      "tracked": true,
+      "arms": 2,
+      "material": true,
+      "fused": true,
+      "ms": 320.2999999523163
+    },
+    "contrast": {
+      "tracked": true,
+      "arms": 0,
+      "material": true,
+      "fused": true,
+      "ms": 400.7000000476837
+    },
+    "turn40": {
+      "tracked": true,
+      "arms": 1,
+      "material": true,
+      "fused": true,
+      "ms": 530.6000001430511
+    },
+    "crossed": {
+      "tracked": true,
+      "arms": 2,
+      "material": true,
+      "fused": true,
+      "ms": 429.89999985694885
+    }
+  },
+  "student": {},
+  "teacher_validation": {},
+  "release_latency": {},
+  "architecture_only": {
+    "mode": "untrained_architecture",
+    "config": {
+      "flow_base_ch": 32,
+      "gen_base_ch": 48,
+      "flow_divisor": 2,
+      "generator_divisor": 2
+    },
+    "fusion_max_error_fp32": 1.1920928955078125e-07,
+    "layouts": {
+      "channels_last": {
+        "model_ms": {
+          "p50": 48.15120808780193,
+          "p95": 194.0864709671584,
+          "p99": 334.799205577001
+        },
+        "frames": 90
+      },
+      "contiguous": {
+        "model_ms": {
+          "p50": 38.76129153650254,
+          "p95": 90.3469419106841,
+          "p99": 149.33166219154373
+        },
+        "frames": 90
+      }
+    },
+    "device": "mps",
+    "dtype": "float16",
+    "torch": "2.15.0",
+    "size": [
+      384,
+      576
+    ]
+  },
+  "untrained_loopback_only": {
+    "input_frames": 90,
+    "displayable_results": 61,
+    "paced_frame_rate": 30,
+    "steady_result_fps": 24.53583616601938,
+    "mode": "untrained_api_pacing_only",
+    "roundtrip_ms": {
+      "p50": 52.311499835923314,
+      "p95": 98.1727703474462
+    },
+    "server_ms": {
+      "p50": 49.6318359375,
+      "p95": 94.15131378173828
+    },
+    "model_ms": {
+      "p50": 24.084333419799805,
+      "p95": 41.492563247680664
+    }
+  }
+}

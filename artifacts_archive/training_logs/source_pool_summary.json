@@ -1,0 +1,13 @@
+{
+  "total_base_frames": 748,
+  "subjects": 22,
+  "train_subjects": 20,
+  "validation_subjects": 2,
+  "blind_overlap": 0,
+  "counts": {
+    "train_pose_valid": 680,
+    "val_pose_valid": 68,
+    "blind_test_pose_valid": 6
+  },
+  "teacher_pairs_generated": 0
+}

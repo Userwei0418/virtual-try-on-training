@@ -1,0 +1,19 @@
+{
+  "input_frames": 90,
+  "displayable_results": 61,
+  "paced_frame_rate": 30,
+  "steady_result_fps": 24.53583616601938,
+  "mode": "untrained_api_pacing_only",
+  "roundtrip_ms": {
+    "p50": 52.311499835923314,
+    "p95": 98.1727703474462
+  },
+  "server_ms": {
+    "p50": 49.6318359375,
+    "p95": 94.15131378173828
+  },
+  "model_ms": {
+    "p50": 24.084333419799805,
+    "p95": 41.492563247680664
+  }
+}

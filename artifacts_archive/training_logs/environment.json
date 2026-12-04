@@ -1,0 +1,93 @@
+{
+  "colab_allocation": {
+    "requested": [
+      "H100",
+      "A100",
+      "A100"
+    ],
+    "actual_preflight": "NVIDIA L4",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "stage_1_started": false,
+    "stage_2_started": false,
+    "notebook": "notebooks/03_h100_pf_warptryon_distill.ipynb"
+  },
+  "compute_units": {
+    "before": null,
+    "after": null
+  },
+  "local": {
+    "cpu": "Apple M5",
+    "memory_bytes": 25769803776,
+    "macos": "26.5.1",
+    "mpfb_revision": "d9648f3257a0b9712281d466245f30d656250154"
+  },
+  "drive_folder": "https://drive.google.com/drive/folders/15wp4W3JTkbBsUc_LwQBPQdrNLBRsH6HB",
+  "dataset_sources": {
+    "makehuman_cc0": {
+      "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+      "license": "CC0-1.0"
+    },
+    "new_blind": "Built-in ImageGen, original fictional adults; prompt under datasets/sources/provenance",
+    "source_pool_seed": 20261205
+  },
+  "runtime_package_metadata": {
+    "torch": {
+      "version": "2.15.0",
+      "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib"
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    "pillow": {
+      "version": "13.0.0",
+      "license": "MIT-CMU"
+    },
+    "fastapi": {
+      "version": "0.116.1",
+      "license": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    "uvicorn": {
+      "version": "0.55.0",
+      "license": "BSD-3-Clause"
+    },
+    "websockets": {
+      "version": "17.4",
+      "license": "BSD-3-Clause"
+    },
+    "safetensors": {
+      "version": "0.8.0",
+      "license": [
+        "License :: OSI Approved :: Apache Software License"
+      ]
+    },
+    "starlette": {
+      "version": "0.47.3",
+      "license": "BSD-3-Clause"
+    },
+    "filelock": {
+      "version": "4.3.2",
+      "license": "MIT"
+    },
+    "sympy": {
+      "version": "1.14.0",
+      "license": "BSD"
+    },
+    "anyio": {
+      "version": "4.16.0",
+      "license": "MIT"
+    },
+    "h11": {
+      "version": "0.16.0",
+      "license": "MIT"
+    },
+    "pydantic": {
+      "version": "2.14.4",
+      "license": "MIT"
+    }
+  }
+}

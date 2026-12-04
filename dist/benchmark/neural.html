@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神经试衣 · 六姿态盲测</title>
+<style>:root { color-scheme: dark; --ink: #eef1e9; --muted: #aeb9b5; --line: #38433e; --accent: #bde8a1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #151c19; color: var(--ink); font: 16px/1.58 system-ui, sans-serif; }
+main { width: min(1160px, calc(100% - 48px)); margin: 46px auto 72px; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 30px; align-items: center; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: 18px; }
+a { color: var(--accent); text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1 { margin: 14px 0 4px; font-size: clamp(32px, 5.5vw, 62px); letter-spacing: -.055em; line-height: 1.15; }
+h2 { margin: 26px 0 10px; font-size: 22px; }
+p { margin: 8px 0; color: var(--muted); }
+.metrics { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.metrics > div { display: grid; flex: 1 1 210px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.metrics strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.metrics span, .sample figcaption { color: var(--muted); font-size: 13px; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+figure { margin: 0; }
+figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; margin: 0 0 6px; font-size: 13px; }
+figcaption span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sample figcaption { margin: 4px 0 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.row img { aspect-ratio: 2 / 3; object-fit: contain; background: #202724; }
+footer { max-width: 850px; padding-top: 8px; }
+footer a + a { margin-left: 10px; }
+@media (max-width: 600px) {
+  main { width: calc(100% - 24px); margin-top: 20px; }
+  header { grid-template-columns: 1fr; gap: 14px; }
+  .sample { width: 100px; }
+  .row { gap: 5px; }
+  figcaption { display: block; }
+  figcaption span { display: block; }
+}
+
+header { display:block }
+.row { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.pending { display:grid; place-items:center; min-height:100px; aspect-ratio:2/3; border:1px dashed var(--line);
+ color:var(--muted); text-align:center; border-radius:8px; font-size:13px; padding:5px }
+@media(max-width:600px) { .row { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+</style></head>
+<body><main><header><nav><a href="../">实时试衣镜</a><a href="./">初版 FASHN 对照</a><a href="neural-metrics.json">实测指标 JSON</a></nav>
+<h1>神经试衣盲测</h1><p>等待 H100 / A100 训练。六张原图预先留出，按同一姿态逐行查看。</p></header>
+<section><h2>正面</h2><div class="row"><figure><figcaption>原图</figcaption><a href="neural-inputs/front.png"><img src="neural-inputs/front.png" alt="原图"></a></figure><figure><figcaption>旧版 2D 网格 · 380.3 ms</figcaption><a href="neural-inputs/mirror-front.png"><img src="neural-inputs/mirror-front.png" alt="旧版 2D 网格 · 380.3 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite</figcaption><div class="pending">待训练权重</div></figure><figure><figcaption>FASHN Teacher · 26.19 s</figcaption><a href="neural-inputs/fashn-front.png"><img src="neural-inputs/fashn-front.png" alt="FASHN Teacher · 26.19 s"></a></figure></div></section><section><h2>侧身</h2><div class="row"><figure><figcaption>原图</figcaption><a href="neural-inputs/side.png"><img src="neural-inputs/side.png" alt="原图"></a></figure><figure><figcaption>旧版 2D 网格 · 326.0 ms</figcaption><a href="neural-inputs/mirror-side.png"><img src="neural-inputs/mirror-side.png" alt="旧版 2D 网格 · 326.0 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite</figcaption><div class="pending">待训练权重</div></figure><figure><figcaption>FASHN Teacher · 26.96 s</figcaption><a href="neural-inputs/fashn-side.png"><img src="neural-inputs/fashn-side.png" alt="FASHN Teacher · 26.96 s"></a></figure></div></section><section><h2>抬手横胸</h2><div class="row"><figure><figcaption>原图</figcaption><a href="neural-inputs/arm.png"><img src="neural-inputs/arm.png" alt="原图"></a></figure><figure><figcaption>旧版 2D 网格 · 320.3 ms</figcaption><a href="neural-inputs/mirror-arm.png"><img src="neural-inputs/mirror-arm.png" alt="旧版 2D 网格 · 320.3 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite</figcaption><div class="pending">待训练权重</div></figure><figure><figcaption>FASHN Teacher · 26.90 s</figcaption><a href="neural-inputs/fashn-arm.png"><img src="neural-inputs/fashn-arm.png" alt="FASHN Teacher · 26.90 s"></a></figure></div></section><section><h2>亮色撞色领袖</h2><div class="row"><figure><figcaption>原图</figcaption><a href="neural-inputs/contrast.png"><img src="neural-inputs/contrast.png" alt="原图"></a></figure><figure><figcaption>旧版 2D 网格 · 400.7 ms</figcaption><a href="neural-inputs/mirror-contrast.png"><img src="neural-inputs/mirror-contrast.png" alt="旧版 2D 网格 · 400.7 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite</figcaption><div class="pending">待训练权重</div></figure><figure><figcaption>FASHN Teacher</figcaption><div class="pending">待生成教师参考</div></figure></div></section><section><h2>约 40° 侧身</h2><div class="row"><figure><figcaption>原图</figcaption><a href="neural-inputs/turn40.png"><img src="neural-inputs/turn40.png" alt="原图"></a></figure><figure><figcaption>旧版 2D 网格 · 530.6 ms</figcaption><a href="neural-inputs/mirror-turn40.png"><img src="neural-inputs/mirror-turn40.png" alt="旧版 2D 网格 · 530.6 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite</figcaption><div class="pending">待训练权重</div></figure><figure><figcaption>FASHN Teacher</figcaption><div class="pending">待生成教师参考</div></figure></div></section><section><h2>双臂交叉</h2><div class="row"><figure><figcaption>原图</figcaption><a href="neural-inputs/crossed.png"><img src="neural-inputs/crossed.png" alt="原图"></a></figure><figure><figcaption>旧版 2D 网格 · 429.9 ms</figcaption><a href="neural-inputs/mirror-crossed.png"><img src="neural-inputs/mirror-crossed.png" alt="旧版 2D 网格 · 429.9 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite</figcaption><div class="pending">待训练权重</div></figure><figure><figcaption>FASHN Teacher</figcaption><div class="pending">待生成教师参考</div></figure></div></section>
+<footer><p>Chrome 数字包含对单张静态图重新识别姿态、分割和合成。FASHN 旧结果是 L4 上 30 步单图推理。未训练架构测速单列在指标 JSON。</p></footer></main></body></html>

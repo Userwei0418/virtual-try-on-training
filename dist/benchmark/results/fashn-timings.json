@@ -1,0 +1,47 @@
+{
+  "gpu": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "dtype": "torch.bfloat16",
+  "revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
+  "setup_seconds": 51.273232081,
+  "init_seconds": 10.519871091000027,
+  "warmup_seconds": 29.573218292999968,
+  "settings": {
+    "category": "tops",
+    "garment_photo_type": "flat-lay",
+    "num_timesteps": 30,
+    "seed": 42,
+    "segmentation_free": true
+  },
+  "median_seconds": 26.897614356000076,
+  "rows": {
+    "front": {
+      "seconds": 26.185808515000076,
+      "size": [
+        576,
+        864
+      ]
+    },
+    "side": {
+      "seconds": 26.95632393300002,
+      "size": [
+        576,
+        864
+      ]
+    },
+    "arm": {
+      "seconds": 26.897614356000076,
+      "size": [
+        576,
+        864
+      ]
+    }
+  },
+  "input_sha256": {
+    "front.png": "8856ddc38dda5329971c4f86ea181032bbe0f2aebb51168db2b28dc8846cc4a8",
+    "side.png": "16aafe2ddeadc8c644e2da13e0cb3fccedf88917a638628c5278eff09ee52a82",
+    "arm.png": "6c460a5e007423b7dc7a2ceba70e1e1a89332367193300a96a738c2b1b1a50ce",
+    "garment.png": "6492f18c608e213de385ef10ad32ef0d5dd5bec89a3a2a2a88ec1c9a9caa3538"
+  }
+}

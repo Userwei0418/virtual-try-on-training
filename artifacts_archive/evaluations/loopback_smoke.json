@@ -1,0 +1,18 @@
+{
+  "mode": "untrained_architecture_api_smoke",
+  "frames": 90,
+  "total_seconds_excluding_pose_preparation": 4.887130874907598,
+  "note": "Local WebSocket API client, not Chrome capture or trained model acceptance.",
+  "roundtrip_ms": {
+    "p50": 41.62835411261767,
+    "p95": 48.660810885485255
+  },
+  "model_ms": {
+    "p50": 21.075833320617676,
+    "p95": 23.881525325775147
+  },
+  "server_ms": {
+    "p50": 40.02827072143555,
+    "p95": 45.84903354644775
+  }
+}
