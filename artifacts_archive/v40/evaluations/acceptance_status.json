@@ -11,6 +11,7 @@
     "six_blind_zero_face_alpha": false,
     "real_normal_and_wide_720p_visual_approval": false,
     "real_normal_and_wide_full_frame_zero_face_alpha": false,
+    "continuous_real_motion_90_frames": false,
     "m5_fp16_model_latency": false,
     "chrome_v31_720p": false,
     "chrome_fashn_720p": false
@@ -25,6 +26,7 @@
     "six_blind_zero_face_alpha",
     "real_normal_and_wide_720p_visual_approval",
     "real_normal_and_wide_full_frame_zero_face_alpha",
+    "continuous_real_motion_90_frames",
     "m5_fp16_model_latency",
     "chrome_v31_720p",
     "chrome_fashn_720p"

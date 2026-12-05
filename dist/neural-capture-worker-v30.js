@@ -19,6 +19,8 @@ let lastPoseAt = -Infinity;
 let previous, latest;
 let mirrorMode;
 let poseFailed = false;
+let byteCopy = typeof VideoFrame === "function";
+let captures = Promise.resolve();
 
 async function init(semanticEnabled, nativeSemantic) {
   modelVersion = semanticEnabled ? 4 : 3;
@@ -102,7 +104,23 @@ function updateParse(now) {
   });
 }
 
-function capture(data) {
+async function frameBytes(bitmap, width, height, sent) {
+  if (!byteCopy) return null;
+  let frame;
+  try {
+    frame = new VideoFrame(bitmap, {timestamp: Math.round(sent * 1000)});
+    const bytes = new Uint8Array(width * height * 4);
+    await frame.copyTo(bytes, {format: "RGBA", layout: [{offset: 0, stride: width * 4}]});
+    return bytes;
+  } catch {
+    byteCopy = false;
+    return null;
+  } finally {
+    frame?.close();
+  }
+}
+
+async function capture(data) {
   const {id, bitmap, sent, width, height, mirror} = data;
   try {
     if (source.width !== width || source.height !== height) {
@@ -110,8 +128,13 @@ function capture(data) {
       source.height = height;
       previous = latest = newestParse = undefined;
     }
-    sourceContext.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? width : 0, 0);
-    sourceContext.drawImage(bitmap, 0, 0, width, height);
+    const drawSource = () => {
+      sourceContext.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? width : 0, 0);
+      sourceContext.drawImage(bitmap, 0, 0, width, height);
+    };
+    const sourceNeeded = !byteCopy || mirrorMode !== mirror || sent - lastPoseAt >= interval
+      || (segmenter && sent - lastParseAt >= interval);
+    if (sourceNeeded) drawSource();
     updatePose(sent, mirror);
     updateParse(sent);
     const points = framePoints(sent);
@@ -124,7 +147,9 @@ function capture(data) {
       self.postMessage({id, acquiringParse: true});
       return;
     }
-    const rgba = sourceContext.getImageData(0, 0, width, height).data;
+    const copied = await frameBytes(bitmap, width, height, sent);
+    if (!copied && !sourceNeeded) drawSource();
+    const rgba = copied ?? sourceContext.getImageData(0, 0, width, height).data;
     const pixelOffset = 24 + 33 * 16;
     const rgbLength = width * height * 3;
     const parseLength = newestParse?.byteLength ?? 0;
@@ -142,13 +167,19 @@ function capture(data) {
       for (let j = 0; j < 4; j++) pose[i * 4 + j] = Number.isFinite(point[j]) ? clip(point[j], -9, 9) : 0;
     });
     const rgb = new Uint8Array(packet, pixelOffset, rgbLength);
-    for (let from = 0, to = 0; from < rgba.length; from += 4, to += 3) {
-      rgb[to] = rgba[from];
-      rgb[to + 1] = rgba[from + 1];
-      rgb[to + 2] = rgba[from + 2];
+    const flip = Boolean(copied) && mirror;
+    let to = 0;
+    for (let row = 0; row < height; row++) {
+      let from = (row * width + (flip ? width - 1 : 0)) * 4;
+      for (let column = 0; column < width; column++) {
+        rgb[to++] = rgba[from];
+        rgb[to++] = rgba[from + 1];
+        rgb[to++] = rgba[from + 2];
+        from += flip ? -4 : 4;
+      }
     }
     if (parseLength) new Uint8Array(packet, pixelOffset + rgbLength).set(newestParse);
-    self.postMessage({id, packet}, [packet]);
+    self.postMessage({id, packet, capturePath: copied ? "webcodecs" : "canvas"}, [packet]);
   } catch (error) {
     self.postMessage({id, error: error.message});
   } finally {
@@ -158,5 +189,5 @@ function capture(data) {
 
 self.onmessage = ({data}) => {
   if (data.init) init(data.semantic, data.nativeSemantic).catch(error => self.postMessage({error: error.message}));
-  else capture(data);
+  else captures = captures.then(() => capture(data));
 };

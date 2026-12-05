@@ -235,7 +235,8 @@ class PFWarpTryOnV31(nn.Module):
         warp = F.grid_sample(garment, grid.to(garment.dtype), align_corners=False)
         rgb, alpha = warp[:, :3], warp[:, 3:]
         identity = (parse[:, 1:2] + parse[:, 3:4]).clamp(0, 1)
-        head = torch.maximum(pose[:, 9:10], torch.where(identity >= .52, 1., identity))
+        face_core = F.max_pool2d((identity >= .50).to(person.dtype), 5, stride=1, padding=2)
+        head = torch.maximum(pose[:, 9:10], torch.maximum(identity, face_core))
         results = dict(coarse_warp=initial, flow=delta, sample_grid=grid, uv_prior=uv, warped_rgb=rgb,
                        warped_alpha=alpha, head_keepout=head, delta_tps_4x4=control, delta_local=local)
         if flow_only:

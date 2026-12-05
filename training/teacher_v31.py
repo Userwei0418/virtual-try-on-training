@@ -21,6 +21,8 @@ from training.teacher_factory import GARMENT, REVISION, PoseReader
 from training.teacher_v30 import psnr, qc_v30, restore_pose, save_masks
 from training.fashn_v15 import FashnV15, NOISE_VERSION
 
+QC_APPROVED_TRAIN_TARGET = 3500
+
 
 def teacher_masks(person, teacher, points, source_parse, teacher_parse):
     rejected, metrics, masks = qc_v30(person, teacher, points)
@@ -106,11 +108,13 @@ def label(archive, weights, gpu, publisher, limit=None):
         merged = [row for row in merged if row["sample_id"] not in excluded]
         write_json(data / "v31_depiction_title_exclusions.json", {"excluded_ids": removed})
     output = data / "dataset_manifest_v31_real.jsonl"
-    existing = {row["sample_id"] for row in read_lines(output)}
+    prior = read_lines(output)
+    existing = {row["sample_id"] for row in prior}
+    accepted_train = {row["original_sha256"] for row in prior if row["split"] == "train" and row["accepted"]}
     todo = [row for row in merged if row["sample_id"] not in existing]
     if limit:
         todo = todo[:limit]
-    if not todo:
+    if not todo or len(accepted_train) >= QC_APPROVED_TRAIN_TARGET:
         return
     with Image.open(GARMENT) as image:
         cloth = Image.new("RGB", image.size, "white")
@@ -191,26 +195,30 @@ def label(archive, weights, gpu, publisher, limit=None):
                            teacher_sha256=sha256(directory / "teacher.png"), diffusion_steps=steps, seed=seeds[row_index], noise_version=NOISE_VERSION, guidance=1.5,
                            pose_condition_sha256=sha256(directory / "fashn_pose.png"),
                            teacher_input_transform="2:3 in-bounds Lanczos crop; no repeated source edges")
+                if row["accepted"] and row["split"] == "train":
+                    accepted_train.add(row["original_sha256"])
                 shard.append((f"labeled_real_v31/{name}", row))
             done += len(attempted)
             batches += 1
             todo = todo[len(attempted):]
             duration = perf_counter() - started
             print(f"V3.1 FASHN step {done}/{len(merged)} · {duration:.1f}s · batch={batch_size}", flush=True)
-            if len(shard) >= 48 or not todo:
+            if len(shard) >= 48 or not todo or len(accepted_train) >= QC_APPROVED_TRAIN_TARGET:
                 pack(archive, f"v31_real_labels_{done:05d}", [name for name, _ in shard])
                 for _, row in shard:
                     append_record(output, row)
                 shard.clear()
                 publisher.publish(f"Archive V3.1 labels through {done}/{len(merged)}")
+                if len(accepted_train) >= QC_APPROVED_TRAIN_TARGET:
+                    break
         if shard:
             pack(archive, f"v31_real_labels_{done:05d}", [name for name, _ in shard])
             for _, row in shard:
                 append_record(output, row)
     all_rows = read_lines(output)
-    summary = {"submitted": len(all_rows), "accepted_train_real": sum(r["accepted"] and r["split"] == "train" for r in all_rows),
+    summary = {"submitted": len(all_rows), "accepted_train_real": len(accepted_train),
                "accepted_val_real": sum(r["accepted"] and r["split"] == "val" for r in all_rows),
-               "without_cg": True, "teacher_steps": steps}
+               "target_accepted_train": QC_APPROVED_TRAIN_TARGET, "without_cg": True, "teacher_steps": steps}
     write_json(archive / "training_logs/v31_teacher_summary.json", summary)
     publisher.publish("Seal V3.1 real-person Teacher pair archive")
     return summary

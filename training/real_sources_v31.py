@@ -64,18 +64,25 @@ def cc_license(url):
     return LICENSES.get((source.netloc + source.path).rstrip("/"))
 
 
-def candidates(boxes, metadata, subset):
+def candidates(boxes, metadata, subset, dominant_only=False):
     with boxes.open(newline="") as handle:
         source = list(csv.DictReader(handle))
     counts = Counter(row["ImageID"] for row in source)
+    subject_areas = Counter()
+    if dominant_only:
+        for person in source:
+            x0, x1, y0, y1 = (float(person[key]) for key in ("XMin", "XMax", "YMin", "YMax"))
+            subject_areas[person["ImageID"]] += (x1 - x0) * (y1 - y0)
     allowed = {}
     for person in source:
         sample = person["ImageID"]
-        if counts[sample] != 1 or not re.fullmatch(r"[a-f0-9]{16}", sample):
+        if (counts[sample] > 1) != dominant_only or not re.fullmatch(r"[a-f0-9]{16}", sample):
             continue
         if person.get("AgePresentation") == "Young" or any(person.get(key) == "1" for key in ("IsGroupOf", "IsDepictionOf")):
             continue
         x0, x1, y0, y1 = (float(person[key]) for key in ("XMin", "XMax", "YMin", "YMax"))
+        if dominant_only and (x1 - x0) * (y1 - y0) < .80 * subject_areas[sample]:
+            continue
         if x1 - x0 >= .25 and y1 - y0 >= .34:
             allowed[sample] = (x0, y0, x1, y1)
     kept = []
@@ -120,25 +127,30 @@ def fit_576_canvas(image):
     return cv2.copyMakeBorder(resized, top, target_h - ih - top, left, target_w - iw - left, cv2.BORDER_REPLICATE)
 
 
-def curation(archive, boxes, metadata, subset, target, workers, limit=None):
+def curation(archive, boxes, metadata, subset, target, workers, limit=None, blind_dir=None,
+             exclude_registries=(), dominant_only=False):
     root = archive / "datasets" / f"open_images_{subset}"
     root.mkdir(exist_ok=True, parents=True)
     registry = root.parent / f"open_images_{subset}.jsonl"
     checked = root.parent / f"open_images_{subset}_screening.jsonl"
     prior = read_lines(registry)
     done = {row["sample_id"] for row in read_lines(checked)} | {row["sample_id"] for row in prior}
-    train_registry = read_lines(root.parent / "open_images_train.jsonl") if subset != "train" else []
+    excluded = [row for registry in exclude_registries for row in read_lines(registry)]
+    train_registry = read_lines(root.parent / "open_images_train.jsonl") if subset == "validation" else []
+    blocked_ids = {row["sample_id"] for row in excluded}
     authors_used = {row["job_id"] for row in train_registry}
-    source = [item for item in candidates(boxes, metadata, subset)
-              if item["sample_id"] not in done and item["job_id"] not in authors_used]
+    prior_val_authors = {row["job_id"] for row in excluded if row["split"] == "val"}
+    source = [item for item in candidates(boxes, metadata, subset, dominant_only)
+              if item["sample_id"] not in done | blocked_ids
+              and item["job_id"] not in authors_used | prior_val_authors]
     if limit:
         source = source[:limit]
-    history = archive.parent / "datasets/blind_test_6"
+    history = blind_dir or archive.parent / "datasets/blind_test_6"
     blind = []
     for file in history.glob("*.png"):
         with Image.open(file) as original:
             blind.append(phash(np.asarray(original.convert("RGB"))))
-    selected = [int(row["perceptual_hash"], 16) for row in (*prior, *train_registry)]
+    selected = [int(row["perceptual_hash"], 16) for row in (*prior, *train_registry, *excluded)]
     parser_hash = sha256(MODEL)
     local = threading.local()
     cv2.setNumThreads(1)
@@ -205,10 +217,11 @@ def curation(archive, boxes, metadata, subset, target, workers, limit=None):
                     Image.fromarray(rgb).save(person, quality=93, subsampling=0)
                     np.save(directory / "pose33.npy", points)
                     np.savez_compressed(directory / "parse6.npz", probability=np.uint8(np.rint(masks * 255)))
-                    split = "train" if subset == "train" else "val"
+                    split = "val" if subset == "validation" else "train"
                     index.write(json.dumps({**row, "perceptual_hash": f"{signature:016x}", "input_sha256": sha256(person),
                                             "pair": str(directory.relative_to(archive)), "split": split,
-                                            "person_name": person.name, "transform": "subject crop, Lanczos, edge padding",
+                                            "person_name": person.name, "public_source_subset": subset,
+                                            "transform": "subject crop, Lanczos, edge padding",
                                             "parser_sha256": parser_hash}) + "\n")
                     accepted += 1
                 if step % (workers * 3) == 0 or accepted == target:
@@ -226,8 +239,12 @@ if __name__ == "__main__":
     p.add_argument("--archive", type=Path, required=True)
     p.add_argument("--boxes", type=Path, required=True)
     p.add_argument("--metadata", type=Path, required=True)
-    p.add_argument("--subset", choices=("train", "validation"), required=True)
+    p.add_argument("--subset", choices=("train", "validation", "test"), required=True)
     p.add_argument("--target", type=int, required=True)
     p.add_argument("--workers", type=int, default=16)
     p.add_argument("--limit", type=int)
+    p.add_argument("--blind-dir", type=Path)
+    p.add_argument("--exclude-registries", type=Path, nargs="*", default=())
+    p.add_argument("--dominant-only", action="store_true",
+                   help="Screen multi-person photos where one person occupies at least 80%% of annotated person area")
     curation(**vars(p.parse_args()))

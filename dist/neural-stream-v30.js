@@ -85,6 +85,13 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
         pending.delete(frameId);
         return;
       }
+      pending.delete(frameId);
+      const method = meta.getUint8(5);
+      if (method === 3) {
+        if (status !== "正在寻找上半身") onStatus("正在寻找上半身");
+        status = "正在寻找上半身";
+        return;
+      }
       try {
         const bitmap = await createImageBitmap(new ImageData(new Uint8ClampedArray(data, HEADER), width, height));
         if (stream !== socket || frameId <= (latest?.id || painted) || job.mirror !== mirror) {
@@ -94,18 +101,16 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
         latest?.bitmap.close();
         latest = {id: frameId, bitmap, mirror: job.mirror, sent: meta.getFloat64(16, true),
           modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
-          method: meta.getUint8(5), received: performance.now()};
+          method, received: performance.now()};
         const hints = {
           0: "全画幅神经试衣运行中", 1: "高画质 · 光流追帧",
-          2: "极速预览 · 等待高画质关键帧", 3: "正在寻找上半身",
+          2: "极速预览 · 等待高画质关键帧",
         };
         const hint = hints[latest.method];
         if (status !== hint) onStatus(hint);
         status = hint;
       } catch (error) {
         console.warn("Could not decode the V3 garment patch", error);
-      } finally {
-        if (stream === socket) pending.delete(frameId);
       }
     };
   }

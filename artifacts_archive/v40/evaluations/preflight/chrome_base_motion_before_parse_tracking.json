@@ -1,0 +1,38 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "fashn_livemirror",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "seconds": 20,
+  "display_frames": 531,
+  "neural_painted_frames": 71,
+  "browser_display_fps": 26.544860814713577,
+  "browser_e2e_fps": 3.626961797756405,
+  "e2e_p50_ms": 67.80000009536889,
+  "e2e_p95_ms": 226.2500001192093,
+  "browser_model_p95_ms": 75.59758377075195,
+  "active_ui": "正在寻找上半身",
+  "socket": [
+    {
+      "status": "open",
+      "protocol": "fashn-livemirror-v4"
+    }
+  ],
+  "last_outbound_packet": {
+    "bytes": 553512,
+    "nonfinite": 0,
+    "max": 2.3358709812164307
+  },
+  "capture": {
+    "ready": 1,
+    "sent": 733
+  },
+  "fashn_optical_flow_frames": 71,
+  "fashn_optical_flow_fps": 3.626961797756405,
+  "warm_start_frames": 0,
+  "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+  "checkpoint_state": "untrained_preflight"
+}

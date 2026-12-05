@@ -46,5 +46,35 @@
       720
     ],
     "subset": "held_out_actual_photography"
+  },
+  {
+    "source_kind": "recorded_real_motion",
+    "original_url": "https://commons.wikimedia.org/wiki/File:Lightning_Safety_for_the_Deaf_and_Hard_of_Hearing_Community.webm",
+    "author": "U.S. National Weather Service",
+    "license": "US government public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Lightning_Safety_for_the_Deaf_and_Hard_of_Hearing_Community.webm",
+    "original_sha256": "1be580c40df4a29f9549509ac16ccf97993232bb9e8f4865fb56ffbc409f759e",
+    "sha256": "c217041a86e231c628d4363102aad95f89c84606c8c42db355cbadbad21e69af",
+    "file": "raise_forearms_720p.mp4",
+    "dimensions": [
+      1280,
+      720
+    ],
+    "source_dimensions": [
+      1920,
+      1080
+    ],
+    "source_crop_xyxy": [
+      80,
+      170,
+      1360,
+      890
+    ],
+    "source_start_seconds": 1.4,
+    "source_fps": "30000/1001",
+    "output_fps": 30,
+    "frames": 90,
+    "subset": "held_out_recorded_motion"
   }
 ]

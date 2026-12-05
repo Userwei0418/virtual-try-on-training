@@ -210,9 +210,15 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
 
     @app.get("/metrics")
     async def metrics():
-        return {shape: {"count": len(times), "model_ms": dict(zip(("p50", "p95"),
+        report = {shape: {"count": len(times), "model_ms": dict(zip(("p50", "p95"),
                           np.percentile(np.asarray(times)[:, 0], (50, 95)).tolist()))}
                 for shape, times in app.state.times.items() if times}
+        if keyframe_renderer:
+            keyframes = app.state.keyframes
+            report["fashn_keyframes"] = {"count": len(keyframes),
+                                         "latest_ms": keyframes[-1][1] if keyframes else None,
+                                         "seconds_since_last": perf_counter() - keyframes[-1][2] if keyframes else None}
+        return report
 
     @app.websocket("/ws")
     async def live(socket: WebSocket):
@@ -254,6 +260,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
                 await pending.put((frame, begin))
 
         async def reply():
+            recorded_key = None
             while True:
                 (w, h, frame_id, sent, pixels, points, parse), begin = await pending.get()
                 tracked = None
@@ -261,14 +268,14 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
                     parse = parser.submit(pixels)
                 if points is None and parse is not None:
                     points = semantic_pose(parse)
-                if mirror is not None and points is not None and parse is not None:
+                if mirror is not None and parse is not None and mirror.current is not None:
                     mirror.submit(pixels, parse, points, frame_id)
-                    tracked = await asyncio.to_thread(mirror.render, pixels, parse)
-                if points is None or (engine.semantic and parse is None):
-                    patch, model_ms, method = bytes(w * h * 4), 0., 3
-                elif tracked is not None:
+                    tracked = await asyncio.to_thread(mirror.render, pixels, parse, points)
+                if tracked is not None:
                     patch, model_ms = tracked
-                    method = 1
+                    method = 1 if mirror.current.generated else 2
+                elif points is None or (engine.semantic and parse is None):
+                    patch, model_ms, method = bytes(w * h * 4), 0., 3
                 else:
                     method = 2 if mirror is not None else 0
                     async with app.state.gpu:
@@ -278,10 +285,15 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
                         except asyncio.CancelledError:
                             await job
                             raise
+                    if mirror is not None:
+                        mirror.prime(pixels, patch, frame_id)
+                        mirror.submit(pixels, parse, points, frame_id)
                 server_ms = (perf_counter() - begin) * 1000
                 app.state.times[f"{w}x{h} method={method}"].append((model_ms, server_ms))
-                if mirror is not None and mirror.last_latency is not None:
-                    app.state.keyframes.append((frame_id, mirror.last_latency))
+                if (mirror is not None and mirror.current is not None and mirror.current.generated
+                        and mirror.current.sequence != recorded_key):
+                    recorded_key = mirror.current.sequence
+                    app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at))
                 version = 4 if engine.semantic else VERSION
                 await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
 

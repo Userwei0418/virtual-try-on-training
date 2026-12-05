@@ -67,8 +67,15 @@ def adapters(model, rank=RANK, alpha=ALPHA):
 
 
 def adapter_state(layers):
-    return {f"{name}.{suffix}": getattr(layer, suffix).detach().cpu().contiguous()
+    return {f"{name}.{suffix}": getattr(layer, suffix).detach().to("cpu", copy=True).contiguous()
             for name, layer in layers.items() for suffix in ("down", "up")}
+
+
+@torch.no_grad()
+def apply_adapter_state(layers, state):
+    for name, layer in layers.items():
+        layer.up.copy_(state[f"{name}.up"])
+        layer.down.copy_(state[f"{name}.down"])
 
 
 @torch.no_grad()
@@ -81,9 +88,8 @@ def load_lora(model, file, *, merge):
     state = load_file(file)
     if set(state) != {f"{name}.{tag}" for name in layers for tag in ("up", "down")}:
         raise ValueError("LoRA keys do not match the pinned FASHN attention and MLP layers")
+    apply_adapter_state(layers, state)
     for name, layer in layers.items():
-        layer.up.copy_(state[f"{name}.up"])
-        layer.down.copy_(state[f"{name}.down"])
         if merge:
             parent, child = name.rsplit(".", 1)
             setattr(model.get_submodule(parent), child, layer.merged())
@@ -143,6 +149,11 @@ def validate(runtime, examples, distance, steps):
             "ssim": float(np.mean(ssim_values)), "lpips": float(np.mean(lpips_values)), "steps": steps}
 
 
+def acceptance_rank(score):
+    ratios = (score["psnr"] / 28.5, score["ssim"] / .92, .055 / max(1e-6, score["lpips"]))
+    return min(ratios) >= 1., min(ratios), -score["lpips"], score["psnr"]
+
+
 def train(archive, weights, publish, updates=STEPS):
     training = DeterministicPairs(archive, "train")
     validation = DeterministicPairs(archive, "val")
@@ -169,29 +180,31 @@ def train(archive, weights, publish, updates=STEPS):
     logs.mkdir(parents=True, exist_ok=True)
     hist = logs / "fashn_fast_lora_metrics.jsonl"
     state_path = folder / "fashn_fast_lora_resume.pt"
-    best, start = -float("inf"), 1
+    best_file = folder / FAST_LORA
+    best_rank, best_weight_step, start = (False, -1., -1., -1.), 0, 1
     if state_path.exists():
         saved = torch.load(state_path, map_location="cpu", weights_only=True)
-        with torch.no_grad():
-            for name, layer in layers.items():
-                layer.up.copy_(saved["lora"][f"{name}.up"])
-                layer.down.copy_(saved["lora"][f"{name}.down"])
+        apply_adapter_state(layers, saved["lora"])
         optimizer.load_state_dict(saved["optimizer"])
         schedule.load_state_dict(saved["schedule"])
-        best, start = saved["best"], saved["step"] + 1
+        best_rank = saved.get("best_rank", best_rank)
+        best_weight_step = saved.get("best_weight_step", 0)
+        start = saved["step"] + 1
     generator = torch.Generator().manual_seed(SEED ^ 8873)
+    timesteps = torch.Generator(device=runtime.device)
     order = torch.randperm(len(training), generator=generator).tolist()
     probe = torch.utils.data.Subset(validation, range(min(24, len(validation))))
     t0 = perf_counter()
     with hist.open("a", encoding="utf-8", buffering=1) as stream:
         for step in range(start, updates + 1):
+            timesteps.manual_seed(SEED ^ (step * 7919))
             optimizer.zero_grad(set_to_none=True)
             losses, flow_losses, unrolled_losses = [], [], []
             for offset in range(2):
                 sample = training[order[(2 * (step - 1) + offset) % len(order)]]
                 person, target, pose, weight, noise = move_batch(runtime, torch.utils.data.default_collate([sample]))
                 # The production schedule starts at noise t=0 and ends at clean t=1.
-                progress = torch.rand((len(person),), device=runtime.device).clamp(.01, .99)
+                progress = torch.rand((len(person),), device=runtime.device, generator=timesteps).clamp(.01, .99)
                 path = torch.lerp(noise.float(), target, progress[:, None, None, None]).to(runtime.dtype)
                 prediction = runtime.velocity(path, progress.to(runtime.dtype), person, pose).float()
                 flow = F.mse_loss(prediction, target - noise.float())
@@ -218,20 +231,33 @@ def train(archive, weights, publish, updates=STEPS):
                 print(f"Fast-LoRA step {step}/{updates} · loss={float(np.mean(losses)):.5f}", flush=True)
             if step % 250 == 0 or step == updates:
                 evaluations = [validate(runtime, validation if step == updates else probe, measure, n) for n in (3, 4)]
-                picked = max(evaluations, key=lambda result: result["psnr"])
                 value = adapter_state(layers)
-                receipt = {"step": step, "candidate": picked, "evaluations": evaluations,
+                picked = max(evaluations, key=acceptance_rank)
+                weight_step = step
+                selected = value
+                if step == updates and best_file.is_file() and best_weight_step != step:
+                    previous = load_file(best_file)
+                    apply_adapter_state(layers, previous)
+                    earlier = [validate(runtime, validation, measure, n) for n in (3, 4)]
+                    evaluations += [{**item, "weight_step": best_weight_step} for item in earlier]
+                    earlier_best = max(earlier, key=acceptance_rank)
+                    if acceptance_rank(earlier_best) > acceptance_rank(picked):
+                        picked, weight_step, selected = earlier_best, best_weight_step, previous
+                    apply_adapter_state(layers, value)
+                rank = acceptance_rank(picked)
+                receipt = {"step": step, "candidate_weight_step": weight_step, "candidate": picked, "evaluations": evaluations,
                            "elapsed_seconds": perf_counter() - t0, "real_pairs": len(training),
-                           "gate_passed": (picked["psnr"] >= 28.5 and picked["ssim"] >= .92 and picked["lpips"] <= .055)}
+                           "gate_passed": rank[0]}
                 write_json(logs / "fashn_fast_lora_validation.json", receipt)
-                if picked["psnr"] > best or step == updates:
-                    best = picked["psnr"]
+                if rank > best_rank or step == updates:
+                    best_rank, best_weight_step = rank, weight_step
                     temporary = folder / f"{FAST_LORA}.tmp"
-                    save_file(value, str(temporary), metadata={"architecture": "FASHN-VTON-1.5-Fast-LoRA",
+                    save_file(selected, str(temporary), metadata={"architecture": "FASHN-VTON-1.5-Fast-LoRA",
                                "base_sha256": BASE_SHA256, "rank": str(RANK), "alpha": str(ALPHA),
-                               "guidance": "1.0", "steps": str(picked["steps"]), "noise_version": NOISE_VERSION})
-                    temporary.replace(folder / FAST_LORA)
-                save_atomic(state_path, {"step": step, "best": best, "lora": value,
+                               "guidance": "1.0", "steps": str(picked["steps"]), "noise_version": NOISE_VERSION,
+                               "training_weight_step": str(weight_step)})
+                    temporary.replace(best_file)
+                save_atomic(state_path, {"step": step, "best_rank": best_rank, "best_weight_step": best_weight_step, "lora": value,
                                          "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict()})
                 publish(f"Archive FASHN Fast-LoRA step {step}/{updates}")
-    return best
+    return best_rank

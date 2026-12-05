@@ -1,0 +1,38 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "fashn_livemirror",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "seconds": 20,
+  "display_frames": 596,
+  "neural_painted_frames": 515,
+  "browser_display_fps": 29.79991485738612,
+  "browser_e2e_fps": 25.982954373060682,
+  "e2e_p50_ms": 18.0,
+  "e2e_p95_ms": 67.99999996662127,
+  "browser_model_p95_ms": 12.747083187103264,
+  "active_ui": "神经试衣 · 模型 6.0 ms · 本机往返 16.6 ms",
+  "socket": [
+    {
+      "status": "open",
+      "protocol": "fashn-livemirror-v4"
+    }
+  ],
+  "last_outbound_packet": {
+    "bytes": 553512,
+    "nonfinite": 0,
+    "max": 4.574804306030273
+  },
+  "capture": {
+    "ready": 1,
+    "sent": 642
+  },
+  "fashn_optical_flow_frames": 515,
+  "fashn_optical_flow_fps": 25.982954373060682,
+  "warm_start_frames": 0,
+  "clip_sha256": "09f50f2d87b424b28c8aa6193ccc3efcd3b4081ab7e25b711d488498f413a2c3",
+  "checkpoint_state": "untrained_preflight"
+}

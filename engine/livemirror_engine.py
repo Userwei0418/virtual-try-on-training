@@ -17,8 +17,8 @@ from PIL import Image
 
 
 FLOW_SIZE = (320, 180)
+PARSE_FLOW_SIZE = (160, 90)
 FADE_FRAMES = 5
-FRESH_SECONDS = 2.5
 
 
 @dataclass(slots=True)
@@ -29,6 +29,7 @@ class Keyframe:
     sequence: int
     elapsed_ms: float
     ready_at: float
+    generated: bool = True
 
 
 def sized_maps(masks, size):
@@ -90,6 +91,24 @@ def face_keepout(parse):
     return np.maximum(identity, dilated)
 
 
+def forearm_keepout(parse, points, width, height):
+    """Protect visible live forearm skin that crosses a tracked garment patch."""
+    if points is None or points[11:13, 3].min() < .35:
+        return None
+    ph, pw = parse.shape[-2:]
+    pixel_points = np.rint(points[:, :2] * (pw, ph)).astype(int)
+    span = np.linalg.norm(pixel_points[11] - pixel_points[12])
+    corridor = np.zeros((ph, pw), dtype=np.uint8)
+    for elbow, wrist in ((13, 15), (14, 16)):
+        if min(points[elbow, 3], points[wrist, 3]) >= .40:
+            cv2.line(corridor, tuple(pixel_points[elbow]), tuple(pixel_points[wrist]), 1,
+                     max(3, round(span * .23)))
+    if not corridor.any():
+        return None
+    skin = np.clip((parse[2] - .57) / .28, 0, 1) * corridor
+    return cv2.resize(skin, (width, height), interpolation=cv2.INTER_LINEAR)
+
+
 def edit_matte(old_rgb, new_rgb, old_parse, new_parse):
     old = sized_maps(old_parse, (old_rgb.shape[1], old_rgb.shape[0]))
     new = sized_maps(new_parse, (old_rgb.shape[1], old_rgb.shape[0]))
@@ -109,7 +128,7 @@ def small_gray(rgb):
     return cv2.cvtColor(cv2.resize(rgb, FLOW_SIZE, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def map_coordinates(width, height):
     xx, yy = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
     return xx, yy
@@ -121,28 +140,46 @@ class NativeParseSession:
     def __init__(self, parser):
         self.parser = parser
         self.latest, self.task = None, None
+        self.reference = None
+        self.captured = -float("inf")
         self.last_submit = -float("inf")
         self.last_result = -float("inf")
         self.input_shape = None
+        self.flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
 
     def submit(self, pixels):
         now = perf_counter()
         shape_changed = self.input_shape != pixels.shape[:2]
         if shape_changed:
             self.latest = None
+            self.reference = None
             self.input_shape = pixels.shape[:2]
         if self.task is not None and self.task.done():
-            shape, captured, maps = self.task.result()
+            shape, captured, reference, maps = self.task.result()
             if shape == self.input_shape:
-                self.latest, self.last_result = maps, captured
+                self.latest, self.reference = maps, reference
+                self.captured, self.last_result = captured, now
             self.task = None
+        thumb = cv2.cvtColor(cv2.resize(pixels, PARSE_FLOW_SIZE, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
         if self.task is None and now - self.last_submit >= 1. / 15:
             self.last_submit = now
-            self.task = asyncio.create_task(asyncio.to_thread(self._parse, pixels, now))
-        return self.latest if now - self.last_result < .4 else None
+            self.task = asyncio.create_task(asyncio.to_thread(self._parse, pixels, thumb, now))
+        if self.latest is None or now - self.last_result > .9 or now - self.captured > 1.8:
+            return None
+        if cv2.absdiff(thumb, self.reference).mean() <= 1.5:
+            return self.latest
+        h, w = self.latest.shape[-2:]
+        displacement = self.flow.calc(thumb, self.reference, None)
+        moved = cv2.resize(displacement, (w, h), interpolation=cv2.INTER_LINEAR)
+        xx, yy = map_coordinates(w, h)
+        aligned = cv2.remap(self.latest.transpose(1, 2, 0),
+                            xx + moved[..., 0] * w / PARSE_FLOW_SIZE[0],
+                            yy + moved[..., 1] * h / PARSE_FLOW_SIZE[1],
+                            cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        return aligned.transpose(2, 0, 1)
 
-    def _parse(self, rgb, captured):
-        return rgb.shape[:2], captured, self.parser(rgb)
+    def _parse(self, rgb, reference, captured):
+        return rgb.shape[:2], captured, reference, self.parser(rgb)
 
     def close(self):
         if self.task is not None:
@@ -194,7 +231,8 @@ class KeyframeRenderer:
             with Image.open(self.garment) as base:
                 cloth = Image.new("RGB", base.size, "white")
                 cloth.paste(base, mask=base.getchannel("A"))
-            net = FashnV15(self.base_weights, cloth, self.device, self.shape or NATIVE, source=self.source)
+            net = FashnV15(self.base_weights, cloth, self.device, self.shape or NATIVE,
+                          source=self.source, cooperative=True)
             self.settings = load_lora(net.core, self.lora, merge=True)
             self.net = net
         result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.)
@@ -230,9 +268,13 @@ class LiveMirror:
         self.fade_frames = FADE_FRAMES
         self.min_interval = .12
         self.last_request = -float("inf")
-        self.last_latency = None
         self.last_error = None
-        self.source = "waiting_for_keyframe"
+
+    def prime(self, rgb, rgba, sequence):
+        pixels = np.frombuffer(rgba, dtype=np.uint8).reshape(*rgb.shape[:2], 4)
+        alpha = pixels[..., 3].astype(np.float32) / 255
+        premultiplied = (pixels[..., :3].astype(np.float32) / 255) * alpha[..., None]
+        self.current = Keyframe(small_gray(rgb), premultiplied, alpha, sequence, 0., perf_counter(), generated=False)
 
     def submit(self, rgb, parse, points, sequence):
         start = perf_counter()
@@ -241,20 +283,22 @@ class LiveMirror:
                 newest = self.task.result()
                 self.previous, self.current = self.current, newest
                 self.fade_frames = 0 if self.previous is not None else FADE_FRAMES
-                self.last_latency = newest.elapsed_ms
                 self.last_error = None
             except Exception as error:
                 self.last_error = str(error)
             finally:
                 self.task = None
-        if not self.renderer.ready() or self.task is not None or start - self.last_request < self.min_interval:
+        if points is None or not self.renderer.ready() or self.task is not None or start - self.last_request < self.min_interval:
             return
         if self.last_error and start - self.last_request < 2:
             return
-        if self.current is not None and start - self.last_request < .65:
-            delta = cv2.absdiff(small_gray(rgb), self.current.gray).mean()
-            if delta <= 3.5:
-                return
+        if self.current is not None:
+            if self.current.alpha.shape != rgb.shape[:2]:
+                self.previous = self.current = None
+            elif self.current.generated:
+                delta = cv2.absdiff(small_gray(rgb), self.current.gray).mean()
+                if delta <= 3.5:
+                    return
         self.last_request = start
         self.task = asyncio.create_task(asyncio.to_thread(self.renderer.make, rgb.copy(), parse.copy(),
                                                         points.copy(), self.seed, sequence))
@@ -267,32 +311,43 @@ class LiveMirror:
         xx, yy = map_coordinates(width, height)
         mx = xx + moved[..., 0] * width / FLOW_SIZE[0]
         my = yy + moved[..., 1] * height / FLOW_SIZE[1]
+        qx, qy = map_coordinates(*FLOW_SIZE)
+        aligned_gray = cv2.remap(key.gray, qx + flow[..., 0], qy + flow[..., 1], cv2.INTER_LINEAR,
+                                 borderMode=cv2.BORDER_REFLECT_101)
         premultiplied = cv2.remap(key.premultiplied, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
         alpha = cv2.remap(key.alpha, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        return premultiplied, alpha
+        foreground = cv2.resize(alpha, FLOW_SIZE, interpolation=cv2.INTER_AREA) > .25
+        residual = cv2.absdiff(curr, aligned_gray)
+        score = float(cv2.mean(residual, mask=foreground.astype(np.uint8))[0]) if foreground.any() else 0.
+        return premultiplied, alpha, score
 
-    def render(self, rgb, parse):
-        if self.current is None or perf_counter() - self.current.ready_at > FRESH_SECONDS:
+    def render(self, rgb, parse, points=None):
+        if self.current is None or self.current.alpha.shape != rgb.shape[:2]:
             return None
         start = perf_counter()
         h, w = rgb.shape[:2]
         gray = small_gray(rgb)
-        image, alpha = self.warp(self.current, gray, w, h)
+        image, alpha, residual = self.warp(self.current, gray, w, h)
         if self.previous is not None and self.fade_frames < FADE_FRAMES:
-            old_image, old_alpha = self.warp(self.previous, gray, w, h)
+            old_image, old_alpha, _ = self.warp(self.previous, gray, w, h)
             self.fade_frames += 1
             amount = self.fade_frames / FADE_FRAMES
             image = cv2.addWeighted(old_image, 1 - amount, image, amount, 0)
             alpha = cv2.addWeighted(old_alpha, 1 - amount, alpha, amount, 0)
         identity = cv2.resize(np.maximum(parse[1], parse[3]), (w, h), interpolation=cv2.INTER_LINEAR)
         core = cv2.dilate((identity >= .50).astype(np.float32), np.ones((5, 5), dtype=np.uint8))
-        head = np.maximum(identity, core)
+        protected = np.maximum(identity, core)
+        if residual >= 18.:
+            scene = cv2.resize(parse[0], (w, h), interpolation=cv2.INTER_LINEAR)
+            protected = np.maximum(protected, np.clip((scene - .79) / .16, 0, 1))
+        arms = forearm_keepout(parse, points, w, h)
+        if arms is not None:
+            protected = np.maximum(protected, arms)
         denominator = cv2.max(alpha, 1e-5)
         color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
         rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
-        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - head), alpha=255.)
+        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected), alpha=255.)
         rgba = cv2.merge((*cv2.split(rgb_patch), alpha_mask))
-        self.source = "fashn_optical_flow"
         return rgba.tobytes(), (perf_counter() - start) * 1000
 
     async def shutdown(self):

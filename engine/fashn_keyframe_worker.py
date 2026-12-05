@@ -23,6 +23,10 @@ def create_app(renderer, token):
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
+    @app.get("/health")
+    async def health():
+        return {"weights_available": renderer.ready(), "device": renderer.device}
+
     @app.post("/keyframe")
     async def keyframe(request: Request):
         if not secrets.compare_digest(request.headers.get("Authorization", ""), f"Bearer {token}"):
@@ -65,11 +69,18 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--fashn-base", type=Path, required=True)
     p.add_argument("--lora", type=Path, required=True)
+    p.add_argument("--fashn-src", type=Path)
     p.add_argument("--port", type=int, default=8780)
     p.add_argument("--device", choices=("mps", "cuda"), default="cuda")
     args = p.parse_args()
     token = os.environ.get("VTON_REMOTE_GPU_TOKEN", "")
     if not token:
         raise ValueError("Set VTON_REMOTE_GPU_TOKEN before starting the remote worker")
-    renderer = KeyframeRenderer(args.fashn_base, args.lora, None, GARMENT, device=args.device)
+    if args.device == "mps":
+        import torch
+        cv2.setNumThreads(2)
+        torch.set_num_threads(2)
+        os.nice(5)
+    renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src) if args.fashn_src else None,
+                                GARMENT, device=args.device)
     uvicorn.run(create_app(renderer, token), host="127.0.0.1", port=args.port)

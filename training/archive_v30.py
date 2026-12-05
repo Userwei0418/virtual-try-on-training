@@ -1,6 +1,7 @@
 """Publish only V3 artifacts and verify expanded source/label packs before use."""
 from pathlib import Path
 import subprocess
+import sys
 
 from training.archive import verify, write_json
 from training.repo_sync import ArchivePublisher
@@ -17,7 +18,8 @@ def pack(archive, name, members):
     if not existing:
         raise ValueError(f"No materialized data to package for {name}")
     staging = destination.with_suffix(".tmp")
-    subprocess.run(["tar", "--zstd", "-cf", str(staging.resolve()), "-C", str(archive), *existing], check=True)
+    subprocess.run(["tar", "--zstd", "--no-xattrs", "--no-acls", "-cf", str(staging.resolve()),
+                    "-C", str(archive), *existing], check=True)
     staging.replace(destination)
     return destination
 
@@ -26,8 +28,10 @@ def restore(archive):
     manifest = archive / "MANIFEST.json"
     if manifest.is_file():
         verify(archive, manifest)
+    warnings = ["--warning=no-unknown-keyword"] if sys.platform == "linux" else []
     for bundle in sorted((archive / "datasets").glob("*.tar.zst")):
-        subprocess.run(["tar", "--zstd", "-xf", str(bundle.resolve()), "-C", str(archive)], check=True)
+        subprocess.run(["tar", "--zstd", *warnings, "-xf", str(bundle.resolve()),
+                        "-C", str(archive)], check=True)
 
 
 class V30Publisher(ArchivePublisher):

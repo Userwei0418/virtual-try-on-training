@@ -27,6 +27,7 @@ window.Worker = class extends NativeWorker {
       const key = data.packet ? "sent" : data.acquiringParse ? "parse_wait" :
         data.acquiringPose ? "pose_wait" : data.ready ? "ready" : data.error ? "worker_error" : "other";
       samples.capture[key] = (samples.capture[key] || 0) + 1;
+      if (data.capturePath) samples.capture[data.capturePath] = (samples.capture[data.capturePath] || 0) + 1;
       if (data.error) samples.capture.error = data.error;
     });
     this.addEventListener("error", ({message}) => { samples.capture.error = message; });
@@ -120,8 +121,18 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
         else:
             raise RuntimeError("Camera button never became ready")
         await evaluate(SCRIPT)
-        if await evaluate("document.querySelector('#render-mode').value") != mode:
-            raise RuntimeError(f"The page did not default to {mode}")
+        default_mode = await evaluate("document.querySelector('#render-mode').value")
+        if default_mode != mode:
+            if mode != "neural" or default_mode != "fashn_livemirror":
+                raise RuntimeError(f"The page did not default to {mode}")
+            selected = await evaluate("""(() => {
+                const selector = document.querySelector('#render-mode');
+                selector.value = 'neural';
+                selector.dispatchEvent(new Event('change', {bubbles: true}));
+                return selector.value === 'neural';
+            })()""")
+            if not selected:
+                raise RuntimeError("The production page has no selectable offline neural mode")
         await evaluate("document.querySelector('#camera').click()")
         for _ in range(70):
             predicate = ("pfwarpBench.neural.filter(frame => frame.method === 1).length >= 12"

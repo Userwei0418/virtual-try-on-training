@@ -1,0 +1,337 @@
+[
+  {
+    "sample_id": "oi-ae8a762a8f8342f5",
+    "mode": "zoom",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.4183987120702284,
+      "visible_face_points": 11,
+      "face_psnr": 33.44222021855147,
+      "outer_background_psnr": 15.810788912261856,
+      "graphite_mean_luma": 0.13781654208492072,
+      "fabric_fraction": 0.3406374582047325,
+      "logo_pixels": 5538,
+      "semantic_background_psnr": 21.077537340526852,
+      "teacher_parse_clothes_fraction": 0.5228527681327161
+    }
+  },
+  {
+    "sample_id": "oi-6d9a85734e4c3ffa",
+    "mode": "zoom",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.5410167725830237,
+      "visible_face_points": 11,
+      "face_psnr": 34.77271482109309,
+      "outer_background_psnr": 14.207638587883995,
+      "graphite_mean_luma": 0.16274486369235272,
+      "fabric_fraction": 0.4314135641718107,
+      "logo_pixels": 4620,
+      "semantic_background_psnr": 14.237870124917132,
+      "teacher_parse_clothes_fraction": 0.5077703028549383
+    }
+  },
+  {
+    "sample_id": "oi-f746ffea9f8ddbb2",
+    "mode": "zoom",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "missing_graphite_fabric",
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.5400152856117109,
+      "visible_face_points": 11,
+      "face_psnr": 32.86378062160197,
+      "outer_background_psnr": 24.548076192806157,
+      "graphite_mean_luma": 0.040040575222283395,
+      "fabric_fraction": 0.4637667181069959,
+      "logo_pixels": 2722,
+      "semantic_background_psnr": 19.349094495038504,
+      "teacher_parse_clothes_fraction": 0.5123677822788066
+    }
+  },
+  {
+    "sample_id": "oi-d167923dae6a845c",
+    "mode": "zoom",
+    "baseline": [
+      "missing_graphite_fabric"
+    ],
+    "reasons": [
+      "outer_background",
+      "missing_graphite_fabric"
+    ],
+    "metrics": {
+      "shoulder_span": 0.5075601247310987,
+      "visible_face_points": 11,
+      "face_psnr": 52.095942591475925,
+      "outer_background_psnr": 16.868688986984473,
+      "graphite_mean_luma": 0.06257436928671965,
+      "fabric_fraction": 0.15942282343106995,
+      "logo_pixels": 4954,
+      "semantic_background_psnr": 18.692731950773055,
+      "teacher_parse_clothes_fraction": 0.373900864840535
+    }
+  },
+  {
+    "sample_id": "oi-01aa341cc4924e9f",
+    "mode": "zoom",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.44618249180135183,
+      "visible_face_points": 11,
+      "face_psnr": 50.85911397080852,
+      "outer_background_psnr": 19.39714982909343,
+      "graphite_mean_luma": 0.13754419136655446,
+      "fabric_fraction": 0.24327056005658437,
+      "logo_pixels": 2398,
+      "semantic_background_psnr": 17.621877928833232,
+      "teacher_parse_clothes_fraction": 0.34636019483024694
+    }
+  },
+  {
+    "sample_id": "oi-08bbb407352e019f",
+    "mode": "zoom",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.40928689915232536,
+      "visible_face_points": 3,
+      "face_psnr": 44.229167093235645,
+      "outer_background_psnr": 11.91584207386769,
+      "graphite_mean_luma": 0.134915092786925,
+      "fabric_fraction": 0.17276716820987653,
+      "logo_pixels": 129,
+      "semantic_background_psnr": 11.973975088792596,
+      "teacher_parse_clothes_fraction": 0.6114326131687243
+    }
+  },
+  {
+    "sample_id": "oi-4df94572fce5945a",
+    "mode": "zoom",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.3623777134690703,
+      "visible_face_points": 11,
+      "face_psnr": 43.73495821299261,
+      "outer_background_psnr": 14.372928538146386,
+      "graphite_mean_luma": 0.1424090658337671,
+      "fabric_fraction": 0.1781643840020576,
+      "logo_pixels": 2190,
+      "semantic_background_psnr": 34.328571681433,
+      "teacher_parse_clothes_fraction": 0.3015729488168724
+    }
+  },
+  {
+    "sample_id": "oi-89b48e3912058f58",
+    "mode": "zoom",
+    "baseline": [
+      "missing_graphite_fabric"
+    ],
+    "reasons": [
+      "missing_graphite_fabric",
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.552943921721044,
+      "visible_face_points": 11,
+      "face_psnr": 50.819019898739974,
+      "outer_background_psnr": 50.73813336821421,
+      "graphite_mean_luma": 0.045442692266713686,
+      "fabric_fraction": 0.32290059156378603,
+      "logo_pixels": 4358,
+      "semantic_background_psnr": 20.25245925588016,
+      "teacher_parse_clothes_fraction": 0.3033492476851852
+    }
+  },
+  {
+    "sample_id": "oi-ae8a762a8f8342f5",
+    "mode": "zoom_mask",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.4183987120702284,
+      "visible_face_points": 11,
+      "face_psnr": 56.59749583619434,
+      "outer_background_psnr": 14.881961122325269,
+      "graphite_mean_luma": 0.12005423127816489,
+      "fabric_fraction": 0.11362686471193416,
+      "logo_pixels": 0,
+      "semantic_background_psnr": 48.22348692947374,
+      "teacher_parse_clothes_fraction": 0.38419294945987653
+    }
+  },
+  {
+    "sample_id": "oi-6d9a85734e4c3ffa",
+    "mode": "zoom_mask",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.5410167725830237,
+      "visible_face_points": 11,
+      "face_psnr": 55.34212197278586,
+      "outer_background_psnr": 15.079348215294209,
+      "graphite_mean_luma": 0.15092874952763924,
+      "fabric_fraction": 0.06470831725823045,
+      "logo_pixels": 747,
+      "semantic_background_psnr": 47.60198020706533,
+      "teacher_parse_clothes_fraction": 0.2949640721450617
+    }
+  },
+  {
+    "sample_id": "oi-f746ffea9f8ddbb2",
+    "mode": "zoom_mask",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [],
+    "metrics": {
+      "shoulder_span": 0.5400152856117109,
+      "visible_face_points": 11,
+      "face_psnr": 53.49965473762169,
+      "outer_background_psnr": 29.44393133727074,
+      "graphite_mean_luma": 0.09393248247223858,
+      "fabric_fraction": 0.2912004886831276,
+      "logo_pixels": 2158,
+      "semantic_background_psnr": 49.53347486871859,
+      "teacher_parse_clothes_fraction": 0.3075106899434156
+    }
+  },
+  {
+    "sample_id": "oi-d167923dae6a845c",
+    "mode": "zoom_mask",
+    "baseline": [
+      "missing_graphite_fabric"
+    ],
+    "reasons": [
+      "missing_graphite_fabric"
+    ],
+    "metrics": {
+      "shoulder_span": 0.5075601247310987,
+      "visible_face_points": 11,
+      "face_psnr": 55.95237050337722,
+      "outer_background_psnr": 38.836478565197176,
+      "graphite_mean_luma": 0.06363312414758135,
+      "fabric_fraction": 0.12018952546296297,
+      "logo_pixels": 5062,
+      "semantic_background_psnr": 50.167690032896346,
+      "teacher_parse_clothes_fraction": 0.3562825520833333
+    }
+  },
+  {
+    "sample_id": "oi-01aa341cc4924e9f",
+    "mode": "zoom_mask",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.44618249180135183,
+      "visible_face_points": 11,
+      "face_psnr": 55.84940709846772,
+      "outer_background_psnr": 21.658394750352198,
+      "graphite_mean_luma": 0.18316197022944303,
+      "fabric_fraction": 0.2242135255915638,
+      "logo_pixels": 36,
+      "semantic_background_psnr": 46.12180912218789,
+      "teacher_parse_clothes_fraction": 0.2845474054783951
+    }
+  },
+  {
+    "sample_id": "oi-08bbb407352e019f",
+    "mode": "zoom_mask",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [
+      "outer_background"
+    ],
+    "metrics": {
+      "shoulder_span": 0.40928689915232536,
+      "visible_face_points": 3,
+      "face_psnr": 53.75791321280602,
+      "outer_background_psnr": 12.684946001464098,
+      "graphite_mean_luma": 0.1617337145372556,
+      "fabric_fraction": 0.22033339763374485,
+      "logo_pixels": 5543,
+      "semantic_background_psnr": 28.414033801304335,
+      "teacher_parse_clothes_fraction": 0.5194046585648148
+    }
+  },
+  {
+    "sample_id": "oi-4df94572fce5945a",
+    "mode": "zoom_mask",
+    "baseline": [
+      "outer_background"
+    ],
+    "reasons": [],
+    "metrics": {
+      "shoulder_span": 0.3623777134690703,
+      "visible_face_points": 11,
+      "face_psnr": 54.80617669455091,
+      "outer_background_psnr": 26.655631188435617,
+      "graphite_mean_luma": 0.2140859701615308,
+      "fabric_fraction": 0.05402440200617284,
+      "logo_pixels": 1279,
+      "semantic_background_psnr": 52.18719448722047,
+      "teacher_parse_clothes_fraction": 0.14619502314814814
+    }
+  },
+  {
+    "sample_id": "oi-89b48e3912058f58",
+    "mode": "zoom_mask",
+    "baseline": [
+      "missing_graphite_fabric"
+    ],
+    "reasons": [
+      "missing_graphite_fabric"
+    ],
+    "metrics": {
+      "shoulder_span": 0.552943921721044,
+      "visible_face_points": 11,
+      "face_psnr": 53.93008051876418,
+      "outer_background_psnr": 56.39030214633972,
+      "graphite_mean_luma": 0.050092780824805984,
+      "fabric_fraction": 0.32485170717592593,
+      "logo_pixels": 3887,
+      "semantic_background_psnr": 50.68449326228631,
+      "teacher_parse_clothes_fraction": 0.3203125
+    }
+  }
+]

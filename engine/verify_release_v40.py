@@ -36,6 +36,7 @@ def verify(root):
     model_meta = json_file(logs / "model_provenance.json")
     holdout_results = acceptance.get("static", {})
     closeup_results = acceptance.get("closeups", {})
+    motion = acceptance.get("motion", {})
 
     def chrome(path, mode):
         item = json_file(path)
@@ -70,6 +71,9 @@ def verify(root):
             closeup_results.get(name, {}).get("native_input") == [1280, 720]
             and closeup_results[name].get("model_shape") == [576, 320]
             and face_zero(closeup_results[name]) for name in CLOSEUPS),
+        "continuous_real_motion_90_frames": (motion.get("frames") == 90 and motion.get("frames_with_face", 0) > 0
+                                              and motion.get("face_alpha_max") == 0
+                                              and visual_pass(("fashn", "v31"), ("raise_forearms_90_frames",))),
         "m5_fp16_model_latency": timing.get("model_p50", 1e6) <= 26 and timing.get("model_p95", 1e6) <= 34,
         "chrome_v31_720p": chrome(ev / "chrome_v31_720p.json", "neural"),
         "chrome_fashn_720p": chrome(ev / "chrome_fashn_720p.json", "fashn_livemirror"),

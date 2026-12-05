@@ -4,6 +4,7 @@ from importlib import import_module, machinery, util
 import math
 from pathlib import Path
 import sys
+from time import sleep
 from types import ModuleType
 
 import cv2
@@ -60,11 +61,12 @@ def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE):
 
 
 class FashnV15:
-    def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None):
+    def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False):
         self.modules, pose, self.utils = upstream(source)
         self.device = torch.device(device)
         self.dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float16
         self.shape = tuple(shape)
+        self.cooperative = cooperative and self.device.type == "mps"
         if any(n % 12 for n in self.shape):
             raise ValueError("FASHN image dimensions must be divisible by patch size 12")
         if core is None:
@@ -110,6 +112,12 @@ class FashnV15:
         scene, pose, padding = self.condition_pixels(images)
         return self.tensor(scene), self.tensor(pose), padding
 
+    def yield_mps(self, block_index):
+        # Let Chrome schedule work between short groups of background MPS kernels.
+        if self.cooperative and (block_index + 1) % 3 == 0:
+            torch.mps.synchronize()
+            sleep(.003)
+
     def velocity(self, x, t, person, pose, *, cfg=False):
         """Conditional-only MMDiT. The Teacher also evaluates the null branch in one batch."""
         n = len(x)
@@ -128,17 +136,20 @@ class FashnV15:
         use_checkpoint = self.checkpoint_blocks and torch.is_grad_enabled()
         if core.use_patch_mixer:
             pos = self.position
-            for block in core.x_patch_mixer:
+            for index, block in enumerate(core.x_patch_mixer):
                 img = checkpoint(block, img, conditioning, pos, use_reentrant=False) if use_checkpoint else block(img, conditioning, pos)
+                self.yield_mps(index)
         pe = self.both_positions
-        for block in core.double_blocks:
+        for index, block in enumerate(core.double_blocks):
             if use_checkpoint:
                 img, garments = checkpoint(block, img, garments, conditioning, pe, use_reentrant=False)
             else:
                 img, garments = block(img, garments, conditioning, pe)
+            self.yield_mps(index)
         combined = torch.cat((garments, img), 1)
-        for block in core.single_blocks:
+        for index, block in enumerate(core.single_blocks):
             combined = checkpoint(block, combined, conditioning, pe, use_reentrant=False) if use_checkpoint else block(combined, conditioning, pe)
+            self.yield_mps(index)
         value = core.final_layer(combined[:, garments.shape[1]:], conditioning)
         h, w = (size // core.patch_size for size in self.shape)
         value = value.transpose(1, 2).reshape(len(x), -1, h, w)
