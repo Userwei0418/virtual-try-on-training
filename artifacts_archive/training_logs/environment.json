@@ -100,8 +100,10 @@
     "teacher_revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
     "compute_units": {
       "before": 2496.74,
-      "after": null,
-      "before_release": 2478.77
+      "after": 2478.77,
+      "before_release": 2478.77,
+      "observed_account_delta": 17.97,
+      "observation": "Account balance difference from launch until release; includes runtime setup and archive readback."
     },
     "seed": 20261205,
     "archive": "/content/virtual-try-on-training/artifacts_archive",
@@ -161,6 +163,7 @@
         "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
       }
     },
-    "elapsed_seconds": 5430.698690712
+    "elapsed_seconds": 5430.698690712,
+    "released_utc": "2026-12-05T07:35:32.146583+00:00"
   }
 }
