@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T13:57:07.851311+00:00",
+  "created_utc": "2026-12-05T14:00:30.774513+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -33,8 +33,8 @@
       "sha256": "f40ac7fa15e3be8852f7f0017fedd18a00d450103fb9a32ab2930922ee55cd4e"
     },
     "datasets/dataset_manifest_v31_real.jsonl": {
-      "bytes": 4489913,
-      "sha256": "53891b0ac01c2562b130d6a2a413e8d9e3ab4bc95832d512b0e80fddc4ac131e"
+      "bytes": 4595974,
+      "sha256": "158470a83da997ce211dc5267b043f6d09ee8ed3406e48d9c5360cb3edf4a549"
     },
     "datasets/historical_teacher_pairs.tar.zst": {
       "bytes": 271972435,
@@ -472,6 +472,10 @@
       "bytes": 64842046,
       "sha256": "a7e272f7a7cda815098c705587b720e6b091acbf448c93810263466d0e59009a"
     },
+    "datasets/v31_real_labels_02064.tar.zst": {
+      "bytes": 62869835,
+      "sha256": "78bb8211d55db32a1f61d9062b177fc4dd73897b290e10ad96be81a29a301b32"
+    },
     "datasets/v40_heldout_groups.json": {
       "bytes": 232,
       "sha256": "5ada67c7db5b095ebf487f3217d8f5afbdbf2325043d71815178510ce6513b58"
@@ -497,8 +501,8 @@
       "sha256": "870591dc0fe948d38b47a2a7fb23381e5c150809588ab494163fdc88a3289c16"
     },
     "training_logs/v31_colab_console.log": {
-      "bytes": 13734,
-      "sha256": "cfaa5f39d43cffb9b9d6d9289d8c37ae8ac24902323922bcfe18b456ab71d69c"
+      "bytes": 14010,
+      "sha256": "e699d9a589b91c6595bb98f0b65b647e41ff50049e3c776f75e0c546d47a08bd"
     },
     "training_logs/v31_teacher_schedule.json": {
       "bytes": 145,
