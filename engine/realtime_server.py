@@ -129,7 +129,7 @@ class StreamState:
         self.shading = None
 
 
-def create_service(weights):
+def create_service(weights, origins=ORIGINS):
     @asynccontextmanager
     async def lifespan(app):
         app.state.engine = None
@@ -163,10 +163,14 @@ def create_service(weights):
 
     @app.websocket("/ws")
     async def stream(socket: WebSocket):
-        if socket.headers.get("origin") not in ORIGINS or app.state.engine is None:
+        offered = socket.scope.get("subprotocols", [])
+        protocol = "pfwarp-v20" if "pfwarp-v20" in offered else None
+        engine = app.state.engine
+        if (socket.headers.get("origin") not in origins or engine is None
+                or (offered and not (protocol and engine.is_v20))):
             await socket.close(code=1008)
             return
-        await socket.accept()
+        await socket.accept(subprotocol=protocol)
         state = StreamState()
         offset = REQUEST.size + POSE_FLOATS * 4
         pending = asyncio.Queue(maxsize=1)

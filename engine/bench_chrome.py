@@ -1,0 +1,158 @@
+"""Replay an unchanged 720p Y4M clip through Chrome and measure actual canvas paints."""
+import argparse
+import asyncio
+from contextlib import suppress
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+from urllib.request import urlopen
+
+import numpy as np
+from websockets.asyncio.client import connect
+
+from training.archive import sha256, write_json
+
+CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+SCRIPT = """
+const samples = window.pfwarpBench = {display: [], neural: [], current: null, last: -1, time: -1};
+const NativeWebSocket = window.WebSocket;
+window.WebSocket = class extends NativeWebSocket {
+  constructor(target, protocols) {
+    super(target, protocols);
+    if (!String(target).endsWith("/ws")) return;
+    this.addEventListener("message", event => {
+      if (!(event.data instanceof ArrayBuffer) || event.data.byteLength < 20) return;
+      const meta = new DataView(event.data);
+      samples.current = {id:meta.getUint32(0, true), sent:meta.getFloat64(4, true),
+                         model:meta.getFloat32(12, true), server:meta.getFloat32(16, true)};
+    });
+  }
+};
+const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+CanvasRenderingContext2D.prototype.drawImage = function(source, ...args) {
+  const result = drawImage.call(this, source, ...args);
+  if (this.canvas.id !== "stage") return result;
+  const now = performance.now();
+  if (source instanceof HTMLVideoElement && source.currentTime !== samples.time) {
+    samples.time = source.currentTime;
+    samples.display.push(now);
+  }
+  if (source instanceof HTMLCanvasElement && source.width === 384 && source.height === 576
+      && samples.current && samples.current.id !== samples.last) {
+    const current = samples.current;
+    samples.last = current.id;
+    samples.neural.push({painted:now, e2e:now-current.sent, model:current.model, server:current.server});
+  }
+  return result;
+};
+true
+"""
+
+
+async def run_probe(debugger, frontend, seconds):
+    async with connect(debugger, max_size=8 << 20) as socket:
+        next_id = 0
+
+        async def command(method, **params):
+            nonlocal next_id
+            next_id += 1
+            await socket.send(json.dumps({"id": next_id, "method": method, "params": params}))
+            while True:
+                message = json.loads(await socket.recv())
+                if message.get("id") == next_id:
+                    if "error" in message:
+                        raise RuntimeError(message["error"]["message"])
+                    return message["result"]
+
+        async def evaluate(script):
+            result = await command("Runtime.evaluate", expression=script, returnByValue=True)
+            if "exceptionDetails" in result:
+                raise RuntimeError(result["exceptionDetails"]["text"])
+            return result["result"].get("value")
+
+        await command("Page.navigate", url=frontend)
+        for _ in range(50):
+            if await evaluate("document.querySelector('#camera')?.disabled === false"):
+                break
+            await asyncio.sleep(.5)
+        else:
+            raise RuntimeError("Camera button never became ready")
+        await evaluate(SCRIPT)
+        if await evaluate("document.querySelector('#render-mode').value") != "neural":
+            raise RuntimeError("The product page does not default to the neural renderer")
+        await evaluate("document.querySelector('#camera').click()")
+        for _ in range(70):
+            if await evaluate("pfwarpBench.neural.length >= 12"):
+                break
+            await asyncio.sleep(.5)
+        else:
+            state = await evaluate("document.querySelector('#status').textContent")
+            raise RuntimeError(f"Chrome did not receive continuous neural patches. {state}")
+        await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0")
+        await asyncio.sleep(seconds)
+        result = await evaluate("pfwarpBench")
+        display, neural = result["display"], result["neural"]
+        if len(display) < 2 or len(neural) < 2:
+            raise RuntimeError("Chrome did not record an active comparison window")
+        size = await evaluate("(() => {const v=document.querySelector('video');return [v.videoWidth,v.videoHeight]})()")
+        status = await evaluate("document.querySelector('#status').textContent")
+        version = await command("Browser.getVersion")
+
+        def fps(times):
+            return (len(times) - 1) * 1000 / (times[-1] - times[0])
+
+        return {
+            "input": "virtual_camera_replay", "browser": version["product"], "resolution": size,
+            "seconds": seconds, "display_frames": len(display), "neural_painted_frames": len(neural),
+            "browser_display_fps": fps(display), "browser_e2e_fps": fps([row["painted"] for row in neural]),
+            "e2e_p50_ms": float(np.percentile([row["e2e"] for row in neural], 50)),
+            "e2e_p95_ms": float(np.percentile([row["e2e"] for row in neural], 95)),
+            "browser_model_p95_ms": float(np.percentile([row["model"] for row in neural], 95)),
+            "active_ui": status,
+        }
+
+
+async def run(args):
+    with tempfile.TemporaryDirectory(prefix="pfwarp-benchmark-") as folder:
+        profile = Path(folder)
+        process = subprocess.Popen([
+            str(args.chrome), "--headless=new", "--no-first-run", "--disable-background-networking",
+            "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
+            f"--use-file-for-fake-video-capture={args.clip.resolve()}", f"--user-data-dir={profile}",
+            "--remote-debugging-port=0", "about:blank",
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(50):
+                active = profile / "DevToolsActivePort"
+                if active.exists():
+                    port = active.read_text().splitlines()[0]
+                    break
+                await asyncio.sleep(.2)
+            else:
+                raise RuntimeError("Chrome did not start the local benchmark debugging endpoint")
+            with urlopen(f"http://127.0.0.1:{port}/json/list", timeout=5) as response:
+                page = next(tab for tab in json.load(response) if tab["type"] == "page")
+            result = await run_probe(page["webSocketDebuggerUrl"], args.frontend, args.seconds)
+            result["clip_sha256"] = sha256(args.clip)
+            result["checkpoint_state"] = args.checkpoint_state
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            write_json(args.output, result)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        finally:
+            process.terminate()
+            with suppress(subprocess.TimeoutExpired):
+                process.wait(timeout=5)
+            if process.poll() is None:
+                process.kill()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clip", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--frontend", default="http://127.0.0.1:8768/")
+    parser.add_argument("--chrome", type=Path, default=CHROME)
+    parser.add_argument("--seconds", type=int, default=18)
+    parser.add_argument("--checkpoint-state", choices=("untrained_preflight", "trained"), required=True)
+    asyncio.run(run(parser.parse_args()))

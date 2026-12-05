@@ -67,9 +67,9 @@ print('VTON_GPU=' + json.dumps({'name': torch.cuda.get_device_name() if cuda els
     raise RuntimeError(f"Colab had no supported assignment among {candidates}")
 
 
-def prepare_worker(colab, session, script, key_record, branch, lfs_include=None):
+def prepare_worker(colab, session, script, key_record, branch, lfs_include=None, run_code=remote_code):
     # Only the public half of the deploy key leaves the VM.
-    public = remote_code(colab, session, script, """
+    public = run_code(colab, session, script, """
 from pathlib import Path
 import subprocess
 key = Path.home() / '.ssh/pfwarp-v11-deploy'
@@ -86,7 +86,7 @@ print(key.with_suffix('.pub').read_text().strip())
     write_json(key_record, {"deploy_key_id": key_id, "session": session, "branch": branch})
     metadata = json.loads(output(["gh", "api", "meta"]))
     host_key = next(key for key in metadata["ssh_keys"] if key.startswith("ssh-ed25519 "))
-    remote_code(colab, session, script, f"""
+    run_code(colab, session, script, f"""
 from pathlib import Path
 import os, shlex, shutil, subprocess
 ssh = Path.home() / '.ssh'

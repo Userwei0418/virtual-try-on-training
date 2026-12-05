@@ -60,7 +60,7 @@ export function createNeuralStream(stage, onStatus, onFrame) {
     onStatus("正在连接本机 M5 神经试衣服务");
     const worker = new Worker(workerUrl);
     capture = worker;
-    const stream = new WebSocket("ws://127.0.0.1:8769/ws");
+    const stream = new WebSocket("ws://127.0.0.1:8769/ws", "pfwarp-v20");
     socket = stream;
     stream.binaryType = "arraybuffer";
     worker.onmessage = ({data}) => {
