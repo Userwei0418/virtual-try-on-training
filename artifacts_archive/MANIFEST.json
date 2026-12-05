@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T07:17:28.050067+00:00",
+  "created_utc": "2026-12-05T07:35:14.964696+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -109,7 +109,8 @@
       "teacher_revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
       "compute_units": {
         "before": 2496.74,
-        "after": null
+        "after": null,
+        "before_release": 2478.77
       },
       "seed": 20261205,
       "archive": "/content/virtual-try-on-training/artifacts_archive",
@@ -7210,8 +7211,8 @@
       "sha256": "0444e9d367f2b93ad719469ad9d606b5877658558695351ef4dbc0f172863046"
     },
     "training_logs/environment.json": {
-      "bytes": 5129,
-      "sha256": "fcad0b1c212cfa221ef312c1cee0e9ca5b400625f70e6612a15d5e018acf1c70"
+      "bytes": 5162,
+      "sha256": "46fa7d6d8aca106130e77146509ab431b5cd64757c45da3c4ba78516e99778d0"
     },
     "training_logs/epoch_progression/phaseA_epoch_001.jpg": {
       "bytes": 39872,
@@ -7556,6 +7557,10 @@
     "training_logs/v11_local_preflight.json": {
       "bytes": 734,
       "sha256": "a08b5c1e4030d044a67549e3e44c923c4f5c3f1e7fbffe40a995dd30cdb58227"
+    },
+    "training_logs/github_verification.json": {
+      "bytes": 204,
+      "sha256": "6aec51ed78b2e9a1d46d38574972809bffbd677c6510c7c6a442f44aa11aa16d"
     }
   }
 }

@@ -100,7 +100,8 @@
     "teacher_revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
     "compute_units": {
       "before": 2496.74,
-      "after": null
+      "after": null,
+      "before_release": 2478.77
     },
     "seed": 20261205,
     "archive": "/content/virtual-try-on-training/artifacts_archive",
