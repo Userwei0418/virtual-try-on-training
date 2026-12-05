@@ -75,3 +75,32 @@ Teacher V2.0 step 480/504 · 32.37s
 Teacher V2.0 step 488/504 · 32.38s
 Teacher V2.0 step 496/504 · 32.37s
 Teacher V2.0 step 504/504 · 32.38s
+V2.0 student · NVIDIA A100-SXM4-40GB · BF16 and 39.5 GiB
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /root/.cache/torch/hub/checkpoints/vgg16-397923af.pth
+  0%|          | 0.00/528M [00:00<?, ?B/s]  3%|▎         | 14.6M/528M [00:00<00:03, 153MB/s]  6%|▌         | 32.5M/528M [00:00<00:03, 173MB/s] 10%|▉         | 50.5M/528M [00:00<00:02, 180MB/s] 13%|█▎        | 68.0M/528M [00:00<00:02, 181MB/s] 16%|█▋        | 86.0M/528M [00:00<00:02, 184MB/s] 20%|█▉        | 104M/528M [00:00<00:02, 185MB/s]  23%|██▎       | 122M/528M [00:00<00:02, 185MB/s] 26%|██▋       | 140M/528M [00:00<00:02, 186MB/s] 30%|██▉       | 158M/528M [00:00<00:02, 186MB/s] 33%|███▎      | 175M/528M [00:01<00:01, 186MB/s] 37%|███▋      | 193M/528M [00:01<00:01, 186MB/s] 40%|████      | 211M/528M [00:01<00:01, 187MB/s] 43%|████▎     | 229M/528M [00:01<00:01, 187MB/s] 47%|████▋     | 247M/528M [00:01<00:01, 187MB/s] 50%|█████     | 265M/528M [00:01<00:01, 186MB/s] 54%|█████▎    | 283M/528M [00:01<00:01, 186MB/s] 57%|█████▋    | 301M/528M [00:01<00:01, 187MB/s] 60%|██████    | 319M/528M [00:01<00:01, 187MB/s] 64%|██████▍   | 337M/528M [00:01<00:01, 187MB/s] 67%|██████▋   | 355M/528M [00:02<00:00, 186MB/s] 71%|███████   | 372M/528M [00:02<00:00, 186MB/s] 74%|███████▍  | 390M/528M [00:02<00:00, 186MB/s] 77%|███████▋  | 408M/528M [00:02<00:00, 186MB/s] 81%|████████  | 426M/528M [00:02<00:00, 186MB/s] 84%|████████▍ | 444M/528M [00:02<00:00, 186MB/s] 87%|████████▋ | 462M/528M [00:02<00:00, 186MB/s] 91%|█████████ | 480M/528M [00:02<00:00, 187MB/s] 94%|█████████▍| 498M/528M [00:02<00:00, 187MB/s] 98%|█████████▊| 515M/528M [00:02<00:00, 187MB/s]100%|██████████| 528M/528M [00:02<00:00, 186MB/s]
+Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/vgg.pth
+V2.0 Phase A epoch 1/15 step 1/44 · 2.01052
+V2.0 Phase A epoch 1/15 step 20/44 · 2.11029
+V2.0 Phase A epoch 1/15 step 40/44 · 2.03191
+V2.0 Phase A epoch 1/15 · PSNR 17.705 · SSIM 0.7483 · LPIPS 0.2997
+V2.0 Phase A epoch 2/15 step 1/44 · 1.77282
+V2.0 Phase A epoch 2/15 step 20/44 · 1.65199
+V2.0 Phase A epoch 2/15 step 40/44 · 1.69142
+V2.0 Phase A epoch 2/15 · PSNR 17.778 · SSIM 0.7491 · LPIPS 0.2991
+V2.0 Phase A epoch 3/15 step 1/44 · 1.80381
+V2.0 Phase A epoch 3/15 step 20/44 · 1.51619
+V2.0 Phase A epoch 3/15 step 40/44 · 2.01109
+V2.0 Phase A epoch 3/15 · PSNR 17.835 · SSIM 0.7499 · LPIPS 0.2988
+V2.0 Phase A epoch 4/15 step 1/44 · 1.47317
+V2.0 Phase A epoch 4/15 step 20/44 · 1.99208
+V2.0 Phase A epoch 4/15 step 40/44 · 1.58570
+V2.0 Phase A epoch 4/15 · PSNR 17.891 · SSIM 0.7509 · LPIPS 0.2982
+V2.0 Phase A epoch 5/15 step 1/44 · 1.37672
+V2.0 Phase A epoch 5/15 step 20/44 · 1.74833
+V2.0 Phase A epoch 5/15 step 40/44 · 1.74146
+V2.0 Phase A epoch 5/15 · PSNR 17.947 · SSIM 0.7519 · LPIPS 0.2978
