@@ -344,3 +344,43 @@ V2.0 Phase B epoch 50/65 step 1/44 · 1.25955
 V2.0 Phase B epoch 50/65 step 20/44 · 1.06156
 V2.0 Phase B epoch 50/65 step 40/44 · 1.21491
 V2.0 Phase B epoch 50/65 · PSNR 21.035 · SSIM 0.8116 · LPIPS 0.2704
+V2.0 Phase B epoch 51/65 step 1/44 · 1.06287
+V2.0 Phase B epoch 51/65 step 20/44 · 1.08836
+V2.0 Phase B epoch 51/65 step 40/44 · 1.12629
+V2.0 Phase B epoch 51/65 · PSNR 21.022 · SSIM 0.8114 · LPIPS 0.2702
+V2.0 Phase B epoch 52/65 step 1/44 · 1.18819
+V2.0 Phase B epoch 52/65 step 20/44 · 1.11219
+V2.0 Phase B epoch 52/65 step 40/44 · 1.00916
+V2.0 Phase B epoch 52/65 · PSNR 21.051 · SSIM 0.8116 · LPIPS 0.2702
+V2.0 Phase B epoch 53/65 step 1/44 · 1.15346
+V2.0 Phase B epoch 53/65 step 20/44 · 0.95963
+V2.0 Phase B epoch 53/65 step 40/44 · 0.99402
+V2.0 Phase B epoch 53/65 · PSNR 21.018 · SSIM 0.8103 · LPIPS 0.2711
+V2.0 Phase B epoch 54/65 step 1/44 · 1.17542
+V2.0 Phase B epoch 54/65 step 20/44 · 0.97445
+V2.0 Phase B epoch 54/65 step 40/44 · 1.28519
+V2.0 Phase B epoch 54/65 · PSNR 20.973 · SSIM 0.8098 · LPIPS 0.2717
+V2.0 Phase B epoch 55/65 step 1/44 · 1.06602
+V2.0 Phase B epoch 55/65 step 20/44 · 1.06232
+V2.0 Phase B epoch 55/65 step 40/44 · 0.92722
+V2.0 Phase B epoch 55/65 · PSNR 20.977 · SSIM 0.8103 · LPIPS 0.2713
+V2.0 Phase B epoch 56/65 step 1/44 · 0.92167
+V2.0 Phase B epoch 56/65 step 20/44 · 1.11837
+V2.0 Phase B epoch 56/65 step 40/44 · 1.16507
+V2.0 Phase B epoch 56/65 · PSNR 20.977 · SSIM 0.8105 · LPIPS 0.2714
+V2.0 Phase B epoch 57/65 step 1/44 · 1.11645
+V2.0 Phase B epoch 57/65 step 20/44 · 1.17480
+V2.0 Phase B epoch 57/65 step 40/44 · 1.04385
+V2.0 Phase B epoch 57/65 · PSNR 20.956 · SSIM 0.8102 · LPIPS 0.2714
+V2.0 Phase B epoch 58/65 step 1/44 · 1.00716
+V2.0 Phase B epoch 58/65 step 20/44 · 0.98103
+V2.0 Phase B epoch 58/65 step 40/44 · 1.15339
+V2.0 Phase B epoch 58/65 · PSNR 20.957 · SSIM 0.8099 · LPIPS 0.2716
+V2.0 Phase B epoch 59/65 step 1/44 · 1.14306
+V2.0 Phase B epoch 59/65 step 20/44 · 1.04479
+V2.0 Phase B epoch 59/65 step 40/44 · 1.11515
+V2.0 Phase B epoch 59/65 · PSNR 20.936 · SSIM 0.8095 · LPIPS 0.2716
+V2.0 Phase B epoch 60/65 step 1/44 · 1.00682
+V2.0 Phase B epoch 60/65 step 20/44 · 1.18333
+V2.0 Phase B epoch 60/65 step 40/44 · 1.18599
+V2.0 Phase B epoch 60/65 · PSNR 20.954 · SSIM 0.8101 · LPIPS 0.2707
