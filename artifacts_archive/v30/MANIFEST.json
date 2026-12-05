@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T14:51:57.185488+00:00",
+  "created_utc": "2026-12-05T14:56:50.607464+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -540,6 +540,10 @@
       "bytes": 232,
       "sha256": "5ada67c7db5b095ebf487f3217d8f5afbdbf2325043d71815178510ce6513b58"
     },
+    "datasets/v40_teacher_clothing_review.jsonl": {
+      "bytes": 137051,
+      "sha256": "4df70aeae85813efc10ae0a4a9a794584d3633025152c171b4e7712e546509f0"
+    },
     "evaluations/preflight/uv_prior_calibration_initial.jpg": {
       "bytes": 233673,
       "sha256": "6f0f5145331a98dcd780cee096aae73930c572c0358ded15cfcb7a830c154cdd"
@@ -558,11 +562,11 @@
     },
     "training_logs/environment_v31.json": {
       "bytes": 2457,
-      "sha256": "870591dc0fe948d38b47a2a7fb23381e5c150809588ab494163fdc88a3289c16"
+      "sha256": "f738b75036092d1411586fab17e64f74319b2026f56e28d66f620610c7f00bac"
     },
     "training_logs/v31_colab_console.log": {
-      "bytes": 18150,
-      "sha256": "1aac9fe43a7e772ee0918ec3d1127a4534ee846f7791190741028fa7b0f06f67"
+      "bytes": 18556,
+      "sha256": "ddb72e6aab4b4d5484eb421f88f4fbd9e9832b23c42374ff6240ff4e04894558"
     },
     "training_logs/v31_teacher_schedule.json": {
       "bytes": 145,
