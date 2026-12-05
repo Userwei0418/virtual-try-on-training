@@ -394,3 +394,9 @@ Downloading DWPose/yolox_l.onnx...
   Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/dwpose/yolox_l.onnx
 Downloading DWPose/dw-ll_ucoco_384.onnx...
   Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/dwpose/dw-ll_ucoco_384.onnx
+V3.1 FASHN step 2792/9991 · 56.4s · batch=8
+V3.1 FASHN step 2800/9991 · 30.7s · batch=8
+V3.1 FASHN step 2808/9991 · 30.1s · batch=8
+V3.1 FASHN step 2816/9991 · 30.4s · batch=8
+V3.1 FASHN step 2824/9991 · 30.4s · batch=8
+V3.1 FASHN step 2832/9991 · 30.1s · batch=8
