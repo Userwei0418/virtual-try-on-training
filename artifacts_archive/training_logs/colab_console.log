@@ -155,3 +155,4 @@ Teacher step 651/680 batch_size=8 batch_seconds=36.63
 Teacher step 659/680 batch_size=8 batch_seconds=36.41
 Teacher step 667/680 batch_size=8 batch_seconds=36.69
 Teacher step 675/680 batch_size=8 batch_seconds=35.56
+Teacher step 680/680 batch_size=5 batch_seconds=22.11

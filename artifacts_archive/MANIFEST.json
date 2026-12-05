@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T06:55:37.218375+00:00",
+  "created_utc": "2026-12-05T06:56:11.374319+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -192,6 +192,14 @@
       "bytes": 462778,
       "sha256": "e7a39dc6ad1c8adb588a3c3792b823f9c12fd0c5ef4d12a57d287ab68444dd58"
     },
+    "datasets/blind_test_6/fashn-contrast.png": {
+      "bytes": 476721,
+      "sha256": "0fca37c2420584c6ea95f01b2da54d6958500250467d6994af36f9ff2c76862f"
+    },
+    "datasets/blind_test_6/fashn-crossed.png": {
+      "bytes": 538835,
+      "sha256": "efb46ee5cbfde180ce3e0d2f6438fffa10faca7b15a4a937b2b0c5cfc5a6baab"
+    },
     "datasets/blind_test_6/fashn-front.png": {
       "bytes": 457660,
       "sha256": "16db8919b015759e53baaa049b603cdcce7724f7153a59073cb52f32f8653d86"
@@ -199,6 +207,10 @@
     "datasets/blind_test_6/fashn-side.png": {
       "bytes": 472555,
       "sha256": "c2bc8380904765807bd4c830f9097d5a6c42e28b06c22688f29a0dfe9a9a70fd"
+    },
+    "datasets/blind_test_6/fashn-turn40.png": {
+      "bytes": 463566,
+      "sha256": "96ef96fb1d82243512dd97f4737fe83b1caab9dc926c1578a95e587004d7f3eb"
     },
     "datasets/blind_test_6/front.png": {
       "bytes": 616973,
@@ -213,12 +225,12 @@
       "sha256": "2334e27d96ad8a7008a7fe82263924c98940d20ab7dc879899619f64fde9e73d"
     },
     "datasets/dataset_manifest.jsonl": {
-      "bytes": 7428675,
-      "sha256": "b1b5541c5e73c8a8a88508a34ac505dc63b77e6592b6a721a2b689b580a374e1"
+      "bytes": 7460943,
+      "sha256": "4a6fc22a920e219e7681f6ef4ec2df75beccf3457f34ea48c428b5e198b7293e"
     },
     "datasets/rejected_qc/reasons.jsonl": {
-      "bytes": 2658842,
-      "sha256": "57965b751b0f79e97c4eb3ac1d9d255273eaf99d2645fdf9f0567a27cbea22be"
+      "bytes": 2665514,
+      "sha256": "017b84e8c1aea8ace6d6684f6a89928163d7beffbf9a85bfdd5e798e917060e4"
     },
     "datasets/sources/cc0-source-frames.zip": {
       "bytes": 45380321,
@@ -7064,9 +7076,13 @@
       "bytes": 7020605,
       "sha256": "b8aeb4574eca62daf8a5e1c188c4c1029ab1a1c2da85f044e97f0f604fef70b5"
     },
+    "datasets/teacher_shards/batch-00085.tar.zst": {
+      "bytes": 2509108,
+      "sha256": "b40c302e2cfae351a4964a0141e9b1072c1174077c451f68a4127161ff49cd70"
+    },
     "datasets/teacher_shards/index.jsonl": {
-      "bytes": 428133,
-      "sha256": "e08d5bf987a8b70aa14c90f401a9d16a3a49714c0788aa3d6863bf52a84e687a"
+      "bytes": 429553,
+      "sha256": "5b5924e0ad321ae30e079a8d4279bc04adba13ac4b405d324a1dd08cf484fa13"
     },
     "evaluations/fashn-timings.json": {
       "bytes": 1160,
@@ -7149,8 +7165,8 @@
       "sha256": "8625760a3e7a1b805982da10e5d2ccd8b4f5c70242d0aec9f2b877e679c0899b"
     },
     "training_logs/colab_console.log": {
-      "bytes": 13766,
-      "sha256": "297ce6a52a553737d0242a243c975f631329afd8e5276301a7866785a9a5cb2a"
+      "bytes": 13820,
+      "sha256": "8345fe599989f7b13d8bd30ef4fb25359d5eb3aa619eae66b374c2056647d33a"
     },
     "training_logs/colab_transport_preflight.json": {
       "bytes": 224,
@@ -7177,8 +7193,8 @@
       "sha256": "91b5b88654a13a85f2190e5eed2c1faefd35f4f09715011a520649566f2fd980"
     },
     "training_logs/teacher_batches.jsonl": {
-      "bytes": 10841,
-      "sha256": "b6cd879ec1a9f8bcfdd12abc768d850a5727acd02e10ac48286f708c0d79e1f0"
+      "bytes": 10969,
+      "sha256": "747b8a2192a5ddac4026a60325cc3f9e989ef7f0ea93222c84376b7b9c9f0f0b"
     },
     "training_logs/teacher_schedule.json": {
       "bytes": 234,
