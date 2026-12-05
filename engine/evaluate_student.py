@@ -141,12 +141,25 @@ def temporal_run(root, source, engine, detect):
     independent = target/"unfiltered_frames"
     for directory in (animated,independent):
         directory.mkdir(parents=True,exist_ok=True)
-    state = StreamState()
-    logs, model_time, service_time = [], [], []
-    prior_input = None
-    for index, path in enumerate(frames):
+    prepared = []
+    for path in frames:
         with Image.open(path) as image:
-            frame = prepare(image,detect)
+            prepared.append(prepare(image, detect))
+    # Predecoded real pose/image pairs let the MPS timing measure warmed inference
+    # without interleaving video encoding, optical flow, or MediaPipe CPU work.
+    timing_state = StreamState()
+    model_time, service_time = [], []
+    for frame in prepared[:5]:
+        engine.infer(frame.crop, frame.pose, timing_state)
+    for frame in prepared:
+        _, elapsed, wall = engine.infer(frame.crop, frame.pose, timing_state)
+        model_time.append(elapsed)
+        service_time.append(wall)
+
+    state = StreamState()
+    logs = []
+    prior_input = None
+    for index, frame in enumerate(prepared):
         smoothed,alpha,elapsed,wall = render(frame,engine,state)
         flat,_,_,_ = render(frame,engine,StreamState())
         fnum = f"{index:03d}"
@@ -156,9 +169,6 @@ def temporal_run(root, source, engine, detect):
         current_smooth = np.array(smoothed)
         current_flat = np.array(flat)
         row = {"frame":index,"model_ms":elapsed,"server_ms":wall}
-        if index >= 5:
-            model_time.append(elapsed)
-            service_time.append(wall)
         if prior_input is not None:
             row["ema_warp_error"] = optical_error(prior_smooth,current_smooth,prior_input,current_input,alpha>.2)
             row["independent_warp_error"] = optical_error(prior_flat,current_flat,prior_input,current_input,alpha>.2)
@@ -176,7 +186,8 @@ def temporal_run(root, source, engine, detect):
     write_json(root/"evaluations/m5_latency_profile.json",{"device":"Apple M5 MPS","dtype":"float16","n":len(model_time),
                "model_p50_ms":float(np.percentile(model_time,50)),"model_p95_ms":float(np.percentile(model_time,95)),
                "server_p50_ms":float(np.percentile(service_time,50)),"server_p95_ms":float(np.percentile(service_time,95)),
-               "browser_e2e_fps":None})
+               "warmup_frames": 5, "input": "90 decoded pose/image pairs",
+               "conditioning": engine.condition_mode, "browser_e2e_fps":None})
 
 
 def publish_comparison(archive, destination):
