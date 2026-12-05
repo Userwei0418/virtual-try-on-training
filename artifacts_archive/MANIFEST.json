@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T05:32:23.282649+00:00",
+  "created_utc": "2026-12-05T05:46:31.660302+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -6760,6 +6760,10 @@
     "training_logs/temporal_render.log": {
       "bytes": 16086,
       "sha256": "139a950ebd7a30cd615a7c007d7303d6ba121c6470676c142bcb85316e6433f2"
+    },
+    "training_logs/v11_a100_initialization_error.log": {
+      "bytes": 25336,
+      "sha256": "e4ef411641ec9fef9cd82052d136593a8a3cafe64b8b68a4a703a140cea26093"
     },
     "training_logs/v11_local_preflight.json": {
       "bytes": 734,

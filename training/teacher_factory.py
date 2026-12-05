@@ -56,7 +56,9 @@ def batch_teacher(weights, compile_model, flat_lay):
             self.hp_model = None
 
         def condition_tensor(self, items):
-            return normalize_uint8_to_neg1_1(torch.stack([numpy_to_torch(a) for a in items])).to(
+            # FASHN expects BCHW for both RGB inputs and grayscale pose maps.
+            channels = [numpy_to_torch(a[..., None] if a.ndim == 2 else a) for a in items]
+            return normalize_uint8_to_neg1_1(torch.stack(channels)).to(
                 device=self.device, dtype=self.inference_dtype)
 
         @torch.inference_mode()

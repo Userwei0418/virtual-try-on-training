@@ -1,0 +1,329 @@
+GPU NVIDIA A100-SXM4-40GB with 39.5 GiB and native BF16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloading TryOnModel weights...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/model.safetensors
+Downloading DWPose/yolox_l.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose/yolox_l.onnx
+Downloading DWPose/dw-ll_ucoco_384.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose/dw-ll_ucoco_384.onnx
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796449464.437510    1743 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796449464.506079    1743 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796449467.624169    1743 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796449467.624905    1743 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796449481.755818    1743 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: === 
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7b11e4004c00, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7b11e4096840, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+TryOnPipeline - INFO - Using device: cuda
+TryOnPipeline - INFO - Using dtype: torch.bfloat16
+TryOnPipeline - INFO - Loading TryOnModel from /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/model.safetensors
+TryOnPipeline - INFO - TryOnModel loaded
+TryOnPipeline - INFO - Loading DWPose from /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose
+2026-12-05 05:44:55.583926415 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-05 05:44:56.279822224 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-05 05:44:56.326983291 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+2026-12-05 05:44:56.327013711 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.
+TryOnPipeline - INFO - DWPose loaded
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /content/virtual-try-on-training/.cache/v11-colab/torch/hub/checkpoints/vgg16-397923af.pth
+
+  0%|          | 0.00/528M [00:00<?, ?B/s]
+  2%|▏         | 11.1M/528M [00:00<00:04, 116MB/s]
+  7%|▋         | 34.6M/528M [00:00<00:02, 193MB/s]
+ 11%|█         | 57.2M/528M [00:00<00:02, 213MB/s]
+ 15%|█▌        | 79.4M/528M [00:00<00:02, 220MB/s]
+ 19%|█▉        | 100M/528M [00:00<00:02, 217MB/s] 
+ 23%|██▎       | 123M/528M [00:00<00:01, 224MB/s]
+ 28%|██▊       | 146M/528M [00:00<00:01, 228MB/s]
+ 32%|███▏      | 168M/528M [00:00<00:01, 229MB/s]
+ 36%|███▌      | 191M/528M [00:00<00:01, 232MB/s]
+ 40%|████      | 214M/528M [00:01<00:01, 234MB/s]
+ 45%|████▍     | 236M/528M [00:01<00:01, 235MB/s]
+ 49%|████▉     | 259M/528M [00:01<00:01, 235MB/s]
+ 53%|█████▎    | 281M/528M [00:01<00:01, 229MB/s]
+ 58%|█████▊    | 304M/528M [00:01<00:01, 232MB/s]
+ 62%|██████▏   | 327M/528M [00:01<00:00, 235MB/s]
+ 66%|██████▋   | 350M/528M [00:01<00:00, 237MB/s]
+ 71%|███████   | 374M/528M [00:01<00:00, 239MB/s]
+ 75%|███████▌  | 396M/528M [00:01<00:00, 238MB/s]
+ 79%|███████▉  | 419M/528M [00:01<00:00, 239MB/s]
+ 84%|████████▍ | 442M/528M [00:02<00:00, 238MB/s]
+ 88%|████████▊ | 465M/528M [00:02<00:00, 239MB/s]
+ 93%|█████████▎| 489M/528M [00:02<00:00, 241MB/s]
+ 97%|█████████▋| 512M/528M [00:02<00:00, 242MB/s]
+100%|██████████| 528M/528M [00:02<00:00, 232MB/s]
+Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/vgg.pth
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0] failed while attempting to run meta for aten.cat.default
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0] Traceback (most recent call last):
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_subclasses/fake_tensor.py", line 3208, in _dispatch_impl
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     r = func(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_ops.py", line 916, in __call__
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     return self._op(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]            ~~~~~~~~^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_prims_common/wrappers.py", line 313, in _fn
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     result = fn(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_compile.py", line 54, in inner
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     return disable_fn(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     return fn(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_prims_common/wrappers.py", line 151, in _fn
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     result = fn(**bound.arguments)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_refs/__init__.py", line 2956, in cat
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     torch._check(
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ~~~~~~~~~~~~^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         t.ndim == example.ndim,
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         ^^^^^^^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ...<2 lines>...
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         f"tensor number {i} in the list",
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     )
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2141, in _check
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     _check_with(RuntimeError, cond, message)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2119, in _check_with
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     raise error_type(message_evaluated)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0] RuntimeError: Number of dimensions of tensors must match.  Expected 4-D tensors, but got 3-D for tensor number 2 in the list
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/virtual-try-on-training/training/colab_job.py", line 166, in <module>
+    work(parser.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/content/virtual-try-on-training/training/colab_job.py", line 127, in work
+    stage1(teacher, on_batch=lambda: publisher.publish("Archive completed Teacher batch"))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/virtual-try-on-training/training/teacher_factory.py", line 245, in stage1
+    full = teacher.run_batch(probes, 30, SEED)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/content/virtual-try-on-training/training/teacher_factory.py", line 86, in run_batch
+    output = self._sample(ca_images=conditions, garment_images=garments, person_poses=person_poses,
+                          garment_poses=garment_poses, num_timesteps=steps,
+                          garment_categories=torch.ones(len(images), dtype=torch.long, device=self.device),
+                          use_tqdm=False)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fashn_vton/pipeline.py", line 191, in _sample
+    pred = self.tryon_model.forward_for_cfg(images, t_vec, **model_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+    result = fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 2649, in __call__
+    result = self._torchdynamo_orig_backend(
+        frame, cache_entry, self.hooks, frame_state, skip=1
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 2333, in __call__
+    result = self._inner_convert(
+        frame, cache_entry, hooks, frame_state, skip=skip + 1
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 778, in __call__
+    result = _compile(
+        frame.f_code,
+    ...<18 lines>...
+        convert_frame_box=self._box,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 2116, in _compile
+    guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_utils_internal.py", line 114, in wrapper_function
+    return function(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+    result = _compile_inner(code, one_graph, hooks)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+    dynamo_output = compile_frame(
+        code,
+    ...<11 lines>...
+        package=package,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+    bytecode, tracer_output = transform_code_object(code, transform)
+                              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+    tracer_output = transformations(instructions, code_options)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1569, in transform
+    tracer_output = trace_frame(
+        code,
+    ...<14 lines>...
+        package=package,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 369, in _fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+    run_tracer()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+    tracer.run()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 2094, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1752, in step
+    self.exception_handler(e)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 2974, in exception_handler
+    bubble_exception_to_interpreter()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 2924, in bubble_exception_to_interpreter
+    raise e.with_traceback(raised_exception.__traceback__) from None
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1747, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1105, in wrapper
+    return inner_fn(self, inst)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 3286, in CALL_FUNCTION_EX
+    self.call_function(fn, argsvars.items, kwargsvars)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1637, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 1842, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 971, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 577, in call_function
+    return tx.inline_user_function_return(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<2 lines>...
+        allow_nested_graph_breaks=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1665, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<3 lines>...
+        allow_nested_graph_breaks=allow_nested_graph_breaks,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5996, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 6231, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 2094, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1752, in step
+    self.exception_handler(e)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 2975, in exception_handler
+    raise raised_exception
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1747, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1105, in wrapper
+    return inner_fn(self, inst)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5003, in CALL_KW
+    self._call(inst, call_kw=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4741, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1637, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/torch.py", line 3512, in call_function
+    tensor_variable = wrap_fx_proxy(
+        tx=tx,
+    ...<4 lines>...
+        ),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/builder.py", line 3770, in wrap_fx_proxy
+    return wrap_fx_proxy_cls(target_cls=TensorVariable, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/builder.py", line 3845, in wrap_fx_proxy_cls
+    out: VTTypeAlias = _wrap_fx_proxy(
+                       ~~~~~~~~~~~~~~^
+        target_cls, tx, proxy, example_value, subclass_type, **options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/builder.py", line 3976, in _wrap_fx_proxy
+    example_value = get_fake_value(proxy.node, tx, allow_non_graph_fake=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py", line 4098, in get_fake_value
+    return _get_fake_value_impl(node, tx, allow_non_graph_fake)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py", line 4345, in _get_fake_value_impl
+    raise FakeTensorObservedException(msg, real_stack=e.real_stack) from None
+torch._dynamo.exc.TorchRuntimeError: RuntimeError when making fake tensor call
+  Explanation: Dynamo failed to run FX node with fake tensors: call_function <built-in method cat of type object at 0x7b1375ff14e0>(*([FakeTensor(..., device='cuda:0', size=(6, 3, 864, 576), dtype=torch.bfloat16), FakeTensor(..., device='cuda:0', size=(6, 3, 864, 576), dtype=torch.bfloat16), FakeTensor(..., device='cuda:0', size=(6, 864, 576), dtype=torch.bfloat16)],), **{'dim': 1}): got RuntimeError('Number of dimensions of tensors must match.  Expected 4-D tensors, but got 3-D for tensor number 2 in the list')
+  Hint: Your code may result in an error when running in eager. Please double check that your code doesn't contain a similar error when actually running eager/uncompiled. You can do this by removing the `torch.compile` call, or by using `torch.compiler.set_stance("force_eager")`. 
+
+  Developer debug context: 
+
+ For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb4315.html
+
+from user code:
+   File "/usr/local/lib/python3.13/dist-packages/fashn_vton/tryon_mmdit.py", line 471, in forward_for_cfg
+    all_logits = self.forward(*duplicated_args, **duplicated_kwargs)["x"]
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/fashn_vton/tryon_mmdit.py", line 502, in forward
+    x = torch.cat([x, ca_images, person_poses], dim=1)
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+---------------------------------------------------------------------------CalledProcessError                        Traceback (most recent call last)/tmp/ipykernel_397/791176593.py in <cell line: 0>()
+      8         print(line, end='', flush=True)
+      9     if program.wait():
+---> 10         raise subprocess.CalledProcessError(program.returncode, command)
+CalledProcessError: Command '['/usr/bin/python3', '-u', '-m', 'training.colab_job', '--push-branch', 'runs/v11-20261205T053817Z', '--usage-before', '2496.74']' returned non-zero exit status 1.
