@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T09:10:41.771530+00:00",
+  "created_utc": "2026-12-05T09:10:50.158432+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -73,7 +73,8 @@
         "bytes": 1943668048,
         "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
       }
-    }
+    },
+    "teacher_elapsed_seconds": 3031.730839585
   },
   "files": {
     "datasets/dataset_manifest.jsonl": {
@@ -87,6 +88,10 @@
     "datasets/flow_source_pool_summary.json": {
       "bytes": 206,
       "sha256": "6050845410fa11611be3a48d16b1d839f9eb52023f5f2b4f1f39b11b96ebfc59"
+    },
+    "datasets/teacher_pairs.tar.zst": {
+      "bytes": 34248231,
+      "sha256": "6f86c71720c60f744d05f7a3e4bbfe7813c600544abe48e05baf24f8951ef12b"
     },
     "datasets/teacher_shards/batch-00001.tar.zst": {
       "bytes": 5082544,
@@ -353,8 +358,8 @@
       "sha256": "03c305331cd3f20ab4bc844278e8397818df2a1e7f75b0b5a9ae5c1674512508"
     },
     "training_logs/environment.json": {
-      "bytes": 2465,
-      "sha256": "7d66e603757a1171b889dee29d456d82e2bf1a9b5fecc68529ad8f2d4e73c25f"
+      "bytes": 2510,
+      "sha256": "6a573cfc04e220eb4711bd63bd78d61d785013d9e89bc93d90c6f944e6416f4d"
     },
     "training_logs/teacher_batches.jsonl": {
       "bytes": 6795,
