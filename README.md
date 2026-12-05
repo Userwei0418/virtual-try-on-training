@@ -28,7 +28,11 @@ Use case: sketch-to-render. Edit target is the attached flat T-shirt diagram, us
 
 训练入口位于 `training/colab_job.py`。[V1.1](ALGORITHM_SPEC_V1_1_PATCH.md) 先核对照片级源池、六张盲测隔离及实际 GPU，支持 H100、A100 和 L4。Stage 1 每批通过 Git LFS 保存配对和 QC，Stage 2 跑 15 轮稠密流预热和 60 轮联合训练，每 10 轮同步 Phase B 状态。训练结束后导出已融合 BatchNorm 的 MPS FP16 权重。
 
+本机安装并登录官方 Colab CLI 后，可运行 `.venv/bin/python -m training.launch_colab`。运行记录写入 `runs/v11-*` 分支。本机 Colab Monitor 可用 `--log-dir .cache/colab-monitor-logs` 读取训练日志。
+
 本机服务入口是 `engine/realtime_server.py`，监听 `127.0.0.1:8769`。Chrome 只发送当前上半身裁切和姿态点，通过独立视图比较原画面、旧版网格、神经试衣。服务使用已导出的 `artifacts_archive/checkpoints/pf_warptryon_m5_fp16.safetensors` 作为默认权重。如果权重缺失，神经试衣会显示等待状态。正式权重进入本机后执行 `engine/evaluate_student.py` 生成静态和 90 帧验收产物，再实测 Chrome 摄像头端到端帧率。
+
+V1.1 的六姿态页面和 90 帧指标可用 `.venv/bin/python -m engine.evaluate_student --clip artifacts_archive/datasets/sources/temporal_persp_90f --publish-dir dist/benchmark/v11` 生成。
 
 训练素材来源、种子、笔记本、实际 GPU 预检和 SHA-256 清单见 `artifacts_archive/`。V1.1 使用照片级主池及透视 CG 补充，并保留六张独立盲测照。早期正交 CG 已在数据清单标记为 `deprecated_ortho_cg`。未训练骨架的参数布局和 WebSocket 性能测试单独保存。
 

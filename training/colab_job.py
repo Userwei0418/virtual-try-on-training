@@ -35,6 +35,9 @@ class ConsoleLog:
         self.console.flush()
         self.archive_log.flush()
 
+    def __getattr__(self, name):
+        return getattr(self.console, name)
+
 
 def run(command):
     with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

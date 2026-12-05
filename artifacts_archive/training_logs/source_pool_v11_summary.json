@@ -1,8 +1,9 @@
 {
-  "active_base_frames": 162,
-  "photoreal_base_frames": 114,
-  "photoreal_identities": 29,
-  "perspective_cg": 48,
+  "active_base_frames": 674,
+  "photoreal_base_frames": 472,
+  "photoreal_identities": 39,
+  "licensed_photos": 10,
+  "perspective_cg": 202,
   "candidate_source_qc_rejects": [
     {
       "sheet": "photo_004.png",
@@ -13,9 +14,31 @@
       "sheet": "photo_005.png",
       "panel": 1,
       "source_qc": "manual_exclusion"
+    },
+    {
+      "sample_id": "commons_142563768",
+      "file": "commons_142563768.jpg",
+      "identity": "commons_142563768",
+      "split": "train",
+      "source_kind": "licensed_photo",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Motans_in_2023.jpg",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/The_Motans_in_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "original_sha256": "c1bc10266c41f74747f1c14494fd5438b6b1f08cb799172c077fed29db251bd0",
+      "original_crop_xywh": [
+        567,
+        301,
+        624,
+        936
+      ],
+      "source_sha256": "ffcea3a8e51c1232c85413e990e7ee13b17c178505c557b1541f8cf6fc45f8d6",
+      "input_sha256": "37ceb18eca6e65b209a5aedaaa5c5538504d36687db62607bc25f085c0930ff3",
+      "pose_33": null,
+      "crop_xywh": null,
+      "source_qc": "pose_or_crop_missing"
     }
   ],
-  "cg_left_out_by_mix": 192,
-  "ready": false,
-  "gate": "V1.1 source gate: 162 base frames, 114 photoreal, 29 photo identities, 24 validation frames"
+  "cg_left_out_by_mix": 38,
+  "ready": true
 }

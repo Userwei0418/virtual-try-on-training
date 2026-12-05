@@ -4,6 +4,7 @@ from hashlib import sha256 as sha256_bytes
 from pathlib import Path
 import subprocess
 import tarfile
+from time import sleep
 
 from training.archive import append_record, inventory, read_lines, restore_sources, sha256, write_json
 from training.source_pool import IDENTIFIER
@@ -137,9 +138,18 @@ class ArchivePublisher:
         if not self.branch:
             return
         self.git("add", "--", str(self.archive))
-        if self.git("diff", "--cached", "--quiet", check=False).returncode == 1:
+        changed = self.git("diff", "--cached", "--quiet", check=False)
+        if changed.returncode not in (0, 1):
+            changed.check_returncode()
+        if changed.returncode == 1:
             self.git("commit", "-m", label, "--", str(self.archive))
-        self.git("push", "origin", f"HEAD:refs/heads/{self.branch}")
+        for delay in (4, 8, 0):
+            pushed = self.git("push", "origin", f"HEAD:refs/heads/{self.branch}", check=False)
+            if not pushed.returncode:
+                return
+            if not delay:
+                pushed.check_returncode()
+            sleep(delay)
 
 
 if __name__ == "__main__":
