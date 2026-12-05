@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T07:36:08.029360+00:00",
+  "created_utc": "2026-12-05T07:39:43.158397+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -7562,8 +7562,8 @@
       "sha256": "a08b5c1e4030d044a67549e3e44c923c4f5c3f1e7fbffe40a995dd30cdb58227"
     },
     "training_logs/github_verification.json": {
-      "bytes": 204,
-      "sha256": "6aec51ed78b2e9a1d46d38574972809bffbd677c6510c7c6a442f44aa11aa16d"
+      "bytes": 445,
+      "sha256": "0da0f8cf91af460d6fb4b93169d0bfe01f4e708345c119a6ef8edb63c94f60ae"
     },
     "evaluations/chrome_720p_transport.png": {
       "bytes": 97958,
