@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from urllib.error import URLError
 from urllib.request import urlopen
 
 import numpy as np
@@ -148,8 +149,22 @@ async def run(args):
                 await asyncio.sleep(.2)
             else:
                 raise RuntimeError("Chrome did not start the local benchmark debugging endpoint")
-            with urlopen(f"http://127.0.0.1:{port}/json/list", timeout=5) as response:
-                page = next(tab for tab in json.load(response) if tab["type"] == "page")
+            def current_page():
+                with urlopen(f"http://127.0.0.1:{port}/json/list", timeout=3) as response:
+                    return next((tab for tab in json.load(response) if tab["type"] == "page"), None)
+
+            for _ in range(20):
+                try:
+                    page = await asyncio.to_thread(current_page)
+                except (OSError, URLError, ValueError):
+                    page = None
+                if page is not None:
+                    break
+                if process.poll() is not None:
+                    raise RuntimeError("Chrome exited before the benchmark page was ready")
+                await asyncio.sleep(.3)
+            else:
+                raise RuntimeError("Chrome started but its local benchmark page never became ready")
             result = await run_probe(page["webSocketDebuggerUrl"], args.frontend, args.seconds)
             result["clip_sha256"] = sha256(args.clip)
             result["checkpoint_state"] = args.checkpoint_state
