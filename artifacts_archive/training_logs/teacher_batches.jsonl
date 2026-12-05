@@ -55,3 +55,4 @@
 {"completed": 440, "remaining": 237, "seconds": 35.98640515699981, "steps": 30, "batch_size": 8, "gpu": "NVIDIA A100-SXM4-40GB"}
 {"completed": 448, "remaining": 229, "seconds": 35.94121422800026, "steps": 30, "batch_size": 8, "gpu": "NVIDIA A100-SXM4-40GB"}
 {"completed": 456, "remaining": 221, "seconds": 36.235011804999885, "steps": 30, "batch_size": 8, "gpu": "NVIDIA A100-SXM4-40GB"}
+{"completed": 464, "remaining": 213, "seconds": 35.59453776600003, "steps": 30, "batch_size": 8, "gpu": "NVIDIA A100-SXM4-40GB"}
