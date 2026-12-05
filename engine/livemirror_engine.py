@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass, field
 from functools import lru_cache
+import logging
 import os
 import re
 from pathlib import Path
@@ -20,6 +21,7 @@ from PIL import Image
 FLOW_SIZE = (320, 180)
 PARSE_FLOW_SIZE = (160, 90)
 FADE_FRAMES = 5
+log = logging.getLogger(__name__)
 
 
 @dataclass(slots=True)
@@ -32,11 +34,14 @@ class Keyframe:
     ready_at: float
     generated: bool = True
     premultiplied_rgba: np.ndarray = field(init=False, repr=False)
+    support: tuple[int, int, int, int] = field(init=False, repr=False)
 
     def __post_init__(self):
         self.premultiplied_rgba = np.concatenate((self.premultiplied, self.alpha[..., None]), axis=2)
         self.premultiplied = self.premultiplied_rgba[..., :3]
         self.alpha = self.premultiplied_rgba[..., 3]
+        x, y, width, height = cv2.boundingRect(cv2.compare(self.alpha, 0., cv2.CMP_GT))
+        self.support = x, y, x + width, y + height
 
 
 def sized_maps(masks, size):
@@ -206,6 +211,7 @@ class KeyframeRenderer:
             local = url.hostname in ("127.0.0.1", "localhost", "::1")
             if url.username or url.password or (url.scheme != "https" and not (url.scheme == "http" and local)):
                 raise ValueError("Keyframe worker URL must use HTTPS or local HTTP")
+            self.remote_timeout = 90 if local else 30
         self.net = None
         self.loaded_lora_sha256 = None
         self.semantic_parser = None
@@ -224,7 +230,9 @@ class KeyframeRenderer:
             if token:
                 headers["Authorization"] = f"Bearer {token}"
             request = Request(self.remote_url, data=image.tobytes(), headers=headers)
-            with urlopen(request, timeout=30) as response:
+            # The first Core ML prediction can compile kernels on a cold worker.
+            # The independent display loop keeps using the latest available layer.
+            with urlopen(request, timeout=self.remote_timeout) as response:
                 packet = response.read(8 << 20)
                 digest = response.headers.get("X-VTON-LoRA-SHA256", "")
                 self.loaded_lora_sha256 = digest if re.fullmatch(r"[0-9a-f]{64}", digest) else None
@@ -300,7 +308,7 @@ class LiveMirror:
         premultiplied = (pixels[..., :3].astype(np.float32) / 255) * alpha[..., None]
         self.current = Keyframe(small_gray(rgb), premultiplied, alpha, sequence, 0., perf_counter(), generated=False)
 
-    def submit(self, rgb, parse, points, sequence):
+    def submit(self, rgb, parse, points, sequence, *, gray=None):
         start = perf_counter()
         if self.task is not None and self.task.done():
             try:
@@ -309,6 +317,8 @@ class LiveMirror:
                 self.fade_frames = 0 if self.previous is not None else FADE_FRAMES
                 self.last_error = None
             except Exception as error:
+                if self.last_error != str(error):
+                    log.warning("Could not generate a FASHN keyframe (%s)", type(error).__name__)
                 self.last_error = str(error)
             finally:
                 self.task = None
@@ -320,7 +330,8 @@ class LiveMirror:
             if self.current.alpha.shape != rgb.shape[:2]:
                 self.previous = self.current = None
             elif self.current.generated:
-                delta = cv2.absdiff(small_gray(rgb), self.current.gray).mean()
+                frame_gray = small_gray(rgb) if gray is None else gray
+                delta = cv2.mean(cv2.absdiff(frame_gray, self.current.gray))[0]
                 if delta <= 3.5:
                     return
         self.last_request = start
@@ -333,31 +344,48 @@ class LiveMirror:
         flow = self.flow.calc(curr, key.gray, None)
         moved = cv2.resize(flow, (width, height), interpolation=cv2.INTER_LINEAR)
         xx, yy = map_coordinates(width, height)
-        mx = xx + moved[..., 0] * width / FLOW_SIZE[0]
-        my = yy + moved[..., 1] * height / FLOW_SIZE[1]
+        left, top, right, bottom = key.support
+        min_x, max_x, _, _ = cv2.minMaxLoc(flow[..., 0])
+        min_y, max_y, _, _ = cv2.minMaxLoc(flow[..., 1])
+        # The extrema bound the bilinear flow field. Allow a two-pixel halo for remap interpolation.
+        x0 = max(0, min(width, left - int(np.ceil(max_x * width / FLOW_SIZE[0])) - 2))
+        x1 = max(x0, min(width, right - int(np.floor(min_x * width / FLOW_SIZE[0])) + 2))
+        y0 = max(0, min(height, top - int(np.ceil(max_y * height / FLOW_SIZE[1])) - 2))
+        y1 = max(y0, min(height, bottom - int(np.floor(min_y * height / FLOW_SIZE[1])) + 2))
+        region = np.s_[y0:y1, x0:x1]
+        rgba = np.zeros((height, width, 4), dtype=np.float32)
+        if x1 > x0 and y1 > y0:
+            mx = xx[region] + moved[region][..., 0] * width / FLOW_SIZE[0]
+            my = yy[region] + moved[region][..., 1] * height / FLOW_SIZE[1]
+            cv2.remap(key.premultiplied_rgba, mx, my, cv2.INTER_LINEAR, dst=rgba[region],
+                      borderMode=cv2.BORDER_CONSTANT)
         qx, qy = map_coordinates(*FLOW_SIZE)
         aligned_gray = cv2.remap(key.gray, qx + flow[..., 0], qy + flow[..., 1], cv2.INTER_LINEAR,
                                  borderMode=cv2.BORDER_REFLECT_101)
-        rgba = cv2.remap(key.premultiplied_rgba, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        premultiplied, alpha = rgba[..., :3], rgba[..., 3]
-        foreground = cv2.resize(alpha, FLOW_SIZE, interpolation=cv2.INTER_AREA) > .25
+        alpha = rgba[..., 3]
+        foreground = cv2.compare(cv2.resize(alpha, FLOW_SIZE, interpolation=cv2.INTER_AREA), .25, cv2.CMP_GT)
         residual = cv2.absdiff(curr, aligned_gray)
-        score = float(cv2.mean(residual, mask=foreground.astype(np.uint8))[0]) if foreground.any() else 0.
-        return premultiplied, alpha, score
+        score = cv2.mean(residual, mask=foreground)[0]
+        return rgba, score, (x0, y0, x1, y1)
 
-    def render(self, rgb, parse, points=None):
+    def render(self, rgb, parse, points=None, *, gray=None):
         if self.current is None or self.current.alpha.shape != rgb.shape[:2]:
             return None
         start = perf_counter()
         h, w = rgb.shape[:2]
-        gray = small_gray(rgb)
-        image, alpha, residual = self.warp(self.current, gray, w, h)
+        if gray is None:
+            gray = small_gray(rgb)
+        layer, residual, (x0, y0, x1, y1) = self.warp(self.current, gray, w, h)
         if self.previous is not None and self.fade_frames < FADE_FRAMES:
-            old_image, old_alpha, _ = self.warp(self.previous, gray, w, h)
+            old_layer, _, (left, top, right, bottom) = self.warp(self.previous, gray, w, h)
             self.fade_frames += 1
             amount = self.fade_frames / FADE_FRAMES
-            image = cv2.addWeighted(old_image, 1 - amount, image, amount, 0)
-            alpha = cv2.addWeighted(old_alpha, 1 - amount, alpha, amount, 0)
+            x0, y0, x1, y1 = min(x0, left), min(y0, top), max(x1, right), max(y1, bottom)
+            region = np.s_[y0:y1, x0:x1]
+            cv2.addWeighted(old_layer[region], 1 - amount, layer[region], amount, 0, dst=layer[region])
+        rgba = np.zeros((h, w, 4), dtype=np.uint8)
+        if x0 == x1 or y0 == y1:
+            return rgba.tobytes(), (perf_counter() - start) * 1000
         identity = cv2.resize(np.maximum(parse[1], parse[3]), (w, h), interpolation=cv2.INTER_LINEAR)
         core = cv2.dilate((identity >= .50).astype(np.float32), np.ones((5, 5), dtype=np.uint8))
         protected = np.maximum(identity, core)
@@ -367,11 +395,13 @@ class LiveMirror:
         arms = forearm_keepout(parse, points, w, h)
         if arms is not None:
             protected = np.maximum(protected, arms)
+        region = np.s_[y0:y1, x0:x1]
+        image, alpha = layer[region][..., :3], layer[region][..., 3]
         denominator = cv2.max(alpha, 1e-5)
         color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
         rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
-        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected), alpha=255.)
-        rgba = cv2.merge((*cv2.split(rgb_patch), alpha_mask))
+        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected[region]), alpha=255.)
+        cv2.mixChannels([rgb_patch, alpha_mask], [rgba[region]], (0, 0, 1, 1, 2, 2, 3, 3))
         return rgba.tobytes(), (perf_counter() - start) * 1000
 
     async def shutdown(self):

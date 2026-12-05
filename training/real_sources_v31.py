@@ -48,8 +48,8 @@ class SemanticParser:
             maps = result.confidence_masks
             if len(maps) != 6:
                 raise ValueError(f"Expected six human parse maps, got {len(maps)}")
-            return np.stack([mask.numpy_view().reshape(mask.height, mask.width).copy()
-                             for mask in maps]).astype(np.float32)
+            return np.stack([mask.numpy_view().reshape(mask.height, mask.width)
+                             for mask in maps], dtype=np.float32)
 
 
 def phash(rgb):

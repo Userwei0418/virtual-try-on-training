@@ -136,7 +136,7 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
             if not selected:
                 raise RuntimeError("The production page has no selectable offline neural mode")
         await evaluate("document.querySelector('#camera').click()")
-        for _ in range(70):
+        for _ in range(180 if require_keyframes else 70):
             predicate = ("pfwarpBench.neural.filter(frame => frame.method === 1).length >= 12"
                          if require_keyframes else "pfwarpBench.neural.length >= 12")
             if await evaluate(predicate):
@@ -152,6 +152,8 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
               capture: pfwarpBench.capture
             })""")
             raise RuntimeError(f"Chrome did not receive continuous neural patches. {state}")
+        metric_socket = await evaluate("pfwarpBench.engineSocket") if require_keyframes else None
+        keyframes_before = await keyframe_metrics(metric_socket) if metric_socket else None
         await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0; "
                        "pfwarpBench.capture = {}; pfwarpBench.started = performance.now()")
         await asyncio.sleep(seconds)
@@ -168,6 +170,19 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
         def fps(times):
             return len(times) / observed_seconds
 
+        started = result["started"]
+
+        def cadence(times):
+            stamps = np.asarray(times) - started
+            starts = np.arange(0, observed_seconds - 5 + 1e-6, 1) * 1000
+            # Five-second windows stepped every second expose sustained dips.
+            left = np.searchsorted(stamps, starts)
+            right = np.searchsorted(stamps, starts + 5000)
+            gaps = np.diff(np.concatenate(([0.], stamps, [result["observedMs"]])))
+            return {"window_seconds": 5,
+                    "min_window_fps": float((right - left).min() / 5) if len(starts) else None,
+                    "longest_gap_ms": float(gaps.max())}
+
         output = {
             "input": "virtual_camera_replay", "renderer": mode, "browser": version["product"], "resolution": size,
             "seconds": seconds, "observed_seconds": observed_seconds,
@@ -180,24 +195,36 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
             "server_p95_ms": float(np.percentile([row["server"] for row in neural], 95)),
             "active_ui": status, "socket": result["connections"], "last_outbound_packet": result["packet"], "capture": result["capture"],
             "engine_socket": result.get("engineSocket"),
+            "display_cadence": cadence(display),
+            "update_cadence": cadence([row["painted"] for row in neural]),
         }
         if mode == "fashn_livemirror":
             tracked = [row["painted"] for row in neural if row.get("method") == 1]
             output.update(fashn_optical_flow_frames=len(tracked),
                           fashn_optical_flow_fps=fps(tracked),
+                          fashn_optical_flow_cadence=cadence(tracked),
                           warm_start_frames=sum(row.get("method") == 2 for row in neural))
+        if keyframes_before is not None:
+            keyframes = await keyframe_metrics(metric_socket)
+            output["fashn_keyframes_during_sample"] = keyframes["count"] - keyframes_before["count"]
+            output["latest_keyframe_ms"] = keyframes.get("latest_ms")
         return output
 
 
-def loaded_model(socket_url):
+def engine_json(socket_url, path="/health"):
     if not socket_url:
         raise ValueError("The browser did not connect to an inference endpoint")
     url = urlsplit(socket_url)
     if url.scheme != "ws" or url.hostname not in ("127.0.0.1", "localhost", "::1") or url.username or url.password:
         raise ValueError("Benchmark the loaded model through the local inference endpoint")
-    health = urlunsplit(("http", url.netloc, "/health", "", ""))
-    with urlopen(health, timeout=5) as response:
+    endpoint = urlunsplit(("http", url.netloc, path, "", ""))
+    with urlopen(endpoint, timeout=5) as response:
         return json.load(response)
+
+
+async def keyframe_metrics(socket_url):
+    result = await asyncio.to_thread(engine_json, socket_url, "/metrics")
+    return result["fashn_keyframes"]
 
 
 async def run(args):
@@ -238,7 +265,7 @@ async def run(args):
             result["clip_sha256"] = sha256(args.clip)
             result["checkpoint_state"] = args.checkpoint_state
             if args.checkpoint_state == "trained":
-                health = await asyncio.to_thread(loaded_model, result.pop("engine_socket"))
+                health = await asyncio.to_thread(engine_json, result.pop("engine_socket"))
                 if health.get("model_version") != "v31" or health.get("student_sha256") != sha256(args.student):
                     raise ValueError("Chrome did not use the expected V3.1 model")
                 if args.mode == "fashn_livemirror" and health.get("lora_sha256") != sha256(args.lora):

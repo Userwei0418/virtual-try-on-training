@@ -21,6 +21,7 @@ let mirrorMode;
 let poseFailed = false;
 let byteCopy = typeof VideoFrame === "function";
 let captures = Promise.resolve();
+const spareReadbacks = [];
 
 async function init(semanticEnabled, nativeSemantic) {
   modelVersion = semanticEnabled ? 4 : 3;
@@ -106,10 +107,12 @@ function updateParse(now) {
 
 async function frameBytes(bitmap, width, height, sent) {
   if (!byteCopy) return null;
+  const length = width * height * 4;
+  const spare = spareReadbacks.findIndex(bytes => bytes.length === length);
+  const bytes = spare < 0 ? new Uint8Array(length) : spareReadbacks.splice(spare, 1)[0];
   let frame;
   try {
     frame = new VideoFrame(bitmap, {timestamp: Math.round(sent * 1000)});
-    const bytes = new Uint8Array(width * height * 4);
     await frame.copyTo(bytes, {format: "RGBA", layout: [{offset: 0, stride: width * 4}]});
     return bytes;
   } catch {
@@ -120,8 +123,9 @@ async function frameBytes(bitmap, width, height, sent) {
   }
 }
 
-async function capture(data) {
+async function capture(data, readback) {
   const {id, bitmap, sent, width, height, mirror} = data;
+  let copied;
   try {
     if (source.width !== width || source.height !== height) {
       source.width = width;
@@ -139,6 +143,7 @@ async function capture(data) {
     updateParse(sent);
     const points = framePoints(sent);
     const canUsePose = points && points[11][3] >= .35 && points[12][3] >= .35;
+    copied = await readback;
     if (!canUsePose && modelVersion === 3) {
       self.postMessage({id, acquiringPose: true});
       return;
@@ -147,7 +152,6 @@ async function capture(data) {
       self.postMessage({id, acquiringParse: true});
       return;
     }
-    const copied = await frameBytes(bitmap, width, height, sent);
     if (!copied && !sourceNeeded) drawSource();
     const rgba = copied ?? sourceContext.getImageData(0, 0, width, height).data;
     const pixelOffset = 24 + 33 * 16;
@@ -183,11 +187,16 @@ async function capture(data) {
   } catch (error) {
     self.postMessage({id, error: error.message});
   } finally {
+    if (copied && spareReadbacks.length < 2) spareReadbacks.push(copied);
     bitmap.close();
   }
 }
 
 self.onmessage = ({data}) => {
   if (data.init) init(data.semantic, data.nativeSemantic).catch(error => self.postMessage({error: error.message}));
-  else captures = captures.then(() => capture(data));
+  else {
+    const readback = frameBytes(data.bitmap, data.width, data.height, data.sent);
+    // Prepare pixels while the previous frame finishes, but feed PoseLandmarker in timestamp order.
+    captures = captures.then(() => capture(data, readback));
+  }
 };

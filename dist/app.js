@@ -125,8 +125,9 @@ function stopCamera() {
 
 function countVideoFrames() {
   if (mode !== "camera") return;
-  videoFrameCallback = ui.video.requestVideoFrameCallback((_now, metadata) => {
+  videoFrameCallback = ui.video.requestVideoFrameCallback((now, metadata) => {
     presentedFrame = metadata.presentedFrames;
+    if (fullFrameNeural && isNeural()) neural.submit(ui.video, now, ui.mirror.checked);
     countVideoFrames();
   });
 }
@@ -291,7 +292,7 @@ function onFrame(now) {
     neural.draw(ui.video, null, ui.mirror.checked, now);
     ui.stage.dispatchEvent(new CustomEvent("vton-camera-paint", {detail: {frame: drawnFrame}}));
     ui.guide.hidden = neural.hasPatch();
-    neural.submit(ui.video, now);
+    if (!ui.video.requestVideoFrameCallback) neural.submit(ui.video, now, ui.mirror.checked);
     countFrame(now);
     return;
   }

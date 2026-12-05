@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T17:19:30.101324+00:00",
+  "created_utc": "2026-12-05T17:30:01.527314+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -139,6 +139,46 @@
     "evaluations/preflight/coreml_neural_engine_motion.json": {
       "bytes": 2378,
       "sha256": "d83cc08b72c8e4ac8a7c344c6cba633fa75b4ecc2357c400b4b5143e872d60a0"
+    },
+    "evaluations/preflight/local_720p_review/before.json": {
+      "bytes": 1146,
+      "sha256": "b856aa76fb9a663e17010608846cc5386a8cc0c8bfb15cccdf8dfa5af424207c"
+    },
+    "evaluations/preflight/local_720p_review/chrome_canvas_pixel_parity.json": {
+      "bytes": 84,
+      "sha256": "4ddebb01014f170204493c49fe09efb0d17bce87dc7611a86f474e954d5a965a"
+    },
+    "evaluations/preflight/local_720p_review/discarded_ane_priority_trial.json": {
+      "bytes": 1608,
+      "sha256": "f2944459174e51238970f1cf42f41b4a8996aa817f73ec4da6a3a6c7e901b62f"
+    },
+    "evaluations/preflight/local_720p_review/flow_kernel_pixel_parity.json": {
+      "bytes": 22083,
+      "sha256": "377ceaed08e3792618488f81e14dd1f6706d4c059a6f99c9382043ab257f5656"
+    },
+    "evaluations/preflight/local_720p_review/optimized_1.json": {
+      "bytes": 1594,
+      "sha256": "0ccd918dc6ad907e39fbaa2be1a9ea790d21d1e677e3958fd9d7f83b07037ead"
+    },
+    "evaluations/preflight/local_720p_review/optimized_2.json": {
+      "bytes": 1611,
+      "sha256": "8eab4fd0203fc8147a61412dc8a94a870fb36193cf47a91fc3ea30cf30d4badb"
+    },
+    "evaluations/preflight/local_720p_review/real_keyframe_tracking_before_roi.json": {
+      "bytes": 22554,
+      "sha256": "613f02e7867e6b8128fa4382c037613ebc56f6c682df34981bffa798b60a8403"
+    },
+    "evaluations/preflight/local_720p_review/summary.json": {
+      "bytes": 3423,
+      "sha256": "fd143099acfe845df1b9ca01be91608159fae8bf6b6b044beb3db442f145600a"
+    },
+    "evaluations/preflight/local_720p_review/tracking_scheduler_1.json": {
+      "bytes": 1612,
+      "sha256": "d74f50096b0912d9ffd685d4732f3096da8a64fec0759cd45055c5dae7506b22"
+    },
+    "evaluations/preflight/local_720p_review/tracking_scheduler_2.json": {
+      "bytes": 1600,
+      "sha256": "aee0db4aece0d0475ab11320ffed7319ba84565c5336fa106969b664d7f1e30a"
     },
     "evaluations/preflight/local_base_and_motion.json": {
       "bytes": 1646,

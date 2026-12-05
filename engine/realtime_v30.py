@@ -5,10 +5,12 @@ import argparse
 import json
 import asyncio
 from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 import os
 from pathlib import Path
 import struct
+import sys
 from time import perf_counter
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -41,6 +43,16 @@ MAX_BYTES = PIXELS + max(w * h * 3 + 6 * int(np.prod(PARSE_SHAPES[w, h])) for w,
 WEIGHTS = ROOT / "artifacts_archive/v30/checkpoints/student_v30_fused_fp16.safetensors"
 V31_WEIGHTS = ROOT / "artifacts_archive/v30/checkpoints/student_v31_fused_fp16.safetensors"
 ORIGINS = {"http://127.0.0.1:8768", "http://localhost:8768", "http://127.0.0.1:8770"}
+
+
+def prioritize_live_tracking():
+    if sys.platform == "darwin":
+        import ctypes
+
+        setter = ctypes.CDLL(None).pthread_set_qos_class_self_np
+        setter.argtypes = (ctypes.c_uint, ctypes.c_int)
+        setter.restype = ctypes.c_int
+        setter(0x19, 0)  # QOS_CLASS_USER_INITIATED in the Darwin SDK.
 
 
 def warmup_pose():
@@ -210,7 +222,12 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
     async def lifespan(app):
         if keyframe_renderer:
             import cv2
-            cv2.setNumThreads(2)
+            # DIS works on 320x180 frames. A single OpenCV worker avoids a
+            # parallel queue barrier competing with camera and keyframe work.
+            cv2.setNumThreads(1)
+            prioritize_live_tracking()
+            asyncio.get_running_loop().set_default_executor(
+                ThreadPoolExecutor(max_workers=4, initializer=prioritize_live_tracking))
         app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights, raft_scale=raft_scale,
                                                    synthesis_scale=synthesis_scale)
         if app.state.engine.semantic:
@@ -255,7 +272,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             return
         if protocol == LIVEMIRROR_PROTO:
             import secrets
-            from engine.livemirror_engine import LiveMirror
+            from engine.livemirror_engine import LiveMirror, small_gray
             mirror = LiveMirror(keyframe_renderer, secrets.randbits(62))
         else:
             mirror = None
@@ -294,8 +311,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 if points is None and parse is not None:
                     points = semantic_pose(parse)
                 if mirror is not None and parse is not None and mirror.current is not None:
-                    mirror.submit(pixels, parse, points, frame_id)
-                    tracked = await asyncio.to_thread(mirror.render, pixels, parse, points)
+                    gray = small_gray(pixels)
+                    mirror.submit(pixels, parse, points, frame_id, gray=gray)
+                    tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray)
                 if tracked is not None:
                     patch, model_ms = tracked
                     method = 1 if mirror.current.generated else 2
@@ -365,4 +383,4 @@ if __name__ == "__main__":
                                     remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None)
     uvicorn.run(create_service(args.weights, keyframe_renderer=renderer,
                                raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale), host="127.0.0.1", port=args.port,
-                ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False)
+                ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False, ws="websockets-sansio")

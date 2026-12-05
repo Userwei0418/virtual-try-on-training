@@ -9,7 +9,8 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
 
   const view = (overlay || stage).getContext("2d");
   const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
-  let stream, capture, latest, ready, mirror, status, id = 0;
+  let stream, capture, latest, queued, ready, mirror, status, id = 0;
+  let preparing, prepared;
   let painted = 0;
   let overlayActive = false;
   const pending = new Map();
@@ -21,12 +22,27 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     capture?.terminate();
     capture = undefined;
     ready = false;
-    latest?.bitmap.close();
-    latest = undefined;
+    latest?.bitmap?.close();
+    latest = queued = undefined;
     if (overlayActive) view.clearRect(0, 0, view.canvas.width, view.canvas.height);
     overlayActive = false;
-    for (const job of pending.values()) job.bitmap?.close();
+    prepared?.bitmap.close();
+    preparing = prepared = undefined;
     pending.clear();
+  }
+
+  function sendPrepared() {
+    if (!prepared || pending.size >= MAX_IN_FLIGHT || !capture || stream?.readyState !== WebSocket.OPEN
+        || stream.bufferedAmount > 600000) return;
+    const job = prepared;
+    prepared = undefined;
+    if (job.mirror !== mirror || performance.now() - job.sent > 42) {
+      job.bitmap.close();
+      return;
+    }
+    const {id: frameId, bitmap, ...meta} = job;
+    pending.set(frameId, meta);
+    capture.postMessage(job, [bitmap]);
   }
 
   function connect(mode = "neural") {
@@ -50,6 +66,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       }
       if (data.error) {
         pending.delete(data.id);
+        sendPrepared();
         onStatus("全画幅试衣读取失败，可查看原画面或旧版 2D 网格。");
         return;
       }
@@ -57,6 +74,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       if (data.packet && socket.readyState === WebSocket.OPEN) socket.send(data.packet);
       else {
         pending.delete(data.id);
+        sendPrepared();
         const pendingHint = data.acquiringParse ? "正在等待衣物分割" :
           (data.acquiringPose ? "正在寻找双肩" : "");
         if (pendingHint && status !== pendingHint) onStatus(pendingHint);
@@ -86,9 +104,11 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       const height = meta.getUint16(8, true);
       if (meta.getUint32(0) !== MAGIC || meta.getUint8(4) !== version || width !== job.width || height !== job.height) {
         pending.delete(frameId);
+        sendPrepared();
         return;
       }
       pending.delete(frameId);
+      sendPrepared();
       const method = meta.getUint8(5);
       if (method === 3) {
         if (status !== "正在寻找上半身") onStatus("正在寻找上半身");
@@ -107,15 +127,24 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       if (!patchWidth || !patchHeight || left + patchWidth > width || top + patchHeight > height
           || data.byteLength !== offset + patchWidth * patchHeight * 4) return;
       try {
-        const bitmap = await createImageBitmap(new ImageData(new Uint8ClampedArray(data, offset), patchWidth, patchHeight));
+        const pixels = new ImageData(new Uint8ClampedArray(data, offset), patchWidth, patchHeight);
+        const direct = overlay && width === view.canvas.width && height === view.canvas.height;
+        const bitmap = direct ? null : await createImageBitmap(pixels);
         if (stream !== socket || frameId <= (latest?.id || painted) || job.mirror !== mirror) {
-          bitmap.close();
+          bitmap?.close();
           return;
         }
-        latest?.bitmap.close();
-        latest = {id: frameId, bitmap, mirror: job.mirror, sent: meta.getFloat64(16, true),
+        latest?.bitmap?.close();
+        const received = performance.now();
+        const sent = meta.getFloat64(16, true);
+        // On the 1:1 overlay, keep the immediately preceding result for one display tick.
+        // This avoids dropping real updates when two replies arrive between animation frames.
+        queued = direct && latest?.pixels && latest.id > painted && latest.mirror === job.mirror
+          && sent - latest.sent <= 37 ? latest : undefined;
+        latest = {id: frameId, bitmap, pixels: direct ? pixels : null, left, top,
+          mirror: job.mirror, sent,
           modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
-          method, received: performance.now(), bounds: [left / width, top / height, patchWidth / width, patchHeight / height]};
+          method, received, bounds: [left / width, top / height, patchWidth / width, patchHeight / height]};
         const hints = {
           0: "全画幅神经试衣运行中", 1: "高画质 · 光流追帧",
           2: "极速预览 · 等待高画质关键帧",
@@ -132,10 +161,12 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   function draw(video, frame, mirrored, now) {
     mirror = mirrored;
     const width = view.canvas.width, height = view.canvas.height;
-    const fresh = latest && latest.mirror === mirrored && now - latest.received < 180;
+    const visible = queued && queued.mirror === mirrored && now - queued.received < 33 ? queued : latest;
+    queued = undefined;
+    const fresh = visible && visible.mirror === mirrored && now - visible.received < 180;
     if (overlay) {
       // Native video updates underneath the overlay without repainting its pixels.
-      if (overlayActive && fresh && latest.id === painted) return;
+      if (overlayActive && fresh && visible.id === painted) return;
       if (overlayActive) view.clearRect(0, 0, width, height);
       overlayActive = false;
     } else {
@@ -145,49 +176,42 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       view.restore();
     }
     if (fresh) {
-      const [left, top, patchWidth, patchHeight] = latest.bounds;
-      view.drawImage(latest.bitmap, left * width, top * height, patchWidth * width, patchHeight * height);
+      if (visible.pixels) view.putImageData(visible.pixels, visible.left, visible.top);
+      else {
+        const [left, top, patchWidth, patchHeight] = visible.bounds;
+        view.drawImage(visible.bitmap, left * width, top * height, patchWidth * width, patchHeight * height);
+      }
       overlayActive = Boolean(overlay);
-      if (latest.id !== painted && latest.method !== 3) {
-        painted = latest.id;
-        onFrame(now - latest.sent, latest.modelMs, latest.serverMs, latest.method);
+      if (visible.id !== painted && visible.method !== 3) {
+        painted = visible.id;
+        onFrame(now - visible.sent, visible.modelMs, visible.serverMs, visible.method);
         stage.dispatchEvent(new CustomEvent("vton-neural-paint", {detail: {
-          id: painted, sent: latest.sent, model: latest.modelMs, server: latest.serverMs, method: latest.method,
+          id: painted, sent: visible.sent, model: visible.modelMs, server: visible.serverMs, method: visible.method,
         }}));
       }
     }
   }
 
-  function flushBitmapQueue(worker) {
-    for (const [frameId, job] of pending) {
-      if (job.dispatched) continue;
-      if (!job.bitmap) return;
-      const {bitmap, sent, width, height, mirror} = job;
-      worker.postMessage({id: frameId, bitmap, sent, width, height, mirror}, [bitmap]);
-      job.dispatched = true;
-      delete job.bitmap;
-    }
-  }
-
-  function submit(video, now) {
-    if (!ready || !capture || stream?.readyState !== WebSocket.OPEN || pending.size >= MAX_IN_FLIGHT
-        || stream.bufferedAmount > 600000) return false;
+  function submit(video, now, mirrored) {
+    if (!ready || !capture || preparing || stream?.readyState !== WebSocket.OPEN
+        || stream.bufferedAmount > 600000 || !video.videoWidth || !video.videoHeight) return false;
+    mirror = mirrored;
     const landscape = video.videoWidth >= video.videoHeight;
     const [width, height] = landscape ? [576, 320] : [384, 576];
-    const frameId = ++id;
     const worker = capture;
-    const job = {width, height, mirror, sent: now};
-    pending.set(frameId, job);
-    createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"}).then(bitmap => {
-      if (worker !== capture || !pending.has(frameId)) {
+    const job = {id: ++id, width, height, mirror: mirrored, sent: now};
+    preparing = createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"});
+    preparing.then(bitmap => {
+      if (worker !== capture) {
         bitmap.close();
         return;
       }
-      job.bitmap = bitmap;
-      flushBitmapQueue(worker);
+      preparing = undefined;
+      prepared?.bitmap.close();
+      prepared = {...job, bitmap};
+      sendPrepared();
     }, () => {
-      pending.delete(frameId);
-      if (worker === capture) flushBitmapQueue(worker);
+      if (worker === capture) preparing = undefined;
     });
     return true;
   }

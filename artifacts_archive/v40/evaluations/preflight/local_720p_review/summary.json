@@ -1,0 +1,86 @@
+{
+  "scope": "Apple M5, actual headless Chrome, 1280x720 virtual-camera replay, 4-step FASHN base with identity adapter",
+  "trained_checkpoint_acceptance": false,
+  "runs": {
+    "before": {
+      "report": "before.json",
+      "sha256": "b856aa76fb9a663e17010608846cc5386a8cc0c8bfb15cccdf8dfa5af424207c",
+      "effective_fps": 21.9611095980745,
+      "min_rolling_5s_fps": null,
+      "camera_fps": 29.381416254079195,
+      "keyframes_during_sample": null,
+      "p95_roundtrip_ms": 136.44000012397888
+    },
+    "tracking_scheduler_1": {
+      "report": "tracking_scheduler_1.json",
+      "sha256": "d74f50096b0912d9ffd685d4732f3096da8a64fec0759cd45055c5dae7506b22",
+      "effective_fps": 24.741450928806803,
+      "min_rolling_5s_fps": 21.4,
+      "camera_fps": 29.922430733883907,
+      "keyframes_during_sample": 5,
+      "p95_roundtrip_ms": 68.39999990463184
+    },
+    "tracking_scheduler_2": {
+      "report": "tracking_scheduler_2.json",
+      "sha256": "aee0db4aece0d0475ab11320ffed7319ba84565c5336fa106969b664d7f1e30a",
+      "effective_fps": 25.594136616019618,
+      "min_rolling_5s_fps": 22.6,
+      "camera_fps": 29.938595885358176,
+      "keyframes_during_sample": 4,
+      "p95_roundtrip_ms": 84.86500006675813
+    },
+    "discarded_ane_priority_trial": {
+      "report": "discarded_ane_priority_trial.json",
+      "sha256": "f2944459174e51238970f1cf42f41b4a8996aa817f73ec4da6a3a6c7e901b62f",
+      "effective_fps": 25.42568484877124,
+      "min_rolling_5s_fps": 10.2,
+      "camera_fps": 29.22408951881641,
+      "keyframes_during_sample": 0,
+      "p95_roundtrip_ms": 101.80000000477085
+    },
+    "optimized_1": {
+      "report": "optimized_1.json",
+      "sha256": "0ccd918dc6ad907e39fbaa2be1a9ea790d21d1e677e3958fd9d7f83b07037ead",
+      "effective_fps": 25.70190976964785,
+      "min_rolling_5s_fps": 16.6,
+      "camera_fps": 29.516256907179116,
+      "keyframes_during_sample": 3,
+      "p95_roundtrip_ms": 151.239999871255
+    },
+    "optimized_2": {
+      "report": "optimized_2.json",
+      "sha256": "8eab4fd0203fc8147a61412dc8a94a870fb36193cf47a91fc3ea30cf30d4badb",
+      "effective_fps": 26.078062726961626,
+      "min_rolling_5s_fps": 20.6,
+      "camera_fps": 29.40760131671896,
+      "keyframes_during_sample": 2,
+      "p95_roundtrip_ms": 151.1999999999971
+    }
+  },
+  "stable_24_fps": false,
+  "rgba_parity": [
+    {
+      "file": "flow_kernel_pixel_parity.json",
+      "scope": "Final one-thread DIS and support bounds, six static frames and 90 motion frames"
+    },
+    {
+      "file": "real_keyframe_tracking_before_roi.json",
+      "scope": "Two real 720p close-ups, six blind fixtures and 90 real motion frames with identical keyframes, before support-bounds optimization"
+    },
+    {
+      "file": "chrome_canvas_pixel_parity.json",
+      "scope": "Browser RGBA upload comparison at the unchanged 576x320 editing resolution"
+    }
+  ],
+  "observed_host_load_after_runs": [
+    12.4931640625,
+    17.51171875,
+    16.5322265625
+  ],
+  "frame_path": "same full-field edit dimensions, DIS, foreground and face protection; separate ready camera frame and at most two in flight",
+  "notes": [
+    "Keyframe process used its normal scheduling for both optimized trials.",
+    "The lower-priority Core ML trial returned an ANE inference error and was removed.",
+    "Both optimized trials had fresh keyframe generation. Their 5-second lows were below the release threshold."
+  ]
+}
