@@ -156,3 +156,72 @@ Teacher step 659/680 batch_size=8 batch_seconds=36.41
 Teacher step 667/680 batch_size=8 batch_seconds=36.69
 Teacher step 675/680 batch_size=8 batch_seconds=35.56
 Teacher step 680/680 batch_size=5 batch_seconds=22.11
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/vgg.pth
+/content/virtual-try-on-training/training/train_student.py:345: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  step_losses.append(float(loss))
+Phase A epoch 1/15 step 1/40 loss=0.302248
+Phase A epoch 1/15 step 20/40 loss=0.345207
+Phase A epoch 1/15 step 40/40 loss=0.335371
+Phase A epoch 1/15 loss=0.343284 PSNR=17.0486 SSIM=0.729115 LPIPS=0.326802 lr=0.00020000
+Phase A epoch 2/15 step 1/40 loss=0.360499
+Phase A epoch 2/15 step 20/40 loss=0.391758
+Phase A epoch 2/15 step 40/40 loss=0.371236
+Phase A epoch 2/15 loss=0.381811 PSNR=17.1727 SSIM=0.732108 LPIPS=0.321110 lr=0.00020000
+Phase A epoch 3/15 step 1/40 loss=0.407186
+Phase A epoch 3/15 step 20/40 loss=0.351964
+Phase A epoch 3/15 step 40/40 loss=0.315927
+Phase A epoch 3/15 loss=0.362692 PSNR=17.1380 SSIM=0.730330 LPIPS=0.324238 lr=0.00020000
+Phase A epoch 4/15 step 1/40 loss=0.360374
+Phase A epoch 4/15 step 20/40 loss=0.359160
+Phase A epoch 4/15 step 40/40 loss=0.350213
+Phase A epoch 4/15 loss=0.353201 PSNR=17.1737 SSIM=0.730590 LPIPS=0.323166 lr=0.00020000
+Phase A epoch 5/15 step 1/40 loss=0.377917
+Phase A epoch 5/15 step 20/40 loss=0.336564
+Phase A epoch 5/15 step 40/40 loss=0.351175
+Phase A epoch 5/15 loss=0.346137 PSNR=17.4630 SSIM=0.735960 LPIPS=0.314465 lr=0.00020000
+Phase A epoch 6/15 step 1/40 loss=0.348670
+Phase A epoch 6/15 step 20/40 loss=0.322558
+Phase A epoch 6/15 step 40/40 loss=0.311209
+Phase A epoch 6/15 loss=0.332413 PSNR=17.2066 SSIM=0.732836 LPIPS=0.318670 lr=0.00020000
+Phase A epoch 7/15 step 1/40 loss=0.285593
+Phase A epoch 7/15 step 20/40 loss=0.272595
+Phase A epoch 7/15 step 40/40 loss=0.309987
+Phase A epoch 7/15 loss=0.304461 PSNR=17.2623 SSIM=0.733521 LPIPS=0.318856 lr=0.00020000
+Phase A epoch 8/15 step 1/40 loss=0.299258
+Phase A epoch 8/15 step 20/40 loss=0.304826
+Phase A epoch 8/15 step 40/40 loss=0.266269
+Phase A epoch 8/15 loss=0.292331 PSNR=17.1867 SSIM=0.731298 LPIPS=0.318642 lr=0.00020000
+Phase A epoch 9/15 step 1/40 loss=0.265606
+Phase A epoch 9/15 step 20/40 loss=0.271078
+Phase A epoch 9/15 step 40/40 loss=0.288355
+Phase A epoch 9/15 loss=0.280017 PSNR=17.1443 SSIM=0.734184 LPIPS=0.317123 lr=0.00020000
+Phase A epoch 10/15 step 1/40 loss=0.332457
+Phase A epoch 10/15 step 20/40 loss=0.307707
+Phase A epoch 10/15 step 40/40 loss=0.358789
+Phase A epoch 10/15 loss=0.313733 PSNR=17.0298 SSIM=0.735421 LPIPS=0.315815 lr=0.00020000
+Phase A epoch 11/15 step 1/40 loss=0.352396
+Phase A epoch 11/15 step 20/40 loss=0.338531
+Phase A epoch 11/15 step 40/40 loss=0.356136
+Phase A epoch 11/15 loss=0.347199 PSNR=17.1152 SSIM=0.738386 LPIPS=0.311815 lr=0.00020000
+Phase A epoch 12/15 step 1/40 loss=0.376287
+Phase A epoch 12/15 step 20/40 loss=0.383935
+Phase A epoch 12/15 step 40/40 loss=0.368059
+Phase A epoch 12/15 loss=0.377811 PSNR=17.2236 SSIM=0.741003 LPIPS=0.311823 lr=0.00020000
+Phase A epoch 13/15 step 1/40 loss=0.366974
+Phase A epoch 13/15 step 20/40 loss=0.395891
+Phase A epoch 13/15 step 40/40 loss=0.324667
+Phase A epoch 13/15 loss=0.371758 PSNR=17.2999 SSIM=0.740578 LPIPS=0.315055 lr=0.00020000
+Phase A epoch 14/15 step 1/40 loss=0.366305
+Phase A epoch 14/15 step 20/40 loss=0.426485
+Phase A epoch 14/15 step 40/40 loss=0.380378
+Phase A epoch 14/15 loss=0.374293 PSNR=17.4039 SSIM=0.740612 LPIPS=0.312323 lr=0.00020000
+Phase A epoch 15/15 step 1/40 loss=0.402389
+Phase A epoch 15/15 step 20/40 loss=0.344291
+Phase A epoch 15/15 step 40/40 loss=0.377422
+Phase A epoch 15/15 loss=0.386964 PSNR=17.0146 SSIM=0.736558 LPIPS=0.313446 lr=0.00020000
