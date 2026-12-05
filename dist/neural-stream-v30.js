@@ -3,9 +3,12 @@ const HEADER = 32;
 const MAX_IN_FLIGHT = 2;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame) {
+  const semantic = document.body.dataset.neuralVersion === "v31";
+  const version = semantic ? 4 : 3;
+
   const view = stage.getContext("2d");
   const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
-  let stream, capture, latest, ready, mirror, id = 0;
+  let stream, capture, latest, ready, mirror, status, id = 0;
   let painted = 0;
   const pending = new Map();
 
@@ -22,16 +25,18 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
     pending.clear();
   }
 
-  function connect() {
+  function connect(mode = "neural") {
+    const photoreal = mode === "fashn_livemirror";
+    const protocol = photoreal ? "fashn-livemirror-v4" : (semantic ? "pfwarp-v31" : "pfwarp-v30");
     stop();
     onStatus("正在连接本机 M5 全画幅神经试衣");
     const socketPort = document.body.dataset.neuralPort || "8771";
-    const socket = new WebSocket(`ws://127.0.0.1:${socketPort}/ws`, "pfwarp-v30");
+    const socket = new WebSocket(`ws://127.0.0.1:${socketPort}/ws`, protocol);
     stream = socket;
     socket.binaryType = "arraybuffer";
     const worker = new Worker(workerUrl);
     capture = worker;
-    worker.postMessage({init: true});
+    worker.postMessage({init: true, semantic});
     worker.onmessage = ({data}) => {
       if (capture !== worker) return;
       if (data.ready) {
@@ -71,7 +76,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
       if (!job) return;
       const width = meta.getUint16(6, true);
       const height = meta.getUint16(8, true);
-      if (meta.getUint32(0) !== MAGIC || meta.getUint8(4) !== 3 || data.byteLength !== HEADER + width * height * 4
+      if (meta.getUint32(0) !== MAGIC || meta.getUint8(4) !== version || data.byteLength !== HEADER + width * height * 4
           || width !== job.width || height !== job.height) {
         pending.delete(frameId);
         return;
@@ -84,8 +89,12 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
         }
         latest?.bitmap.close();
         latest = {id: frameId, bitmap, mirror: job.mirror, sent: meta.getFloat64(16, true),
-          modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true), received: performance.now()};
-        onStatus("全画幅神经试衣运行中");
+          modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
+          method: meta.getUint8(5), received: performance.now()};
+        const hint = latest.method === 1 ? "高画质 · 光流追帧" :
+          (latest.method === 2 ? "极速预览 · 等待高画质关键帧" : "全画幅神经试衣运行中");
+        if (status !== hint) onStatus(hint);
+        status = hint;
       } catch (error) {
         console.warn("Could not decode the V3 garment patch", error);
       } finally {
@@ -106,7 +115,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
         painted = latest.id;
         onFrame(now - latest.sent, latest.modelMs, latest.serverMs);
         stage.dispatchEvent(new CustomEvent("vton-neural-paint", {detail: {
-          id: painted, sent: latest.sent, model: latest.modelMs, server: latest.serverMs,
+          id: painted, sent: latest.sent, model: latest.modelMs, server: latest.serverMs, method: latest.method,
         }}));
       }
     }

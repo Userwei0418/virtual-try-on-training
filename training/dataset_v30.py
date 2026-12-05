@@ -180,7 +180,7 @@ def tensors(batch, device):
     return batch
 
 
-def add_bulk(person, points, mask, pose):
+def add_bulk(person, points, mask, pose, probability=.45):
     """Corrupt only source cloth/arms and add exact erasure labels for synthetic fabric."""
     batch, _, h, w = person.shape
     fabric, _, _, erase, _ = mask.split(1, dim=1)
@@ -209,7 +209,7 @@ def add_bulk(person, points, mask, pose):
                   > (.12 * span[:, None, None, None]).square())
     hands_visible = points[:, [15, 16, 19, 20], 3] > .24
     clear_hands = (far_enough | ~hands_visible[..., None, None]).all(1, keepdim=True)
-    selected = torch.rand((batch, 1, 1, 1), device=device) < .45
+    selected = torch.rand((batch, 1, 1, 1), device=device) < probability
     corruption = sleeves * (1 - fabric) * (1 - pose[:, 9:10]) * clear_hands * selected
     base = torch.empty((batch, 3, 1, 1), device=device).uniform_(.08, .39)
     noise = torch.randn_like(person[:, :1]) * .017

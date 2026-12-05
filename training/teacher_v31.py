@@ -1,0 +1,167 @@
+"""Sharded semantic FASHN labels for licensed real-person pairs."""
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
+from pathlib import Path
+from time import perf_counter
+from urllib.request import urlopen
+import hashlib
+
+import cv2
+import numpy as np
+from PIL import Image, ImageOps
+import torch
+
+from training.archive import append_record, read_lines, sha256, write_json
+from training.archive_v30 import pack
+from training.real_sources_v31 import SemanticParser, fit_576_canvas
+from training.teacher_factory import GARMENT, REVISION, PoseReader
+from training.teacher_v30 import psnr, qc_v30, restore_pose, save_masks
+from training.fashn_v15 import FashnV15, NOISE_VERSION
+
+
+def teacher_masks(person, teacher, points, source_parse, teacher_parse):
+    rejected, metrics, masks = qc_v30(person, teacher, points)
+    if masks is None:
+        return rejected, metrics, None
+    size = (person.shape[1], person.shape[0])
+
+    def resampled(masks):
+        return cv2.resize(masks.transpose(1, 2, 0), size, interpolation=cv2.INTER_LINEAR)
+
+    original = resampled(source_parse)
+    truth = resampled(teacher_parse)
+    old_clothes = original[..., 4]
+    face = (original[..., 1] + original[..., 3]) > .60
+    target_clothes = truth[..., 4]
+    changes = (cv2.absdiff(person, teacher).mean(axis=-1) / 255).astype(np.float32)
+    # The six-class parser provides the strong cloth/skin separation. Use the
+    # RGB targets on low-confidence boundaries, including the orange print.
+    visible = (target_clothes > .43).astype(np.uint8)
+    visible = (cv2.morphologyEx(visible, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)) > 0) & ~face
+    masks["fabric"] = cv2.GaussianBlur(visible.astype(np.float32), (3, 3), .65)
+    masks["fg"] *= truth[..., 2]
+    masks["hull"] = np.maximum(masks["hull"] * (target_clothes + masks["fg"]).clip(0, 1), masks["fabric"])
+    skin_before = original[..., 2]
+    skin_after = truth[..., 2]
+    masks["fg"] = np.maximum(masks["fg"], skin_before * skin_after * (1 - masks["fabric"]) * masks["hull"])
+    masks["erase"] = cv2.GaussianBlur((changes > .065).astype(np.float32) * old_clothes
+                                     * (1 - masks["fabric"]), (3, 3), .65)
+    for key in masks:
+        masks[key] = masks[key].astype(np.float32)
+        masks[key][face] = 0
+    # Compute outer background on pixels both parsers identify as scene; the
+    # previous anatomical QC may include visible legs or a sleeve as background.
+    semantic_scene = (original[..., 0] >= .90) & (truth[..., 0] >= .90)
+    scene_db = psnr(person, teacher, semantic_scene)
+    metrics["semantic_background_psnr"] = scene_db
+    if scene_db is not None and scene_db < 22 and "outer_background" not in rejected:
+        rejected.append("outer_background")
+    metrics["teacher_parse_clothes_fraction"] = float(visible.mean())
+    if metrics["teacher_parse_clothes_fraction"] < .05 and "missing_graphite_fabric" not in rejected:
+        rejected.append("missing_graphite_fabric")
+    return rejected, metrics, masks
+
+
+def rehydrate(row):
+    with urlopen(row["source_url"], timeout=30) as response:
+        original = response.read(20 << 20)
+    if hashlib.sha256(original).hexdigest() != row["original_sha256"]:
+        raise ValueError(f"Pixel source changed after curation: {row['sample_id']}")
+    with Image.open(BytesIO(original)) as raw:
+        photo = ImageOps.exif_transpose(raw).convert("RGB").crop(row["crop_xyxy"])
+    return fit_576_canvas(photo)
+
+
+def label(archive, weights, gpu, publisher, limit=None):
+    data = archive / "datasets"
+    train = read_lines(data / "open_images_train.jsonl")
+    train_authors = {row["job_id"] for row in train}
+    val = [r for r in read_lines(data / "open_images_validation.jsonl") if r["job_id"] not in train_authors]
+    merged = val + train
+    output = data / "dataset_manifest_v31_real.jsonl"
+    existing = {row["sample_id"] for row in read_lines(output)}
+    todo = [row for row in merged if row["sample_id"] not in existing]
+    if limit:
+        todo = todo[:limit]
+    if not todo:
+        return
+    with Image.open(GARMENT) as image:
+        cloth = Image.new("RGB", image.size, "white")
+        cloth.paste(image, mask=image.getchannel("A"))
+    model = FashnV15(weights, cloth, "cuda")
+    if model.dtype != torch.bfloat16:
+        raise RuntimeError(f"V4 requires FASHN BF16, got {model.dtype}")
+    eager_velocity = model.velocity
+    model.velocity = torch.compile(eager_velocity, dynamic=False)
+    steps = 20
+    write_json(archive / "training_logs/v31_teacher_schedule.json", {
+        "selected": steps, "guidance": 1.5, "time_convention": "t=0 noise; t=1 clean",
+        "portable_noise": NOISE_VERSION,
+    })
+    # Fixed batch size prevents repeated Dynamo compiles. The final batch is padded,
+    # and those padded labels are never written to the dataset.
+    default_batch = 12 if gpu == "H100" or torch.cuda.get_device_properties(0).total_memory >= 70 * 2**30 else 8
+    poses, parser = PoseReader(), SemanticParser()
+    batches, done, shard, batch_size = 0, len(existing), [], default_batch
+    with ThreadPoolExecutor(max_workers=8) as download:
+        while todo:
+            started = perf_counter()
+            group = todo[:batch_size]
+            people = list(download.map(rehydrate, group))
+            padded = people + people[-1:] * (batch_size - len(people))
+            seeds = [int(row["input_sha256"][:16], 16) % (2**63 - 1) for row in group]
+            seeds += seeds[-1:] * (batch_size - len(seeds))
+            try:
+                predictions, condition_poses = model.generate(padded, seeds, steps, guidance=1.5)
+                torch.cuda.synchronize()
+            except torch._dynamo.exc.BackendCompilerFailed:
+                if model.velocity is eager_velocity:
+                    raise
+                model.velocity = eager_velocity
+                torch.cuda.empty_cache()
+                continue
+            except torch.OutOfMemoryError:
+                if batch_size <= 1:
+                    raise
+                batch_size = max(1, batch_size // 2)
+                torch.cuda.empty_cache()
+                continue
+            for row_index, (row, person, image) in enumerate(zip(group, people, predictions[:len(group)], strict=True)):
+                teacher = np.asarray(image)
+                points = restore_pose(person, poses)
+                source_parse = parser(person)
+                target_parse = parser(teacher)
+                rejected, metrics, masks = teacher_masks(person, teacher, points, source_parse, target_parse)
+                name = row["sample_id"]
+                directory = data / "labeled_real_v31" / name
+                directory.mkdir(parents=True, exist_ok=True)
+                Image.fromarray(person).save(directory / "person.png")
+                image.save(directory / "teacher.png")
+                Image.fromarray(condition_poses[row_index, ..., 0]).save(directory / "fashn_pose.png")
+                np.savez_compressed(directory / "parse6.npz", probability=np.uint8(np.rint(source_parse * 255)))
+                if masks is not None:
+                    save_masks(directory, points, masks)
+                row.update(pair=str(directory.relative_to(archive)), person_name="person.png", accepted=not rejected,
+                           qc_reasons=rejected, qc_metrics=metrics, teacher_revision=REVISION,
+                           original_candidate_sha256=row["input_sha256"], input_sha256=sha256(directory / "person.png"),
+                           teacher_sha256=sha256(directory / "teacher.png"), diffusion_steps=steps, seed=seeds[row_index], noise_version=NOISE_VERSION, guidance=1.5,
+                           pose_condition_sha256=sha256(directory / "fashn_pose.png"))
+                shard.append((f"labeled_real_v31/{name}", row))
+            done += len(group)
+            batches += 1
+            todo = todo[len(group):]
+            duration = perf_counter() - started
+            print(f"V3.1 FASHN step {done}/{len(merged)} · {duration:.1f}s · batch={batch_size}", flush=True)
+            if len(shard) >= 48 or not todo:
+                pack(archive, f"v31_real_labels_{done:05d}", [name for name, _ in shard])
+                for _, row in shard:
+                    append_record(output, row)
+                shard.clear()
+                publisher.publish(f"Archive V3.1 labels through {done}/{len(merged)}")
+    all_rows = read_lines(output)
+    summary = {"submitted": len(all_rows), "accepted_train_real": sum(r["accepted"] and r["split"] == "train" for r in all_rows),
+               "accepted_val_real": sum(r["accepted"] and r["split"] == "val" for r in all_rows),
+               "without_cg": True, "teacher_steps": steps}
+    write_json(archive / "training_logs/v31_teacher_summary.json", summary)
+    publisher.publish("Seal V3.1 real-person Teacher pair archive")
+    return summary

@@ -1,0 +1,175 @@
+"""Pinned FASHN v1.5 pixel-flow runtime with deterministic cached conditioning."""
+from functools import lru_cache
+from importlib import import_module, machinery, util
+import math
+from pathlib import Path
+import sys
+from types import ModuleType
+
+import cv2
+import numpy as np
+from PIL import Image
+from safetensors.torch import load_file
+import torch
+from torch.utils.checkpoint import checkpoint
+
+BASE_SHA256 = "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
+NOISE_VERSION = "torch_cpu_float32_nchw_per_sample_v1"
+NATIVE = (864, 576)
+FAST = (576, 384)
+
+
+@lru_cache(maxsize=2)
+def upstream(source=None):
+    """Import the pinned base model without initializing its optional human parser."""
+    if source is None:
+        spec = util.find_spec("fashn_vton")
+        if spec is None or not spec.submodule_search_locations:
+            raise ImportError("Provide the pinned FASHN source or install its package")
+        code = Path(next(iter(spec.submodule_search_locations))).resolve()
+    else:
+        code = Path(source).resolve()
+    if not (code / "tryon_mmdit.py").is_file():
+        raise FileNotFoundError(code)
+    namespace = "_pfwarp_pinned_fashn_v15"
+    package = ModuleType(namespace)
+    package.__path__ = [str(code)]
+    package.__spec__ = machinery.ModuleSpec(namespace, loader=None, is_package=True)
+    sys.modules.setdefault(namespace, package)
+    core = import_module(f"{namespace}.tryon_mmdit")
+    pose = import_module(f"{namespace}.dwpose")
+    utils = import_module(f"{namespace}.utils")
+    return core, pose, utils
+
+
+def pack_noise(seeds, shape, device, dtype):
+    items = [torch.randn((3, *shape), generator=torch.Generator(device="cpu").manual_seed(int(seed)),
+                         dtype=torch.float32) for seed in seeds]
+    return torch.stack(items).to(device=device, dtype=dtype)
+
+
+def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE):
+    h, w = rgb.shape[:2]
+    out_h, out_w = shape
+    scale = min(out_w / w, out_h / h)
+    cw, ch = max(1, round(w * scale)), max(1, round(h * scale))
+    left, top = (out_w - cw) // 2, (out_h - ch) // 2
+    image = cv2.resize(rgb, (cw, ch), interpolation=cv2.INTER_AREA if scale <= 1 else cv2.INTER_CUBIC)
+    output = cv2.copyMakeBorder(image, top, out_h - ch - top, left, out_w - cw - left, border)
+    return output, (left, top, cw, ch)
+
+
+class FashnV15:
+    def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None):
+        self.modules, pose, self.utils = upstream(source)
+        self.device = torch.device(device)
+        self.dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float16
+        self.shape = tuple(shape)
+        if any(n % 12 for n in self.shape):
+            raise ValueError("FASHN image dimensions must be divisible by patch size 12")
+        if core is None:
+            core = self.modules.TryOnModel(input_shape=self.shape)
+            state = load_file(Path(weights) / "model.safetensors")
+            core.load_state_dict(state, strict=True, assign=True)
+            del state
+        self.core = core.eval().requires_grad_(False).to(device=self.device, dtype=self.dtype)
+        self.detector = detector if detector is not None else pose.DWposeDetector(
+            checkpoints_dir=str(Path(weights) / "dwpose"),
+            device=f"cuda:{self.device.index or 0}" if self.device.type == "cuda" else "cpu")
+        self.draw_pose = pose.draw_pose
+        self.checkpoint_blocks = False
+        with torch.no_grad():
+            framed, _ = fit_canvas(np.asarray(garment.convert("RGB")), self.shape, border=cv2.BORDER_REFLECT_101)
+            empty_pose = np.zeros(self.shape, dtype=np.uint8)
+            cloth = self.tensor([framed])
+            pose_tensor = self.tensor([empty_pose[..., None]])
+            joined = torch.cat((cloth, pose_tensor), 1)
+            self.garment_tokens, ids = self.modules.prepare(self.core.garment_embedder(joined))
+            self.null_garment_tokens, _ = self.modules.prepare(self.core.garment_embedder(torch.zeros_like(joined)))
+            # The upstream rotary math uses float64, which Apple MPS lacks.
+            # Positions are fixed for a canvas, so compute once on CPU.
+            self.position = self.core.pe_embedder(ids.cpu()).to(self.device)
+            self.both_positions = torch.cat((self.position, self.position), 2)
+
+    def tensor(self, images):
+        pixels = torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2)
+        return pixels.to(device=self.device, dtype=torch.float32).div_(127.5).sub_(1).to(self.dtype)
+
+    def condition_pixels(self, images):
+        scene, pose, padding = [], [], []
+        for image in images:
+            canvas, box = fit_canvas(image, self.shape)
+            results = self.detector(canvas[..., ::-1].copy())
+            hint = self.draw_pose(results, *self.shape, grayscale=True)
+            scene.append(canvas)
+            pose.append(hint[..., None])
+            padding.append(box)
+        return np.stack(scene), np.stack(pose), padding
+
+    def condition(self, images):
+        scene, pose, padding = self.condition_pixels(images)
+        return self.tensor(scene), self.tensor(pose), padding
+
+    def velocity(self, x, t, person, pose, *, cfg=False):
+        """Conditional-only MMDiT. The Teacher also evaluates the null branch in one batch."""
+        n = len(x)
+        canvas_condition = torch.cat((person, pose), 1)
+        garments = self.garment_tokens.expand(n, -1, -1)
+        labels = torch.ones(n, device=x.device, dtype=torch.long)
+        if cfg:
+            canvas_condition = torch.cat((canvas_condition, torch.zeros_like(canvas_condition)))
+            garments = torch.cat((garments, self.null_garment_tokens.expand(n, -1, -1)))
+            labels = torch.cat((labels, torch.zeros_like(labels)))
+            x, t = torch.cat((x, x)), torch.cat((t, t))
+        core = self.core
+        embedded = core.x_embedder(torch.cat((x, canvas_condition), 1))
+        img = embedded.flatten(2).transpose(1, 2)
+        conditioning = core.t_embedder(t) + core.y_embedder(labels)
+        use_checkpoint = self.checkpoint_blocks and torch.is_grad_enabled()
+        if core.use_patch_mixer:
+            pos = self.position
+            for block in core.x_patch_mixer:
+                img = checkpoint(block, img, conditioning, pos, use_reentrant=False) if use_checkpoint else block(img, conditioning, pos)
+        pe = self.both_positions
+        for block in core.double_blocks:
+            if use_checkpoint:
+                img, garments = checkpoint(block, img, garments, conditioning, pe, use_reentrant=False)
+            else:
+                img, garments = block(img, garments, conditioning, pe)
+        combined = torch.cat((garments, img), 1)
+        for block in core.single_blocks:
+            combined = checkpoint(block, combined, conditioning, pe, use_reentrant=False) if use_checkpoint else block(combined, conditioning, pe)
+        value = core.final_layer(combined[:, garments.shape[1]:], conditioning)
+        h, w = (size // core.patch_size for size in self.shape)
+        value = value.transpose(1, 2).reshape(len(x), -1, h, w)
+        result = self.utils.unpack_images(value, core.patch_size)
+        return result.chunk(2, dim=0) if cfg else result
+
+    def euler(self, noise, person, pose, steps, guidance=1.):
+        schedule = self.utils.get_rf_schedule(num_steps=steps, mu=1.5)
+        value = noise
+        for idx, (now, after) in enumerate(zip(schedule[:-1], schedule[1:], strict=True)):
+            time = torch.full((len(value),), now, device=self.device, dtype=self.dtype)
+            if guidance != 1. and idx < len(schedule) - 2:
+                cond, unconditional = self.velocity(value, time, person, pose, cfg=True)
+                speed = unconditional + guidance * (cond - unconditional)
+            else:
+                speed = self.velocity(value, time, person, pose)
+            value = value + (after - now) * speed
+        return value
+
+    @torch.inference_mode()
+    def generate(self, images, seeds, steps, guidance=1.):
+        pixels, positions, padding = self.condition_pixels(images)
+        result = self.euler(pack_noise(seeds, self.shape, self.device, self.dtype),
+                            self.tensor(pixels), self.tensor(positions), steps, guidance)
+        return self.images(result, padding, [image.shape[:2] for image in images]), positions
+
+    @staticmethod
+    def images(value, padding, sizes):
+        result = (value.float().clamp(-1, 1).add(1).mul(127.5)).round().byte().permute(0, 2, 3, 1).cpu().numpy()
+        out = []
+        for pixels, (x, y, w, h), (oh, ow) in zip(result, padding, sizes, strict=True):
+            cut = pixels[y:y + h, x:x + w]
+            out.append(Image.fromarray(cut if (h, w) == (oh, ow) else cv2.resize(cut, (ow, oh), interpolation=cv2.INTER_CUBIC)))
+        return out

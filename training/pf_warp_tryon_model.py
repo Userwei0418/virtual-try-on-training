@@ -362,7 +362,7 @@ def fuse_student_for_inference(model: PFWarpTryOnLite) -> PFWarpTryOnLite:
             module.norm2 = nn.Identity()
         if isinstance(module, nn.Sequential):
             for index in range(len(module) - 1):
-                conv, norm = module[index:index + 2]
+                conv, norm = module[index], module[index + 1]
                 if isinstance(conv, nn.Conv2d) and isinstance(norm, nn.BatchNorm2d):
                     module[index] = fuse_conv_bn_eval(conv, norm)
                     module[index + 1] = nn.Identity()

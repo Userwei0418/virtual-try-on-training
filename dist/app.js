@@ -3,7 +3,7 @@ import { createDemo, createRenderer } from "./render.js";
 import { createNeuralStream } from "./neural-stream.js";
 import { createNeuralStreamV30 } from "./neural-stream-v30.js";
 
-const fullFrameNeural = document.body.dataset.neuralVersion === "v30";
+const fullFrameNeural = ["v30", "v31"].includes(document.body.dataset.neuralVersion);
 
 const ui = Object.fromEntries([
   "stage", "video", "camera", "demo", "occlusion", "mirror", "source-dot", "source-status",
@@ -24,7 +24,8 @@ let poseBusy = false;
 let maskBusy = false;
 let posePoints = null;
 let lastLandmarks = null;
-let rendering = "neural";
+let rendering = document.getElementById("render-mode").value;
+const isNeural = () => rendering === "neural" || rendering === "fashn_livemirror";
 let skin = null;
 let skinPixels = null;
 let clothing = null;
@@ -90,7 +91,7 @@ function resetNeuralCounter() {
   updateFrames = 0;
   updateStarted = performance.now();
   ui["neural-rate"].textContent = "神经合成 — FPS";
-  ui["neural-rate"].hidden = mode !== "camera" || rendering !== "neural";
+  ui["neural-rate"].hidden = mode !== "camera" || !isNeural();
 }
 
 function stopCamera() {
@@ -153,11 +154,11 @@ async function toggleCamera() {
       }, { once: true });
     }
     setMode("camera");
-    if (rendering === "neural") neural.start();
+    if (isNeural()) neural.start(rendering);
     if (ui.video.requestVideoFrameCallback) countVideoFrames();
     fpsStarted = performance.now();
     frames = 0;
-    if (rendering !== "neural") showStatus("摄像头已开启。请让头部和双肩入镜。");
+    if (!isNeural()) showStatus("摄像头已开启。请让头部和双肩入镜。");
   } catch (error) {
     if (request !== sequence) return;
     stopCamera();
@@ -270,7 +271,7 @@ function onFrame(now) {
     drawnFrame = cameraFrameNumber;
   }
   const source = live ? cameraFrame(now) : demo((now - demoStarted) / 1000);
-  if (live && rendering === "neural") {
+  if (live && isNeural()) {
     if (fullFrameNeural) {
       neural.draw(ui.video, source.frame, ui.mirror.checked, now);
       ui.guide.hidden = neural.hasPatch();
@@ -434,9 +435,9 @@ document.getElementById("render-mode").addEventListener("change", event => {
   frames = 0;
   ui["frame-rate"].textContent = "— FPS";
   if (mode !== "camera") return;
-  if (rendering === "neural") {
+  if (isNeural()) {
     ui.stage.getContext("2d").clearRect(0, 0, width, height);
-    neural.start();
+    neural.start(rendering);
   } else {
     showStatus(rendering === "raw" ? "正在查看原画面" : "正在使用旧版 2D 网格");
   }

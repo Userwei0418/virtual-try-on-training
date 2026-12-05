@@ -16,3 +16,7 @@ artifacts_archive/v30/datasets/held_out_flow_pairs/
 artifacts_archive/v30/datasets/topup_pairs/
 artifacts_archive/v30/datasets/topup_sources/
 artifacts_archive/v30/evaluations/live_closeup_gate/user_webcam_fleece_test.png
+artifacts_archive/v30/datasets/open_images_train/
+artifacts_archive/v30/datasets/open_images_validation/
+artifacts_archive/v30/datasets/labeled_real_v31/
+artifacts_archive/v30/datasets/flow_semantic_v31/

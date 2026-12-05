@@ -2,7 +2,7 @@ globalThis.exports = {};
 globalThis.module = {exports: globalThis.exports};
 importScripts("./assets/vision/vision_worker_bundle.js");
 
-const {FilesetResolver, PoseLandmarker} = globalThis.module.exports;
+const {FilesetResolver, ImageSegmenter, PoseLandmarker} = globalThis.module.exports;
 const path = name => new URL("./assets/" + name, self.location.href).href;
 const interval = 1000 / 15;
 const clip = (x, low, high) => Math.min(high, Math.max(low, x));
@@ -10,26 +10,37 @@ const source = new OffscreenCanvas(576, 320);
 const sourceContext = source.getContext("2d", {alpha: false});
 const poseImage = new OffscreenCanvas(256, 144);
 const poseContext = poseImage.getContext("2d", {alpha: false});
-let landmarker;
+const segmentationImage = new OffscreenCanvas(256, 144);
+const segmentationContext = segmentationImage.getContext("2d", {alpha: false});
+let landmarker, segmenter, newestParse;
+let lastParseAt = -Infinity;
+let modelVersion = 3;
 let lastPoseAt = -Infinity;
 let previous, latest;
 let mirrorMode;
 let poseFailed = false;
 
-async function init() {
+async function init(semanticEnabled) {
+  modelVersion = semanticEnabled ? 4 : 3;
   const files = await FilesetResolver.forVisionTasks(path("vision/wasm"));
   landmarker = await PoseLandmarker.createFromOptions(files, {
     baseOptions: {modelAssetPath: path("pose_landmarker_lite.task"), delegate: "CPU"},
     runningMode: "VIDEO", numPoses: 1, minPoseDetectionConfidence: .35,
     minPosePresenceConfidence: .38, minTrackingConfidence: .45,
   });
+  if (semanticEnabled) {
+    segmenter = await ImageSegmenter.createFromOptions(files, {
+      baseOptions: {modelAssetPath: path("selfie_multiclass_256x256.tflite"), delegate: "CPU"},
+      runningMode: "VIDEO", outputCategoryMask: false, outputConfidenceMasks: true,
+    });
+  }
   self.postMessage({ready: true});
 }
 
 function updatePose(now, mirror) {
   if (mirrorMode !== mirror) {
     mirrorMode = mirror;
-    previous = latest = undefined;
+    previous = latest = newestParse = undefined;
   }
   if (!landmarker || now - lastPoseAt < interval) return;
   lastPoseAt = now;
@@ -65,13 +76,39 @@ function framePoints(now) {
   });
 }
 
+function updateParse(now) {
+  if (!segmenter || now - lastParseAt < interval) return;
+  lastParseAt = now;
+  const landscape = source.width > source.height;
+  const [width, height] = landscape ? [96, 54] : [64, 96];
+  const inputWidth = landscape ? 256 : 96;
+  if (segmentationImage.width !== inputWidth) segmentationImage.width = inputWidth;
+  segmentationContext.drawImage(source, 0, 0, segmentationImage.width, segmentationImage.height);
+  segmenter.segmentForVideo(segmentationImage, now, result => {
+    if (result.confidenceMasks?.length !== 6) return;
+    const probability = new Uint8Array(width * height * 6);
+    result.confidenceMasks.forEach((mask, channel) => {
+      const field = mask.getAsFloat32Array();
+      let offset = channel * width * height;
+      for (let y = 0; y < height; y++) {
+        const start = Math.min(mask.height - 1, Math.floor((y + .5) * mask.height / height)) * mask.width;
+        for (let x = 0; x < width; x++) {
+          const imageX = Math.min(mask.width - 1, Math.floor((x + .5) * mask.width / width));
+          probability[offset++] = Math.round(255 * clip(field[start + imageX], 0, 1));
+        }
+      }
+    });
+    newestParse = probability;
+  });
+}
+
 function capture(data) {
   const {id, bitmap, sent, width, height, mirror} = data;
   try {
     if (source.width !== width || source.height !== height) {
       source.width = width;
       source.height = height;
-      previous = latest = undefined;
+      previous = latest = newestParse = undefined;
     }
     sourceContext.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? width : 0, 0);
     sourceContext.drawImage(bitmap, 0, 0, width, height);
@@ -81,12 +118,20 @@ function capture(data) {
       self.postMessage({id, acquiringPose: true});
       return;
     }
+    updateParse(sent);
+    if (segmenter && !newestParse) {
+      self.postMessage({id, acquiringPose: true});
+      return;
+    }
     const rgba = sourceContext.getImageData(0, 0, width, height).data;
     const pixelOffset = 24 + 33 * 16;
-    const packet = new ArrayBuffer(pixelOffset + width * height * 3);
+    const rgbLength = width * height * 3;
+    const parseLength = newestParse?.byteLength ?? 0;
+    const packet = new ArrayBuffer(pixelOffset + rgbLength + parseLength);
     const meta = new DataView(packet);
     meta.setUint32(0, 0x56544f4e);
-    meta.setUint8(4, 3);
+    meta.setUint8(4, modelVersion);
+    meta.setUint8(5, segmenter ? 1 : 0);
     meta.setUint16(6, width, true);
     meta.setUint16(8, height, true);
     meta.setUint32(12, id, true);
@@ -95,12 +140,13 @@ function capture(data) {
     points.forEach((point, i) => {
       for (let j = 0; j < 4; j++) pose[i * 4 + j] = Number.isFinite(point[j]) ? clip(point[j], -9, 9) : 0;
     });
-    const rgb = new Uint8Array(packet, pixelOffset);
+    const rgb = new Uint8Array(packet, pixelOffset, rgbLength);
     for (let from = 0, to = 0; from < rgba.length; from += 4, to += 3) {
       rgb[to] = rgba[from];
       rgb[to + 1] = rgba[from + 1];
       rgb[to + 2] = rgba[from + 2];
     }
+    if (parseLength) new Uint8Array(packet, pixelOffset + rgbLength).set(newestParse);
     self.postMessage({id, packet}, [packet]);
   } catch (error) {
     self.postMessage({id, error: error.message});
@@ -110,6 +156,6 @@ function capture(data) {
 }
 
 self.onmessage = ({data}) => {
-  if (data.init) init().catch(error => self.postMessage({error: error.message}));
+  if (data.init) init(data.semantic).catch(error => self.postMessage({error: error.message}));
   else capture(data);
 };

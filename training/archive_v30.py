@@ -2,11 +2,12 @@
 from pathlib import Path
 import subprocess
 
-from training.archive import inventory, verify, write_json
+from training.archive import verify, write_json
 from training.repo_sync import ArchivePublisher
 
 EXPANDED = frozenset(("teacher_pairs", "rescued_flow_pairs", "held_out_flow_pairs",
-                      "topup_pairs", "topup_sources"))
+                      "topup_pairs", "topup_sources", "open_images_train", "open_images_validation",
+                      "labeled_real_v31", "flow_semantic_v31"))
 PERSONAL = "evaluations/live_closeup_gate/user_webcam_fleece_test.png"
 
 
@@ -35,7 +36,7 @@ class V30Publisher(ArchivePublisher):
         self.repository = self.archive.parent.parent
         self.branch = branch
         current = self.git("branch", "--show-current", capture=True).stdout.strip()
-        if branch != current or not branch.startswith("runs/v30-"):
+        if branch != current or not branch.startswith(("runs/v30-", "runs/v31-")):
             raise ValueError(f"V3 must use a separate run branch: {current}")
 
     def publish(self, label):

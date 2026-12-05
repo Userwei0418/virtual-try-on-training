@@ -1,0 +1,76 @@
+"""Run approved V3.1 Teacher labeling and gated pretrained fine-tuning."""
+import argparse
+from contextlib import redirect_stderr, redirect_stdout
+import json
+from pathlib import Path
+import subprocess
+import sys
+from time import perf_counter
+
+import torch
+
+from training.archive import SEED, read_lines, write_json
+from training.archive_v30 import V30Publisher, restore
+from training.colab_job import ConsoleLog, REVISION, install_teacher
+
+
+def run(branch, usage_before, mode="unified", archive=Path("artifacts_archive/v30")):
+    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported(including_emulation=False):
+        raise RuntimeError("The assigned GPU must support native BF16")
+    name = torch.cuda.get_device_name()
+    gpu = next((model for model in ("H100", "A100") if model in name), None)
+    if not gpu:
+        raise RuntimeError(f"Expected an H100 or A100, received {name}")
+    publisher = V30Publisher(archive, branch)
+    restore(archive)
+    logs = archive / "training_logs"
+    logs.mkdir(exist_ok=True)
+    cache = Path(".cache/v31-colab").resolve()
+    weights = cache / "fashn_weights"
+    weights.mkdir(parents=True, exist_ok=True)
+    status_path = logs / "v31_run_status.json"
+    env_path = logs / "environment_v31.json"
+    facts = {"branch": branch, "hardware": name, "vram_gib": torch.cuda.get_device_properties(0).total_memory / 2**30,
+             "bf16_native": True, "torch": str(torch.__version__), "cuda": torch.version.cuda,
+             "compute_units_before": usage_before, "seed": SEED, "teacher_revision": REVISION,
+             "driver": subprocess.check_output(["nvidia-smi", "--query-gpu=driver_version",
+                                                "--format=csv,noheader"], text=True).strip()}
+    t0 = perf_counter()
+    try:
+        with (logs / "v31_colab_console.log").open("a", encoding="utf-8") as durable:
+            mirror = ConsoleLog(sys.stdout, durable)
+            with redirect_stdout(mirror), redirect_stderr(mirror):
+                write_json(env_path, facts)
+                facts["teacher_assets"] = install_teacher(cache, weights)
+                write_json(env_path, facts)
+                if mode in ("teacher", "unified"):
+                    from training.teacher_v31 import label
+                    label(archive, weights, gpu, publisher)
+                if mode in ("lora", "unified"):
+                    import gc
+                    gc.collect()
+                    torch.cuda.empty_cache()
+                    from training.distill_fashn_lora import train as lora_train
+                    lora_train(archive, weights, publisher.publish)
+                if mode in ("student", "unified"):
+                    import gc
+                    gc.collect()
+                    torch.cuda.empty_cache()
+                    from training.train_student_v31 import train
+                    train(archive, publisher, batch_size=5 if facts["vram_gib"] >= 70 else 3)
+                write_json(status_path, {"status": "complete", "mode": mode})
+    except Exception as error:
+        write_json(status_path, {"status": "interrupted", "mode": mode, "type": type(error).__name__, "message": str(error)})
+        publisher.publish("Archive V3.1 partial runtime evidence")
+        raise
+    facts["elapsed_seconds"] = perf_counter() - t0
+    write_json(env_path, facts)
+    publisher.publish("Seal V3.1 Colab results")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--branch", required=True)
+    p.add_argument("--usage-before", required=True, type=float)
+    p.add_argument("--mode", choices=("teacher", "lora", "student", "unified"), default="unified")
+    run(**vars(p.parse_args()))

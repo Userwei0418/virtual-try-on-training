@@ -56,13 +56,13 @@ def preview(images, path, headers=("Input", "Teacher", "Default prior", "Calibra
 
 
 @torch.inference_mode()
-def fit(archive, device, samples=100):
+def fit(archive, device, samples=100, dataset_type=TeacherPairsV30, output_suffix=""):
     torch.manual_seed(20261205)
     cloth, anchors, logo = garment_input(device)
     textures = torch.cat((cloth, logo), 1)
     groups, audit = [], []
     for shape, scale in ((PORTRAIT, (144, 96)), (LANDSCAPE, (80, 144))):
-        data = TeacherPairsV30(archive, "train", shape)
+        data = dataset_type(archive, "train", shape)
         pick = torch.randperm(len(data), generator=torch.Generator().manual_seed(811)).tolist()[:samples]
         cases = []
         for position, index in enumerate(pick):
@@ -117,7 +117,7 @@ def fit(archive, device, samples=100):
                "objective_before": -statistics(initial), "objective_after": -statistics(fitted)}
     output = archive / "evaluations/preflight"
     output.mkdir(parents=True, exist_ok=True)
-    write_json(output / "uv_prior_calibration.json", details)
+    write_json(output / f"uv_prior_calibration{output_suffix}.json", details)
     images = []
     for shape, fields, name in audit:
         person, points = fields["person"], fields["points"]
@@ -129,7 +129,7 @@ def fit(archive, device, samples=100):
         truth_ink = fields["mask"][:, 4:]
         ink_overlay = torch.cat((truth_ink, warps[1][1], torch.zeros_like(truth_ink)), 1)
         images.append(([value[0] for value in (person, fields["target"], warps[0][0], warps[1][0], ink_overlay)], name))
-    preview(images, output / "uv_prior_calibration_check.jpg")
+    preview(images, output / f"uv_prior_calibration_check{output_suffix}.jpg")
     print(f"V3 calibration fabric+2×ink IoU {-statistics(initial):.4f} -> {-statistics(fitted):.4f}", flush=True)
     return fitted
 

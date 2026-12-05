@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import asyncio
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
@@ -25,14 +26,18 @@ from training.pf_warp_tryon_v30 import PFWarpTryOnV30
 from training.pose_and_losses import compute_uv_prior_v30, pose_geometry_v30, rasterize_pose_10ch_torch
 
 PROTO = "pfwarp-v30"
+V31_PROTO = "pfwarp-v31"
+LIVEMIRROR_PROTO = "fashn-livemirror-v4"
+PARSE_SHAPES = {(576, 320): (54, 96), (384, 576): (96, 64)}
 MAGIC = b"VTON"
 VERSION = 3
 SHAPES = {(576, 320), (384, 576)}  # (width, height) on the wire
 REQUEST = struct.Struct("<4sBBHH2xId")
 RESPONSE = struct.Struct("<4sBBHH2xIdff")
 PIXELS = REQUEST.size + 4 * POSE_FLOATS
-MAX_BYTES = PIXELS + max(w * h * 3 for w, h in SHAPES)
+MAX_BYTES = PIXELS + max(w * h * 3 + 6 * int(np.prod(PARSE_SHAPES[w, h])) for w, h in SHAPES)
 WEIGHTS = ROOT / "artifacts_archive/v30/checkpoints/student_v30_fused_fp16.safetensors"
+V31_WEIGHTS = ROOT / "artifacts_archive/v30/checkpoints/student_v31_fused_fp16.safetensors"
 ORIGINS = {"http://127.0.0.1:8768", "http://localhost:8768", "http://127.0.0.1:8770"}
 
 
@@ -62,9 +67,17 @@ class RealtimeEngineV30:
         if not torch.backends.mps.is_available():
             raise RuntimeError("MPS unavailable")
         with safe_open(weights, framework="pt") as file:
-            if (file.metadata() or {}).get("architecture") != "PFWarpTryOnV30":
-                raise ValueError("Checkpoint was not exported by the V3.0 trainer")
-        net = fuse_student_for_inference(PFWarpTryOnV30().eval())
+            metadata = file.metadata() or {}
+        self.architecture = metadata.get("architecture")
+        self.semantic = self.architecture == "PFWarpTryOnV31"
+        if self.semantic:
+            from training.pf_warp_tryon_v31 import PFWarpTryOnV31
+            net = PFWarpTryOnV31(**json.loads(metadata["config"]), pretrained=False)
+        elif self.architecture == "PFWarpTryOnV30":
+            net = PFWarpTryOnV30()
+        else:
+            raise ValueError("Checkpoint was not exported by a V3 trainer")
+        net = fuse_student_for_inference(net.eval())
         net.load_state_dict(load_file(weights), strict=True)
         self.coefficients = net.uv_coefficients.clone().to("mps", torch.float32)
         self.model = net.to(device="mps", dtype=torch.float16, memory_format=torch.channels_last)
@@ -92,8 +105,11 @@ class RealtimeEngineV30:
         for w, h in sorted(SHAPES):
             image = np.zeros((h, w, 3), dtype=np.uint8)
             stream = StreamState()
+            parse = np.zeros((6, *PARSE_SHAPES[w, h]), dtype=np.float32) if self.semantic else None
+            if parse is not None:
+                parse[0] = 1.
             for _ in range(5):
-                self.infer(image, points, stream)
+                self.infer(image, points, stream, parse)
             torch.mps.synchronize()
 
     @staticmethod
@@ -103,7 +119,7 @@ class RealtimeEngineV30:
                 .mul_(1 / 255))
 
     @torch.inference_mode()
-    def predict(self, rgb, points, stream, alpha, *, compose=False):
+    def predict(self, rgb, points, stream, alpha, semantic=None, *, compose=False):
         image = self.tensor(rgb)
         landmarks = torch.from_numpy(points)[None]
         coords = landmarks.to("mps")
@@ -112,12 +128,14 @@ class RealtimeEngineV30:
         # Inductor's MPS scheduler cannot combine these data-dependent branches.
         geometry = tuple(field.to("mps") for field in pose_geometry_v30(landmarks, h, w))
         terms = self.raster(coords, geometry, h, w), self.grid(coords, self.anchors, geometry, h, w, self.coefficients)
-        return self.model(image, coords, self.garment, self.anchors, prev_flow=stream.flow,
-                          prev_shading=stream.shading, flow_ema_alpha=alpha, compose_output=compose,
-                          conditions=terms)
+        options = dict(prev_flow=stream.flow, prev_shading=stream.shading, flow_ema_alpha=alpha,
+                       compose_output=compose, conditions=terms)
+        if self.semantic:
+            options["semantic"] = torch.from_numpy(semantic)[None].to("mps", torch.float16)
+        return self.model(image, coords, self.garment, self.anchors, **options)
 
     @torch.inference_mode()
-    def infer(self, rgb, points, stream):
+    def infer(self, rgb, points, stream, semantic=None):
         begin = perf_counter()
         alpha = 1.
         if stream.points is not None:
@@ -128,7 +146,7 @@ class RealtimeEngineV30:
         if stream.flow is not None and stream.flow.shape[-2:] != rgb.shape[:2]:
             stream = StreamState()
         self.start.record()
-        outputs = self.predict(rgb, points, stream, alpha)
+        outputs = self.predict(rgb, points, stream, alpha, semantic)
         self.end.record()
         stream.points, stream.flow, stream.shading = points, outputs["flow"], outputs["shading"]
         patch = torch.cat((outputs["edit_rgb"].clamp(0, 1), outputs["edit_alpha"].clamp(0, 1)), dim=1)
@@ -136,36 +154,49 @@ class RealtimeEngineV30:
         return pixels.numpy().tobytes(), self.start.elapsed_time(self.end), (perf_counter() - begin) * 1000
 
 
-def decode_request(packet):
+def decode_request(packet, protocol=PROTO):
     if len(packet) < PIXELS:
         raise ValueError("Incomplete VTON packet")
     magic, version, flags, w, h, frame_id, sent = REQUEST.unpack_from(packet)
-    if magic != MAGIC or version != VERSION or flags != 0 or (w, h) not in SHAPES:
+    semantic = protocol in (V31_PROTO, LIVEMIRROR_PROTO)
+    if (magic != MAGIC or version != (4 if semantic else VERSION)
+            or flags != int(semantic) or (w, h) not in SHAPES):
         raise ValueError("Invalid VTON frame header")
-    if len(packet) != PIXELS + w * h * 3 or not np.isfinite(sent):
+    parse_shape = (6, *PARSE_SHAPES[w, h])
+    n_rgb = w * h * 3
+    n_semantic = int(np.prod(parse_shape)) if semantic else 0
+    if len(packet) != PIXELS + n_rgb + n_semantic or not np.isfinite(sent):
         raise ValueError("Invalid VTON frame length or timestamp")
     coords = np.frombuffer(packet, dtype="<f4", count=POSE_FLOATS, offset=REQUEST.size).reshape(33, 4)
-    if (not np.isfinite(coords).all() or np.abs(coords).max() > 9
-            or (coords[11:13, 3] < .35).any()):
+    if (not np.isfinite(coords).all() or np.abs(coords).max() > 9 or (coords[11:13, 3] < .35).any()):
         raise ValueError("Invalid pose conditions")
-    pixels = np.frombuffer(packet, dtype=np.uint8, offset=PIXELS).reshape(h, w, 3)
-    return w, h, frame_id, sent, pixels.copy(), coords.copy()
+    pixels = np.frombuffer(packet, dtype=np.uint8, count=n_rgb, offset=PIXELS).reshape(h, w, 3)
+    parse = None
+    if semantic:
+        proba = np.frombuffer(packet, dtype=np.uint8, offset=PIXELS + n_rgb).reshape(parse_shape)
+        parse = proba.astype(np.float32) / 255.
+        if abs(parse.sum(0).mean() - 1) > .22:
+            raise ValueError("Invalid probability map")
+    return w, h, frame_id, sent, pixels.copy(), coords.copy(), parse
 
 
-def create_service(weights, origins=ORIGINS):
+def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights)
         app.state.gpu = asyncio.Lock()
         app.state.times = defaultdict(lambda: deque(maxlen=600))
+        app.state.keyframes = deque(maxlen=600)
         yield
 
     app = FastAPI(lifespan=lifespan)
 
     @app.get("/health")
     async def health():
-        return {"ready": True, "device": "mps", "dtype": "float16", "model_version": "v30",
-                "shapes": sorted(SHAPES), "conditioning": app.state.engine.condition_mode}
+        return {"ready": True, "device": "mps", "dtype": "float16",
+                "model_version": "v31" if app.state.engine.semantic else "v30",
+                "shapes": sorted(SHAPES), "conditioning": app.state.engine.condition_mode,
+                "live_mirror": keyframe_renderer.ready() if keyframe_renderer else False}
 
     @app.get("/metrics")
     async def metrics():
@@ -175,10 +206,19 @@ def create_service(weights, origins=ORIGINS):
 
     @app.websocket("/ws")
     async def live(socket: WebSocket):
-        if socket.headers.get("origin") not in origins or PROTO not in socket.scope.get("subprotocols", ()):
+        engine = app.state.engine
+        allowed = (V31_PROTO, LIVEMIRROR_PROTO) if engine.semantic and keyframe_renderer else ((V31_PROTO,) if engine.semantic else (PROTO,))
+        protocol = next((tag for tag in socket.scope.get("subprotocols", ()) if tag in allowed), None)
+        if socket.headers.get("origin") not in origins or protocol is None:
             await socket.close(code=1008)
             return
-        await socket.accept(subprotocol=PROTO)
+        if protocol == LIVEMIRROR_PROTO:
+            import secrets
+            from engine.livemirror_engine import LiveMirror
+            mirror = LiveMirror(keyframe_renderer, secrets.randbits(62))
+        else:
+            mirror = None
+        await socket.accept(subprotocol=protocol)
         pending = asyncio.Queue(maxsize=2)
         previous = StreamState()
 
@@ -188,7 +228,7 @@ def create_service(weights, origins=ORIGINS):
                 packet = await socket.receive_bytes()
                 begin = perf_counter()
                 try:
-                    frame = decode_request(packet)
+                    frame = decode_request(packet, protocol)
                 except ValueError:
                     await socket.close(code=1007)
                     return
@@ -200,17 +240,29 @@ def create_service(weights, origins=ORIGINS):
 
         async def reply():
             while True:
-                (w, h, frame_id, sent, pixels, points), begin = await pending.get()
-                async with app.state.gpu:
-                    job = asyncio.create_task(asyncio.to_thread(app.state.engine.infer, pixels, points, previous))
-                    try:
-                        patch, model_ms, _ = await asyncio.shield(job)
-                    except asyncio.CancelledError:
-                        await job
-                        raise
+                (w, h, frame_id, sent, pixels, points, parse), begin = await pending.get()
+                tracked = None
+                if mirror is not None:
+                    mirror.submit(pixels, parse, points, frame_id)
+                    tracked = await asyncio.to_thread(mirror.render, pixels, parse)
+                if tracked is not None:
+                    patch, model_ms = tracked
+                    method = 1
+                else:
+                    method = 2 if mirror is not None else 0
+                    async with app.state.gpu:
+                        job = asyncio.create_task(asyncio.to_thread(engine.infer, pixels, points, previous, parse))
+                        try:
+                            patch, model_ms, _ = await asyncio.shield(job)
+                        except asyncio.CancelledError:
+                            await job
+                            raise
                 server_ms = (perf_counter() - begin) * 1000
-                app.state.times[f"{w}x{h}"].append((model_ms, server_ms))
-                await socket.send_bytes(RESPONSE.pack(MAGIC, VERSION, 0, w, h, frame_id, sent, model_ms, server_ms) + patch)
+                app.state.times[f"{w}x{h} method={method}"].append((model_ms, server_ms))
+                if mirror is not None and mirror.last_latency is not None:
+                    app.state.keyframes.append((frame_id, mirror.last_latency))
+                version = 4 if engine.semantic else VERSION
+                await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
 
         tasks = [asyncio.create_task(coro()) for coro in (receive, reply)]
         try:
@@ -223,6 +275,8 @@ def create_service(weights, origins=ORIGINS):
             for task in tasks:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
+            if mirror is not None:
+                await mirror.shutdown()
 
     return app
 
@@ -231,8 +285,19 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--weights", type=Path, default=WEIGHTS)
     p.add_argument("--port", type=int, default=8771)
+    p.add_argument("--livemirror", action="store_true")
+    p.add_argument("--remote-gpu-url")
+    p.add_argument("--fashn-base", type=Path, default=ROOT / ".cache/v4-fashn-weights")
+    p.add_argument("--fashn-src", type=Path, default=ROOT / ".cache/fashn-src/src/fashn_vton")
+    p.add_argument("--lora", type=Path, default=ROOT / "artifacts_archive/v30/checkpoints/fashn_v15_fast_lora.safetensors")
+    p.add_argument("--fast-canvas", action="store_true", help="Opt into the smaller FASHN canvas after a quality check")
     args = p.parse_args()
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
         raise RuntimeError("Disable MPS CPU fallback for this service")
-    uvicorn.run(create_service(args.weights), host="127.0.0.1", port=args.port,
+    renderer = None
+    if args.livemirror:
+        from engine.livemirror_engine import KeyframeRenderer
+        renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src), GARMENT,
+                                    remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None)
+    uvicorn.run(create_service(args.weights, keyframe_renderer=renderer), host="127.0.0.1", port=args.port,
                 ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False)

@@ -1,0 +1,75 @@
+"""Optional GPU endpoint for authenticated FASHN keyframe requests."""
+import argparse
+import asyncio
+from contextlib import asynccontextmanager
+from pathlib import Path
+import os
+import secrets
+
+import cv2
+from fastapi import FastAPI, HTTPException, Request, Response
+import numpy as np
+import uvicorn
+
+from engine.realtime_server import GARMENT
+from engine.livemirror_engine import KeyframeRenderer
+
+
+def create_app(renderer, token):
+    @asynccontextmanager
+    async def lifespan(app):
+        app.state.gpu = asyncio.Lock()
+        yield
+
+    app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+
+    @app.post("/keyframe")
+    async def keyframe(request: Request):
+        if not secrets.compare_digest(request.headers.get("Authorization", ""), f"Bearer {token}"):
+            raise HTTPException(status_code=401, detail="Authentication required")
+        if request.headers.get("content-type") != "image/png":
+            raise HTTPException(status_code=415, detail="Expected PNG")
+        try:
+            seed = int(request.headers["X-VTON-Seed"])
+            if not 0 <= seed < 2**63:
+                raise ValueError(seed)
+        except (KeyError, ValueError):
+            raise HTTPException(status_code=422, detail="Invalid seed") from None
+        parts = bytearray()
+        async for chunk in request.stream():
+            parts.extend(chunk)
+            if len(parts) > 3 << 20:
+                raise HTTPException(status_code=413, detail="Keyframe too large")
+        if bytes(parts[:8]) != b"\x89PNG\r\n\x1a\n" or len(parts) < 24:
+            raise HTTPException(status_code=422, detail="Invalid PNG")
+        w, h = int.from_bytes(parts[16:20], "big"), int.from_bytes(parts[20:24], "big")
+        if not (12 <= w <= 1280 and 12 <= h <= 1280 and w * h <= 1280 * 720):
+            raise HTTPException(status_code=422, detail="Invalid frame dimensions")
+        decoded = cv2.imdecode(np.frombuffer(parts, dtype=np.uint8), cv2.IMREAD_COLOR)
+        if decoded is None:
+            raise HTTPException(status_code=422, detail="Could not decode keyframe")
+        rgb = cv2.cvtColor(decoded, cv2.COLOR_BGR2RGB)
+        if app.state.gpu.locked():
+            raise HTTPException(status_code=429, detail="The GPU is generating another keyframe")
+        async with app.state.gpu:
+            generated = await asyncio.to_thread(renderer.sample, rgb, seed)
+        ok, encoded = cv2.imencode(".png", cv2.cvtColor(generated, cv2.COLOR_RGB2BGR))
+        if not ok:
+            raise HTTPException(status_code=500, detail="Could not encode keyframe")
+        return Response(encoded.tobytes(), media_type="image/png")
+
+    return app
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--fashn-base", type=Path, required=True)
+    p.add_argument("--lora", type=Path, required=True)
+    p.add_argument("--port", type=int, default=8780)
+    p.add_argument("--device", choices=("mps", "cuda"), default="cuda")
+    args = p.parse_args()
+    token = os.environ.get("VTON_REMOTE_GPU_TOKEN", "")
+    if not token:
+        raise ValueError("Set VTON_REMOTE_GPU_TOKEN before starting the remote worker")
+    renderer = KeyframeRenderer(args.fashn_base, args.lora, None, GARMENT, device=args.device)
+    uvicorn.run(create_app(renderer, token), host="127.0.0.1", port=args.port)
