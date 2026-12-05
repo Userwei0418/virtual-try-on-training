@@ -6,3 +6,10 @@ Downloading DWPose/yolox_l.onnx...
   Saved to: /content/virtual-try-on-training/.cache/v20-colab/fashn_weights/dwpose/yolox_l.onnx
 Downloading DWPose/dw-ll_ucoco_384.onnx...
   Saved to: /content/virtual-try-on-training/.cache/v20-colab/fashn_weights/dwpose/dw-ll_ucoco_384.onnx
+[0mTryOnPipeline - INFO - Using device: cuda[0m
+[0mTryOnPipeline - INFO - Using dtype: torch.bfloat16[0m
+[0mTryOnPipeline - INFO - Loading TryOnModel from /content/virtual-try-on-training/.cache/v20-colab/fashn_weights/model.safetensors[0m
+[0mTryOnPipeline - INFO - TryOnModel loaded[0m
+[0mTryOnPipeline - INFO - Loading DWPose from /content/virtual-try-on-training/.cache/v20-colab/fashn_weights/dwpose[0m
+[0mTryOnPipeline - INFO - DWPose loaded[0m
+Teacher V2.0 step 8/504 · 112.21s
