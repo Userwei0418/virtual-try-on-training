@@ -185,10 +185,12 @@ def pose_geometry_torch(points, height, width):
     return shoulders / aspect, hips / aspect, center / aspect, right, down, span, yaw
 
 
-def _face_keepout(points, x, y, center, right, down, span, height, width):
+def _face_keepout(points, x, y, center, right, down, span, height, width, v30=False):
     aspect = points.new_tensor((1., height / width))
     face = (points[:, :11, :2] - center[:, None]) * aspect
-    valid = points[:, :11, 3] > .2
+    valid = points[:, :11, 3] > (.25 if v30 else .2)
+    if v30:
+        valid = valid & ((points[:, :11, :2] >= 0) & (points[:, :11, :2] <= 1)).all(-1)
     # A conservative head box is still defined if all face points are unavailable.
     horiz = (face * right[:, None]).sum(-1)
     vert = (face * down[:, None]).sum(-1)
@@ -203,14 +205,14 @@ def _face_keepout(points, x, y, center, right, down, span, height, width):
     hx = x * right[:, 0, None, None, None] + y * right[:, 1, None, None, None]
     hy = x * down[:, 0, None, None, None] + y * down[:, 1, None, None, None]
     left, right_edge = rl - .24 * span, rr + .24 * span
-    top, bottom = vt - .28 * span, torch.minimum(vb + .28 * span, -.13 * span)
+    top, bottom = vt - .28 * span, torch.minimum(vb + .28 * span, (-.14 if v30 else -.13) * span)
     pad = (.035 * span).clamp_min(1 / height)[:, None, None, None]
     horizontal = torch.minimum(hx - left[:, None, None, None], right_edge[:, None, None, None] - hx)
     vertical = torch.minimum(hy - top[:, None, None, None], bottom[:, None, None, None] - hy)
     return (torch.minimum(horizontal, vertical) / pad).clamp(0, 1)
 
 
-def rasterize_pose_10ch_torch(points, height=576, width=384, geometry=None):
+def rasterize_pose_10ch_torch(points, height=576, width=384, geometry=None, v30=False):
     """Batched MediaPipe conditioning on the same device and pixel grid as the model."""
     if geometry is None:
         geometry = pose_geometry_torch(points, height, width)
@@ -222,7 +224,11 @@ def rasterize_pose_10ch_torch(points, height=576, width=384, geometry=None):
     left_elbow, right_elbow, left_wrist, right_wrist = points[:, 13:17, :2].unbind(1)
     left_hand = torch.where((points[:, 19, 3] > .4)[:, None], points[:, 19, :2], left_wrist)
     right_hand = torch.where((points[:, 20, 3] > .4)[:, None], points[:, 20, :2], right_wrist)
-    a = torch.stack((points[:, 0, :2], ls, rs, left_elbow, right_elbow, left_wrist, right_wrist, lh), 1)
+    head_anchor = points[:, 0, :2]
+    if v30:
+        fallback = center - .42 * span[:, None] * down / points.new_tensor((1., aspect))
+        head_anchor = torch.where(visible_landmarks_v30(points)[:, :1], head_anchor, fallback)
+    a = torch.stack((head_anchor, ls, rs, left_elbow, right_elbow, left_wrist, right_wrist, lh), 1)
     b = torch.stack((center, left_elbow, right_elbow, left_wrist, right_wrist, left_hand, right_hand, rh), 1)
     u, v = (b - a).unbind(-1)
     v = v * aspect
@@ -255,7 +261,7 @@ def rasterize_pose_10ch_torch(points, height=576, width=384, geometry=None):
     lnear = ((shoulder_depth - (depth[:, 13] + depth[:, 19]) * .5) / (1.5 * span)).clamp(0, 1)
     rnear = ((shoulder_depth - (depth[:, 14] + depth[:, 20]) * .5) / (1.5 * span)).clamp(0, 1)
     occluder = ((lf + .5 * la) * lnear[:, None, None]).maximum((rf + .5 * ra) * rnear[:, None, None])
-    head = _face_keepout(points, x, y, center, right, down, span, height, width)[:, 0]
+    head = _face_keepout(points, x, y, center, right, down, span, height, width, v30)[:, 0]
     return torch.stack((torso, line[:, 0], la, ra, lf, rf, line[:, 7], torso * yaw[:, None, None],
                         occluder.clamp(0, 1), head), 1)
 
@@ -293,6 +299,78 @@ def camera_conditions(points, anchors, height, width):
     geometry = pose_geometry_torch(points, height, width)
     return (rasterize_pose_10ch_torch(points, height, width, geometry),
             compute_uv_prior_torch(points, anchors, height, width, geometry))
+
+
+UV_PRIOR_V30 = (.64, .60, -.03, 1., .08)
+
+
+def visible_landmarks_v30(points):
+    xy = points[..., :2]
+    return (points[..., 3] >= .25) & ((xy >= 0) & (xy <= 1)).all(-1)
+
+
+def pose_geometry_v30(points, height, width):
+    """Orient the torso in square pixels while excluding cropped landmarks."""
+    aspect = points.new_tensor((1., height / width))
+    xy = points[..., :2] * aspect
+    shoulders, hips = xy[:, 11:13], xy[:, 23:25]
+    center = shoulders.mean(1)
+    shoulder_axis = shoulders[:, 0] - shoulders[:, 1]
+    span = shoulder_axis.square().sum(-1).clamp_min(1e-8).sqrt()
+    right = shoulder_axis / span[:, None]
+    down = torch.stack((-right[:, 1], right[:, 0]), -1)
+    visible = visible_landmarks_v30(points)
+    face_visibility = visible[:, 1:11]
+    face_mean = (xy[:, 1:11] * face_visibility[..., None]).sum(1)
+    face_mean = face_mean / face_visibility.sum(1, keepdim=True).clamp_min(1)
+    face = torch.where(visible[:, 0, None], xy[:, 0], face_mean)
+    face_above = ((center - face) * down).sum(-1)
+    orient_with_face = visible[:, :11].any(1) & (face_above.abs() > .06 * span)
+    flip = torch.where(orient_with_face, face_above < 0, down[:, 1] < 0)
+    down = torch.where(flip[:, None], -down, down)
+    hip_projection = ((hips.mean(1) - center) * down).sum(-1) / span
+    reliability = ((points[:, 23:25, 3].amin(1) - .25) / .35).clamp(0, 1)
+    hip_edge = ((1 - points[:, 23:25, 1].amax(1)) / .14).clamp(0, 1)
+    reliability *= visible[:, 23:25].all(1) * hip_edge * (hip_projection > .2)
+    hip_depth = torch.lerp(torch.full_like(span, 1.02), hip_projection.clamp(.85, 1.20), reliability)
+    hem = center + (hip_depth * span)[:, None] * down
+    half_hi = .39 * span[:, None] * right
+    raster_hips = torch.stack((hem + half_hi, hem - half_hi), 1)
+    yaw = ((points[:, 12, 2] - points[:, 11, 2]) / span).clamp(-1, 1)
+    return shoulders / aspect, raster_hips / aspect, center / aspect, right, down, span, yaw
+
+
+def compute_uv_prior_v30(points, garment_anchors, height, width, geometry=None, coefficients=UV_PRIOR_V30):
+    """Map a trapezoid based on outer cloth edges onto canonical garment UV."""
+    if geometry is None:
+        geometry = pose_geometry_v30(points, height, width)
+    _, hips, center, right, down, span, yaw = geometry
+    k_top, k_bot, k_ytop, k_ybot, k_yaw = coefficients
+    aspect = height / width
+    x, y = pixel_centers(height, width, points.device, points.dtype)
+    x, y = x[:, 0] - center[:, 0, None, None], (y[:, 0] - center[:, 1, None, None]) * aspect
+    across = x * right[:, 0, None, None] + y * right[:, 1, None, None]
+    along = x * down[:, 0, None, None] + y * down[:, 1, None, None]
+    bottom_depth = ((hips.mean(1) - center) * points.new_tensor((1., aspect)) * down).sum(-1)
+    top_depth = k_ytop * span
+    length = (k_ybot * bottom_depth - top_depth).clamp_min(.3 * span)
+    v = (along - top_depth[:, None, None]) / length[:, None, None]
+    width_factor = (1. - .22 * yaw.abs()).clamp(.72, 1.)
+    half_width = (k_top + v.clamp(0, 1) * (k_bot - k_top)) * (span * width_factor)[:, None, None]
+    # Ordering of image corners is left-to-right for both mirror conventions.
+    across *= torch.where(right[:, 0] >= 0, 1., -1.)[:, None, None]
+    chest_shift = k_yaw * yaw * span
+    u = .5 + (across - chest_shift[:, None, None]) / (2 * half_width.clamp_min(1e-4))
+    tl, tr, bl, br = garment_anchors.to(points).reshape(-1, 4, 2).unbind(1)
+    upper = torch.lerp(tl[:, None, None], tr[:, None, None], u[..., None])
+    lower = torch.lerp(bl[:, None, None], br[:, None, None], u[..., None])
+    return 2 * torch.lerp(upper, lower, v[..., None]) - 1
+
+
+def camera_conditions_v30(points, anchors, height, width, coefficients):
+    geometry = pose_geometry_v30(points, height, width)
+    return (rasterize_pose_10ch_torch(points, height, width, geometry, v30=True),
+            compute_uv_prior_v30(points, anchors, height, width, geometry, coefficients))
 
 
 def jacobian_folding_loss(grid):

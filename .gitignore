@@ -10,3 +10,9 @@ artifacts_archive/datasets/sources/temporal_persp_90f/
 artifacts_archive/datasets/sources/v11_source_frames/
 artifacts_archive/v20/datasets/teacher_pairs/
 artifacts_archive/v20/datasets/rejected_qc/*/
+artifacts_archive/v30/datasets/teacher_pairs/
+artifacts_archive/v30/datasets/rescued_flow_pairs/
+artifacts_archive/v30/datasets/held_out_flow_pairs/
+artifacts_archive/v30/datasets/topup_pairs/
+artifacts_archive/v30/datasets/topup_sources/
+artifacts_archive/v30/evaluations/live_closeup_gate/user_webcam_fleece_test.png

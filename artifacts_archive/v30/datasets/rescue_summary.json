@@ -1,0 +1,36 @@
+{
+  "historical_pairs_examined": 814,
+  "historical_nonaccepted_flow_examined": 447,
+  "accepted_by_split": {
+    "train": 459,
+    "val": 36
+  },
+  "rescued_by_split": {
+    "train": 178
+  },
+  "bulky_train_by_job": {
+    "photo_001": 2,
+    "photo_002": 1,
+    "photo_004": 2,
+    "photo_005": 2,
+    "photo_006": 1,
+    "photo_007": 1,
+    "photo_008": 1,
+    "photo_009": 1,
+    "photo_011": 1,
+    "photo_012": 2,
+    "photo_013": 1,
+    "v12_img_03_hoodie_vneck_contrast_quad": 4,
+    "v12_vid_03_hoodie_drawstrings_cross": 25
+  },
+  "reject_reasons": {
+    "outer_background": 143,
+    "missing_graphite_fabric": 162,
+    "missing_pose": 4,
+    "face_identity": 1,
+    "missing_shoulders": 9
+  },
+  "held_out": 96,
+  "existing_flow_rediffused": 0,
+  "manifest_sha256": "f40ac7fa15e3be8852f7f0017fedd18a00d450103fb9a32ab2930922ee55cd4e"
+}

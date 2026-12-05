@@ -1,0 +1,52 @@
+{
+  "source_split": "train",
+  "objective": "fabric_IoU + 2 * logo_IoU",
+  "default": {
+    "k_top": 0.64,
+    "k_bot": 0.6,
+    "k_ytop": -0.03,
+    "k_ybot": 1.0,
+    "k_yaw": 0.08
+  },
+  "fitted": {
+    "k_top": 0.7239809949305076,
+    "k_bot": 0.6026693365846583,
+    "k_ytop": -0.04322337823823859,
+    "k_ybot": 1.390458856949094,
+    "k_yaw": -0.15713269200900937
+  },
+  "before": {
+    "portrait": {
+      "samples": 69,
+      "fabric_iou": 0.6070568561553955,
+      "logo_iou": 0.14044730365276337,
+      "median_relative_logo_area_error": 0.3448275923728943,
+      "median_logo_center_frame_error": 0.06948910653591156
+    },
+    "landscape": {
+      "samples": 59,
+      "fabric_iou": 0.6885042786598206,
+      "logo_iou": 0.12884508073329926,
+      "median_relative_logo_area_error": 0.3999999761581421,
+      "median_logo_center_frame_error": 0.07316160202026367
+    }
+  },
+  "after": {
+    "portrait": {
+      "samples": 69,
+      "fabric_iou": 0.6545667052268982,
+      "logo_iou": 0.2589172422885895,
+      "median_relative_logo_area_error": 0.1964285969734192,
+      "median_logo_center_frame_error": 0.04095301404595375
+    },
+    "landscape": {
+      "samples": 59,
+      "fabric_iou": 0.6738312840461731,
+      "logo_iou": 0.25935235619544983,
+      "median_relative_logo_area_error": 0.1818181872367859,
+      "median_logo_center_frame_error": 0.0408141203224659
+    }
+  },
+  "objective_before": 0.9170729517936707,
+  "objective_after": 1.1824686527252197
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-05T10:27:45.009607+00:00",
+  "seed": 20261205,
+  "environment": null,
+  "files": {
+    "datasets/blind_motion_pair_archive.tar.zst": {
+      "bytes": 49137132,
+      "sha256": "57350a24a83b7b88fa5bc60917da1e68aea37e8b83b8be710727ed91d8f14885"
+    },
+    "datasets/bulky_topup_sources.tar.zst": {
+      "bytes": 27988465,
+      "sha256": "652c1dcde44e43d676f80cc7f737e9e00aae391f6f1e0934fc516253bf0f2452"
+    },
+    "datasets/dataset_manifest.jsonl": {
+      "bytes": 2989490,
+      "sha256": "f40ac7fa15e3be8852f7f0017fedd18a00d450103fb9a32ab2930922ee55cd4e"
+    },
+    "datasets/historical_teacher_pairs.tar.zst": {
+      "bytes": 271972435,
+      "sha256": "4778e7121fb6a149ad5ed619705fcc15594889b471f30d3382c2d285786807b2"
+    },
+    "datasets/rescue_summary.json": {
+      "bytes": 845,
+      "sha256": "132136e99d3d3a5bbf944d696d0f823765169274bef29be5e2ff2f81624f6024"
+    },
+    "datasets/topup_registry.jsonl": {
+      "bytes": 130215,
+      "sha256": "b75873c47e65d1f324c5c9cfb558aa221e497c4ef0b0941eea320a3e8a16c9eb"
+    },
+    "evaluations/preflight/uv_prior_calibration_initial.jpg": {
+      "bytes": 233673,
+      "sha256": "6f0f5145331a98dcd780cee096aae73930c572c0358ded15cfcb7a830c154cdd"
+    },
+    "evaluations/preflight/uv_prior_calibration_initial.json": {
+      "bytes": 1479,
+      "sha256": "1e108239cc48ede074676a2d3f6c115bc07c5969a2eac4df022f2f746e323331"
+    },
+    "notebooks/v30_colab.ipynb": {
+      "bytes": 1070,
+      "sha256": "0adf634b1423018add8ea55201ca07afeb81b6bd7f00fd2fb29e5b9292b867d8"
+    }
+  }
+}
