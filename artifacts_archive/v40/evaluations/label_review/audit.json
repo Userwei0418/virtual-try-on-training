@@ -622,12 +622,12 @@
     }
   ],
   "new_visual_exclusions": {
-    "train": 16,
-    "val": 3
+    "train": 72,
+    "val": 6
   },
-  "effective_train_after_visual_review": 1050,
-  "effective_val_after_visual_review": 58,
-  "visual_scope": "61 stratified pairs reviewed, plus six static blind input/Teacher pairs and the close-up and motion fixtures. The 93 empty legacy logo masks were recorded; occluded or out-of-frame prints require individual review.",
+  "effective_train_after_visual_review": 994,
+  "effective_val_after_visual_review": 55,
+  "visual_scope": "61 stratified pairs plus all 91 remaining pairs with empty logo supervision after the initial review. The six blind inputs, two 720p close-ups and the recorded motion fixture were checked as images or motion. The visual review cohorts overlap, and the original stage-one archive is preserved.",
   "sample_sheet_columns": [
     "person",
     "Teacher",
@@ -635,5 +635,29 @@
     "logo",
     "foreground",
     "erase"
-  ]
+  ],
+  "zero_logo_visual_review": {
+    "remaining_after_initial_review": 91,
+    "by_decision": {
+      "visible_ink_without_supervision": 34,
+      "non_human_subject": 8,
+      "retained_occluded_or_inconclusive": 32,
+      "shortened_garment": 2,
+      "hand_reconstruction": 1,
+      "logo_deformation": 4,
+      "foreground_object_erased": 1,
+      "foreground_accessory_erased": 1,
+      "collar_artifact": 1,
+      "missing_visible_logo": 3,
+      "retained_jacket": 1,
+      "retained_original_clothing": 1,
+      "retained_long_sleeves": 1,
+      "hand_pose_changed": 1
+    },
+    "new_exclusions": {
+      "train": 56,
+      "val": 3
+    },
+    "evidence": "zero_logo_review.json"
+  }
 }

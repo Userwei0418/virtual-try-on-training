@@ -1,6 +1,6 @@
 {
   "release_ready": false,
-  "accepted_real_pairs": 1050,
+  "accepted_real_pairs": 994,
   "gates": {
     "distinct_qc_approved_real_training_pairs": false,
     "trained_checkpoints_match_acceptance": false,

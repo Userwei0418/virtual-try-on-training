@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T17:30:01.527314+00:00",
+  "created_utc": "2026-12-05T17:33:45.392545+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
     "evaluations/acceptance_status.json": {
-      "bytes": 1207,
-      "sha256": "01b3bec52725888449ceed159dfcff3e6c509a101549f21675969d7a631341c7"
+      "bytes": 1206,
+      "sha256": "c00fa105870c7bdf12e64677254e820bbd92feb86b707de39b1e7b7e9aed6060"
     },
     "evaluations/label_review/audit.json": {
-      "bytes": 15464,
-      "sha256": "a9ad36f70497e7315961c7842c7648ebb12ba2630c7e5f255274e1a52f3169fa"
+      "bytes": 16233,
+      "sha256": "68d534587ce9cb7435d39de06fdb41dd013ea335061a525bf2957ec79ddaee19"
     },
     "evaluations/label_review/blind-source-review.jpg": {
       "bytes": 188283,
@@ -49,8 +49,36 @@
       "sha256": "6d164cac2e0544aae93ab80cd2661c933a7a4c5026180a9f4e9720961c927c19"
     },
     "evaluations/label_review/visual_exclusions.jsonl": {
-      "bytes": 4953,
-      "sha256": "8acf109ff329561710fb82d125f3a4324065a840a1944f6800ba4f1e9a83b821"
+      "bytes": 20540,
+      "sha256": "0bd2d9c8b800eb4e220440915eb2b724906ea3fad0f6eaeb6f2fc7b9498bfcba"
+    },
+    "evaluations/label_review/zero-logo-0.jpg": {
+      "bytes": 339283,
+      "sha256": "ffe7051f9adfd0dbddf86ce9cc08235216f29f1413006ce5b000153dda4745cd"
+    },
+    "evaluations/label_review/zero-logo-1.jpg": {
+      "bytes": 320678,
+      "sha256": "1fb24881bbdcb2f166e8a588f9c849d8dc220e0692ba0d1aded70fb9e1bf89a6"
+    },
+    "evaluations/label_review/zero-logo-2.jpg": {
+      "bytes": 315020,
+      "sha256": "1004a5bb612a482220ff29ba0ff36afd37ccaf57a5eb38429503e9b0c068cf89"
+    },
+    "evaluations/label_review/zero-logo-3.jpg": {
+      "bytes": 327955,
+      "sha256": "f25f6f9548057d16e1968be3ac984d5f69ae3edc4f98e5879df5a9e2d9172923"
+    },
+    "evaluations/label_review/zero-logo-4.jpg": {
+      "bytes": 320352,
+      "sha256": "a117d685458f496954cba90b562c943c26c311c11d3305b91f0c36416dd51d08"
+    },
+    "evaluations/label_review/zero-logo-5.jpg": {
+      "bytes": 221568,
+      "sha256": "c91052e0756a2727197989ef923b263799edf3fb9fc86bff95fa7a5a40b7d4ae"
+    },
+    "evaluations/label_review/zero_logo_review.json": {
+      "bytes": 16509,
+      "sha256": "379fec9e84be48de0e6685f03bfc9cc082e22806898aba7597866b19481102e8"
     },
     "evaluations/live_closeup_gate/normal_indoor_shirt.jpg": {
       "bytes": 107758,

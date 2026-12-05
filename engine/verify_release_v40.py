@@ -53,7 +53,9 @@ def verify(root):
                 and window_fps is not None and window_fps >= 24):
             return False
         if mode == "fashn_livemirror":
+            flow_window_fps = item.get("fashn_optical_flow_cadence", {}).get("min_window_fps")
             return (item.get("fashn_optical_flow_fps", 0.) >= 24 and item.get("fashn_keyframes_during_sample", 0) > 0
+                    and flow_window_fps is not None and flow_window_fps >= 24
                     and item.get("lora_sha256") is not None
                     and item.get("lora_sha256") == acceptance.get("lora_sha256"))
         return True
