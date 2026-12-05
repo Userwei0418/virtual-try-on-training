@@ -1,0 +1,29 @@
+{
+  "trained_weight_sha256": "f1205513d3f40f74a959b20f374ef5d9cc86fb5512fafd5cc5d6d6e89de033a2",
+  "reviewed_poses": [
+    "front",
+    "side",
+    "arm",
+    "contrast",
+    "turn40",
+    "crossed"
+  ],
+  "approved_poses": [],
+  "face_keepout_zero_poses": [
+    "front",
+    "side",
+    "arm",
+    "contrast",
+    "turn40",
+    "crossed"
+  ],
+  "observations": {
+    "front": "Face is protected; the chest mark is a blurred orange patch, and the lower hem is soft.",
+    "side": "Face is protected; the chest mark is smeared and the original blue neckline remains visible.",
+    "arm": "The crossed forearm remains in front, with soft edges; the original sleeve survives and the mountain print is absent.",
+    "contrast": "The former black face spill is removed. The black region still bleeds at cloth edges and the orange chest mark is substantially larger and blurrier than the Teacher mark.",
+    "turn40": "The former black face spill is removed. The yellow collar and sleeve remain, and the predicted shirt covers enough of the chest to obscure the source partly, with soft and inconsistent boundaries.",
+    "crossed": "The face is protected. The old blue garment remains at the hem, the arm boundaries are soft and the chest mountaintops lack sharp contours."
+  },
+  "layers_observation": "The front, contrast and 40-degree cases each retain the chest print in the warped garment layer. The logo is distorted in scale and its contour is lost during synthesis and compositing."
+}

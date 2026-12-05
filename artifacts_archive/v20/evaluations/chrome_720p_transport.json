@@ -1,0 +1,19 @@
+{
+  "input": "virtual_camera_replay",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "seconds": 18,
+  "display_frames": 523,
+  "neural_painted_frames": 225,
+  "browser_display_fps": 29.055204888981184,
+  "browser_e2e_fps": 12.50272101619278,
+  "e2e_p50_ms": 134.60000014305115,
+  "e2e_p95_ms": 301.740000047684,
+  "browser_model_p95_ms": 122.95857696533199,
+  "active_ui": "神经试衣 · 模型 37.9 ms · 本机往返 83.7 ms",
+  "clip_sha256": "630228838caad8a9dcc0f25b360256b0e12f774c0709fed78563ed1ced06b7fd",
+  "checkpoint_state": "trained"
+}

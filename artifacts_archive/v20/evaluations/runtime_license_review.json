@@ -1,0 +1,52 @@
+{
+  "dependencies": {
+    "torch": {
+      "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "installed_version": "2.15.0",
+      "publisher_license": "https://github.com/pytorch/pytorch/blob/main/LICENSE"
+    },
+    "numpy": {
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "installed_version": "2.5.5",
+      "publisher_license": "https://github.com/numpy/numpy/blob/main/LICENSE.txt"
+    },
+    "pillow": {
+      "license": "MIT-CMU",
+      "installed_version": "13.0.0",
+      "publisher_license": "https://github.com/python-pillow/Pillow/blob/main/LICENSE"
+    },
+    "fastapi": {
+      "license": "MIT",
+      "installed_version": "0.116.1",
+      "publisher_license": "https://github.com/fastapi/fastapi/blob/master/LICENSE"
+    },
+    "uvicorn": {
+      "license": "BSD-3-Clause",
+      "installed_version": "0.55.0",
+      "publisher_license": "https://github.com/Kludex/uvicorn/blob/main/LICENSE.md"
+    },
+    "safetensors": {
+      "license": "Apache-2.0",
+      "installed_version": "0.8.0",
+      "publisher_license": "https://github.com/huggingface/safetensors/blob/main/LICENSE"
+    },
+    "websockets": {
+      "license": "BSD-3-Clause",
+      "installed_version": "17.4",
+      "publisher_license": "https://github.com/aymericbeaumier/websockets/blob/main/LICENSE"
+    }
+  },
+  "model_assets": {
+    "pose_landmarker_lite.task": {
+      "license": "Apache-2.0",
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "matches_publisher_artifact": true
+    },
+    "selfie_multiclass_256x256.tflite": {
+      "license": "Apache-2.0",
+      "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+      "matches_publisher_artifact": true
+    }
+  },
+  "review_passed": true
+}
