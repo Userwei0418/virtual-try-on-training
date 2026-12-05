@@ -47,14 +47,17 @@ class LoRALinear(nn.Module):
         return self.base
 
 
+def adapter_target(name):
+    if not name.startswith(("x_patch_mixer.", "double_blocks.", "single_blocks.")):
+        return False
+    fields = name.split(".")
+    return fields[-1] in ("qkv", "proj", "linear1", "linear2") or fields[-2].endswith("_mlp")
+
+
 def adapters(model, rank=RANK, alpha=ALPHA):
     layers = {}
-    include = ("x_patch_mixer.", "double_blocks.", "single_blocks.")
     for name, linear in list(model.named_modules()):
-        if not isinstance(linear, nn.Linear) or not name.startswith(include):
-            continue
-        fields = name.split(".")
-        if not (fields[-1] in ("qkv", "proj", "linear1", "linear2") or fields[-2].endswith("_mlp")):
+        if not isinstance(linear, nn.Linear) or not adapter_target(name):
             continue
         target, key = name.rsplit(".", 1)
         block = model.get_submodule(target)

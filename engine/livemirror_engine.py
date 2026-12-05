@@ -194,11 +194,13 @@ class NativeParseSession:
 
 
 class KeyframeRenderer:
-    def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps"):
+    def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
+                 coreml_cache=Path(".cache/fashn-coreml")):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
         self.remote_url = remote_url
+        self.coreml_cache = Path(coreml_cache)
         if remote_url:
             url = urlparse(remote_url)
             local = url.hostname in ("127.0.0.1", "localhost", "::1")
@@ -231,23 +233,34 @@ class KeyframeRenderer:
                 raise ValueError("Remote worker returned an invalid RGB shape")
             return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-        if self.net is None:
-            from training.archive import sha256
+        self.prepare()
+        result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.)
+        return np.asarray(result[0])
+
+    def prepare(self):
+        if self.net is not None:
+            return
+        from training.archive import sha256
+        from training.fashn_v15 import BASE_SHA256, NATIVE, FashnV15
+
+        weights = self.base_weights / "model.safetensors"
+        if sha256(weights) != BASE_SHA256:
+            raise ValueError("The local FASHN weights have the wrong SHA-256")
+        with Image.open(self.garment) as base:
+            cloth = Image.new("RGB", base.size, "white")
+            cloth.paste(base, mask=base.getchannel("A"))
+        if self.device == "coreml":
+            from engine.fashn_coreml import FashnCoreML
+            net = FashnCoreML(self.base_weights, self.lora, cloth, self.shape or NATIVE,
+                              self.source, self.coreml_cache)
+            self.settings, self.loaded_lora_sha256 = net.settings, net.lora_sha256
+        else:
             from training.distill_fashn_lora import load_lora
-            from training.fashn_v15 import BASE_SHA256, NATIVE, FashnV15
-            weights = self.base_weights / "model.safetensors"
-            if sha256(weights) != BASE_SHA256:
-                raise ValueError("The local FASHN weights have the wrong SHA-256")
-            with Image.open(self.garment) as base:
-                cloth = Image.new("RGB", base.size, "white")
-                cloth.paste(base, mask=base.getchannel("A"))
             net = FashnV15(self.base_weights, cloth, self.device, self.shape or NATIVE,
                           source=self.source, cooperative=True)
             self.settings = load_lora(net.core, self.lora, merge=True)
             self.loaded_lora_sha256 = sha256(self.lora)
-            self.net = net
-        result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.)
-        return np.asarray(result[0])
+        self.net = net
 
     def make(self, rgb, parse, points, seed, sequence):
         with self.lock:

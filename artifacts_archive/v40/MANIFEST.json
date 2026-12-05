@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T14:22:00.021592+00:00",
+  "created_utc": "2026-12-05T14:29:23.693382+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -81,8 +81,8 @@
       "sha256": "98f7891d04b0a7a3f41ec8fcf9da51e3e10f52ec3a0c6496b3b68a31badaa353"
     },
     "evaluations/preflight/coreml_neural_engine_motion.json": {
-      "bytes": 2086,
-      "sha256": "b00de72008b701cee3bb6c37df3a09d9cba3c82fa26defe9808318334554ab02"
+      "bytes": 2378,
+      "sha256": "d83cc08b72c8e4ac8a7c344c6cba633fa75b4ecc2357c400b4b5143e872d60a0"
     },
     "evaluations/preflight/local_base_and_motion.json": {
       "bytes": 1646,

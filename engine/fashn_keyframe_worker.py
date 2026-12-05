@@ -19,6 +19,8 @@ def create_app(renderer, token):
     @asynccontextmanager
     async def lifespan(app):
         app.state.gpu = asyncio.Lock()
+        if renderer.device == "coreml":
+            await asyncio.to_thread(renderer.prepare)
         yield
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -72,17 +74,20 @@ if __name__ == "__main__":
     p.add_argument("--lora", type=Path, required=True)
     p.add_argument("--fashn-src", type=Path)
     p.add_argument("--port", type=int, default=8780)
-    p.add_argument("--device", choices=("mps", "cuda"), default="cuda")
+    p.add_argument("--device", choices=("mps", "cuda", "coreml"), default="cuda")
+    p.add_argument("--coreml-cache", type=Path, default=Path(".cache/fashn-coreml"))
     p.add_argument("--fast-canvas", action="store_true")
     args = p.parse_args()
     token = os.environ.get("VTON_REMOTE_GPU_TOKEN", "")
     if not token:
         raise ValueError("Set VTON_REMOTE_GPU_TOKEN before starting the remote worker")
-    if args.device == "mps":
+    if args.device in ("mps", "coreml"):
         import torch
         cv2.setNumThreads(2)
         torch.set_num_threads(2)
-        os.nice(5)
+        if args.device == "mps":
+            os.nice(5)
     renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src) if args.fashn_src else None,
-                                GARMENT, shape=(576, 384) if args.fast_canvas else None, device=args.device)
+                                GARMENT, shape=(576, 384) if args.fast_canvas else None, device=args.device,
+                                coreml_cache=args.coreml_cache)
     uvicorn.run(create_app(renderer, token), host="127.0.0.1", port=args.port)

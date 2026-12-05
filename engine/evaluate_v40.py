@@ -241,7 +241,8 @@ def run(args):
     student = RealtimeEngineV30(args.student, raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale)
     if not student.semantic:
         raise ValueError("Acceptance requires a V3.1 checkpoint")
-    renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.source), GARMENT)
+    renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.source), GARMENT,
+                                remote_url=args.remote_gpu_url)
     if not renderer.ready():
         raise FileNotFoundError("A trained Fast-LoRA checkpoint is required for acceptance")
     pose, parser = PoseReader(), SemanticParser()
@@ -271,6 +272,8 @@ def run(args):
               "static": scores, "closeups": stats, "timing": timing(student, subjects),
               "motion": asyncio.run(motion_run(args.motion, output, student, renderer, pose, parser)),
               "visual_approval": "pending_manual_review"}
+    if renderer.loaded_lora_sha256 != result["lora_sha256"]:
+        raise ValueError("The visual evaluation used a different Fast-LoRA checkpoint")
     write_json(output / "acceptance_measurements.json", result)
     if args.publish_dir:
         publish_comparison(result, args.blind, args.mesh_baseline, output, closeup_inputs, args.publish_dir)
@@ -281,6 +284,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--student", type=Path, default=V31_WEIGHTS)
     p.add_argument("--fashn-base", type=Path, default=Path(".cache/v4-fashn-weights"))
+    p.add_argument("--remote-gpu-url", help="Use the same FASHN worker exercised by Chrome")
     p.add_argument("--source", type=Path, default=Path(".cache/fashn-src/src/fashn_vton"))
     p.add_argument("--lora", type=Path, default=Path("artifacts_archive/v30/checkpoints/fashn_v15_fast_lora.safetensors"))
     p.add_argument("--output", type=Path, default=Path("artifacts_archive/v40/evaluations"))

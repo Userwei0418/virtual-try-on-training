@@ -70,5 +70,15 @@
     "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
     "checkpoint_state": "untrained_preflight"
   },
-  "last_generated_keyframe_in_replay_ms": 10669.012166094035
+  "last_generated_keyframe_in_replay_ms": 10669.012166094035,
+  "production_loader_identity_smoke": {
+    "checkpoint_state": "identity adapter loader preflight",
+    "adapter_sha256": "69089b340f9f33ce236f07a7ecf243343d26e73f67113767fa77a023999a8ac8",
+    "output_shape": [
+      720,
+      1280,
+      3
+    ],
+    "elapsed_ms": 21919.52162515372
+  }
 }
