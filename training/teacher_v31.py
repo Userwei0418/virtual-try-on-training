@@ -18,7 +18,10 @@ from training.archive import append_record, read_lines, sha256, write_json
 from training.archive_v30 import pack
 from training.real_sources_v31 import SemanticParser
 from training.teacher_factory import GARMENT, REVISION, PoseReader
-from training.teacher_clothing_qc import FIELD, REASON, THRESHOLD, excluded_pairs, retained_clothing, review_archived_pairs
+from training.teacher_clothing_qc import (
+    FIELD, REASON, THRESHOLD, UNLABELLED_PRINT_FLOOR, excluded_pairs, retained_clothing,
+    review_archived_pairs, unlabelled_print_ratio,
+)
 from training.teacher_v30 import psnr, qc_v30, restore_pose, save_masks
 from training.fashn_v15 import FashnV15, NOISE_VERSION
 
@@ -69,6 +72,12 @@ def teacher_masks(person, teacher, points, source_parse, teacher_parse):
     metrics[FIELD] = retained
     if retained is not None and retained >= THRESHOLD:
         rejected.append(REASON)
+    metrics["logo_pixels"] = int(np.count_nonzero(masks["logo"]))
+    if not rejected and not metrics["logo_pixels"]:
+        unlabelled = unlabelled_print_ratio(person, teacher, points, truth)
+        metrics["unlabelled_print_shoulder_area_ratio"] = unlabelled
+        if unlabelled >= UNLABELLED_PRINT_FLOOR:
+            rejected.append("visible_print_without_mask")
     return rejected, metrics, masks
 
 

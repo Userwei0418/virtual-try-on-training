@@ -1,4 +1,4 @@
-"""Reject Teacher outputs that retain a connected area of the original colorful top."""
+"""Check retained source clothing and visible prints without supervision."""
 from pathlib import Path
 
 import cv2
@@ -6,12 +6,35 @@ import numpy as np
 from PIL import Image
 
 from training.archive import append_record, read_lines
+from training.teacher_v30 import pose_regions
 
 FIELD = "retained_original_clothes_ratio"
 REASON = "retained_original_clothing"
 THRESHOLD = .08
 REVIEW = Path("datasets/v40_teacher_clothing_review.jsonl")
 VISUAL_REVIEW = Path("v40/evaluations/label_review/visual_exclusions.jsonl")
+UNLABELLED_PRINT_FLOOR = .007
+
+
+def unlabelled_print_ratio(person, teacher, points, teacher_parse):
+    """Measure a changed orange island on dark torso fabric, normalized by shoulder area."""
+    height, width = teacher.shape[:2]
+    _, torso, _, _, head, _, _, _, span = pose_regions(points, height, width)
+    hue, saturation, value = cv2.cvtColor(teacher, cv2.COLOR_RGB2HSV).transpose(2, 0, 1)
+    changes = cv2.absdiff(person, teacher).mean(axis=2) / 255
+    clothes = teacher_parse[..., 4]
+    identity = teacher_parse[..., 1:4].sum(axis=2)
+    highest, lowest = teacher.max(axis=2), teacher.min(axis=2)
+    dark = (highest < 128) & (highest - lowest < 45) & (clothes >= .60)
+    dark_border = cv2.dilate(dark.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    orange = (torso & ~head & (hue >= 3) & (hue <= 31) & (saturation >= 60) & (value >= 55)
+              & (identity < .20) & (clothes >= .55) & (changes >= .04))
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(orange.astype(np.uint8))
+    area = stats[:, cv2.CC_STAT_AREA]
+    near_dark = np.bincount(labels[dark_border], minlength=count)
+    island = (near_dark >= .16 * area) & (area < .5 * span**2)
+    island[0] = False
+    return float(area[island].max() / span**2) if island.any() else 0.
 
 
 def retained_clothing(person, teacher, points, original_clothes, masks):

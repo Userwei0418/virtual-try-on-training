@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T17:33:45.392545+00:00",
+  "created_utc": "2026-12-05T18:16:14.442028+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -47,6 +47,10 @@
     "evaluations/label_review/labels-07.jpg": {
       "bytes": 181074,
       "sha256": "6d164cac2e0544aae93ab80cd2661c933a7a4c5026180a9f4e9720961c927c19"
+    },
+    "evaluations/label_review/print_mask_qc_replay.json": {
+      "bytes": 45325,
+      "sha256": "707a4dfbe62b36362bc5cd88d491068b44b4ed6f5ce2c2562adf401f0b5c85c3"
     },
     "evaluations/label_review/visual_exclusions.jsonl": {
       "bytes": 20540,
