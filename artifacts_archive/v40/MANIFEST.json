@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T14:51:14.633349+00:00",
+  "created_utc": "2026-12-05T15:34:29.169739+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
     "evaluations/acceptance_status.json": {
-      "bytes": 1204,
-      "sha256": "2c051adea31215a1830d345f2e2717a3db0bc1d032bef372c3dc1c50409ed6e5"
+      "bytes": 1207,
+      "sha256": "ac985e7ab07f3eed4500bba550d8d3e2ae2066f2cd64f95c0422e7a0be1e53a5"
     },
     "evaluations/live_closeup_gate/normal_indoor_shirt.jpg": {
       "bytes": 107758,
       "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e"
     },
     "evaluations/live_closeup_gate/raise_forearms_720p.mp4": {
-      "bytes": 131,
-      "sha256": "15dd544528119294f80b83b8a561a213a4d5f1b17f378844db4bc9b8794083f4"
+      "bytes": 981200,
+      "sha256": "c217041a86e231c628d4363102aad95f89c84606c8c42db355cbadbad21e69af"
     },
     "evaluations/live_closeup_gate/source_provenance.json": {
       "bytes": 2768,
@@ -59,6 +59,10 @@
     "evaluations/preflight/chrome_base_motion_webcodecs.json": {
       "bytes": 1014,
       "sha256": "d62099b31eb41a284753cba140624c159a0c5899fc50238639b5492e4d7191e0"
+    },
+    "evaluations/preflight/chrome_coreml_production_identity.json": {
+      "bytes": 1151,
+      "sha256": "1d15d127338342a5c76882092f322ad86e358fdcfe12923de2712cbeeb9bda5d"
     },
     "evaluations/preflight/chrome_fashn_cooperative_schedule.json": {
       "bytes": 2954,
@@ -109,12 +113,12 @@
       "sha256": "667f355613f0268ceafc6f4e76d8c686909d14c63306e94cbc9e0c093f747143"
     },
     "evaluations/preflight/teacher_closeup_masking_pilot.jpg": {
-      "bytes": 130,
-      "sha256": "55ef9430d5e0649d8f39d19ec2ad471e98668fa2c1b5a111a4cdaf6c55da1e30"
+      "bytes": 88382,
+      "sha256": "e95b4f39afa7ab2a9575f9c6fe37e605b1969a6e34678f816bd0683004f0b0e4"
     },
     "evaluations/preflight/teacher_framing_pilot.jpg": {
-      "bytes": 131,
-      "sha256": "75ee983a514b0018e4c14d1ad736cb8538a50feceb6dbbed95253cdf2c183f55"
+      "bytes": 256796,
+      "sha256": "3638c3ff2f697b601b62e800dd17c648dd83d3c87939b8e7e0612c2fe04efe8f"
     },
     "evaluations/preflight/teacher_framing_pilot.json": {
       "bytes": 9545,
