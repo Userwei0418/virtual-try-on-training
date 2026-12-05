@@ -6,6 +6,7 @@ from pathlib import Path
 from engine.evaluate_student import POSES
 from training.archive import read_lines, sha256, write_json
 from training.fashn_v15 import NOISE_VERSION
+from training.teacher_clothing_qc import excluded_pairs
 
 CLOSEUPS = ("normal_indoor_shirt", "wide_outerwear")
 
@@ -22,8 +23,10 @@ def scores(value, min_psnr, min_ssim, max_lpips):
 def verify(root):
     v30, v40 = root / "v30", root / "v40"
     logs, ev = v30 / "training_logs", v40 / "evaluations"
+    excluded = excluded_pairs(v30)
     train = [row for row in read_lines(v30 / "datasets/dataset_manifest_v31_real.jsonl")
              if row.get("accepted") and row["split"] == "train" and row.get("source_kind") == "licensed_photo"
+             and row["sample_id"] not in excluded
              and row.get("diffusion_steps") == 20 and row.get("noise_version") == NOISE_VERSION]
     real = len({row["original_sha256"] for row in train})
     lora = v30 / "checkpoints/fashn_v15_fast_lora.safetensors"

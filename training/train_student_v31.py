@@ -26,6 +26,7 @@ from training.pf_warp_tryon_v31 import (BACKBONES, FLOW_WEIGHTS, PFWarpTryOnV31,
 from training.pose_and_losses import GradientEdgeLoss, camera_conditions_v30
 from training.real_sources_v31 import MODEL, SemanticParser
 from training.teacher_v30 import photograph
+from training.teacher_clothing_qc import excluded_pairs
 from training.train_student import PhaseBCosineSchedule, psnr, save_atomic
 from training.train_student_v30 import phase_a, phase_b, supervised_warp
 
@@ -47,7 +48,9 @@ class V31Pairs(TeacherPairsV30):
                 raise ValueError(f"Photographer group crosses splits: {row['job_id']}")
             if source_hash.setdefault(row["original_sha256"], row["split"]) != row["split"]:
                 raise ValueError(f"Source pixels cross splits: {row['sample_id']}")
-        usable = [r for r in real if r["split"] == split and r["accepted"] and r["source_kind"] == "licensed_photo"]
+        excluded = excluded_pairs(archive)
+        usable = [r for r in real if r["split"] == split and r["accepted"] and r["source_kind"] == "licensed_photo"
+                  and r["sample_id"] not in excluded]
         minimum = MIN_REAL_TRAIN if self.training else 1
         if len(usable) < minimum:
             raise ValueError(f"V3.1 requires {minimum} real-person {split} pairs, found {len(usable)}")
@@ -192,7 +195,9 @@ def validation(model, datasets, cloth, anchors, logo, perceptual, archive, epoch
 
 def train(archive, publisher, epochs=60, batch_size=3, workers=4):
     real_data = read_lines(archive / "datasets/dataset_manifest_v31_real.jsonl")
-    total = sum(row["accepted"] and row["split"] == "train" and row["source_kind"] == "licensed_photo" for row in real_data)
+    excluded = excluded_pairs(archive)
+    total = len({row["original_sha256"] for row in real_data if row["accepted"] and row["split"] == "train"
+                 and row["source_kind"] == "licensed_photo" and row["sample_id"] not in excluded})
     if total < MIN_REAL_TRAIN:
         raise ValueError(f"Stage 2 was gated: {total}/{MIN_REAL_TRAIN} QC-passed real-person training pairs")
     if not torch.cuda.is_bf16_supported(including_emulation=False):

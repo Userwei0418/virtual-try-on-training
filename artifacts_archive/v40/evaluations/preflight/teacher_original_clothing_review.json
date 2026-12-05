@@ -1,0 +1,28 @@
+{
+  "published_attempts_reviewed": 2496,
+  "qc_passed_pairs_checked": 929,
+  "data_source": "V3.1 raw Teacher shards through step 2496",
+  "detector": "connected saturated source-color region within the torso after excluding skin and the candidate orange print",
+  "minimum_connected_torso_fraction": 0.08,
+  "compared": [
+    {
+      "sample_id": "oi-debe922408b53995",
+      "review": "red outfit retained in the chest",
+      "exclude": true,
+      "score": 0.1599791218
+    },
+    {
+      "sample_id": "oi-6a2afcdd45d16d72",
+      "review": "brown garment and old lettering retained below the print",
+      "exclude": true,
+      "score": 0.1747915717
+    },
+    {
+      "sample_id": "oi-7d51fc6f1cc48cb4",
+      "review": "blue stage lighting and held instrument preserved",
+      "exclude": false,
+      "score": 0.0098063052
+    }
+  ],
+  "raw_teacher_images_preserved": true
+}

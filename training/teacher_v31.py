@@ -18,6 +18,7 @@ from training.archive import append_record, read_lines, sha256, write_json
 from training.archive_v30 import pack
 from training.real_sources_v31 import SemanticParser
 from training.teacher_factory import GARMENT, REVISION, PoseReader
+from training.teacher_clothing_qc import FIELD, REASON, THRESHOLD, excluded_pairs, retained_clothing, review_archived_pairs
 from training.teacher_v30 import psnr, qc_v30, restore_pose, save_masks
 from training.fashn_v15 import FashnV15, NOISE_VERSION
 
@@ -64,6 +65,10 @@ def teacher_masks(person, teacher, points, source_parse, teacher_parse):
     metrics["teacher_parse_clothes_fraction"] = float(visible.mean())
     if metrics["teacher_parse_clothes_fraction"] < .05 and "missing_graphite_fabric" not in rejected:
         rejected.append("missing_graphite_fabric")
+    retained = retained_clothing(person, teacher, points, old_clothes, masks)
+    metrics[FIELD] = retained
+    if retained is not None and retained >= THRESHOLD:
+        rejected.append(REASON)
     return rejected, metrics, masks
 
 
@@ -109,8 +114,12 @@ def label(archive, weights, gpu, publisher, limit=None):
         write_json(data / "v31_depiction_title_exclusions.json", {"excluded_ids": removed})
     output = data / "dataset_manifest_v31_real.jsonl"
     prior = read_lines(output)
+    if review_archived_pairs(archive, prior):
+        publisher.publish("Archive V4 review for retained original clothing")
+    excluded = excluded_pairs(archive)
     existing = {row["sample_id"] for row in prior}
-    accepted_train = {row["original_sha256"] for row in prior if row["split"] == "train" and row["accepted"]}
+    accepted_train = {row["original_sha256"] for row in prior if row["split"] == "train" and row["accepted"]
+                      and row["sample_id"] not in excluded}
     todo = [row for row in merged if row["sample_id"] not in existing]
     if limit:
         todo = todo[:limit]
@@ -217,7 +226,8 @@ def label(archive, weights, gpu, publisher, limit=None):
                 append_record(output, row)
     all_rows = read_lines(output)
     summary = {"submitted": len(all_rows), "accepted_train_real": len(accepted_train),
-               "accepted_val_real": sum(r["accepted"] and r["split"] == "val" for r in all_rows),
+               "accepted_val_real": sum(r["accepted"] and r["split"] == "val" and r["sample_id"] not in excluded
+                                        for r in all_rows),
                "target_accepted_train": QC_APPROVED_TRAIN_TARGET, "without_cg": True, "teacher_steps": steps}
     write_json(archive / "training_logs/v31_teacher_summary.json", summary)
     publisher.publish("Seal V3.1 real-person Teacher pair archive")

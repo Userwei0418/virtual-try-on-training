@@ -16,6 +16,7 @@ from torch.nn import functional as F
 from training.archive import SEED, read_lines, sha256, write_json
 from training.fashn_v15 import BASE_SHA256, NATIVE, NOISE_VERSION, FashnV15, pack_noise
 from training.train_student import psnr, save_atomic, weighted_mean
+from training.teacher_clothing_qc import excluded_pairs
 
 
 RANK = 32
@@ -107,7 +108,8 @@ def open_image(path, mode):
 class DeterministicPairs(torch.utils.data.Dataset):
     def __init__(self, archive, split):
         all_rows = read_lines(archive / "datasets/dataset_manifest_v31_real.jsonl")
-        self.rows = [r for r in all_rows if r["split"] == split and r["accepted"]
+        excluded = excluded_pairs(archive)
+        self.rows = [r for r in all_rows if r["split"] == split and r["accepted"] and r["sample_id"] not in excluded
                      and r["source_kind"] == "licensed_photo" and r.get("diffusion_steps") == 20
                      and r.get("noise_version") == NOISE_VERSION and r.get("guidance") == 1.5]
         self.archive = archive
