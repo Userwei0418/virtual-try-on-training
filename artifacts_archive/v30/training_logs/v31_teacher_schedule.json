@@ -1,0 +1,6 @@
+{
+  "selected": 20,
+  "guidance": 1.5,
+  "time_convention": "t=0 noise; t=1 clean",
+  "portable_noise": "torch_cpu_float32_nchw_per_sample_v1"
+}

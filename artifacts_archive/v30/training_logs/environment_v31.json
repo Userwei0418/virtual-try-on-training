@@ -1,0 +1,66 @@
+{
+  "branch": "runs/v31-20261205T103641Z",
+  "hardware": "NVIDIA A100-SXM4-40GB",
+  "vram_gib": 39.4935302734375,
+  "bf16_native": true,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "compute_units_before": 2466.85,
+  "seed": 20261205,
+  "teacher_revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
+  "driver": "580.82.07",
+  "teacher_assets": {
+    ".cache/huggingface/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    ".cache/huggingface/CACHEDIR.TAG": {
+      "bytes": 191,
+      "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+    },
+    ".cache/huggingface/download/model.safetensors.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/model.safetensors.metadata": {
+      "bytes": 124,
+      "sha256": "ed35dd4352d9bc60e21d98a7d4a2e9883191ad5a74111ad78605e89153689193"
+    },
+    "dwpose/.cache/huggingface/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "dwpose/.cache/huggingface/CACHEDIR.TAG": {
+      "bytes": 191,
+      "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+    },
+    "dwpose/.cache/huggingface/download/dw-ll_ucoco_384.onnx.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dwpose/.cache/huggingface/download/dw-ll_ucoco_384.onnx.metadata": {
+      "bytes": 125,
+      "sha256": "9ef356fd8c8631a38945991c045ee6ab43883c6615bf75654d9a161f0f22712f"
+    },
+    "dwpose/.cache/huggingface/download/yolox_l.onnx.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dwpose/.cache/huggingface/download/yolox_l.onnx.metadata": {
+      "bytes": 125,
+      "sha256": "468adeff30431231e548dcb50804a00aa7e53a1373aab47098fef3df51a0fe6c"
+    },
+    "dwpose/dw-ll_ucoco_384.onnx": {
+      "bytes": 134399116,
+      "sha256": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843"
+    },
+    "dwpose/yolox_l.onnx": {
+      "bytes": 216746733,
+      "sha256": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411"
+    },
+    "model.safetensors": {
+      "bytes": 1943668048,
+      "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloading TryOnModel weights...
+  Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/model.safetensors
+Downloading DWPose/yolox_l.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/dwpose/yolox_l.onnx
+Downloading DWPose/dw-ll_ucoco_384.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/dwpose/dw-ll_ucoco_384.onnx
+V3.1 FASHN step 8/4917 · 146.2s · batch=8
+V3.1 FASHN step 16/4917 · 29.2s · batch=8
+V3.1 FASHN step 24/4917 · 29.8s · batch=8
+V3.1 FASHN step 32/4917 · 29.6s · batch=8
+V3.1 FASHN step 40/4917 · 29.4s · batch=8
+V3.1 FASHN step 48/4917 · 29.4s · batch=8

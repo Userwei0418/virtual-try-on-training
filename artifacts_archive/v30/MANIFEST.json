@@ -1,9 +1,25 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T11:30:34.070684+00:00",
+  "created_utc": "2026-12-05T11:38:21.211621+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
+    "datasets/._held_out_flow_pairs": {
+      "bytes": 163,
+      "sha256": "84f0bd06080cdfdf277f992ff9f529f8c00708d739dd2e1458c36441a8a6ad63"
+    },
+    "datasets/._rescued_flow_pairs": {
+      "bytes": 163,
+      "sha256": "84f0bd06080cdfdf277f992ff9f529f8c00708d739dd2e1458c36441a8a6ad63"
+    },
+    "datasets/._teacher_pairs": {
+      "bytes": 163,
+      "sha256": "84f0bd06080cdfdf277f992ff9f529f8c00708d739dd2e1458c36441a8a6ad63"
+    },
+    "datasets/._topup_sources": {
+      "bytes": 163,
+      "sha256": "84f0bd06080cdfdf277f992ff9f529f8c00708d739dd2e1458c36441a8a6ad63"
+    },
     "datasets/blind_motion_pair_archive.tar.zst": {
       "bytes": 49137132,
       "sha256": "57350a24a83b7b88fa5bc60917da1e68aea37e8b83b8be710727ed91d8f14885"
@@ -15,6 +31,10 @@
     "datasets/dataset_manifest.jsonl": {
       "bytes": 2989490,
       "sha256": "f40ac7fa15e3be8852f7f0017fedd18a00d450103fb9a32ab2930922ee55cd4e"
+    },
+    "datasets/dataset_manifest_v31_real.jsonl": {
+      "bytes": 106719,
+      "sha256": "adfc4c85cf66a3098404f3a1d507e04ec5bc6a85d0da8df4a029e67b680ac984"
     },
     "datasets/historical_teacher_pairs.tar.zst": {
       "bytes": 271972435,
@@ -132,6 +152,14 @@
       "bytes": 33621626,
       "sha256": "fa2a2081355bedc54e01fbe25644db0fbd63e9c6a9f8ddb6910fffe5c1f470bf"
     },
+    "datasets/v31_depiction_title_exclusions.json": {
+      "bytes": 108,
+      "sha256": "31560c177dc3926845e062b7824da52e0b50c43d1fc69252066921e1a153408f"
+    },
+    "datasets/v31_real_labels_00048.tar.zst": {
+      "bytes": 61279007,
+      "sha256": "f2f5f8604cea458e9d429b37cec352498cc4056543aba5c5681701df1aca81bc"
+    },
     "datasets/v40_heldout_groups.json": {
       "bytes": 232,
       "sha256": "5ada67c7db5b095ebf487f3217d8f5afbdbf2325043d71815178510ce6513b58"
@@ -151,6 +179,18 @@
     "notebooks/v31_colab.ipynb": {
       "bytes": 1022,
       "sha256": "7ddc399f0b86cef9cc84056365f774a86654cd548ca978162ee8f79268e8bc3c"
+    },
+    "training_logs/environment_v31.json": {
+      "bytes": 2457,
+      "sha256": "00fb5e3f3de14cf51d70f1dbd061c123b212d3f2fabd27b7530abe5193d0c2b1"
+    },
+    "training_logs/v31_colab_console.log": {
+      "bytes": 808,
+      "sha256": "5901fb37f28d7068918e1ce009fe9ce951070301b57f1e02b69d48dc41eb3468"
+    },
+    "training_logs/v31_teacher_schedule.json": {
+      "bytes": 145,
+      "sha256": "688e9f6e9194aa998379f2a947bd7b9f9ac4f6dcbf73f36079c9c0fd6ee2115d"
     }
   }
 }
