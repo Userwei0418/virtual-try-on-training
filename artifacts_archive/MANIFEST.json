@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T06:56:11.374319+00:00",
+  "created_utc": "2026-12-05T06:56:26.976987+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -6739,6 +6739,10 @@
     "datasets/sources/v11_source_frames/source_pool.jsonl": {
       "bytes": 2711088,
       "sha256": "43fac53f0b1e786092984b8cb331f5175a738783ed7b42df7aa1b0003f8fd8cc"
+    },
+    "datasets/teacher_pairs.tar.zst": {
+      "bytes": 618748852,
+      "sha256": "5d40707c8ed2537eb7d3f5ed72ecd7cb6726c48530dbab430e70c2616d5813e7"
     },
     "datasets/teacher_shards/batch-00001.tar.zst": {
       "bytes": 10614096,
