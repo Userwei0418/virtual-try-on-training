@@ -1,0 +1,639 @@
+{
+  "checkpoint": "9f0cb81",
+  "attempts": 3072,
+  "accepted_train": 1066,
+  "accepted_validation": 61,
+  "prior_manual_exclusions": [
+    "oi-2cbedcf8070fde81",
+    "oi-6a2afcdd45d16d72",
+    "oi-debe922408b53995"
+  ],
+  "stored_pairs_read": 3072,
+  "individual_payload_hash_checks": 9216,
+  "rejection_reasons": {
+    "outer_background": 1288,
+    "missing_graphite_fabric": 846,
+    "face_identity": 189,
+    "missing_shoulders": 53,
+    "missing_pose": 115,
+    "retained_original_clothing": 1
+  },
+  "provenance_checks": {
+    "train_val_overlap_input_sha256": 0,
+    "train_blind_overlap_input_sha256": 0,
+    "train_val_overlap_original_sha256": 0,
+    "train_blind_overlap_original_sha256": 0,
+    "train_val_overlap_job_id": 0,
+    "train_blind_overlap_job_id": 0
+  },
+  "min_phash_distance_to_six_blind": [
+    [
+      14,
+      "oi-b7bd126b0e9b4e4a"
+    ],
+    [
+      16,
+      "oi-035ed62234883fdb"
+    ],
+    [
+      16,
+      "oi-24656f08cdaa4a59"
+    ],
+    [
+      16,
+      "oi-3f18a6ef95876287"
+    ],
+    [
+      16,
+      "oi-7418959a7668e3ac"
+    ],
+    [
+      16,
+      "oi-998b7f3965eed662"
+    ],
+    [
+      16,
+      "oi-f74d164595b68b3e"
+    ],
+    [
+      18,
+      "oi-0b59bcceaf3175fd"
+    ],
+    [
+      18,
+      "oi-3669ea3e38e6f286"
+    ],
+    [
+      18,
+      "oi-42b599b910384ea7"
+    ],
+    [
+      18,
+      "oi-5ef08fac9c298f62"
+    ],
+    [
+      18,
+      "oi-6d81fa06d1a45515"
+    ]
+  ],
+  "masks_all_zero": {
+    "logo.png": 93
+  },
+  "masks_nonempty": {
+    "fg.png": 1130,
+    "erase.png": 1130,
+    "fabric.png": 1130,
+    "hull.png": 1130,
+    "logo.png": 1037
+  },
+  "fixtures": [
+    {
+      "file": "front.png",
+      "sha256": "8856ddc38dda5329971c4f86ea181032bbe0f2aebb51168db2b28dc8846cc4a8",
+      "size": [
+        576,
+        864
+      ],
+      "teacher_sha256": "16db8919b015759e53baaa049b603cdcce7724f7153a59073cb52f32f8653d86",
+      "teacher_size": [
+        576,
+        864
+      ]
+    },
+    {
+      "file": "side.png",
+      "sha256": "16aafe2ddeadc8c644e2da13e0cb3fccedf88917a638628c5278eff09ee52a82",
+      "size": [
+        576,
+        864
+      ],
+      "teacher_sha256": "c2bc8380904765807bd4c830f9097d5a6c42e28b06c22688f29a0dfe9a9a70fd",
+      "teacher_size": [
+        576,
+        864
+      ]
+    },
+    {
+      "file": "arm.png",
+      "sha256": "6c460a5e007423b7dc7a2ceba70e1e1a89332367193300a96a738c2b1b1a50ce",
+      "size": [
+        576,
+        864
+      ],
+      "teacher_sha256": "e7a39dc6ad1c8adb588a3c3792b823f9c12fd0c5ef4d12a57d287ab68444dd58",
+      "teacher_size": [
+        576,
+        864
+      ]
+    },
+    {
+      "file": "contrast.png",
+      "sha256": "680345173e4912ce4b53cb31fa57cfa150ea0b425ce3ff98a5b8bb18a8f3d28a",
+      "size": [
+        576,
+        864
+      ],
+      "teacher_sha256": "0fca37c2420584c6ea95f01b2da54d6958500250467d6994af36f9ff2c76862f",
+      "teacher_size": [
+        576,
+        864
+      ]
+    },
+    {
+      "file": "turn40.png",
+      "sha256": "2334e27d96ad8a7008a7fe82263924c98940d20ab7dc879899619f64fde9e73d",
+      "size": [
+        576,
+        864
+      ],
+      "teacher_sha256": "96ef96fb1d82243512dd97f4737fe83b1caab9dc926c1578a95e587004d7f3eb",
+      "teacher_size": [
+        576,
+        864
+      ]
+    },
+    {
+      "file": "crossed.png",
+      "sha256": "6b079f3ef477eb05b47ff70eaf164128ada8c26d1ceebd9bdfc2f942bc931fc7",
+      "size": [
+        576,
+        864
+      ],
+      "teacher_sha256": "efb46ee5cbfde180ce3e0d2f6438fffa10faca7b15a4a937b2b0c5cfc5a6baab",
+      "teacher_size": [
+        576,
+        864
+      ]
+    },
+    {
+      "file": "normal_indoor_shirt.jpg",
+      "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "wide_outerwear.jpg",
+      "sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "raise_forearms_720p.mp4",
+      "sha256": "c217041a86e231c628d4363102aad95f89c84606c8c42db355cbadbad21e69af",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 90,
+      "fps": 30.0
+    }
+  ],
+  "visual_review_sample": [
+    {
+      "category": "train-random",
+      "sample_id": "oi-2d0e90b8ae24011a",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-5c5c8a8361bb206b",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-64fd5bb04a4138cd",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-ac081aa01574d3ae",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-2fc39d6fe25b8417",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-60ae2f963b228722",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-f710efac25e7663d",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-45abb912227ebcd4",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-ac8b57a976681a1e",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-450c0f5c0ee78386",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-cc242f25f5ef2cbd",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-d34cf9f002fa89a6",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-b8370afaca5ff8b1",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-e5bbb81647feb48b",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-be417b954ae4cefc",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "train-random",
+      "sample_id": "oi-4ef776f3e0a35cb6",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-7c4a952f2297f7e6",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-181a9f76e708b270",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-402d006c4cf226f0",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-717880635b3c60a2",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-86e25bfd6fb742ac",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-2838397bb1e93ca3",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-4ff048cb21b750c3",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "val-random",
+      "sample_id": "oi-c3578ef2e982bd48",
+      "split": "val",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "original-clothing-check",
+      "sample_id": "oi-2cbedcf8070fde81",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": true
+    },
+    {
+      "category": "original-clothing-check",
+      "sample_id": "oi-6a2afcdd45d16d72",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": true
+    },
+    {
+      "category": "original-clothing-check",
+      "sample_id": "oi-debe922408b53995",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": true
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-ba0076d58a1fa303",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-9fb428a97856beb6",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-fe7b6082f5f1294d",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-94341799803434f8",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-2da35678d796d8d9",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-ae668670846c1a24",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-9ea5d45ec8044d8a",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "recent-train",
+      "sample_id": "oi-cf58e43a961f5532",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "face-margin",
+      "sample_id": "oi-29f25ba06bba7ce0",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "face-margin",
+      "sample_id": "oi-698f822d09211044",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "face-margin",
+      "sample_id": "oi-6e0a89b5190f073e",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "face-margin",
+      "sample_id": "oi-f1904f98b359c0b4",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "face-margin",
+      "sample_id": "oi-fe77782b7bc63250",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "face-margin",
+      "sample_id": "oi-c2a18faa266c5607",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "background-margin",
+      "sample_id": "oi-44e983c4faf64bf3",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "background-margin",
+      "sample_id": "oi-243a02237019aa5c",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "background-margin",
+      "sample_id": "oi-aed271aa8459a8e2",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "background-margin",
+      "sample_id": "oi-f4e5d8675cee30dd",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "background-margin",
+      "sample_id": "oi-edd56f2767cc3b90",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "background-margin",
+      "sample_id": "oi-c49c9cec5715681a",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "limited-garment",
+      "sample_id": "oi-440c0a0221cdb9b9",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "limited-garment",
+      "sample_id": "oi-f94a52f0fcb74015",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "limited-garment",
+      "sample_id": "oi-7adc8f729f2da320",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "limited-garment",
+      "sample_id": "oi-9797b3eea69803b6",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "limited-garment",
+      "sample_id": "oi-c4203fd23bf74e1c",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "limited-garment",
+      "sample_id": "oi-06241064ff2eab2a",
+      "split": "train",
+      "archive_accepted": true,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-932f5c6eaac370c2",
+      "split": "train",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-af18ca0f6fdbeb00",
+      "split": "val",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-296f521a64692a64",
+      "split": "train",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-f01e1e332fe10a3c",
+      "split": "val",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-239cd1336a2bb11f",
+      "split": "train",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-f0f4d1e180f2b3a0",
+      "split": "train",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-1f48247e838377ad",
+      "split": "train",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    },
+    {
+      "category": "rejected",
+      "sample_id": "oi-3b65e66bf77ece96",
+      "split": "train",
+      "archive_accepted": false,
+      "prior_exclusion": false
+    }
+  ],
+  "new_visual_exclusions": {
+    "train": 16,
+    "val": 3
+  },
+  "effective_train_after_visual_review": 1050,
+  "effective_val_after_visual_review": 58,
+  "visual_scope": "61 stratified pairs reviewed, plus six static blind input/Teacher pairs and the close-up and motion fixtures. The 93 empty legacy logo masks were recorded; occluded or out-of-frame prints require individual review.",
+  "sample_sheet_columns": [
+    "person",
+    "Teacher",
+    "fabric",
+    "logo",
+    "foreground",
+    "erase"
+  ]
+}

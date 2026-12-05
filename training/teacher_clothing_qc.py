@@ -11,6 +11,7 @@ FIELD = "retained_original_clothes_ratio"
 REASON = "retained_original_clothing"
 THRESHOLD = .08
 REVIEW = Path("datasets/v40_teacher_clothing_review.jsonl")
+VISUAL_REVIEW = Path("v40/evaluations/label_review/visual_exclusions.jsonl")
 
 
 def retained_clothing(person, teacher, points, original_clothes, masks):
@@ -54,7 +55,8 @@ def retained_clothing(person, teacher, points, original_clothes, masks):
 
 
 def excluded_pairs(archive):
-    return {row["sample_id"] for row in read_lines(archive / REVIEW) if row["rejected"]}
+    reviews = (archive / REVIEW, archive.parent / VISUAL_REVIEW)
+    return {row["sample_id"] for path in reviews for row in read_lines(path) if row["rejected"]}
 
 
 def review_archived_pairs(archive, rows):

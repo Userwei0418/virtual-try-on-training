@@ -1,12 +1,56 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T15:41:42.596687+00:00",
+  "created_utc": "2026-12-05T17:19:30.101324+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
     "evaluations/acceptance_status.json": {
       "bytes": 1207,
-      "sha256": "ac985e7ab07f3eed4500bba550d8d3e2ae2066f2cd64f95c0422e7a0be1e53a5"
+      "sha256": "01b3bec52725888449ceed159dfcff3e6c509a101549f21675969d7a631341c7"
+    },
+    "evaluations/label_review/audit.json": {
+      "bytes": 15464,
+      "sha256": "a9ad36f70497e7315961c7842c7648ebb12ba2630c7e5f255274e1a52f3169fa"
+    },
+    "evaluations/label_review/blind-source-review.jpg": {
+      "bytes": 188283,
+      "sha256": "475b2e7480a01d9387ff531957fa34a37c4b7e984875350b4583e66e610f73cf"
+    },
+    "evaluations/label_review/labels-00.jpg": {
+      "bytes": 308084,
+      "sha256": "50244b031607a38dd24c435ec8cf5e11a3c1ed25ef7d5950bce656ba074d973a"
+    },
+    "evaluations/label_review/labels-01.jpg": {
+      "bytes": 298708,
+      "sha256": "dd45b9043b912eb11ad546bd605ac9b7eb8a166208911c6c3c57be1b3c15045e"
+    },
+    "evaluations/label_review/labels-02.jpg": {
+      "bytes": 326100,
+      "sha256": "183051fb03b1949f373ba7b8428ec4d29733fbdb03ab7c75e15efb36b414b07a"
+    },
+    "evaluations/label_review/labels-03.jpg": {
+      "bytes": 303588,
+      "sha256": "341593c3be1aff7d2ceec082e3c65cab4b92260a6fbd40b531bc73e953101ede"
+    },
+    "evaluations/label_review/labels-04.jpg": {
+      "bytes": 270529,
+      "sha256": "279b17a106fea99934167bb9fa8aee94b37e69d854f7e690129c227a1c786cd1"
+    },
+    "evaluations/label_review/labels-05.jpg": {
+      "bytes": 327550,
+      "sha256": "6f7a1c42941c6678bca1ba034cc1e3ac7ed90ea2669d395e92bd25a1a498def3"
+    },
+    "evaluations/label_review/labels-06.jpg": {
+      "bytes": 269037,
+      "sha256": "f6e70371c69db6c3dd1453046c5ce64e83d2ba427e31c9fb08de31898630342b"
+    },
+    "evaluations/label_review/labels-07.jpg": {
+      "bytes": 181074,
+      "sha256": "6d164cac2e0544aae93ab80cd2661c933a7a4c5026180a9f4e9720961c927c19"
+    },
+    "evaluations/label_review/visual_exclusions.jsonl": {
+      "bytes": 4953,
+      "sha256": "8acf109ff329561710fb82d125f3a4324065a840a1944f6800ba4f1e9a83b821"
     },
     "evaluations/live_closeup_gate/normal_indoor_shirt.jpg": {
       "bytes": 107758,
