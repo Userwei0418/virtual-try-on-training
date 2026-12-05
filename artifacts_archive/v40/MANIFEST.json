@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-05T11:14:41.545175+00:00",
+  "seed": 20261205,
+  "environment": null,
+  "files": {
+    "evaluations/live_closeup_gate/normal_indoor_shirt.jpg": {
+      "bytes": 107758,
+      "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e"
+    },
+    "evaluations/live_closeup_gate/source_provenance.json": {
+      "bytes": 1744,
+      "sha256": "484373c6cc5c51c572192672c23ca1b3fe61832a7543ad4d7cb80aa8f50ccc41"
+    },
+    "evaluations/live_closeup_gate/wide_outerwear.jpg": {
+      "bytes": 132147,
+      "sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97"
+    },
+    "intake_snapshot.json": {
+      "bytes": 362,
+      "sha256": "72050be1d6dede0dc873f59a606bf66b7b69791d0de0f00f26ea077b8138195f"
+    }
+  }
+}

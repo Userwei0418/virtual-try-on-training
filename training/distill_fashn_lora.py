@@ -185,32 +185,37 @@ def train(archive, weights, publish, updates=STEPS):
     t0 = perf_counter()
     with hist.open("a", encoding="utf-8", buffering=1) as stream:
         for step in range(start, updates + 1):
-            sample = training[order[(step - 1) % len(order)]]
-            person, target, pose, weight, noise = move_batch(runtime, torch.utils.data.default_collate([sample]))
-            # FASHN's production schedule starts at noise t=0 and ends at clean t=1.
-            # Consequently its reflow velocity is clean - noise, not noise - clean.
-            progress = torch.rand((len(person),), device=runtime.device).clamp(.01, .99)
-            path = torch.lerp(noise.float(), target, progress[:, None, None, None]).to(runtime.dtype)
-            velocity_target = target - noise.float()
-            predicted = runtime.velocity(path, progress.to(runtime.dtype), person, pose).float()
-            flow = F.mse_loss(predicted, velocity_target)
             optimizer.zero_grad(set_to_none=True)
-            unrolled = None
-            if step % 4 == 0:
-                pred = runtime.euler(noise, person, pose, 3 if step % 8 == 0 else 4).float().clamp(-1, 1)
-                unrolled = F.l1_loss(pred, target) + .35 * measure(pred, target).mean()
-                unrolled = unrolled + 2.5 * weighted_mean((pred - target).abs(), weight)
-            total = flow if unrolled is None else flow + unrolled
-            total.backward()
+            losses, flow_losses, unrolled_losses = [], [], []
+            for offset in range(2):
+                sample = training[order[(2 * (step - 1) + offset) % len(order)]]
+                person, target, pose, weight, noise = move_batch(runtime, torch.utils.data.default_collate([sample]))
+                # The production schedule starts at noise t=0 and ends at clean t=1.
+                progress = torch.rand((len(person),), device=runtime.device).clamp(.01, .99)
+                path = torch.lerp(noise.float(), target, progress[:, None, None, None]).to(runtime.dtype)
+                prediction = runtime.velocity(path, progress.to(runtime.dtype), person, pose).float()
+                flow = F.mse_loss(prediction, target - noise.float())
+                unrolled = None
+                if step % 4 == 0:
+                    pred = runtime.euler(noise, person, pose, 3 if step % 8 == 0 else 4).float().clamp(-1, 1)
+                    unrolled = (F.l1_loss(pred, target) + .35 * measure(pred, target).mean()
+                                + 2.5 * weighted_mean((pred - target).abs(), weight))
+                total = flow if unrolled is None else flow + unrolled
+                (total * .5).backward()
+                losses.append(float(total.detach()))
+                flow_losses.append(float(flow.detach()))
+                if unrolled is not None:
+                    unrolled_losses.append(float(unrolled.detach()))
             torch.nn.utils.clip_grad_norm_(trainable, 1., error_if_nonfinite=True)
             optimizer.step()
             schedule.step()
-            stream.write(json.dumps({"event": "step", "step": step, "loss": float(total.detach()),
-                                     "reflow": float(flow.detach()),
-                                     "unrolled": float(unrolled.detach()) if unrolled is not None else None},
+            stream.write(json.dumps({"event": "step",
+                                     "step": step, "loss": float(np.mean(losses)),
+                                     "reflow": float(np.mean(flow_losses)),
+                                     "unrolled": float(np.mean(unrolled_losses)) if unrolled_losses else None},
                                     allow_nan=False) + "\n")
             if step % 50 == 0:
-                print(f"Fast-LoRA step {step}/{updates} · loss={float(total.detach()):.5f}", flush=True)
+                print(f"Fast-LoRA step {step}/{updates} · loss={float(np.mean(losses)):.5f}", flush=True)
             if step % 250 == 0 or step == updates:
                 evaluations = [validate(runtime, validation if step == updates else probe, measure, n) for n in (3, 4)]
                 picked = max(evaluations, key=lambda result: result["psnr"])

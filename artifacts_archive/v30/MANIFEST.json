@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T10:27:45.009607+00:00",
+  "created_utc": "2026-12-05T11:14:40.464585+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -20,6 +20,34 @@
       "bytes": 271972435,
       "sha256": "4778e7121fb6a149ad5ed619705fcc15594889b471f30d3382c2d285786807b2"
     },
+    "datasets/open_images_train.jsonl": {
+      "bytes": 4648350,
+      "sha256": "16ac2032a5e54343e3abb7fdd9a1a8a1a6142901e56759828f0d0243d26eff96"
+    },
+    "datasets/open_images_train_asset_packs.json": {
+      "bytes": 1057386,
+      "sha256": "79a015eedcf1a03ca09b7dddfac3edf2ccc55bba8a965127813a5b1bb41695db"
+    },
+    "datasets/open_images_train_screening.jsonl": {
+      "bytes": 380561,
+      "sha256": "e88bcb8638dcde5b8ebe741101bfea50d58a35d95d26edf2286212ecc2c7ab1d"
+    },
+    "datasets/open_images_validation.jsonl": {
+      "bytes": 193553,
+      "sha256": "421dd4da062ff9fcb687fc49785ed6763ceebd38f1eb3207391f531e4d2a9a4b"
+    },
+    "datasets/open_images_validation_asset_packs.json": {
+      "bytes": 46738,
+      "sha256": "5fc2b7216f7e5d8f1485a5cc64a290bf8785e980946d9b36e72c7c48c1850242"
+    },
+    "datasets/open_images_validation_screening.jsonl": {
+      "bytes": 25486,
+      "sha256": "80109af30f2fe04d7324708c5c24cf0305266a7482781625e15b98822dbb24c9"
+    },
+    "datasets/open_images_validation_summary.json": {
+      "bytes": 335,
+      "sha256": "c088ed372eb027ea251220977af2a384a229aaca9a9beac010455f2c6e126c7f"
+    },
     "datasets/rescue_summary.json": {
       "bytes": 845,
       "sha256": "132136e99d3d3a5bbf944d696d0f823765169274bef29be5e2ff2f81624f6024"
@@ -27,6 +55,82 @@
     "datasets/topup_registry.jsonl": {
       "bytes": 130215,
       "sha256": "b75873c47e65d1f324c5c9cfb558aa221e497c4ef0b0941eea320a3e8a16c9eb"
+    },
+    "datasets/v31_curated_train_00000.tar.zst": {
+      "bytes": 44992518,
+      "sha256": "05710ff70cb82e173c3f5024aea061bfc70aa58d868a6b526c01841150c82647"
+    },
+    "datasets/v31_curated_train_00200.tar.zst": {
+      "bytes": 44275251,
+      "sha256": "76235c138e754e7a083317468dad571a98564361f48358959a5ea42219623300"
+    },
+    "datasets/v31_curated_train_00400.tar.zst": {
+      "bytes": 44566543,
+      "sha256": "1185406970b54d30872cdfbece36be6006a34300f986c9cb56bcc00cab0c2eed"
+    },
+    "datasets/v31_curated_train_00600.tar.zst": {
+      "bytes": 42615543,
+      "sha256": "93d0ab11e069d1b429f44db5cedfe8f30e0ffe85ddcef4623ab19d5b2bdc0878"
+    },
+    "datasets/v31_curated_train_00800.tar.zst": {
+      "bytes": 44706794,
+      "sha256": "f3c731719e002902eb0b9df1913d6234b86726633981669d13620ea713e2dcdd"
+    },
+    "datasets/v31_curated_train_01000.tar.zst": {
+      "bytes": 43349480,
+      "sha256": "ffb0d1196af4e7b26480f08e7ec3e2b6662d607d71074b4058c11f2570b6d843"
+    },
+    "datasets/v31_curated_train_01200.tar.zst": {
+      "bytes": 43300065,
+      "sha256": "19c329dad2a4fd75f5cdef2681319ca40d5a1208270092ef8318ab5732222771"
+    },
+    "datasets/v31_curated_train_01400.tar.zst": {
+      "bytes": 44573488,
+      "sha256": "7dedd1d9a470e2d0c5d92b852f20a2cb93c1bd5736ce4e2731d98a328fd4746c"
+    },
+    "datasets/v31_curated_train_01600.tar.zst": {
+      "bytes": 43249232,
+      "sha256": "c25c554138ca907803c7064934baae4a3d08bd6c11297478af96e8f733a8d3eb"
+    },
+    "datasets/v31_curated_train_01800.tar.zst": {
+      "bytes": 44471665,
+      "sha256": "270a5cbe2aa071aa186734a94c3a38a4c100a15636e355e1c103004be1076697"
+    },
+    "datasets/v31_curated_train_02000.tar.zst": {
+      "bytes": 43022637,
+      "sha256": "17f4b85895eed8e47f0601855b8aa22c63b3a4308cc97a08c5af1d7ff1b49d0a"
+    },
+    "datasets/v31_curated_train_02200.tar.zst": {
+      "bytes": 42150970,
+      "sha256": "402f436a131f722418a5bfbd10d34c9f1b2b5b3ac63d1ae40bea661e040ef97d"
+    },
+    "datasets/v31_curated_train_02400.tar.zst": {
+      "bytes": 44006594,
+      "sha256": "876244c29a1361423c0c8a016c27846e1e0fa01f6c7e87402eb92a993dfa22f8"
+    },
+    "datasets/v31_curated_train_02600.tar.zst": {
+      "bytes": 45324811,
+      "sha256": "02303a35805ed97f0030d472667b3795d086a658dc5a6cda531d79e09f06c434"
+    },
+    "datasets/v31_curated_train_02800.tar.zst": {
+      "bytes": 44302465,
+      "sha256": "3652895cad88937cae5acbf2b4c8593d31d952ee8cc0c9bca7fa6f88770b8cf8"
+    },
+    "datasets/v31_curated_train_03000.tar.zst": {
+      "bytes": 43912200,
+      "sha256": "ee2466b63a6b6f6d29365fee6282f13686b5a5e05e86cc7ec48df72aec9f4ce8"
+    },
+    "datasets/v31_curated_train_03200.tar.zst": {
+      "bytes": 44049013,
+      "sha256": "3de0e9e574e7c19ee734639adc32e1d79dd84e83fcf62b9b79961a4ad1bea552"
+    },
+    "datasets/v31_curated_validation_00000.tar.zst": {
+      "bytes": 33621626,
+      "sha256": "fa2a2081355bedc54e01fbe25644db0fbd63e9c6a9f8ddb6910fffe5c1f470bf"
+    },
+    "datasets/v40_heldout_groups.json": {
+      "bytes": 232,
+      "sha256": "5ada67c7db5b095ebf487f3217d8f5afbdbf2325043d71815178510ce6513b58"
     },
     "evaluations/preflight/uv_prior_calibration_initial.jpg": {
       "bytes": 233673,
@@ -39,6 +143,10 @@
     "notebooks/v30_colab.ipynb": {
       "bytes": 1070,
       "sha256": "0adf634b1423018add8ea55201ca07afeb81b6bd7f00fd2fb29e5b9292b867d8"
+    },
+    "notebooks/v31_colab.ipynb": {
+      "bytes": 1022,
+      "sha256": "7ddc399f0b86cef9cc84056365f774a86654cd548ca978162ee8f79268e8bc3c"
     }
   }
 }

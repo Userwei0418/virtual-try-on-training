@@ -1,0 +1,50 @@
+[
+  {
+    "sample_id": "oi-d28ac93c410a1e9d",
+    "job_id": "open-images-flickr-https://www.flickr.com/people/jarkkolaine/",
+    "attribution": "Jarkko Laine",
+    "author_url": "https://www.flickr.com/people/jarkkolaine/",
+    "license": "CC-BY-2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://www.flickr.com/photos/jarkkolaine/9410377164",
+    "source_url": "https://open-images-dataset.s3.amazonaws.com/validation/d28ac93c410a1e9d.jpg",
+    "original_sha256": "c12579c391676ed7c2f2608b00c338ba7ec2fa648cd53c507c798284ce82a767",
+    "file": "normal_indoor_shirt.jpg",
+    "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+    "source_crop_xyxy": [
+      223,
+      263,
+      598,
+      473
+    ],
+    "dimensions": [
+      1280,
+      720
+    ],
+    "subset": "held_out_actual_photography"
+  },
+  {
+    "sample_id": "oi-876e3de92c2e00c9",
+    "job_id": "open-images-flickr-https://www.flickr.com/people/smallkaa/",
+    "attribution": "Ralf Smallkaa",
+    "author_url": "https://www.flickr.com/people/smallkaa/",
+    "license": "CC-BY-2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://www.flickr.com/photos/smallkaa/6341337426",
+    "source_url": "https://open-images-dataset.s3.amazonaws.com/validation/876e3de92c2e00c9.jpg",
+    "original_sha256": "57753c38ac135ea0b6915ee2d3a6c078178ff071d0c45d07e3092aee58f72d82",
+    "file": "wide_outerwear.jpg",
+    "sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+    "source_crop_xyxy": [
+      316,
+      311,
+      589,
+      465
+    ],
+    "dimensions": [
+      1280,
+      720
+    ],
+    "subset": "held_out_actual_photography"
+  }
+]

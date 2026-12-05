@@ -113,14 +113,15 @@ function capture(data) {
     sourceContext.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? width : 0, 0);
     sourceContext.drawImage(bitmap, 0, 0, width, height);
     updatePose(sent, mirror);
+    updateParse(sent);
     const points = framePoints(sent);
-    if (!points || points[11][3] < .35 || points[12][3] < .35) {
+    const canUsePose = points && points[11][3] >= .35 && points[12][3] >= .35;
+    if (!canUsePose && !newestParse) {
       self.postMessage({id, acquiringPose: true});
       return;
     }
-    updateParse(sent);
     if (segmenter && !newestParse) {
-      self.postMessage({id, acquiringPose: true});
+      self.postMessage({id, acquiringParse: true});
       return;
     }
     const rgba = sourceContext.getImageData(0, 0, width, height).data;
@@ -137,7 +138,7 @@ function capture(data) {
     meta.setUint32(12, id, true);
     meta.setFloat64(16, sent, true);
     const pose = new Float32Array(packet, 24, 132);
-    points.forEach((point, i) => {
+    (canUsePose ? points : []).forEach((point, i) => {
       for (let j = 0; j < 4; j++) pose[i * 4 + j] = Number.isFinite(point[j]) ? clip(point[j], -9, 9) : 0;
     });
     const rgb = new Uint8Array(packet, pixelOffset, rgbLength);

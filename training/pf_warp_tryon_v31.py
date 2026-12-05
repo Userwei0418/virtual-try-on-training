@@ -103,8 +103,13 @@ class SemanticSynthesis(nn.Module):
             if i == self.encoder.shade_index:
                 shading = self.shade_head(x)
         shade = .52 + .88 * resize(F.avg_pool2d(shading, 3, 1, 1, count_include_pad=False), dims).sigmoid()
-        detail = torch.cat((resize(x, dims), self.hr_stem(joined)), 1)
-        return self.hr_head(detail), shade
+        weight = self.hr_head.weight
+        width = x.shape[1]
+        # A pointwise projection commutes with bilinear resize. Project the
+        # 64-channel context before upsampling to avoid a full-size feature tensor.
+        context = F.conv2d(x, weight[:, :width].contiguous(), self.hr_head.bias)
+        detail = F.conv2d(self.hr_stem(joined), weight[:, width:].contiguous())
+        return resize(context, dims) + detail, shade
 
 
 class PretrainedClothFlow(nn.Module):

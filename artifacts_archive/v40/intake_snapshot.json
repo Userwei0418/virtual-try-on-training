@@ -1,0 +1,13 @@
+{
+  "real_photo_candidates": {
+    "train": 3617,
+    "validation": 150
+  },
+  "qc_passed_labeled_training_pairs": 0,
+  "historical_v1_hashes_checked": 1879,
+  "historical_v20_hashes_checked": 203,
+  "colab_last_observed_balance": 2466.85,
+  "colab_supported_gpu": "unassigned",
+  "colab_released_unsupported_t4": true,
+  "training_and_visual_gate": "pending"
+}

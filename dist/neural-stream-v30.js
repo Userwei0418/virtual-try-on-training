@@ -52,7 +52,10 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
       if (data.packet && socket.readyState === WebSocket.OPEN) socket.send(data.packet);
       else {
         pending.delete(data.id);
-        if (data.acquiringPose) onStatus("正在寻找双肩");
+        const pendingHint = data.acquiringParse ? "正在等待衣物分割" :
+          (data.acquiringPose ? "正在寻找双肩" : "");
+        if (pendingHint && status !== pendingHint) onStatus(pendingHint);
+        status = pendingHint;
       }
     };
     worker.onerror = () => {
@@ -91,8 +94,11 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
         latest = {id: frameId, bitmap, mirror: job.mirror, sent: meta.getFloat64(16, true),
           modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
           method: meta.getUint8(5), received: performance.now()};
-        const hint = latest.method === 1 ? "高画质 · 光流追帧" :
-          (latest.method === 2 ? "极速预览 · 等待高画质关键帧" : "全画幅神经试衣运行中");
+        const hints = {
+          0: "全画幅神经试衣运行中", 1: "高画质 · 光流追帧",
+          2: "极速预览 · 等待高画质关键帧", 3: "正在寻找上半身",
+        };
+        const hint = hints[latest.method];
         if (status !== hint) onStatus(hint);
         status = hint;
       } catch (error) {
@@ -111,7 +117,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
     view.restore();
     if (latest && latest.mirror === mirrored && now - latest.received < 180) {
       view.drawImage(latest.bitmap, 0, 0, stage.width, stage.height);
-      if (latest.id !== painted) {
+      if (latest.id !== painted && latest.method !== 3) {
         painted = latest.id;
         onFrame(now - latest.sent, latest.modelMs, latest.serverMs);
         stage.dispatchEvent(new CustomEvent("vton-neural-paint", {detail: {
@@ -155,5 +161,5 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
     return true;
   }
 
-  return {start: connect, stop, draw, submit, hasPatch: () => Boolean(latest)};
+  return {start: connect, stop, draw, submit, hasPatch: () => Boolean(latest && latest.method !== 3)};
 }

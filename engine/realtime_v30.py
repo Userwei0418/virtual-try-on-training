@@ -168,7 +168,7 @@ def decode_request(packet, protocol=PROTO):
     if len(packet) != PIXELS + n_rgb + n_semantic or not np.isfinite(sent):
         raise ValueError("Invalid VTON frame length or timestamp")
     coords = np.frombuffer(packet, dtype="<f4", count=POSE_FLOATS, offset=REQUEST.size).reshape(33, 4)
-    if (not np.isfinite(coords).all() or np.abs(coords).max() > 9 or (coords[11:13, 3] < .35).any()):
+    if not np.isfinite(coords).all() or np.abs(coords).max() > 9:
         raise ValueError("Invalid pose conditions")
     pixels = np.frombuffer(packet, dtype=np.uint8, count=n_rgb, offset=PIXELS).reshape(h, w, 3)
     parse = None
@@ -177,12 +177,26 @@ def decode_request(packet, protocol=PROTO):
         parse = proba.astype(np.float32) / 255.
         if abs(parse.sum(0).mean() - 1) > .22:
             raise ValueError("Invalid probability map")
-    return w, h, frame_id, sent, pixels.copy(), coords.copy(), parse
+    if (coords[11:13, 3] < .35).any():
+        if not semantic:
+            raise ValueError("Missing shoulders")
+        from engine.livemirror_engine import semantic_pose
+        estimate = semantic_pose(parse)
+        if estimate is not None:
+            coords = estimate
+        else:
+            # No person yet. The socket can continue receiving camera frames
+            # and display the untouched image until segmentation recovers.
+            coords = None
+    return w, h, frame_id, sent, pixels.copy(), coords.copy() if coords is not None else None, parse
 
 
 def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
     @asynccontextmanager
     async def lifespan(app):
+        if keyframe_renderer:
+            import cv2
+            cv2.setNumThreads(2)
         app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights)
         app.state.gpu = asyncio.Lock()
         app.state.times = defaultdict(lambda: deque(maxlen=600))
@@ -242,10 +256,12 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
             while True:
                 (w, h, frame_id, sent, pixels, points, parse), begin = await pending.get()
                 tracked = None
-                if mirror is not None:
+                if mirror is not None and points is not None:
                     mirror.submit(pixels, parse, points, frame_id)
                     tracked = await asyncio.to_thread(mirror.render, pixels, parse)
-                if tracked is not None:
+                if points is None:
+                    patch, model_ms, method = bytes(w * h * 4), 0., 3
+                elif tracked is not None:
                     patch, model_ms = tracked
                     method = 1
                 else:

@@ -63,6 +63,8 @@ class V31Pairs(TeacherPairsV30):
         folder = self.archive / row["pair"]
         with np.load(folder / "parse6.npz", allow_pickle=False) as stored:
             raw = stored["probability"]
+            if raw.ndim == 4 and raw.shape[-1] == 1:
+                raw = raw[..., 0]
         with Image.open(folder / row["person_name"]) as original:
             source_w, source_h = original.size
         if isinstance(index, tuple):

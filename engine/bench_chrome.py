@@ -17,6 +17,21 @@ from training.archive import sha256, write_json
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SCRIPT = """
 const samples = window.pfwarpBench = {display: [], neural: [], current: null, last: -1, time: -1, connections: [], packet: null};
+samples.capture = {};
+const NativeWorker = window.Worker;
+window.Worker = class extends NativeWorker {
+  constructor(url, options) {
+    super(url, options);
+    if (!String(url).includes("neural-capture-worker")) return;
+    this.addEventListener("message", ({data}) => {
+      const key = data.packet ? "sent" : data.acquiringParse ? "parse_wait" :
+        data.acquiringPose ? "pose_wait" : data.ready ? "ready" : data.error ? "worker_error" : "other";
+      samples.capture[key] = (samples.capture[key] || 0) + 1;
+      if (data.error) samples.capture.error = data.error;
+    });
+    this.addEventListener("error", ({message}) => { samples.capture.error = message; });
+  }
+};
 const NativeWebSocket = window.WebSocket;
 window.WebSocket = class extends NativeWebSocket {
   constructor(target, protocols) {
@@ -65,13 +80,13 @@ document.querySelector("#stage").addEventListener("vton-neural-paint", ({detail}
   if (detail.id <= samples.last) return;
   const now = performance.now();
   samples.last = detail.id;
-  samples.neural.push({painted:now, e2e:now-detail.sent, model:detail.model, server:detail.server});
+  samples.neural.push({painted:now, e2e:now-detail.sent, model:detail.model, server:detail.server, method:detail.method});
 });
 true
 """
 
 
-async def run_probe(debugger, frontend, seconds):
+async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframes=False):
     async with connect(debugger, max_size=8 << 20) as socket:
         next_id = 0
 
@@ -100,11 +115,13 @@ async def run_probe(debugger, frontend, seconds):
         else:
             raise RuntimeError("Camera button never became ready")
         await evaluate(SCRIPT)
-        if await evaluate("document.querySelector('#render-mode').value") != "neural":
-            raise RuntimeError("The product page does not default to the neural renderer")
+        if await evaluate("document.querySelector('#render-mode').value") != mode:
+            raise RuntimeError(f"The page did not default to {mode}")
         await evaluate("document.querySelector('#camera').click()")
         for _ in range(70):
-            if await evaluate("pfwarpBench.neural.length >= 12"):
+            predicate = ("pfwarpBench.neural.filter(frame => frame.method === 1).length >= 12"
+                         if require_keyframes else "pfwarpBench.neural.length >= 12")
+            if await evaluate(predicate):
                 break
             await asyncio.sleep(.5)
         else:
@@ -113,7 +130,8 @@ async def run_probe(debugger, frontend, seconds):
               connections: pfwarpBench.connections,
               outbound: pfwarpBench.packet,
               display: pfwarpBench.display.length,
-              neural: pfwarpBench.neural.length
+              neural: pfwarpBench.neural.length,
+              capture: pfwarpBench.capture
             })""")
             raise RuntimeError(f"Chrome did not receive continuous neural patches. {state}")
         await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0")
@@ -129,15 +147,21 @@ async def run_probe(debugger, frontend, seconds):
         def fps(times):
             return (len(times) - 1) * 1000 / (times[-1] - times[0])
 
-        return {
-            "input": "virtual_camera_replay", "browser": version["product"], "resolution": size,
+        output = {
+            "input": "virtual_camera_replay", "renderer": mode, "browser": version["product"], "resolution": size,
             "seconds": seconds, "display_frames": len(display), "neural_painted_frames": len(neural),
             "browser_display_fps": fps(display), "browser_e2e_fps": fps([row["painted"] for row in neural]),
             "e2e_p50_ms": float(np.percentile([row["e2e"] for row in neural], 50)),
             "e2e_p95_ms": float(np.percentile([row["e2e"] for row in neural], 95)),
             "browser_model_p95_ms": float(np.percentile([row["model"] for row in neural], 95)),
-            "active_ui": status, "socket": result["connections"], "last_outbound_packet": result["packet"],
+            "active_ui": status, "socket": result["connections"], "last_outbound_packet": result["packet"], "capture": result["capture"],
         }
+        if mode == "fashn_livemirror":
+            tracked = [row["painted"] for row in neural if row.get("method") == 1]
+            output.update(fashn_optical_flow_frames=len(tracked),
+                          fashn_optical_flow_fps=fps(tracked) if len(tracked) > 1 else 0,
+                          warm_start_frames=sum(row.get("method") == 2 for row in neural))
+        return output
 
 
 async def run(args):
@@ -174,7 +198,7 @@ async def run(args):
                 await asyncio.sleep(.3)
             else:
                 raise RuntimeError("Chrome started but its local benchmark page never became ready")
-            result = await run_probe(page["webSocketDebuggerUrl"], args.frontend, args.seconds)
+            result = await run_probe(page["webSocketDebuggerUrl"], args.frontend, args.seconds, args.mode, args.require_keyframes)
             result["clip_sha256"] = sha256(args.clip)
             result["checkpoint_state"] = args.checkpoint_state
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -195,5 +219,7 @@ if __name__ == "__main__":
     parser.add_argument("--frontend", default="http://127.0.0.1:8768/")
     parser.add_argument("--chrome", type=Path, default=CHROME)
     parser.add_argument("--seconds", type=int, default=18)
+    parser.add_argument("--mode", choices=("neural", "fashn_livemirror"), default="neural")
+    parser.add_argument("--require-keyframes", action="store_true")
     parser.add_argument("--checkpoint-state", choices=("untrained_preflight", "trained"), required=True)
     asyncio.run(run(parser.parse_args()))

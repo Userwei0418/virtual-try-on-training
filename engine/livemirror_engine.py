@@ -43,7 +43,7 @@ def visible_roi(parse, points, width, height):
         top, bottom = float(ys.min()), float(ys.max() + 1)
     else:
         left, top, right, bottom = 0, 0, width, height
-    arms = points[[11, 12, 13, 14, 15, 16]]
+    arms = points[[11, 12, 13, 14, 15, 16]] if points is not None else np.empty((0, 4))
     arms = arms[arms[:, 3] > .35]
     if len(arms):
         axes = np.clip(arms[:, :2], 0, 1) * [width, height]
@@ -54,6 +54,33 @@ def visible_roi(parse, points, width, height):
     l, t, r, b = (max(0, int(left - pad_x)), max(0, int(top - pad_y)),
                    min(width, int(np.ceil(right + pad_x))), min(height, int(np.ceil(bottom + pad_y))))
     return (l, t, r, b) if r - l >= width * .15 and b - t >= height * .15 else (0, 0, width, height)
+
+
+def semantic_pose(parse):
+    """Estimate two shoulder anchors from the visible garment when pose has lost the face."""
+    cloth = (parse[4] > .38).astype(np.uint8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(cloth)
+    if count < 2:
+        return None
+    largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    if stats[largest, cv2.CC_STAT_AREA] < cloth.size * .06:
+        return None
+    y, x = np.where(labels == largest)
+    lo, hi = np.percentile(y, (5, 90))
+    upper = y <= lo + .3 * (hi - lo)
+    if not upper.any():
+        return None
+    xmin, xmax = np.percentile(x[upper], (6, 94))
+    w, h = cloth.shape[1], cloth.shape[0]
+    if (xmax - xmin) / w < .15:
+        return None
+    center = (xmin + xmax + 1) / (2 * w)
+    radius = (xmax - xmin) / w * .37
+    y = (lo + .13 * (hi - lo) + .5) / h
+    pose = np.zeros((33, 4), dtype=np.float32)
+    pose[11] = (center + radius, y, 0., .36)
+    pose[12] = (center - radius, y, 0., .36)
+    return pose
 
 
 def face_keepout(parse):
@@ -223,13 +250,14 @@ class LiveMirror:
             amount = self.fade_frames / FADE_FRAMES
             image = cv2.addWeighted(old_image, 1 - amount, image, amount, 0)
             alpha = cv2.addWeighted(old_alpha, 1 - amount, alpha, amount, 0)
-        head = face_keepout(sized_maps(parse, (w, h)))
-        color = np.divide(image, np.maximum(alpha[..., None], 1e-5))
-        alpha *= 1 - head
-        rgba = np.empty((h, w, 4), dtype=np.uint8)
-        rgba[..., :3] = np.rint(np.clip(color, 0, 1) * 255).astype(np.uint8)
-        rgba[..., 3] = np.rint(alpha.clip(0, 1) * 255).astype(np.uint8)
-        rgba[rgba[..., 3] == 0, :3] = 0
+        identity = cv2.resize(np.maximum(parse[1], parse[3]), (w, h), interpolation=cv2.INTER_LINEAR)
+        core = cv2.dilate((identity >= .50).astype(np.float32), np.ones((5, 5), dtype=np.uint8))
+        head = np.maximum(identity, core)
+        denominator = cv2.max(alpha, 1e-5)
+        color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
+        rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
+        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - head), alpha=255.)
+        rgba = cv2.merge((*cv2.split(rgb_patch), alpha_mask))
         self.source = "fashn_optical_flow"
         return rgba.tobytes(), (perf_counter() - start) * 1000
 

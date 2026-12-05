@@ -1,10 +1,12 @@
 """Sharded semantic FASHN labels for licensed real-person pairs."""
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
+import json
 from pathlib import Path
 from time import perf_counter
 from urllib.request import urlopen
 import hashlib
+import re
 
 import cv2
 import numpy as np
@@ -13,7 +15,7 @@ import torch
 
 from training.archive import append_record, read_lines, sha256, write_json
 from training.archive_v30 import pack
-from training.real_sources_v31 import SemanticParser, fit_576_canvas
+from training.real_sources_v31 import SemanticParser
 from training.teacher_factory import GARMENT, REVISION, PoseReader
 from training.teacher_v30 import psnr, qc_v30, restore_pose, save_masks
 from training.fashn_v15 import FashnV15, NOISE_VERSION
@@ -69,15 +71,26 @@ def rehydrate(row):
         raise ValueError(f"Pixel source changed after curation: {row['sample_id']}")
     with Image.open(BytesIO(original)) as raw:
         photo = ImageOps.exif_transpose(raw).convert("RGB").crop(row["crop_xyxy"])
-    return fit_576_canvas(photo)
+    # Preserve only observed source pixels. A central crop avoids teaching
+    # long, repeated edge patterns from candidate-discovery letterboxes.
+    photo = ImageOps.fit(photo, (576, 864), method=Image.Resampling.LANCZOS, centering=(.5, .36))
+    return np.array(photo, copy=True)
 
 
 def label(archive, weights, gpu, publisher, limit=None):
     data = archive / "datasets"
-    train = read_lines(data / "open_images_train.jsonl")
+    held = data / "v40_heldout_groups.json"
+    held_groups = set(json.loads(held.read_text())["groups"]) if held.is_file() else set()
+    train = [row for row in read_lines(data / "open_images_train.jsonl") if row["job_id"] not in held_groups]
     train_authors = {row["job_id"] for row in train}
-    val = [r for r in read_lines(data / "open_images_validation.jsonl") if r["job_id"] not in train_authors]
+    val = [r for r in read_lines(data / "open_images_validation.jsonl") if r["job_id"] not in train_authors | held_groups]
     merged = val + train
+    depictions = re.compile(r"\b(statue|statuette|sculpture|figurine|mannequin|puppet|painted portrait|waxwork)\b", re.I)
+    removed = [row["sample_id"] for row in merged if depictions.search(row["title"])]
+    if removed:
+        excluded = set(removed)
+        merged = [row for row in merged if row["sample_id"] not in excluded]
+        write_json(data / "v31_depiction_title_exclusions.json", {"excluded_ids": removed})
     output = data / "dataset_manifest_v31_real.jsonl"
     existing = {row["sample_id"] for row in read_lines(output)}
     todo = [row for row in merged if row["sample_id"] not in existing]
@@ -145,7 +158,8 @@ def label(archive, weights, gpu, publisher, limit=None):
                            qc_reasons=rejected, qc_metrics=metrics, teacher_revision=REVISION,
                            original_candidate_sha256=row["input_sha256"], input_sha256=sha256(directory / "person.png"),
                            teacher_sha256=sha256(directory / "teacher.png"), diffusion_steps=steps, seed=seeds[row_index], noise_version=NOISE_VERSION, guidance=1.5,
-                           pose_condition_sha256=sha256(directory / "fashn_pose.png"))
+                           pose_condition_sha256=sha256(directory / "fashn_pose.png"),
+                           teacher_input_transform="2:3 in-bounds Lanczos crop; no repeated source edges")
                 shard.append((f"labeled_real_v31/{name}", row))
             done += len(group)
             batches += 1

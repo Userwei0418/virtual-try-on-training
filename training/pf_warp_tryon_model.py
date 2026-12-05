@@ -355,6 +355,12 @@ def fuse_student_for_inference(model: PFWarpTryOnLite) -> PFWarpTryOnLite:
 
     fused = deepcopy(model).eval()
     for module in fused.modules():
+        if type(module).__module__ == "torchvision.models.resnet":
+            for conv_name, bn_name in (("conv1", "bn1"), ("conv2", "bn2"), ("conv3", "bn3")):
+                conv, norm = getattr(module, conv_name, None), getattr(module, bn_name, None)
+                if isinstance(conv, nn.Conv2d) and isinstance(norm, nn.BatchNorm2d):
+                    setattr(module, conv_name, fuse_conv_bn_eval(conv, norm))
+                    setattr(module, bn_name, nn.Identity())
         if isinstance(module, DepthwiseSeparableResBlock):
             module.dw = fuse_conv_bn_eval(module.dw, module.norm1)
             module.pw2 = fuse_conv_bn_eval(module.pw2, module.norm2)
