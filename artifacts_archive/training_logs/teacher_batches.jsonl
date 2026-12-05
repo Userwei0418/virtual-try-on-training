@@ -1,1 +1,2 @@
 {"completed": 8, "remaining": 669, "seconds": 132.85970605100005, "steps": 30, "batch_size": 8, "gpu": "NVIDIA A100-SXM4-40GB"}
+{"completed": 16, "remaining": 661, "seconds": 35.157471605999945, "steps": 30, "batch_size": 8, "gpu": "NVIDIA A100-SXM4-40GB"}
