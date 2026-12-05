@@ -1,0 +1,14 @@
+{
+  "gates": {
+    "training_checkpoints": true,
+    "incremental_teacher": true,
+    "split_integrity": true,
+    "teacher_validation": false,
+    "six_blind_visual": false,
+    "m5_and_chrome": false,
+    "verified_dual_archive": true,
+    "runtime_licenses": true
+  },
+  "passed": false,
+  "benchmark_commit": "bcb951e0e0e231b2bf21fecfb63a70ee94471bbf"
+}

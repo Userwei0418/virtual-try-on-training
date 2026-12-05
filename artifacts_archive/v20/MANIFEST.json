@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T09:36:27.912998+00:00",
+  "created_utc": "2026-12-05T09:38:40.449241+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -388,6 +388,10 @@
     "datasets/teacher_shards/index.jsonl": {
       "bytes": 284790,
       "sha256": "a56f3952605b94ac14683254842dddbe970c59bf84507fb2a16a465979793105"
+    },
+    "evaluations/acceptance_report.json": {
+      "bytes": 358,
+      "sha256": "377484327b47cb1a3de5411300d80611f0a35b7cf7401ccf9a92e7053b1fe7af"
     },
     "evaluations/benchmark_dist_sha256.json": {
       "bytes": 2797,
@@ -862,8 +866,8 @@
       "sha256": "bb274c669b77178dc412e5afe4b6f0c6b94d5a297cc20b096f6170ce97669f76"
     },
     "training_logs/github_verification.json": {
-      "bytes": 189,
-      "sha256": "1a338942ff520ec809c729fbb24ea40aa7d28ac846b327bc03b9499c52326db9"
+      "bytes": 391,
+      "sha256": "e7407184ebb229effe8e006cbd32b0214c26fbff9d3b79b62753fc23c7850fe8"
     },
     "training_logs/loss_curves.png": {
       "bytes": 70432,
