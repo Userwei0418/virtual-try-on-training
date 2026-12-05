@@ -73,3 +73,4 @@ Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
 Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/vgg.pth
 Teacher step 11/680 batch_size=8 batch_seconds=132.86
 Teacher step 19/680 batch_size=8 batch_seconds=35.16
+Teacher step 27/680 batch_size=8 batch_seconds=35.19
