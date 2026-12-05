@@ -265,3 +265,43 @@ Phase B epoch 10/60 step 1/40 loss=0.261133
 Phase B epoch 10/60 step 20/40 loss=0.270216
 Phase B epoch 10/60 step 40/40 loss=0.225280
 Phase B epoch 10/60 loss=0.242459 PSNR=19.4010 SSIM=0.779117 LPIPS=0.276756 lr=0.00018930
+Phase B epoch 11/60 step 1/40 loss=0.238877
+Phase B epoch 11/60 step 20/40 loss=0.227412
+Phase B epoch 11/60 step 40/40 loss=0.219898
+Phase B epoch 11/60 loss=0.238752 PSNR=20.2942 SSIM=0.797482 LPIPS=0.265239 lr=0.00018685
+Phase B epoch 12/60 step 1/40 loss=0.223838
+Phase B epoch 12/60 step 20/40 loss=0.226028
+Phase B epoch 12/60 step 40/40 loss=0.228498
+Phase B epoch 12/60 loss=0.229462 PSNR=20.5793 SSIM=0.803504 LPIPS=0.262324 lr=0.00018416
+Phase B epoch 13/60 step 1/40 loss=0.213118
+Phase B epoch 13/60 step 20/40 loss=0.228695
+Phase B epoch 13/60 step 40/40 loss=0.256683
+Phase B epoch 13/60 loss=0.229834 PSNR=20.7475 SSIM=0.806896 LPIPS=0.259702 lr=0.00018126
+Phase B epoch 14/60 step 1/40 loss=0.193602
+Phase B epoch 14/60 step 20/40 loss=0.230987
+Phase B epoch 14/60 step 40/40 loss=0.257561
+Phase B epoch 14/60 loss=0.225530 PSNR=21.0553 SSIM=0.814998 LPIPS=0.254945 lr=0.00017813
+Phase B epoch 15/60 step 1/40 loss=0.228234
+Phase B epoch 15/60 step 20/40 loss=0.224599
+Phase B epoch 15/60 step 40/40 loss=0.216726
+Phase B epoch 15/60 loss=0.218678 PSNR=21.2423 SSIM=0.818740 LPIPS=0.252789 lr=0.00017480
+Phase B epoch 16/60 step 1/40 loss=0.098887
+Phase B epoch 16/60 step 20/40 loss=0.233489
+Phase B epoch 16/60 step 40/40 loss=0.217277
+Phase B epoch 16/60 loss=0.224441 PSNR=21.2317 SSIM=0.818580 LPIPS=0.252748 lr=0.00017127
+Phase B epoch 17/60 step 1/40 loss=0.259218
+Phase B epoch 17/60 step 20/40 loss=0.224891
+Phase B epoch 17/60 step 40/40 loss=0.234275
+Phase B epoch 17/60 loss=0.224980 PSNR=21.4977 SSIM=0.827468 LPIPS=0.247972 lr=0.00016756
+Phase B epoch 18/60 step 1/40 loss=0.207483
+Phase B epoch 18/60 step 20/40 loss=0.216446
+Phase B epoch 18/60 step 40/40 loss=0.202612
+Phase B epoch 18/60 loss=0.225292 PSNR=21.5307 SSIM=0.829094 LPIPS=0.246334 lr=0.00016366
+Phase B epoch 19/60 step 1/40 loss=0.187890
+Phase B epoch 19/60 step 20/40 loss=0.245630
+Phase B epoch 19/60 step 40/40 loss=0.235891
+Phase B epoch 19/60 loss=0.219052 PSNR=21.5397 SSIM=0.828244 LPIPS=0.246931 lr=0.00015960
+Phase B epoch 20/60 step 1/40 loss=0.260549
+Phase B epoch 20/60 step 20/40 loss=0.270555
+Phase B epoch 20/60 step 40/40 loss=0.279766
+Phase B epoch 20/60 loss=0.232037 PSNR=21.5541 SSIM=0.831898 LPIPS=0.242741 lr=0.00015539
