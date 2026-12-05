@@ -65,5 +65,6 @@
       "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
     }
   },
-  "teacher_elapsed_seconds": 3031.730839585
+  "teacher_elapsed_seconds": 3031.730839585,
+  "student_elapsed_seconds": 1100.6333469509996
 }
