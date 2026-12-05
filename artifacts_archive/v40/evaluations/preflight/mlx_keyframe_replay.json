@@ -1,0 +1,107 @@
+{
+  "isolated_keyframe": {
+    "pytorch_mps_seconds": 5.580439124954864,
+    "mlx_seconds": 4.386999082984403,
+    "mae": 0.00043565448140725493,
+    "max_abs": 0.037353515625,
+    "output_psnr": 61.025024234807304,
+    "checkpoint_state": "base_FASHN_without_LoRA",
+    "shape": [
+      576,
+      384
+    ]
+  },
+  "normal_scheduling": {
+    "input": "virtual_camera_replay",
+    "renderer": "fashn_livemirror",
+    "browser": "Chrome/158.0.8127.108",
+    "resolution": [
+      1280,
+      720
+    ],
+    "seconds": 24,
+    "observed_seconds": 24.13890000009537,
+    "display_frames": 647,
+    "neural_painted_frames": 244,
+    "browser_display_fps": 26.80320975675958,
+    "browser_e2e_fps": 10.10816565788151,
+    "e2e_p50_ms": 84.70000004768372,
+    "e2e_p95_ms": 462.7000000214595,
+    "browser_model_p95_ms": 171.9945159912109,
+    "server_p50_ms": 46.86164665222168,
+    "server_p95_ms": 328.005305480957,
+    "active_ui": "光流合成 113.4 ms · 本机往返 183.2 ms",
+    "socket": [
+      {
+        "status": "open",
+        "protocol": "fashn-livemirror-v4"
+      }
+    ],
+    "last_outbound_packet": {
+      "bytes": 553512,
+      "nonfinite": 0,
+      "max": 2.3655354976654053
+    },
+    "capture": {
+      "sent": 298,
+      "webcodecs": 298
+    },
+    "engine_socket": "ws://127.0.0.1:8772/ws",
+    "fashn_optical_flow_frames": 244,
+    "fashn_optical_flow_fps": 10.10816565788151,
+    "warm_start_frames": 0,
+    "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+    "checkpoint_state": "untrained_preflight"
+  },
+  "background_scheduling": {
+    "input": "virtual_camera_replay",
+    "renderer": "fashn_livemirror",
+    "browser": "Chrome/158.0.8127.108",
+    "resolution": [
+      1280,
+      720
+    ],
+    "seconds": 24,
+    "observed_seconds": 24.00609999990463,
+    "display_frames": 683,
+    "neural_painted_frames": 435,
+    "browser_display_fps": 28.451102011685087,
+    "browser_e2e_fps": 18.120394399828715,
+    "e2e_p50_ms": 67.49999995231701,
+    "e2e_p95_ms": 201.42999998569613,
+    "browser_model_p95_ms": 82.77402420043931,
+    "server_p50_ms": 28.09112548828125,
+    "server_p95_ms": 144.59416046142564,
+    "active_ui": "光流合成 109.8 ms · 本机往返 166.8 ms",
+    "socket": [
+      {
+        "status": "open",
+        "protocol": "fashn-livemirror-v4"
+      }
+    ],
+    "last_outbound_packet": {
+      "bytes": 553512,
+      "nonfinite": 0,
+      "max": 2.2994701862335205
+    },
+    "capture": {
+      "sent": 446,
+      "webcodecs": 446
+    },
+    "engine_socket": "ws://127.0.0.1:8772/ws",
+    "fashn_optical_flow_frames": 435,
+    "fashn_optical_flow_fps": 18.120394399828715,
+    "warm_start_frames": 0,
+    "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+    "checkpoint_state": "untrained_preflight"
+  },
+  "bounded_cache_and_background": {
+    "cache_limit_mib": 64,
+    "measured_peak_mib": 2549,
+    "result": "Timed out waiting for the first generated keyframe"
+  },
+  "chrome_software_only": {
+    "result": "PoseLandmarker failed to acquire the WebGL texture interface"
+  },
+  "checkpoint_state": "base_FASHN_without_LoRA"
+}

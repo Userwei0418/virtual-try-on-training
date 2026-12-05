@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T13:40:06.453860+00:00",
+  "created_utc": "2026-12-05T13:58:56.043129+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -91,6 +91,10 @@
     "evaluations/preflight/m5_pretrained_scale_sweep.json": {
       "bytes": 2480,
       "sha256": "a645e99ba38e15323af12abe61a53d4ab892bb0299fbaa3206ac2898c065ae5a"
+    },
+    "evaluations/preflight/mlx_keyframe_replay.json": {
+      "bytes": 3156,
+      "sha256": "0e29499b26c037f3ff765d376b9feb53f806d2513f9e12f8d201a8c0f27c6bca"
     },
     "evaluations/preflight/student_fp16_timing.json": {
       "bytes": 479,
