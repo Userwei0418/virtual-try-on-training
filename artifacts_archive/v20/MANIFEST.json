@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T09:30:18.080638+00:00",
+  "created_utc": "2026-12-05T09:31:35.302878+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -386,6 +386,26 @@
       "bytes": 284790,
       "sha256": "a56f3952605b94ac14683254842dddbe970c59bf84507fb2a16a465979793105"
     },
+    "evaluations/preflight/blind_geometry_preflight.json": {
+      "bytes": 1330,
+      "sha256": "d4caedebf50437511261e9357d414c87a20740db69f3d47a453d1f6589dcf998"
+    },
+    "evaluations/preflight/chrome-preflight.json": {
+      "bytes": 596,
+      "sha256": "a678265322aff48c72030e83a80c46ba9891f4804b1579ba73fc23c02c845e6d"
+    },
+    "evaluations/preflight/generator-speed.json": {
+      "bytes": 356,
+      "sha256": "76c2f5fa0c1e04ef516ee3b0cfbda87339fd63ac881f6de370d68253c4ebd23e"
+    },
+    "evaluations/preflight/teacher-rejected-audit.jpg": {
+      "bytes": 196518,
+      "sha256": "e4b8217cbc8fc00b3b18feb2d1c663ac76f8583853f763bf9a1d9440dedfe46f"
+    },
+    "evaluations/preflight/validation-target-oracle.json": {
+      "bytes": 12979,
+      "sha256": "d50ef12986cec8746e64c1f7a55fe7593a5015feafdfc296b28ffd3766193fbc"
+    },
     "training_logs/best_validation.json": {
       "bytes": 159,
       "sha256": "84c32889993a1ac8af1eb57145e75f169e75f3fefbdb0c17af926409b07bbccb"
@@ -717,6 +737,10 @@
     "training_logs/epoch_progression/phaseB_065.jpg": {
       "bytes": 47730,
       "sha256": "bb274c669b77178dc412e5afe4b6f0c6b94d5a297cc20b096f6170ce97669f76"
+    },
+    "training_logs/github_verification.json": {
+      "bytes": 189,
+      "sha256": "1a338942ff520ec809c729fbb24ea40aa7d28ac846b327bc03b9499c52326db9"
     },
     "training_logs/loss_curves.png": {
       "bytes": 70432,
