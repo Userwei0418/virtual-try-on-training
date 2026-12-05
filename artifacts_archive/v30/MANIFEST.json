@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T12:55:54.965232+00:00",
+  "created_utc": "2026-12-05T12:56:53.588221+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -41,12 +41,12 @@
       "sha256": "4778e7121fb6a149ad5ed619705fcc15594889b471f30d3382c2d285786807b2"
     },
     "datasets/open_images_train.jsonl": {
-      "bytes": 6169706,
-      "sha256": "e2c4863f6fc5883884d0a5191655df7c05a86e28ba53b20ebb47ac6d8b827adb"
+      "bytes": 8273350,
+      "sha256": "8b9aef792d1a0bf50e56d9dc9fee19c13e76ff49f7cc052fd1f35dc56a09b432"
     },
     "datasets/open_images_train_asset_packs.json": {
-      "bytes": 1057386,
-      "sha256": "79a015eedcf1a03ca09b7dddfac3edf2ccc55bba8a965127813a5b1bb41695db"
+      "bytes": 1988481,
+      "sha256": "97ae23b86c4d937d1b33e4ecd5190b6e276b79aef794e619e485c37125dbd16e"
     },
     "datasets/open_images_train_screening.jsonl": {
       "bytes": 506319,
@@ -287,6 +287,78 @@
     "training_logs/v31_teacher_schedule.json": {
       "bytes": 145,
       "sha256": "688e9f6e9194aa998379f2a947bd7b9f9ac4f6dcbf73f36079c9c0fd6ee2115d"
+    },
+    "datasets/v31_local_source_reserve_merge.json": {
+      "bytes": 159,
+      "sha256": "f6948d369c08f7d19c2e8955cec02bc5eaf42744e5add5bc86bea5ab195e14f6"
+    },
+    "datasets/v31_local_source_reserve_lfs.json": {
+      "bytes": 113,
+      "sha256": "e292656cccef9166ae6dbf5fc5d1943720f972f955dd6bb191f3fb988118685a"
+    },
+    "datasets/v31_curated_train_04800.tar.zst": {
+      "bytes": 44866676,
+      "sha256": "e4a205dd98c6a90d86273407e44096866e8eca1e5128cf1ad1442b731fc63a7d"
+    },
+    "datasets/v31_curated_train_05000.tar.zst": {
+      "bytes": 44303172,
+      "sha256": "4b465f92dbe715a1739da158ed6d380fd1fd06a9627bfb564ed9245a0e507ad1"
+    },
+    "datasets/v31_curated_train_05200.tar.zst": {
+      "bytes": 43317350,
+      "sha256": "86bb72fefd8177872b7dfe01717b6185f3403dbc484024dd5121588d2c1b1a7b"
+    },
+    "datasets/v31_curated_train_05400.tar.zst": {
+      "bytes": 45583269,
+      "sha256": "de0669b6481f2ced53080b21bd0091fcd384be03267ae25fd2780adecda5ab0f"
+    },
+    "datasets/v31_curated_train_05600.tar.zst": {
+      "bytes": 44162355,
+      "sha256": "ac66e30c084ad1f54ab731ccaab8b09647afaa6e4e1685c95ba25bc388319e74"
+    },
+    "datasets/v31_curated_train_05800.tar.zst": {
+      "bytes": 42625334,
+      "sha256": "8a4de07d1d3df5ddfc8d239f6b03c965ca2a09d959445f45565ee1dc2edeca20"
+    },
+    "datasets/v31_curated_train_06000.tar.zst": {
+      "bytes": 45565393,
+      "sha256": "f880b7e5e2d46b2272dfaa4d48acdcbc220f3924aaf2a82c3011555e36ded140"
+    },
+    "datasets/v31_curated_train_06200.tar.zst": {
+      "bytes": 47096919,
+      "sha256": "3d1d1aa96e048db49a4488ee07df7b248f0efcdc4583005a6d5d3bc3f2def6de"
+    },
+    "datasets/v31_curated_train_03400.tar.zst": {
+      "bytes": 44526726,
+      "sha256": "443b553aa54abd2c9b8f7e8770f041165fb29dbf7501835e40e633a8e88b88f1"
+    },
+    "datasets/v31_curated_train_03600.tar.zst": {
+      "bytes": 45990519,
+      "sha256": "f012be2cc14347a8f52710bc6ca14ec125d7bd9bdfad464297afdd1a9f4d2ece"
+    },
+    "datasets/v31_curated_train_03800.tar.zst": {
+      "bytes": 43806830,
+      "sha256": "83f4dcfcabb241d30b29538650ec200611ae55d5b161c3d4623cd8e91614153e"
+    },
+    "datasets/v31_curated_train_04000.tar.zst": {
+      "bytes": 44618593,
+      "sha256": "a9d8351a8d2715f5e03de92b086b096595ef80ef860dae85c7a1f1a8b25598b9"
+    },
+    "datasets/v31_curated_train_04200.tar.zst": {
+      "bytes": 43907825,
+      "sha256": "59cba2754f97d4675c565af30d0c2b4aaf1141705b4cdeca6e632a53e201228b"
+    },
+    "datasets/v31_curated_train_04400.tar.zst": {
+      "bytes": 43658760,
+      "sha256": "2030cbfae1e959fe82ec1f0919a45f2c0dc362d8ba721c873309282713beb366"
+    },
+    "datasets/v31_curated_train_04600.tar.zst": {
+      "bytes": 43568323,
+      "sha256": "b45f6e2e4fc51d34849b9eb9f51263cfd89bce22f59a3ed58b6888308efc40b6"
+    },
+    "datasets/open_images_train_asset_packs_complete.json": {
+      "bytes": 1492765,
+      "sha256": "72b8e69df0e69f05b6fd1acee1c4e74afdf100e4861dd4856bf92ee9016f9697"
     }
   }
 }
