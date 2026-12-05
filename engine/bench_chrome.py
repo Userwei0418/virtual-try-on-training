@@ -150,7 +150,7 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
               capture: pfwarpBench.capture
             })""")
             raise RuntimeError(f"Chrome did not receive continuous neural patches. {state}")
-        await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0")
+        await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0; pfwarpBench.capture = {}")
         await asyncio.sleep(seconds)
         result = await evaluate("pfwarpBench")
         display, neural = result["display"], result["neural"]
@@ -170,6 +170,8 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
             "e2e_p50_ms": float(np.percentile([row["e2e"] for row in neural], 50)),
             "e2e_p95_ms": float(np.percentile([row["e2e"] for row in neural], 95)),
             "browser_model_p95_ms": float(np.percentile([row["model"] for row in neural], 95)),
+            "server_p50_ms": float(np.percentile([row["server"] for row in neural], 50)),
+            "server_p95_ms": float(np.percentile([row["server"] for row in neural], 95)),
             "active_ui": status, "socket": result["connections"], "last_outbound_packet": result["packet"], "capture": result["capture"],
         }
         if mode == "fashn_livemirror":

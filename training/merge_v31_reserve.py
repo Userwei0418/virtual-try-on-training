@@ -76,8 +76,11 @@ def merge(archive, reserves, dry_run):
                 for row in training + additions:
                     temp.write(json.dumps(row) + "\n")
             staging.replace(registry)
-        write_json(data / "v31_candidate_reserve_merge.json", summary)
+        receipt = data / "v31_candidate_reserve_merge.json"
+        if additions or not receipt.is_file():
+            write_json(receipt, summary)
     print(json.dumps(summary, indent=2), flush=True)
+    return summary
 
 
 if __name__ == "__main__":

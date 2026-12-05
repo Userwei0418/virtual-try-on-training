@@ -7,7 +7,7 @@ const fullFrameNeural = ["v30", "v31"].includes(document.body.dataset.neuralVers
 
 const ui = Object.fromEntries([
   "stage", "video", "camera", "demo", "occlusion", "mirror", "source-dot", "source-status",
-  "guide", "status", "frame-rate", "neural-rate", "tracker-status", "model-status", "sample-garment", "material-status",
+  "guide", "status", "frame-rate", "neural-rate", "tracker-status", "model-status", "sample-garment", "material-status", "neural-overlay",
 ].map(id => [id, document.getElementById(id)]));
 const { width, height } = ui.stage;
 const demo = createDemo(width, height);
@@ -47,7 +47,7 @@ let fpsStarted = performance.now();
 let updateFrames = 0;
 let updateStarted = performance.now();
 const neuralFactory = fullFrameNeural ? createNeuralStreamV30 : createNeuralStream;
-const neural = neuralFactory(ui.stage, showStatus, (e2e, model) => {
+const neural = neuralFactory(ui.stage, showStatus, (e2e, model, server, method) => {
   const now = performance.now();
   updateFrames++;
   if (now - updateStarted >= 950) {
@@ -58,9 +58,10 @@ const neural = neuralFactory(ui.stage, showStatus, (e2e, model) => {
   }
   if (now - sourceStatusAt > 300) {
     sourceStatusAt = now;
-    showStatus(`神经试衣 · 模型 ${model.toFixed(1)} ms · 本机往返 ${e2e.toFixed(1)} ms`);
+    const processing = method === 1 ? "光流合成" : "神经推理";
+    showStatus(`${processing} ${model.toFixed(1)} ms · 本机往返 ${e2e.toFixed(1)} ms`);
   }
-});
+}, ui["neural-overlay"]);
 
 function countFrame(now) {
   frames++;
@@ -85,6 +86,16 @@ function setMode(next) {
   ui.guide.hidden = true;
   resetNeuralCounter();
   setMaskWorker(next === "camera" && rendering === "mesh");
+  syncVideoLayers();
+}
+
+function syncVideoLayers() {
+  const overlay = ui["neural-overlay"];
+  if (!overlay) return;
+  const liveNeural = mode === "camera" && isNeural();
+  ui.video.hidden = overlay.hidden = !liveNeural;
+  ui.stage.hidden = liveNeural;
+  ui.video.classList.toggle("is-mirrored", ui.mirror.checked);
 }
 
 function resetNeuralCounter() {
@@ -435,6 +446,7 @@ document.getElementById("render-mode").addEventListener("change", event => {
     }
   }
   setMaskWorker(mode === "camera" && rendering === "mesh");
+  syncVideoLayers();
   neural.stop();
   resetNeuralCounter();
   fpsStarted = performance.now();
@@ -451,6 +463,7 @@ document.getElementById("render-mode").addEventListener("change", event => {
 ui.occlusion.addEventListener("change", () => {
   if (mode === "demo") showStatus(ui.occlusion.checked ? "示范 · 手臂遮挡已开启。" : "示范 · 手臂遮挡已关闭。");
 });
+ui.mirror.addEventListener("change", syncVideoLayers);
 window.addEventListener("pagehide", stopCamera);
 boot().catch(error => {
   console.error(error);

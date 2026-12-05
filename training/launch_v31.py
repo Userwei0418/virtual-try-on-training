@@ -10,7 +10,7 @@ from training.launch_colab import HOME_CLI, REPOSITORY, REMOTE_WORKSPACE, balanc
 from training.launch_v20 import ssh_transport
 
 
-def launch(before, mode, resume=False):
+def launch(before, mode, resume=False, reserve_source=()):
     branch = output(["git", "branch", "--show-current"]).strip()
     match = re.fullmatch(r"runs/v31-([0-9]{8}T[0-9]{6}Z)", branch)
     if match is None:
@@ -35,6 +35,8 @@ def launch(before, mode, resume=False):
     if not resume or not access.is_file():
         prepare_worker(cli, session, script, access, branch, lfs_include=include, run_code=run)
     remote_args = ["-u", "-m", "training.colab_v31", "--branch", branch, "--usage-before", str(before), "--mode", mode]
+    for folder in reserve_source:
+        remote_args.extend(("--reserve-source", folder))
     run(cli, session, script, f"""
 import os
 import shutil
@@ -68,4 +70,5 @@ if __name__ == "__main__":
     p.add_argument("--before", type=float, required=True)
     p.add_argument("--mode", choices=("unified", "teacher", "lora", "student"), default="unified")
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--reserve-source", action="append", default=[])
     launch(**vars(p.parse_args()))

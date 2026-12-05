@@ -20,7 +20,9 @@ from training.calibrate_uv_prior_v30 import PARAMETERS, garment_input, mask_iou,
 from training.dataset_v30 import (FramingBatches, LANDSCAPE, PORTRAIT, TeacherPairsV30,
                                   add_bulk, camera_frame, tensors)
 from training.pf_warp_tryon_model import fuse_student_for_inference
-from training.pf_warp_tryon_v31 import BACKBONES, FLOW_WEIGHTS, PFWarpTryOnV31, SEMANTIC_WEIGHTS_SHA256
+from training.pf_warp_tryon_v31 import (BACKBONES, FLOW_WEIGHTS, PFWarpTryOnV31, RESNET34_CARD,
+                                      RESNET34_REVISION, RESNET34_URL, SEMANTIC_WEIGHTS_SHA256,
+                                      resnet34_pretrained_path)
 from training.pose_and_losses import GradientEdgeLoss, camera_conditions_v30
 from training.real_sources_v31 import MODEL, SemanticParser
 from training.teacher_v30 import photograph
@@ -130,8 +132,13 @@ def provenance(archive, config):
     parser_sha = sha256(MODEL)
     if parser_sha != SEMANTIC_WEIGHTS_SHA256:
         raise ValueError("Semantic parser weights differ from the verified local checkpoint")
+    synthesis = (info(BACKBONES[config["backbone"]][1]) if config["backbone"] != "resnet34" else
+                 {"checkpoint": "timm/resnet34.ra4_e3600_r224_in1k", "url": RESNET34_URL,
+                  "revision": RESNET34_REVISION, "sha256": sha256(resnet34_pretrained_path()),
+                  "implementation_license": "BSD-3-Clause", "checkpoint_license": "Apache-2.0",
+                  "checkpoint_terms_verified": True, "license_evidence": RESNET34_CARD})
     facts = {"architecture": "PFWarpTryOnV31", "torchvision": torchvision.__version__,
-             "synthesis": info(BACKBONES[config["backbone"]][1]), "correspondence": info(FLOW_WEIGHTS),
+             "synthesis": synthesis, "correspondence": info(FLOW_WEIGHTS),
              "semantic_parser": {"sha256": parser_sha,
                                  "asset": "selfie_multiclass_256x256",
                                  "source": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"},

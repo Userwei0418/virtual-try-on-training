@@ -1,0 +1,24 @@
+{
+  "frames_submitted": 1150,
+  "frames_returned": 1150,
+  "method_counts": {
+    "3": 6,
+    "2": 257,
+    "1": 887
+  },
+  "window_after_first_fashn_seconds": 39.573539790930226,
+  "compute_ms": [
+    17.079832077026367,
+    66.6774948120117
+  ],
+  "server_ms": [
+    29.191083908081055,
+    115.99156188964837
+  ],
+  "round_trip_ms": [
+    37.43779216893017,
+    154.77930807974175
+  ],
+  "steady_fashn_frames": 887,
+  "steady_fashn_fps": 22.41396662229568
+}

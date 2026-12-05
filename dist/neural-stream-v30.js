@@ -2,11 +2,11 @@ const MAGIC = 0x56544f4e;
 const HEADER = 32;
 const MAX_IN_FLIGHT = 2;
 
-export function createNeuralStreamV30(stage, onStatus, onFrame) {
+export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   const semantic = document.body.dataset.neuralVersion === "v31";
   const version = semantic ? 4 : 3;
 
-  const view = stage.getContext("2d");
+  const view = (overlay || stage).getContext("2d");
   const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
   let stream, capture, latest, ready, mirror, status, id = 0;
   let painted = 0;
@@ -117,15 +117,20 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
 
   function draw(video, frame, mirrored, now) {
     mirror = mirrored;
-    view.save();
-    if (mirrored) view.setTransform(-1, 0, 0, 1, stage.width, 0);
-    view.drawImage(video, 0, 0, stage.width, stage.height);
-    view.restore();
+    const width = view.canvas.width, height = view.canvas.height;
+    if (overlay) {
+      view.clearRect(0, 0, width, height);
+    } else {
+      view.save();
+      if (mirrored) view.setTransform(-1, 0, 0, 1, width, 0);
+      view.drawImage(video, 0, 0, width, height);
+      view.restore();
+    }
     if (latest && latest.mirror === mirrored && now - latest.received < 180) {
-      view.drawImage(latest.bitmap, 0, 0, stage.width, stage.height);
+      view.drawImage(latest.bitmap, 0, 0, width, height);
       if (latest.id !== painted && latest.method !== 3) {
         painted = latest.id;
-        onFrame(now - latest.sent, latest.modelMs, latest.serverMs);
+        onFrame(now - latest.sent, latest.modelMs, latest.serverMs, latest.method);
         stage.dispatchEvent(new CustomEvent("vton-neural-paint", {detail: {
           id: painted, sent: latest.sent, model: latest.modelMs, server: latest.serverMs, method: latest.method,
         }}));

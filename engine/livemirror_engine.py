@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 import os
 from pathlib import Path
@@ -30,6 +30,12 @@ class Keyframe:
     elapsed_ms: float
     ready_at: float
     generated: bool = True
+    premultiplied_rgba: np.ndarray = field(init=False, repr=False)
+
+    def __post_init__(self):
+        self.premultiplied_rgba = np.concatenate((self.premultiplied, self.alpha[..., None]), axis=2)
+        self.premultiplied = self.premultiplied_rgba[..., :3]
+        self.alpha = self.premultiplied_rgba[..., 3]
 
 
 def sized_maps(masks, size):
@@ -314,8 +320,8 @@ class LiveMirror:
         qx, qy = map_coordinates(*FLOW_SIZE)
         aligned_gray = cv2.remap(key.gray, qx + flow[..., 0], qy + flow[..., 1], cv2.INTER_LINEAR,
                                  borderMode=cv2.BORDER_REFLECT_101)
-        premultiplied = cv2.remap(key.premultiplied, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        alpha = cv2.remap(key.alpha, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        rgba = cv2.remap(key.premultiplied_rgba, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        premultiplied, alpha = rgba[..., :3], rgba[..., 3]
         foreground = cv2.resize(alpha, FLOW_SIZE, interpolation=cv2.INTER_AREA) > .25
         residual = cv2.absdiff(curr, aligned_gray)
         score = float(cv2.mean(residual, mask=foreground.astype(np.uint8))[0]) if foreground.any() else 0.

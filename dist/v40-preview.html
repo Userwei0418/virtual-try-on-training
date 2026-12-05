@@ -20,7 +20,9 @@
     <div class="layout">
       <section class="monitor" aria-label="试衣画面">
         <div class="viewport">
+          <video id="video" muted playsinline hidden aria-label="摄像头实时画面"></video>
           <canvas id="stage" width="1280" height="720" aria-label="试衣实时合成画面"></canvas>
+          <canvas id="neural-overlay" width="576" height="320" hidden aria-hidden="true"></canvas>
           <div class="view-status"><span id="source-dot"></span><span id="source-status">示范</span></div>
           <div id="guide" class="view-guide" hidden>请让头部和双肩入镜</div>
         </div>
@@ -63,7 +65,6 @@
         </div>
       </aside>
     </div>
-    <video id="video" muted playsinline hidden></video>
   </main>
   <script type="module" src="./app.js"></script>
 </body>

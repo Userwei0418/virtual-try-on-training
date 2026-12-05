@@ -1,28 +1,45 @@
 """Pretrained V3.1 correspondence and semantic garment rendering."""
 import math
+from pathlib import Path
 
+from safetensors.torch import load_file
 import torch
 from torch import nn
 from torch.nn import functional as F
 from torchvision.models import (
-    ConvNeXt_Tiny_Weights, MobileNet_V3_Large_Weights, ResNet34_Weights,
+    ConvNeXt_Tiny_Weights, MobileNet_V3_Large_Weights,
     convnext_tiny, mobilenet_v3_large, resnet34,
 )
 from torchvision.models.optical_flow import Raft_Small_Weights, raft_small
 from torchvision.models.optical_flow._utils import grid_sample as sample_pixels, upsample_flow
 from torchvision.models.optical_flow.raft import MaskPredictor
 
+from training.archive import sha256
 from training.pf_warp_tryon_v30 import resize
 from training.pose_and_losses import UV_PRIOR_V30, camera_conditions_v30
 
 
 BACKBONES = {
-    "resnet34": (resnet34, ResNet34_Weights.IMAGENET1K_V1),
+    "resnet34": (resnet34, None),
     "convnext_tiny": (convnext_tiny, ConvNeXt_Tiny_Weights.IMAGENET1K_V1),
     "mobilenet_v3_large": (mobilenet_v3_large, MobileNet_V3_Large_Weights.IMAGENET1K_V2),
 }
 FLOW_WEIGHTS = Raft_Small_Weights.C_T_V2
 SEMANTIC_WEIGHTS_SHA256 = "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+RESNET34_CARD = "https://huggingface.co/timm/resnet34.ra4_e3600_r224_in1k"
+RESNET34_REVISION = "3d148ac100644e64a44c430675df721acddd3300"
+RESNET34_URL = f"{RESNET34_CARD}/resolve/{RESNET34_REVISION}/model.safetensors"
+RESNET34_SHA256 = "efaf289437d52469c302784a482d5a7137565683f16bffc1cba5108ff2f855ad"
+
+
+def resnet34_pretrained_path():
+    path = Path(torch.hub.get_dir()) / "checkpoints" / "resnet34-ra4-efaf2894.safetensors"
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.hub.download_url_to_file(RESNET34_URL, str(path), hash_prefix=RESNET34_SHA256, progress=False)
+    if sha256(path) != RESNET34_SHA256:
+        raise ValueError("ResNet34 pretrained checkpoint SHA-256 mismatch")
+    return path
 
 
 def tied_rgb_stem(original, channels):
@@ -47,6 +64,8 @@ class SynthesisEncoder(nn.Module):
         builder, weights = BACKBONES[backbone]
         base = builder(weights=weights if pretrained else None)
         if backbone == "resnet34":
+            if pretrained:
+                base.load_state_dict(load_file(resnet34_pretrained_path()), strict=True)
             base.conv1 = tied_rgb_stem(base.conv1, 24)
             self.blocks = nn.ModuleList([
                 nn.Sequential(base.conv1, base.bn1, base.relu),

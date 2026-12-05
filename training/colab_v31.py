@@ -14,7 +14,7 @@ from training.archive_v30 import V30Publisher, restore
 from training.colab_job import ConsoleLog, REVISION, install_teacher
 
 
-def run(branch, usage_before, mode="unified", archive=Path("artifacts_archive/v30")):
+def run(branch, usage_before, mode="unified", archive=Path("artifacts_archive/v30"), reserve_source=()):
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported(including_emulation=False):
         raise RuntimeError("The assigned GPU must support native BF16")
     name = torch.cuda.get_device_name()
@@ -43,6 +43,17 @@ def run(branch, usage_before, mode="unified", archive=Path("artifacts_archive/v3
                 write_json(env_path, facts)
                 facts["teacher_assets"] = install_teacher(cache, weights)
                 write_json(env_path, facts)
+                if reserve_source:
+                    from training.merge_v31_reserve import merge
+                    from training.pack_curated_v31 import seal
+                    for folder in reserve_source:
+                        summary = folder / "datasets/open_images_train_summary.json"
+                        if not summary.is_file():
+                            raise ValueError(f"The requested photo intake has not finished: {folder}")
+                    expanded = merge(archive, reserve_source, dry_run=False)
+                    if expanded["reserve_candidates"]:
+                        seal(archive, "train", 200, partial=False)
+                        publisher.publish("Archive additional licensed real-person source pairs")
                 if mode in ("teacher", "unified"):
                     from training.teacher_v31 import label
                     label(archive, weights, gpu, publisher)
@@ -73,4 +84,5 @@ if __name__ == "__main__":
     p.add_argument("--branch", required=True)
     p.add_argument("--usage-before", required=True, type=float)
     p.add_argument("--mode", choices=("teacher", "lora", "student", "unified"), default="unified")
+    p.add_argument("--reserve-source", type=Path, action="append", default=[])
     run(**vars(p.parse_args()))
