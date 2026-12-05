@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T08:46:52.779041+00:00",
+  "created_utc": "2026-12-05T08:47:38.136242+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -77,8 +77,8 @@
   },
   "files": {
     "datasets/dataset_manifest.jsonl": {
-      "bytes": 3968426,
-      "sha256": "143e51c5a30e2e7e9f107be16bbcaf23b11f3ddaa08166adb97a79f290e8a5cb"
+      "bytes": 4021748,
+      "sha256": "93775627ced71cad43cfb1f3ffc00d4dd6bbd0b8723e8e5572055d3a621b8fc7"
     },
     "datasets/flow_source_pool.jsonl": {
       "bytes": 300868,
@@ -220,21 +220,25 @@
       "bytes": 4133753,
       "sha256": "ffd21f275b2eea9de69bdfe1b6b14629071bef081cefa346fbea22d162e205f3"
     },
+    "datasets/teacher_shards/batch-00034.tar.zst": {
+      "bytes": 4102783,
+      "sha256": "b53c064d6c55fdf47c4e0a94075709ffd6cc6bffd2373e0e6f370010bd1021bf"
+    },
     "datasets/teacher_shards/index.jsonl": {
-      "bytes": 214333,
-      "sha256": "8828601e850c5bf54065e1dd189cc905bac95faca89ba9dfa44174ad83e2ced2"
+      "bytes": 216141,
+      "sha256": "8003b0c5f7929314dd88a6360363699aee98751c01629e9aed8d5d84718e6fdc"
     },
     "training_logs/colab_console.log": {
-      "bytes": 2205,
-      "sha256": "555f7841d289fdd912fb229f0b05512682ecda41e32f08e7a127ca073fa764ba"
+      "bytes": 2241,
+      "sha256": "b1e2433978ea31f1281a7b1cb335afb0e45a81889edecf2f98949b3dd7ecfb06"
     },
     "training_logs/environment.json": {
       "bytes": 2465,
       "sha256": "7d66e603757a1171b889dee29d456d82e2bf1a9b5fecc68529ad8f2d4e73c25f"
     },
     "training_logs/teacher_batches.jsonl": {
-      "bytes": 3440,
-      "sha256": "b138dfdc9e70400f834da12e92cf67cba277eba1edfdd5c9ec6f6db198fcbfac"
+      "bytes": 3548,
+      "sha256": "13b267a6511c524328b8ba05bf9486fd6c48fc29728288605d1b5a4e0d13aad6"
     },
     "training_logs/v11_reuse_verified.json": {
       "bytes": 135,
