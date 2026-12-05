@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T13:24:09.002364+00:00",
+  "created_utc": "2026-12-05T13:40:06.453860+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -59,6 +59,10 @@
     "evaluations/preflight/chrome_base_motion_webcodecs.json": {
       "bytes": 1014,
       "sha256": "d62099b31eb41a284753cba140624c159a0c5899fc50238639b5492e4d7191e0"
+    },
+    "evaluations/preflight/chrome_fashn_cooperative_schedule.json": {
+      "bytes": 2954,
+      "sha256": "c9d979fd81ec492aaeffe18d3d54f7bbffb576344c45e215668a83773b8e8660"
     },
     "evaluations/preflight/chrome_livemirror_cached_browser_parse.json": {
       "bytes": 1084,
