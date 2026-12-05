@@ -1,6 +1,9 @@
 import { coverRect, loadClassifier, toCanvasPoints } from "./geometry.js";
 import { createDemo, createRenderer } from "./render.js";
 import { createNeuralStream } from "./neural-stream.js";
+import { createNeuralStreamV30 } from "./neural-stream-v30.js";
+
+const fullFrameNeural = document.body.dataset.neuralVersion === "v30";
 
 const ui = Object.fromEntries([
   "stage", "video", "camera", "demo", "occlusion", "mirror", "source-dot", "source-status",
@@ -42,7 +45,8 @@ let frames = 0;
 let fpsStarted = performance.now();
 let updateFrames = 0;
 let updateStarted = performance.now();
-const neural = createNeuralStream(ui.stage, showStatus, (e2e, model) => {
+const neuralFactory = fullFrameNeural ? createNeuralStreamV30 : createNeuralStream;
+const neural = neuralFactory(ui.stage, showStatus, (e2e, model) => {
   const now = performance.now();
   updateFrames++;
   if (now - updateStarted >= 950) {
@@ -235,7 +239,7 @@ async function enqueue(worker, resolution, now, currentSequence, onError) {
 function cameraFrame(now) {
   const { video } = ui;
   const frame = coverRect(video.videoWidth, video.videoHeight, width, height);
-  if (!poseBusy && video.currentTime !== videoTime && now - lastPoseAt > 24) {
+  if (poseWorker && !poseBusy && video.currentTime !== videoTime && now - lastPoseAt > 24) {
     videoTime = video.currentTime;
     lastPoseAt = now;
     poseBusy = true;
@@ -267,10 +271,16 @@ function onFrame(now) {
   }
   const source = live ? cameraFrame(now) : demo((now - demoStarted) / 1000);
   if (live && rendering === "neural") {
-    ui.guide.hidden = !!lastLandmarks;
-    neural.track(ui.video, lastLandmarks);
-    neural.draw(ui.video, source.frame, ui.mirror.checked, now);
-    neural.submit(ui.video, lastLandmarks, now);
+    if (fullFrameNeural) {
+      neural.draw(ui.video, source.frame, ui.mirror.checked, now);
+      ui.guide.hidden = neural.hasPatch();
+      neural.submit(ui.video, now);
+    } else {
+      ui.guide.hidden = !!lastLandmarks;
+      neural.track(ui.video, lastLandmarks);
+      neural.draw(ui.video, source.frame, ui.mirror.checked, now);
+      neural.submit(ui.video, lastLandmarks, now);
+    }
     countFrame(now);
     return;
   }
@@ -308,6 +318,7 @@ function onFrame(now) {
 }
 
 function enableTracking() {
+  if (poseWorker) return;
   const workerUrl = new URL("./vision-worker.js", import.meta.url);
   poseWorker = new Worker(workerUrl);
   const updateTracker = () => {
@@ -390,7 +401,12 @@ async function boot() {
   ui["model-status"].textContent = "Colab 遮挡模型已加载 · 合成数据训练";
   ui.demo.disabled = false;
   requestAnimationFrame(onFrame);
-  enableTracking();
+  if (fullFrameNeural) {
+    ui.camera.disabled = false;
+    ui["tracker-status"].textContent = "全画幅姿态追踪";
+  } else {
+    enableTracking();
+  }
 }
 
 ui.camera.addEventListener("click", toggleCamera);
@@ -401,6 +417,16 @@ ui.demo.addEventListener("click", () => {
 });
 document.getElementById("render-mode").addEventListener("change", event => {
   rendering = event.target.value;
+  if (fullFrameNeural) {
+    if (rendering === "mesh") {
+      enableTracking();
+    } else {
+      poseWorker?.terminate();
+      poseWorker = null;
+      poseReady = poseBusy = false;
+      lastLandmarks = posePoints = null;
+    }
+  }
   setMaskWorker(mode === "camera" && rendering === "mesh");
   neural.stop();
   resetNeuralCounter();

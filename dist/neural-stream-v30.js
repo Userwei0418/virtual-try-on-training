@@ -1,0 +1,150 @@
+const MAGIC = 0x56544f4e;
+const HEADER = 32;
+const MAX_IN_FLIGHT = 2;
+
+export function createNeuralStreamV30(stage, onStatus, onFrame) {
+  const view = stage.getContext("2d");
+  const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
+  let stream, capture, latest, ready, mirror, id = 0;
+  let painted = 0;
+  const pending = new Map();
+
+  function stop() {
+    const oldSocket = stream;
+    stream = undefined;
+    oldSocket?.close();
+    capture?.terminate();
+    capture = undefined;
+    ready = false;
+    latest?.bitmap.close();
+    latest = undefined;
+    for (const job of pending.values()) job.bitmap?.close();
+    pending.clear();
+  }
+
+  function connect() {
+    stop();
+    onStatus("正在连接本机 M5 全画幅神经试衣");
+    const socketPort = document.body.dataset.neuralPort || "8771";
+    const socket = new WebSocket(`ws://127.0.0.1:${socketPort}/ws`, "pfwarp-v30");
+    stream = socket;
+    socket.binaryType = "arraybuffer";
+    const worker = new Worker(workerUrl);
+    capture = worker;
+    worker.postMessage({init: true});
+    worker.onmessage = ({data}) => {
+      if (capture !== worker) return;
+      if (data.ready) {
+        ready = true;
+        return;
+      }
+      if (data.error) {
+        pending.delete(data.id);
+        onStatus("全画幅试衣读取失败，可查看原画面或旧版 2D 网格。");
+        return;
+      }
+      if (!pending.has(data.id)) return;
+      if (data.packet && socket.readyState === WebSocket.OPEN) socket.send(data.packet);
+      else {
+        pending.delete(data.id);
+        if (data.acquiringPose) onStatus("正在寻找双肩");
+      }
+    };
+    worker.onerror = () => {
+      if (capture !== worker) return;
+      stop();
+      onStatus("姿态追踪未能加载。");
+    };
+    socket.onopen = () => {
+      if (stream === socket) onStatus("全画幅试衣已连接 · 保持双肩在画面内");
+    };
+    socket.onclose = () => {
+      if (stream !== socket) return;
+      stop();
+      onStatus("本机 V3 神经试衣服务未连接。");
+    };
+    socket.onmessage = async ({data}) => {
+      if (stream !== socket || !(data instanceof ArrayBuffer) || data.byteLength <= HEADER) return;
+      const meta = new DataView(data);
+      const frameId = meta.getUint32(12, true);
+      const job = pending.get(frameId);
+      if (!job) return;
+      const width = meta.getUint16(6, true);
+      const height = meta.getUint16(8, true);
+      if (meta.getUint32(0) !== MAGIC || meta.getUint8(4) !== 3 || data.byteLength !== HEADER + width * height * 4
+          || width !== job.width || height !== job.height) {
+        pending.delete(frameId);
+        return;
+      }
+      try {
+        const bitmap = await createImageBitmap(new ImageData(new Uint8ClampedArray(data, HEADER), width, height));
+        if (stream !== socket || frameId <= (latest?.id || painted) || job.mirror !== mirror) {
+          bitmap.close();
+          return;
+        }
+        latest?.bitmap.close();
+        latest = {id: frameId, bitmap, mirror: job.mirror, sent: meta.getFloat64(16, true),
+          modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true), received: performance.now()};
+        onStatus("全画幅神经试衣运行中");
+      } catch (error) {
+        console.warn("Could not decode the V3 garment patch", error);
+      } finally {
+        if (stream === socket) pending.delete(frameId);
+      }
+    };
+  }
+
+  function draw(video, frame, mirrored, now) {
+    mirror = mirrored;
+    view.save();
+    if (mirrored) view.setTransform(-1, 0, 0, 1, stage.width, 0);
+    view.drawImage(video, 0, 0, stage.width, stage.height);
+    view.restore();
+    if (latest && latest.mirror === mirrored && now - latest.received < 180) {
+      view.drawImage(latest.bitmap, 0, 0, stage.width, stage.height);
+      if (latest.id !== painted) {
+        painted = latest.id;
+        onFrame(now - latest.sent, latest.modelMs, latest.serverMs);
+        stage.dispatchEvent(new CustomEvent("vton-neural-paint", {detail: {
+          id: painted, sent: latest.sent, model: latest.modelMs, server: latest.serverMs,
+        }}));
+      }
+    }
+  }
+
+  function flushBitmapQueue(worker) {
+    for (const [frameId, job] of pending) {
+      if (job.dispatched) continue;
+      if (!job.bitmap) return;
+      const {bitmap, sent, width, height, mirror} = job;
+      worker.postMessage({id: frameId, bitmap, sent, width, height, mirror}, [bitmap]);
+      job.dispatched = true;
+      delete job.bitmap;
+    }
+  }
+
+  function submit(video, now) {
+    if (!ready || !capture || stream?.readyState !== WebSocket.OPEN || pending.size >= MAX_IN_FLIGHT
+        || stream.bufferedAmount > 600000) return false;
+    const landscape = video.videoWidth >= video.videoHeight;
+    const [width, height] = landscape ? [576, 320] : [384, 576];
+    const frameId = ++id;
+    const worker = capture;
+    const job = {width, height, mirror, sent: now};
+    pending.set(frameId, job);
+    createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"}).then(bitmap => {
+      if (worker !== capture || !pending.has(frameId)) {
+        bitmap.close();
+        return;
+      }
+      job.bitmap = bitmap;
+      flushBitmapQueue(worker);
+    }, () => {
+      pending.delete(frameId);
+      if (worker === capture) flushBitmapQueue(worker);
+    });
+    return true;
+  }
+
+  return {start: connect, stop, draw, submit, hasPatch: () => Boolean(latest)};
+}

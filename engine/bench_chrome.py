@@ -28,13 +28,16 @@ window.WebSocket = class extends NativeWebSocket {
     this.addEventListener("message", event => {
       if (!(event.data instanceof ArrayBuffer) || event.data.byteLength < 20) return;
       const meta = new DataView(event.data);
+      if (meta.getUint32(0) === 0x56544f4e) return;
       samples.current = {id:meta.getUint32(0, true), sent:meta.getFloat64(4, true),
                          model:meta.getFloat32(12, true), server:meta.getFloat32(16, true)};
     });
   }
   send(buffer) {
     if (buffer instanceof ArrayBuffer && buffer.byteLength > 540) {
-      const data = new Float32Array(buffer,12,132);
+      const meta = new DataView(buffer);
+      const v3 = meta.getUint32(0) === 0x56544f4e;
+      const data = new Float32Array(buffer, v3 ? 24 : 12,132);
       samples.packet = {bytes:buffer.byteLength, nonfinite:data.filter(n=>!Number.isFinite(n)).length,
                         max:Math.max(...data.map(n=>Math.abs(n)))};
     }
@@ -58,6 +61,12 @@ CanvasRenderingContext2D.prototype.drawImage = function(source, ...args) {
   }
   return result;
 };
+document.querySelector("#stage").addEventListener("vton-neural-paint", ({detail}) => {
+  if (detail.id <= samples.last) return;
+  const now = performance.now();
+  samples.last = detail.id;
+  samples.neural.push({painted:now, e2e:now-detail.sent, model:detail.model, server:detail.server});
+});
 true
 """
 
@@ -127,7 +136,7 @@ async def run_probe(debugger, frontend, seconds):
             "e2e_p50_ms": float(np.percentile([row["e2e"] for row in neural], 50)),
             "e2e_p95_ms": float(np.percentile([row["e2e"] for row in neural], 95)),
             "browser_model_p95_ms": float(np.percentile([row["model"] for row in neural], 95)),
-            "active_ui": status,
+            "active_ui": status, "socket": result["connections"], "last_outbound_packet": result["packet"],
         }
 
 
