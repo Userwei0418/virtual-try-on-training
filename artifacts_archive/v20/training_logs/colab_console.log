@@ -13,3 +13,4 @@ Downloading DWPose/dw-ll_ucoco_384.onnx...
 [0mTryOnPipeline - INFO - Loading DWPose from /content/virtual-try-on-training/.cache/v20-colab/fashn_weights/dwpose[0m
 [0mTryOnPipeline - INFO - DWPose loaded[0m
 Teacher V2.0 step 8/504 · 112.21s
+Teacher V2.0 step 16/504 · 32.65s
