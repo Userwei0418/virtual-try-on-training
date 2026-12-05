@@ -15,18 +15,29 @@ from training.archive import sha256, write_json
 
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SCRIPT = """
-const samples = window.pfwarpBench = {display: [], neural: [], current: null, last: -1, time: -1};
+const samples = window.pfwarpBench = {display: [], neural: [], current: null, last: -1, time: -1, connections: [], packet: null};
 const NativeWebSocket = window.WebSocket;
 window.WebSocket = class extends NativeWebSocket {
   constructor(target, protocols) {
     super(target, protocols);
     if (!String(target).endsWith("/ws")) return;
+    for (const status of ["open", "error", "close"]) {
+      this.addEventListener(status, event => samples.connections.push({status, code:event.code, protocol:this.protocol}));
+    }
     this.addEventListener("message", event => {
       if (!(event.data instanceof ArrayBuffer) || event.data.byteLength < 20) return;
       const meta = new DataView(event.data);
       samples.current = {id:meta.getUint32(0, true), sent:meta.getFloat64(4, true),
                          model:meta.getFloat32(12, true), server:meta.getFloat32(16, true)};
     });
+  }
+  send(buffer) {
+    if (buffer instanceof ArrayBuffer && buffer.byteLength > 540) {
+      const data = new Float32Array(buffer,12,132);
+      samples.packet = {bytes:buffer.byteLength, nonfinite:data.filter(n=>!Number.isFinite(n)).length,
+                        max:Math.max(...data.map(n=>Math.abs(n)))};
+    }
+    return super.send(buffer);
   }
 };
 const drawImage = CanvasRenderingContext2D.prototype.drawImage;
@@ -87,7 +98,13 @@ async def run_probe(debugger, frontend, seconds):
                 break
             await asyncio.sleep(.5)
         else:
-            state = await evaluate("document.querySelector('#status').textContent")
+            state = await evaluate("""({
+              ui: document.querySelector('#status').textContent,
+              connections: pfwarpBench.connections,
+              outbound: pfwarpBench.packet,
+              display: pfwarpBench.display.length,
+              neural: pfwarpBench.neural.length
+            })""")
             raise RuntimeError(f"Chrome did not receive continuous neural patches. {state}")
         await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0")
         await asyncio.sleep(seconds)

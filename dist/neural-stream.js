@@ -2,12 +2,14 @@ const WIDTH = 384;
 const HEIGHT = 576;
 const POINTS = 33 * 4;
 const REQUEST_HEADER = 12;
+const PIXEL_OFFSET = REQUEST_HEADER + POINTS * Float32Array.BYTES_PER_ELEMENT;
 const REPLY_HEADER = 20;
 const FRAME_BYTES = WIDTH * HEIGHT * 4;
 const clip = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
 function videoCrop(landmarks, width, height, previous) {
-  if (!landmarks || Math.min(landmarks[11].visibility, landmarks[12].visibility) < .52) return null;
+  if (!landmarks || landmarks.length !== 33 || !width || !height ||
+      Math.min(landmarks[11].visibility ?? 0, landmarks[12].visibility ?? 0) < .52) return null;
   const [ls, rs, lh, rh] = [11, 12, 23, 24].map(i => landmarks[i]);
   const cx = (ls.x + rs.x) * width / 2;
   const cy = (ls.y + rs.y) * height / 2;
@@ -132,18 +134,21 @@ export function createNeuralStream(stage, onStatus, onFrame) {
       x: Math.round(box.x), y: Math.round(box.y),
       w: Math.round(box.w), h: Math.round(box.h),
     };
-    const packet = new ArrayBuffer(REQUEST_HEADER + POINTS * 4 + FRAME_BYTES);
+    const packet = new ArrayBuffer(PIXEL_OFFSET + FRAME_BYTES);
     const header = new DataView(packet);
     const frameId = ++id;
     header.setUint32(0, frameId, true);
     header.setFloat64(4, started, true);
     const points = new Float32Array(packet, REQUEST_HEADER, POINTS);
-    landmarks.forEach((point, i) => points.set([
-      (point.x * width - roi.x) / roi.w,
-      (point.y * height - roi.y) / roi.h,
-      point.z * width / roi.w,
-      point.visibility ?? 0,
-    ], i * 4));
+    if (!Number.isFinite(roi.w) || !Number.isFinite(roi.h) || roi.w < 3 || roi.h < 3) return false;
+    landmarks.forEach((point, i) => {
+      const x = (point.x * width - roi.x) / roi.w;
+      const y = (point.y * height - roi.y) / roi.h;
+      const z = point.z * width / roi.w;
+      const valid = Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z);
+      points.set(valid ? [clip(x, -9, 9), clip(y, -9, 9), clip(z, -9, 9),
+                          clip(point.visibility || 0, 0, 1)] : [0, 0, 0, 0], i * 4);
+    });
     jobs.set(frameId, {roi});
     const worker = capture;
     // Starting the bitmap in capture order and feeding one worker preserves WebSocket frame IDs.
@@ -170,7 +175,8 @@ export function createNeuralStream(stage, onStatus, onFrame) {
     for (const [frameId, job] of jobs) {
       if (!job.bitmapPending) continue;
       if (!job.bitmap) return;
-      worker.postMessage({id: frameId, bitmap: job.bitmap, packet: job.packet}, [job.bitmap, job.packet]);
+      worker.postMessage({id: frameId, bitmap: job.bitmap, packet: job.packet, pixelsOffset: PIXEL_OFFSET},
+        [job.bitmap, job.packet]);
       delete job.bitmap;
       delete job.packet;
       job.bitmapPending = false;
