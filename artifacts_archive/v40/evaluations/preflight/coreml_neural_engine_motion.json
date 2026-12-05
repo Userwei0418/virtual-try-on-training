@@ -1,0 +1,74 @@
+{
+  "checkpoint_state": "base FASHN without LoRA",
+  "coremltools": "9.0",
+  "attention_block": {
+    "checkpoint_state": "base isolated FASHN joint attention block",
+    "shape": [
+      1,
+      3072,
+      1280
+    ],
+    "compute_units": "ComputeUnit.CPU_AND_NE",
+    "coreml": {
+      "p50_ms": 78.04368704091758,
+      "p95_ms": 81.49337681243196,
+      "samples": 12
+    },
+    "pytorch_mps": {
+      "p50_ms": 52.25058295764029,
+      "p95_ms": 75.99776689894495,
+      "samples": 12
+    },
+    "mean_abs": 0.0003716292849276215,
+    "max_abs": 0.01953125
+  },
+  "same_seed_full_keyframe": {
+    "checkpoint_state": "base FASHN without LoRA",
+    "coreml_keyframe_s": 20.122584749944508,
+    "native_mps_keyframe_s": 11.265888917027041,
+    "psnr": 52.381481955728745
+  },
+  "chrome_720p_real_motion": {
+    "input": "virtual_camera_replay",
+    "renderer": "fashn_livemirror",
+    "browser": "Chrome/158.0.8127.108",
+    "resolution": [
+      1280,
+      720
+    ],
+    "seconds": 36,
+    "observed_seconds": 36.0155,
+    "display_frames": 1080,
+    "neural_painted_frames": 953,
+    "browser_display_fps": 29.987088892282486,
+    "browser_e2e_fps": 26.460829365134455,
+    "e2e_p50_ms": 51.0,
+    "e2e_p95_ms": 83.80000011444062,
+    "browser_model_p95_ms": 20.309641647338868,
+    "server_p50_ms": 18.470041275024414,
+    "server_p95_ms": 38.296165466308594,
+    "active_ui": "光流合成 12.2 ms · 本机往返 50.0 ms",
+    "socket": [
+      {
+        "status": "open",
+        "protocol": "fashn-livemirror-v4"
+      }
+    ],
+    "last_outbound_packet": {
+      "bytes": 553512,
+      "nonfinite": 0,
+      "max": 2.37003231048584
+    },
+    "capture": {
+      "sent": 1001,
+      "webcodecs": 1001
+    },
+    "engine_socket": "ws://127.0.0.1:8772/ws",
+    "fashn_optical_flow_frames": 953,
+    "fashn_optical_flow_fps": 26.460829365134455,
+    "warm_start_frames": 0,
+    "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+    "checkpoint_state": "untrained_preflight"
+  },
+  "last_generated_keyframe_in_replay_ms": 10669.012166094035
+}
