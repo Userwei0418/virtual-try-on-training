@@ -1,0 +1,202 @@
+{
+  "checkpoint_state": "pretrained_initialization_only",
+  "runtime_backend": "Apple M5 FP16 MPS",
+  "eager_and_compiled": {
+    "checkpoint_state": "pretrained_initialization_only",
+    "0.5": {
+      "eager": {
+        "576x320": {
+          "sample_count": 36,
+          "model_p50": 25.267791701480746,
+          "model_p95": 29.16556247510016,
+          "source": "normal_indoor_shirt.jpg"
+        },
+        "384x576": {
+          "sample_count": 36,
+          "model_p50": 27.713333372958004,
+          "model_p95": 43.109145772177726,
+          "source": "front.png"
+        }
+      },
+      "compiled": {
+        "576x320": {
+          "sample_count": 36,
+          "model_p50": 23.914000019431114,
+          "model_p95": 27.008281205780804,
+          "source": "normal_indoor_shirt.jpg"
+        },
+        "384x576": {
+          "sample_count": 36,
+          "model_p50": 35.537604126147926,
+          "model_p95": 76.20959379710257,
+          "source": "front.png"
+        }
+      },
+      "normal_indoor_shirt.jpg": {
+        "alpha_mean": 0.004885247442871332,
+        "alpha_max": 0.9376449584960938
+      },
+      "front.png": {
+        "alpha_mean": 0.005766590591520071,
+        "alpha_max": 0.9450349807739258
+      }
+    },
+    "1.0": {
+      "eager": {
+        "576x320": {
+          "sample_count": 36,
+          "model_p50": 47.18020837754011,
+          "model_p95": 56.45276029827073,
+          "source": "normal_indoor_shirt.jpg"
+        },
+        "384x576": {
+          "sample_count": 36,
+          "model_p50": 63.3515624795109,
+          "model_p95": 102.28126042056829,
+          "source": "front.png"
+        }
+      },
+      "compiled": {
+        "576x320": {
+          "sample_count": 36,
+          "model_p50": 49.7060832567513,
+          "model_p95": 63.8835311983712,
+          "source": "normal_indoor_shirt.jpg"
+        },
+        "384x576": {
+          "sample_count": 36,
+          "model_p50": 52.987083327025175,
+          "model_p95": 65.36190619226545,
+          "source": "front.png"
+        }
+      },
+      "normal_indoor_shirt.jpg": {
+        "alpha_mean": 0.0029336190782487392,
+        "alpha_max": 0.936614990234375
+      },
+      "front.png": {
+        "alpha_mean": 0.002499884692952037,
+        "alpha_max": 0.9376449584960938
+      }
+    }
+  },
+  "native_camera_transport": {
+    "input": "virtual_camera_replay",
+    "renderer": "neural",
+    "browser": "Chrome/158.0.8127.108",
+    "resolution": [
+      1280,
+      720
+    ],
+    "seconds": 24,
+    "observed_seconds": 24.01810000014305,
+    "display_frames": 719,
+    "neural_painted_frames": 436,
+    "browser_display_fps": 29.935756783247538,
+    "browser_e2e_fps": 18.15297629693453,
+    "e2e_p50_ms": 84.60000004768517,
+    "e2e_p95_ms": 184.524999940395,
+    "browser_model_p95_ms": 85.68363189697266,
+    "server_p50_ms": 64.20316696166992,
+    "server_p95_ms": 142.4481964111328,
+    "active_ui": "神经推理 42.0 ms · 本机往返 83.4 ms",
+    "socket": [
+      {
+        "status": "open",
+        "protocol": "pfwarp-v31"
+      }
+    ],
+    "last_outbound_packet": {
+      "bytes": 553512,
+      "nonfinite": 0,
+      "max": 2.3036282062530518
+    },
+    "capture": {
+      "sent": 435,
+      "webcodecs": 435
+    },
+    "engine_socket": "ws://127.0.0.1:8772/ws",
+    "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+    "checkpoint_state": "untrained_preflight"
+  },
+  "packed_transport_trial": {
+    "input": "virtual_camera_replay",
+    "renderer": "neural",
+    "browser": "Chrome/158.0.8127.108",
+    "resolution": [
+      1280,
+      720
+    ],
+    "seconds": 24,
+    "observed_seconds": 24.004299999952316,
+    "display_frames": 711,
+    "neural_painted_frames": 388,
+    "browser_display_fps": 29.61969313837156,
+    "browser_e2e_fps": 16.16377065778926,
+    "e2e_p50_ms": 84.40000004768399,
+    "e2e_p95_ms": 251.12000005006882,
+    "browser_model_p95_ms": 117.50816726684566,
+    "server_p50_ms": 59.71322822570801,
+    "server_p95_ms": 191.21753005981444,
+    "active_ui": "神经推理 59.9 ms · 本机往返 150.0 ms",
+    "socket": [
+      {
+        "status": "open",
+        "protocol": "pfwarp-v31-packed"
+      }
+    ],
+    "last_outbound_packet": {
+      "bytes": 553512,
+      "nonfinite": 0,
+      "max": 2.2749197483062744
+    },
+    "capture": {
+      "sent": 389,
+      "webcodecs": 389
+    },
+    "engine_socket": "ws://127.0.0.1:8772/ws",
+    "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+    "checkpoint_state": "untrained_preflight"
+  },
+  "duplicate_pose_and_overlay_removed": {
+    "input": "virtual_camera_replay",
+    "renderer": "neural",
+    "browser": "Chrome/158.0.8127.108",
+    "resolution": [
+      1280,
+      720
+    ],
+    "seconds": 24,
+    "observed_seconds": 24.006900000095367,
+    "display_frames": 691,
+    "neural_painted_frames": 159,
+    "browser_display_fps": 28.783391441512858,
+    "browser_e2e_fps": 6.623095859913957,
+    "e2e_p50_ms": 234.10000009536725,
+    "e2e_p95_ms": 553.9499999189377,
+    "browser_model_p95_ms": 270.65737915039045,
+    "server_p50_ms": 167.23146057128906,
+    "server_p95_ms": 503.76931457519527,
+    "active_ui": "神经推理 44.1 ms · 本机往返 149.9 ms",
+    "socket": [
+      {
+        "status": "open",
+        "protocol": "pfwarp-v31"
+      }
+    ],
+    "last_outbound_packet": {
+      "bytes": 553512,
+      "nonfinite": 0,
+      "max": 2.221707344055176
+    },
+    "capture": {
+      "sent": 158,
+      "webcodecs": 158
+    },
+    "engine_socket": "ws://127.0.0.1:8772/ws",
+    "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+    "checkpoint_state": "untrained_preflight"
+  },
+  "packed_protocol_enabled": false,
+  "compiled_model_enabled": false
+}

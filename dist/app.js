@@ -286,19 +286,21 @@ function onFrame(now) {
     }
     drawnFrame = cameraFrameNumber;
   }
+  if (live && fullFrameNeural && isNeural()) {
+    // Full-frame capture has its own 15 Hz pose worker.
+    neural.draw(ui.video, null, ui.mirror.checked, now);
+    ui.stage.dispatchEvent(new CustomEvent("vton-camera-paint", {detail: {frame: drawnFrame}}));
+    ui.guide.hidden = neural.hasPatch();
+    neural.submit(ui.video, now);
+    countFrame(now);
+    return;
+  }
   const source = live ? cameraFrame(now) : demo((now - demoStarted) / 1000);
   if (live && isNeural()) {
-    if (fullFrameNeural) {
-      neural.draw(ui.video, source.frame, ui.mirror.checked, now);
-      ui.stage.dispatchEvent(new CustomEvent("vton-camera-paint", {detail: {frame: drawnFrame}}));
-      ui.guide.hidden = neural.hasPatch();
-      neural.submit(ui.video, now);
-    } else {
-      ui.guide.hidden = !!lastLandmarks;
-      neural.track(ui.video, lastLandmarks);
-      neural.draw(ui.video, source.frame, ui.mirror.checked, now);
-      neural.submit(ui.video, lastLandmarks, now);
-    }
+    ui.guide.hidden = !!lastLandmarks;
+    neural.track(ui.video, lastLandmarks);
+    neural.draw(ui.video, source.frame, ui.mirror.checked, now);
+    neural.submit(ui.video, lastLandmarks, now);
     countFrame(now);
     return;
   }

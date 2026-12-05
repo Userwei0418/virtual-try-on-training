@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T14:29:23.693382+00:00",
+  "created_utc": "2026-12-05T14:41:58.256771+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -119,6 +119,10 @@
     "evaluations/preflight/teacher_framing_pilot.json": {
       "bytes": 9545,
       "sha256": "50ed0df6e7a084c53e1b466eae493c4a75ac3c9aa29a3805232694dc66ca74cc"
+    },
+    "evaluations/preflight/v31_mps_motion_transport.json": {
+      "bytes": 5773,
+      "sha256": "29f252344667bdd0271540fdc20ed299b9179d32e2b16bf192779138c4b31edd"
     },
     "evaluations/preflight/wire_replay_base_fast_canvas.json": {
       "bytes": 461,

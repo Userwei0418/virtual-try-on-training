@@ -11,6 +11,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
   let stream, capture, latest, ready, mirror, status, id = 0;
   let painted = 0;
+  let overlayActive = false;
   const pending = new Map();
 
   function stop() {
@@ -22,6 +23,8 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     ready = false;
     latest?.bitmap.close();
     latest = undefined;
+    if (overlayActive) view.clearRect(0, 0, view.canvas.width, view.canvas.height);
+    overlayActive = false;
     for (const job of pending.values()) job.bitmap?.close();
     pending.clear();
   }
@@ -129,17 +132,22 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   function draw(video, frame, mirrored, now) {
     mirror = mirrored;
     const width = view.canvas.width, height = view.canvas.height;
+    const fresh = latest && latest.mirror === mirrored && now - latest.received < 180;
     if (overlay) {
-      view.clearRect(0, 0, width, height);
+      // Native video updates underneath the overlay without repainting its pixels.
+      if (overlayActive && fresh && latest.id === painted) return;
+      if (overlayActive) view.clearRect(0, 0, width, height);
+      overlayActive = false;
     } else {
       view.save();
       if (mirrored) view.setTransform(-1, 0, 0, 1, width, 0);
       view.drawImage(video, 0, 0, width, height);
       view.restore();
     }
-    if (latest && latest.mirror === mirrored && now - latest.received < 180) {
+    if (fresh) {
       const [left, top, patchWidth, patchHeight] = latest.bounds;
       view.drawImage(latest.bitmap, left * width, top * height, patchWidth * width, patchHeight * height);
+      overlayActive = Boolean(overlay);
       if (latest.id !== painted && latest.method !== 3) {
         painted = latest.id;
         onFrame(now - latest.sent, latest.modelMs, latest.serverMs, latest.method);
