@@ -3,8 +3,10 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+from zipfile import ZipFile
 
 ARCHIVE = Path("artifacts_archive")
 SEED = 20261205
@@ -64,12 +66,57 @@ def verify(directory, manifest):
     return len(expected)
 
 
+def restore_sources(directory):
+    """Restore byte-exact, Git-ignored frame directories from the LFS archives."""
+    manifest = directory / "MANIFEST.json"
+    expected = json.loads(manifest.read_text())["files"]
+    sources = directory / "datasets/sources"
+    for package, target in (
+        ("cc0-source-frames.zip", "cc0_frames"),
+        ("temporal-source-frames.zip", "temporal_90f"),
+    ):
+        bundle = sources / package
+        parent = sources / target
+        prefix = parent.relative_to(directory).as_posix() + "/"
+        bundle_entry = expected[bundle.relative_to(directory).as_posix()]
+        if bundle.stat().st_size != bundle_entry["bytes"] or sha256(bundle) != bundle_entry["sha256"]:
+            raise ValueError(f"Missing or changed source package: {bundle}")
+        members = {name[len(prefix):]: info for name, info in expected.items() if name.startswith(prefix)}
+        with ZipFile(bundle) as packed:
+            names = packed.namelist()
+            if len(names) != len(members) or set(names) != set(members):
+                raise ValueError(f"Unexpected files in {bundle}")
+            parent.mkdir(parents=True, exist_ok=True)
+            for name, entry in members.items():
+                if Path(name).name != name or name in {".", ".."}:
+                    raise ValueError(f"Invalid source filename: {name}")
+                destination = parent / name
+                if destination.exists():
+                    if destination.stat().st_size != entry["bytes"] or sha256(destination) != entry["sha256"]:
+                        raise ValueError(f"Source file changed: {destination}")
+                    continue
+                temporary = destination.with_suffix(destination.suffix + ".tmp")
+                try:
+                    with packed.open(name) as source, temporary.open("wb") as output:
+                        shutil.copyfileobj(source, output)
+                    if temporary.stat().st_size != entry["bytes"] or sha256(temporary) != entry["sha256"]:
+                        raise ValueError(f"Restored source hash mismatch: {name}")
+                    os.replace(temporary, destination)
+                finally:
+                    temporary.unlink(missing_ok=True)
+    return verify(directory, manifest)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
-    parser.add_argument("--verify", type=Path)
+    operation = parser.add_mutually_exclusive_group()
+    operation.add_argument("--verify", type=Path)
+    operation.add_argument("--restore-sources", action="store_true")
     args = parser.parse_args()
     if args.verify:
         print(f"Verified {verify(args.archive, args.verify)} files")
+    elif args.restore_sources:
+        print(f"Restored source frames and verified {restore_sources(args.archive)} files")
     else:
         write_json(args.archive / "MANIFEST.json", inventory(args.archive))

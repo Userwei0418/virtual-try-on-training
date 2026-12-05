@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-04T18:24:45.417074+00:00",
+  "created_utc": "2026-12-05T03:58:50.358041+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -3168,6 +3168,10 @@
     "datasets/sources/provenance/original-benchmark.md": {
       "bytes": 2478,
       "sha256": "32875b7c6783b4c3bafafc56de51f85234448c2513d18f2852a06248385f4b0e"
+    },
+    "datasets/sources/temporal-source-frames.zip": {
+      "bytes": 5087815,
+      "sha256": "7027fb46981bf1fe1820f4afb5cd5e9f6561f863bb2a86c3738e7c28b94068de"
     },
     "datasets/sources/temporal_90f/cc0_101_000.jpg": {
       "bytes": 54243,

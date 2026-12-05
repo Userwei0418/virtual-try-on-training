@@ -31,3 +31,5 @@ Use case: sketch-to-render. Edit target is the attached flat T-shirt diagram, us
 本机服务入口是 `engine/realtime_server.py`，监听 `127.0.0.1:8769`。Chrome 只发送当前上半身裁切和姿态点，通过独立视图比较原画面、旧版网格、神经试衣。服务使用已导出的 `artifacts_archive/checkpoints/pf_warptryon_m5_fp16.safetensors` 作为默认权重。如果权重缺失，神经试衣会显示等待状态。正式权重进入本机后执行 `engine/evaluate_student.py` 生成静态和 90 帧验收产物，再实测 Chrome 摄像头端到端帧率。
 
 训练素材来源、种子、笔记本、实际 GPU 预检和 SHA-256 清单见 `artifacts_archive/`。当前源帧由 CC0 MakeHuman 角色合成。20 个训练角色、2 个留出验证角色与六张独立盲测照分开。未训练骨架的性能测试单独保存，包含参数布局对照和 90 帧 WebSocket 传输实测。
+
+克隆仓库后，运行 `git lfs pull` 下载二进制资产。再运行 `python3.12 -m training.archive --restore-sources` 恢复训练源帧和 90 帧测试序列的原始文件，并逐项核对完整归档的 SHA-256。
