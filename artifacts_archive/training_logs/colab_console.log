@@ -1,0 +1,74 @@
+GPU NVIDIA A100-SXM4-40GB with 39.5 GiB and native BF16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloading TryOnModel weights...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/model.safetensors
+Downloading DWPose/yolox_l.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose/yolox_l.onnx
+Downloading DWPose/dw-ll_ucoco_384.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose/dw-ll_ucoco_384.onnx
+[0mTryOnPipeline - INFO - Using device: cuda[0m
+[0mTryOnPipeline - INFO - Using dtype: torch.bfloat16[0m
+[0mTryOnPipeline - INFO - Loading TryOnModel from /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/model.safetensors[0m
+[0mTryOnPipeline - INFO - TryOnModel loaded[0m
+[0mTryOnPipeline - INFO - Loading DWPose from /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose[0m
+[0mTryOnPipeline - INFO - DWPose loaded[0m
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /content/virtual-try-on-training/.cache/v11-colab/torch/hub/checkpoints/vgg16-397923af.pth
+  0%|          | 0.00/528M [00:00<?, ?B/s]  2%|▏         | 11.1M/528M [00:00<00:04, 116MB/s]  7%|▋         | 34.6M/528M [00:00<00:02, 193MB/s] 11%|█         | 57.2M/528M [00:00<00:02, 213MB/s] 15%|█▌        | 79.4M/528M [00:00<00:02, 220MB/s] 19%|█▉        | 100M/528M [00:00<00:02, 217MB/s]  23%|██▎       | 123M/528M [00:00<00:01, 224MB/s] 28%|██▊       | 146M/528M [00:00<00:01, 228MB/s] 32%|███▏      | 168M/528M [00:00<00:01, 229MB/s] 36%|███▌      | 191M/528M [00:00<00:01, 232MB/s] 40%|████      | 214M/528M [00:01<00:01, 234MB/s] 45%|████▍     | 236M/528M [00:01<00:01, 235MB/s] 49%|████▉     | 259M/528M [00:01<00:01, 235MB/s] 53%|█████▎    | 281M/528M [00:01<00:01, 229MB/s] 58%|█████▊    | 304M/528M [00:01<00:01, 232MB/s] 62%|██████▏   | 327M/528M [00:01<00:00, 235MB/s] 66%|██████▋   | 350M/528M [00:01<00:00, 237MB/s] 71%|███████   | 374M/528M [00:01<00:00, 239MB/s] 75%|███████▌  | 396M/528M [00:01<00:00, 238MB/s] 79%|███████▉  | 419M/528M [00:01<00:00, 239MB/s] 84%|████████▍ | 442M/528M [00:02<00:00, 238MB/s] 88%|████████▊ | 465M/528M [00:02<00:00, 239MB/s] 93%|█████████▎| 489M/528M [00:02<00:00, 241MB/s] 97%|█████████▋| 512M/528M [00:02<00:00, 242MB/s]100%|██████████| 528M/528M [00:02<00:00, 232MB/s]
+Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/vgg.pth
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0] failed while attempting to run meta for aten.cat.default
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0] Traceback (most recent call last):
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_subclasses/fake_tensor.py", line 3208, in _dispatch_impl
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     r = func(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_ops.py", line 916, in __call__
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     return self._op(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]            ~~~~~~~~^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_prims_common/wrappers.py", line 313, in _fn
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     result = fn(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_compile.py", line 54, in inner
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     return disable_fn(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     return fn(*args, **kwargs)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_prims_common/wrappers.py", line 151, in _fn
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     result = fn(**bound.arguments)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/_refs/__init__.py", line 2956, in cat
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     torch._check(
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ~~~~~~~~~~~~^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         t.ndim == example.ndim,
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         ^^^^^^^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ...<2 lines>...
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         f"tensor number {i} in the list",
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     )
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2141, in _check
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     _check_with(RuntimeError, cond, message)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]   File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2119, in _check_with
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0]     raise error_type(message_evaluated)
+E1205 05:45:08.117000 1743 torch/_subclasses/fake_tensor.py:3212] [0/0] RuntimeError: Number of dimensions of tensors must match.  Expected 4-D tensors, but got 3-D for tensor number 2 in the list
+GPU NVIDIA A100-SXM4-40GB with 39.5 GiB and native BF16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloading TryOnModel weights...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/model.safetensors
+Downloading DWPose/yolox_l.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose/yolox_l.onnx
+Downloading DWPose/dw-ll_ucoco_384.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose/dw-ll_ucoco_384.onnx
+[0mTryOnPipeline - INFO - Using device: cuda[0m
+[0mTryOnPipeline - INFO - Using dtype: torch.bfloat16[0m
+[0mTryOnPipeline - INFO - Loading TryOnModel from /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/model.safetensors[0m
+[0mTryOnPipeline - INFO - TryOnModel loaded[0m
+[0mTryOnPipeline - INFO - Loading DWPose from /content/virtual-try-on-training/.cache/v11-colab/fashn_weights/dwpose[0m
+[0mTryOnPipeline - INFO - DWPose loaded[0m
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/vgg.pth
+Teacher step 11/680 batch_size=8 batch_seconds=132.86

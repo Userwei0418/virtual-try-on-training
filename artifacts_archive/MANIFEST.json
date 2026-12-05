@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T05:46:31.660302+00:00",
+  "created_utc": "2026-12-05T05:51:22.440768+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -98,6 +98,77 @@
         "version": "2.14.4",
         "license": "MIT"
       }
+    },
+    "colab_run": {
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "profile": "A100",
+      "bf16_native": true,
+      "vram_gib": 39.4935302734375,
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "teacher_revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
+      "compute_units": {
+        "before": 2496.74,
+        "after": null
+      },
+      "seed": 20261205,
+      "archive": "/content/virtual-try-on-training/artifacts_archive",
+      "run_branch": "runs/v11-20261205T053817Z",
+      "driver": "580.82.07",
+      "teacher_assets": {
+        ".cache/huggingface/.gitignore": {
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        ".cache/huggingface/CACHEDIR.TAG": {
+          "bytes": 191,
+          "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+        },
+        ".cache/huggingface/download/model.safetensors.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        ".cache/huggingface/download/model.safetensors.metadata": {
+          "bytes": 123,
+          "sha256": "640896fd57860d06350c0ef0863aba5504408ac2feb0de48f58855ff0d9967e8"
+        },
+        "dwpose/.cache/huggingface/.gitignore": {
+          "bytes": 1,
+          "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        "dwpose/.cache/huggingface/CACHEDIR.TAG": {
+          "bytes": 191,
+          "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+        },
+        "dwpose/.cache/huggingface/download/dw-ll_ucoco_384.onnx.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dwpose/.cache/huggingface/download/dw-ll_ucoco_384.onnx.metadata": {
+          "bytes": 124,
+          "sha256": "9d7f44975a7642cebe6192a6bb0d6ae6bf4f1ed167de21bd424271ee864e080a"
+        },
+        "dwpose/.cache/huggingface/download/yolox_l.onnx.lock": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dwpose/.cache/huggingface/download/yolox_l.onnx.metadata": {
+          "bytes": 125,
+          "sha256": "e742dd22641b78754c76a66929c6368eddc5bd52b830b195ac54d4d3ed038e55"
+        },
+        "dwpose/dw-ll_ucoco_384.onnx": {
+          "bytes": 134399116,
+          "sha256": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843"
+        },
+        "dwpose/yolox_l.onnx": {
+          "bytes": 216746733,
+          "sha256": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411"
+        },
+        "model.safetensors": {
+          "bytes": 1943668048,
+          "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
+        }
+      }
     }
   },
   "files": {
@@ -142,8 +213,12 @@
       "sha256": "2334e27d96ad8a7008a7fe82263924c98940d20ab7dc879899619f64fde9e73d"
     },
     "datasets/dataset_manifest.jsonl": {
-      "bytes": 2536988,
-      "sha256": "79a2dd46f6fa238ed2e2f1671412ce5b7557b5ea4e2235e224e4b839cfbf9427"
+      "bytes": 2598475,
+      "sha256": "a5b45d91b35fd975d90243005ca7867d183048cd888875311ad04d2da2b3b448"
+    },
+    "datasets/rejected_qc/reasons.jsonl": {
+      "bytes": 38091,
+      "sha256": "e80c2f1e089d192e9620cc3d893751ef5a8e469336a331fea32d08cd27dd1196"
     },
     "datasets/sources/cc0-source-frames.zip": {
       "bytes": 45380321,
@@ -6653,6 +6728,14 @@
       "bytes": 2711088,
       "sha256": "43fac53f0b1e786092984b8cb331f5175a738783ed7b42df7aa1b0003f8fd8cc"
     },
+    "datasets/teacher_shards/batch-00001.tar.zst": {
+      "bytes": 10614096,
+      "sha256": "ca0a117a4fd6a155a81465c53c69de1b2cd8aa23b1d39e551bbba14ba2f4eb33"
+    },
+    "datasets/teacher_shards/index.jsonl": {
+      "bytes": 4545,
+      "sha256": "10bdc4468ac0af32b1ec620ac9945959201e7c515a2107e70b0e753e3b26da55"
+    },
     "evaluations/fashn-timings.json": {
       "bytes": 1160,
       "sha256": "2666b079086cdb7e56e0f9d89c13bbe9813e2f00196f1153bccc1750f25eae0f"
@@ -6730,16 +6813,20 @@
       "sha256": "0c1838e6fc315c34a8470c3c484db1f9ac9b3222b0f3947abf22acc9ab5c5701"
     },
     "notebooks/04_colab_v11_distill.ipynb": {
-      "bytes": 1119,
-      "sha256": "acafaadd24a3e8e493702b1d0c3348d07e692356418e264c9217f4ee1894ef6d"
+      "bytes": 1560,
+      "sha256": "8625760a3e7a1b805982da10e5d2ccd8b4f5c70242d0aec9f2b877e679c0899b"
+    },
+    "training_logs/colab_console.log": {
+      "bytes": 9295,
+      "sha256": "ec0fac81c4e59a02df5b51bef323a347f419d0648d8b9db281b17a74fdae80fa"
     },
     "training_logs/colab_transport_preflight.json": {
       "bytes": 224,
       "sha256": "0444e9d367f2b93ad719469ad9d606b5877658558695351ef4dbc0f172863046"
     },
     "training_logs/environment.json": {
-      "bytes": 2358,
-      "sha256": "3c2ecdbb51ef2457d8e2089f55628e17955c7f4ac52d104345fcdcec675275a5"
+      "bytes": 5090,
+      "sha256": "9dcf3487678023977905dd606d36239ab9435d79af33f20e53e864752f9215e8"
     },
     "training_logs/source_pool_summary.json": {
       "bytes": 260,
@@ -6756,6 +6843,14 @@
     "training_logs/source_render.log": {
       "bytes": 134551,
       "sha256": "91b5b88654a13a85f2190e5eed2c1faefd35f4f09715011a520649566f2fd980"
+    },
+    "training_logs/teacher_batches.jsonl": {
+      "bytes": 128,
+      "sha256": "fc86d84aaf498a3140d993e37ba1f4f315daeeaac2ab297264a6a4ca5d075e59"
+    },
+    "training_logs/teacher_schedule.json": {
+      "bytes": 234,
+      "sha256": "71a306f9f1dbc5df07af94e62ea49451c241b4a0622bd13feb7db33f759aac53"
     },
     "training_logs/temporal_render.log": {
       "bytes": 16086,
