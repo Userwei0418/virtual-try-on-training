@@ -155,3 +155,38 @@ V3.1 FASHN step 1176/4917 · 29.7s · batch=8
 V3.1 FASHN step 1184/4917 · 29.6s · batch=8
 V3.1 FASHN step 1192/4917 · 29.4s · batch=8
 V3.1 FASHN step 1200/4917 · 30.6s · batch=8
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloading TryOnModel weights...
+  Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/model.safetensors
+Downloading DWPose/yolox_l.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/dwpose/yolox_l.onnx
+Downloading DWPose/dw-ll_ucoco_384.onnx...
+  Saved to: /content/virtual-try-on-training/.cache/v31-colab/fashn_weights/dwpose/dw-ll_ucoco_384.onnx
+{
+  "previous_candidates": 6394,
+  "reserve_candidates": 3488,
+  "total_candidates": 9882,
+  "filter_counts": {
+    "same_photo": 112,
+    "accepted": 3488
+  },
+  "dry_run": false
+}
+Sealed train 6594/9882: v31_curated_train_06394.tar.zst
+Sealed train 6794/9882: v31_curated_train_06594.tar.zst
+Sealed train 6994/9882: v31_curated_train_06794.tar.zst
+Sealed train 7194/9882: v31_curated_train_06994.tar.zst
+Sealed train 7394/9882: v31_curated_train_07194.tar.zst
+Sealed train 7594/9882: v31_curated_train_07394.tar.zst
+Sealed train 7794/9882: v31_curated_train_07594.tar.zst
+Sealed train 7994/9882: v31_curated_train_07794.tar.zst
+Sealed train 8194/9882: v31_curated_train_07994.tar.zst
+Sealed train 8394/9882: v31_curated_train_08194.tar.zst
+Sealed train 8594/9882: v31_curated_train_08394.tar.zst
+Sealed train 8794/9882: v31_curated_train_08594.tar.zst
+Sealed train 8994/9882: v31_curated_train_08794.tar.zst
+Sealed train 9194/9882: v31_curated_train_08994.tar.zst
+Sealed train 9394/9882: v31_curated_train_09194.tar.zst
+Sealed train 9594/9882: v31_curated_train_09394.tar.zst
+Sealed train 9794/9882: v31_curated_train_09594.tar.zst
+Sealed train 9882/9882: v31_curated_train_09794.tar.zst

@@ -1,0 +1,10 @@
+{
+  "previous_candidates": 6394,
+  "reserve_candidates": 3488,
+  "total_candidates": 9882,
+  "filter_counts": {
+    "same_photo": 112,
+    "accepted": 3488
+  },
+  "dry_run": false
+}

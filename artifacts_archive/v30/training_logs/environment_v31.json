@@ -23,8 +23,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     ".cache/huggingface/download/model.safetensors.metadata": {
-      "bytes": 124,
-      "sha256": "ed35dd4352d9bc60e21d98a7d4a2e9883191ad5a74111ad78605e89153689193"
+      "bytes": 125,
+      "sha256": "67d4520db86f5b1ca7b5f50889350848f99b136d3007cc0d8ec7938eebf2a8aa"
     },
     "dwpose/.cache/huggingface/.gitignore": {
       "bytes": 1,
@@ -39,8 +39,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "dwpose/.cache/huggingface/download/dw-ll_ucoco_384.onnx.metadata": {
-      "bytes": 125,
-      "sha256": "9ef356fd8c8631a38945991c045ee6ab43883c6615bf75654d9a161f0f22712f"
+      "bytes": 124,
+      "sha256": "3c3f006d3f166b28346bc13d8a1435608b24911582e2cad629469de9f65fa7d1"
     },
     "dwpose/.cache/huggingface/download/yolox_l.onnx.lock": {
       "bytes": 0,
@@ -48,7 +48,7 @@
     },
     "dwpose/.cache/huggingface/download/yolox_l.onnx.metadata": {
       "bytes": 125,
-      "sha256": "468adeff30431231e548dcb50804a00aa7e53a1373aab47098fef3df51a0fe6c"
+      "sha256": "9ead9a861ad00b0f039840c2d8fe593da494af0798ea1b0642cf7a0580ba146b"
     },
     "dwpose/dw-ll_ucoco_384.onnx": {
       "bytes": 134399116,
