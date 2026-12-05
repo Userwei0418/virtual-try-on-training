@@ -32,4 +32,4 @@ Use case: sketch-to-render. Edit target is the attached flat T-shirt diagram, us
 
 训练素材来源、种子、笔记本、实际 GPU 预检和 SHA-256 清单见 `artifacts_archive/`。当前源帧由 CC0 MakeHuman 角色合成。20 个训练角色、2 个留出验证角色与六张独立盲测照分开。未训练骨架的性能测试单独保存，包含参数布局对照和 90 帧 WebSocket 传输实测。
 
-克隆仓库后，运行 `git lfs pull` 下载二进制资产。再运行 `python3.12 -m training.archive --restore-sources` 恢复训练源帧和 90 帧测试序列的原始文件，并逐项核对完整归档的 SHA-256。
+克隆仓库后，在仓库目录运行 `git lfs install --local` 启用 Git LFS，再运行 `git lfs pull` 下载并检出二进制资产。运行 `python3.12 -m training.archive --restore-sources` 恢复训练源帧和 90 帧测试序列的原始文件，并逐项核对完整归档的 SHA-256。
