@@ -95,7 +95,7 @@ def rasterize_pose_9ch(
     if span < 0.04:
         return out
 
-    shoulder, hips, center, _, _, _, _ = pose_geometry_torch(torch.from_numpy(pts[None]), height, width)
+    _, hips, center, _, _, _, _ = pose_geometry_torch(torch.from_numpy(pts[None]), height, width)
     s_mid = center[0].numpy()
     lh_xy, rh_xy = hips[0].numpy()
 
@@ -286,6 +286,13 @@ def compute_uv_prior_torch(points, garment_anchors, height=576, width=384, geome
     u = (x - origin[:, 0, None, None, None]) * ax[..., None, None]
     v = (y - origin[:, 1, None, None, None]) * ay[..., None, None]
     return ((u + v + uv_center[..., None, None]) * 2 - 1).permute(0, 2, 3, 1)
+
+
+def camera_conditions(points, anchors, height, width):
+    """Use one geometry solve for both the dense pose maps and the affine prior."""
+    geometry = pose_geometry_torch(points, height, width)
+    return (rasterize_pose_10ch_torch(points, height, width, geometry),
+            compute_uv_prior_torch(points, anchors, height, width, geometry))
 
 
 def jacobian_folding_loss(grid):

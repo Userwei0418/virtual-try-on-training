@@ -19,13 +19,13 @@ from PIL import Image
 from safetensors import safe_open
 from safetensors.torch import load_file
 
-from training.coordinates import HEIGHT, POSE_FLOATS, WIDTH, border_feather, canonical_garment
-from training.pf_warp_tryon_model import PFWarpTryOnLite, fuse_student_for_inference
-from training.pose_and_losses import rasterize_pose_9ch
+from training.coordinates import HEIGHT, POSE_FLOATS, WIDTH, border_feather, canonical_garment, canonical_garment_anchors
+from training.pf_warp_tryon_model import PFWarpTryOnLite, PFWarpTryOnV20, fuse_student_for_inference
+from training.pose_and_losses import camera_conditions, rasterize_pose_9ch
 
 ROOT = Path(__file__).resolve().parents[1]
 GARMENT = ROOT / "dist/assets/field-tee-photo.png"
-WEIGHTS = ROOT / "artifacts_archive/checkpoints/pf_warptryon_m5_fp16.safetensors"
+WEIGHTS = ROOT / "artifacts_archive/v20/checkpoints/pf_warptryon_v20_m5_fp16.safetensors"
 REQUEST = struct.Struct("<Id")
 RESPONSE = struct.Struct("<Idff")
 FRAME_BYTES = WIDTH * HEIGHT * 4
@@ -38,21 +38,51 @@ class RealtimeEngine:
             raise RuntimeError("MPS unavailable")
         with safe_open(weights, framework="pt") as file:
             metadata = file.metadata()
-        if not metadata or metadata.get("format") != "pfwarp-fused-v1":
+        architectures = {"pfwarp-fused-v1": PFWarpTryOnLite, "pfwarp-fused-v20": PFWarpTryOnV20}
+        architecture = architectures.get((metadata or {}).get("format"))
+        if architecture is None:
             raise ValueError("Invalid fused student checkpoint")
+        self.is_v20 = architecture is PFWarpTryOnV20
         self.config = json.loads(metadata["model_config"])
         self.format = torch.channels_last if metadata.get("layout") == "channels_last" else torch.contiguous_format
-        model = fuse_student_for_inference(PFWarpTryOnLite(**self.config).eval())
+        model = fuse_student_for_inference(architecture(**self.config).eval())
         model.load_state_dict(load_file(weights), strict=True)
         self.model = model.to(device="mps", dtype=torch.float16, memory_format=self.format)
         self.model_start = torch.mps.Event(enable_timing=True)
         self.model_end = torch.mps.Event(enable_timing=True)
         with Image.open(GARMENT) as photo:
-            texture = np.array(canonical_garment(photo), copy=True)
-        self.garment = self.tensor(texture)
+            canonical = canonical_garment(photo)
+        self.garment = self.tensor(np.array(canonical, copy=True))
+        self.anchors = torch.from_numpy(canonical_garment_anchors(canonical)).to("mps") if self.is_v20 else None
+        self.condition = None
+        self.condition_mode = None
         self.feather = torch.from_numpy(border_feather(HEIGHT, WIDTH)).to("mps", torch.float16)
         with torch.inference_mode():
-            self.garment_features = self.model.encode_garment(self.garment)
+            self.garment_features = None if self.is_v20 else self.model.encode_garment(self.garment)
+            if self.is_v20:
+                self.condition = torch.compile(camera_conditions, fullgraph=True, dynamic=False)
+                try:
+                    self.warmup()
+                    self.condition_mode = "mps_inductor"
+                except (torch._dynamo.exc.TorchDynamoException, RuntimeError) as error:
+                    self.condition = camera_conditions
+                    self.warmup()
+                    self.condition_mode = f"mps_eager ({type(error).__name__})"
+
+    def warmup(self):
+        rgba = np.zeros((HEIGHT, WIDTH, 4), dtype=np.uint8)
+        points = np.zeros((33, 4), dtype=np.float32)
+        points[0] = (.50, .23, 0, .95)
+        points[11] = (.68, .41, 0, .95)
+        points[12] = (.32, .41, 0, .95)
+        points[13] = (.77, .62, -.02, .90)
+        points[14] = (.25, .62, -.02, .90)
+        points[15] = (.84, .82, -.04, .85)
+        points[16] = (.19, .82, -.04, .85)
+        state = StreamState()
+        for _ in range(5):
+            self.infer(rgba, points, state)
+        torch.mps.synchronize()
 
     def tensor(self, array):
         return (torch.from_numpy(array).permute(2, 0, 1)[None]
@@ -62,9 +92,6 @@ class RealtimeEngine:
     @torch.inference_mode()
     def infer(self, rgba, points, stream, raster=None, begin=None):
         begin = perf_counter() if begin is None else begin
-        if raster is None:
-            raster = rasterize_pose_9ch(points, HEIGHT, WIDTH)
-        pose = torch.from_numpy(raster)[None].to(device="mps", dtype=torch.float16, memory_format=self.format)
         rgb = self.tensor(np.ascontiguousarray(rgba[:, :, :3]))
         alpha = 1.0
         if stream.points is not None:
@@ -72,8 +99,7 @@ class RealtimeEngine:
             displacement = np.linalg.norm(points[indices, :2] - stream.points[indices, :2], axis=1)
             alpha = float(np.clip(np.median(displacement) / .042, .35, .92))
         self.model_start.record()
-        out = self.model(rgb, pose, self.garment, prev_flow=stream.flow, flow_ema_alpha=alpha,
-                         prev_shading=stream.shading, garment_features=self.garment_features, compose_output=False)
+        out = self.predict(rgb, points, stream, alpha, raster)
         self.model_end.record()
         stream.points = points
         stream.flow, stream.shading = out["flow"], out["shading"]
@@ -81,6 +107,19 @@ class RealtimeEngine:
         patch = torch.cat((out["inner_rgb"].clamp(0, 1), roi), dim=1)
         patch = patch[0].permute(1, 2, 0).mul(255).round().to(torch.uint8).cpu().contiguous()
         return patch.numpy().tobytes(), self.model_start.elapsed_time(self.model_end), (perf_counter() - begin) * 1000
+
+
+    def predict(self, rgb, points, stream, alpha=1., raster=None):
+        options = {"prev_flow": stream.flow, "flow_ema_alpha": alpha,
+                   "prev_shading": stream.shading, "compose_output": False}
+        if self.is_v20:
+            landmarks = torch.from_numpy(points.copy())[None].to("mps")
+            terms = self.condition(landmarks, self.anchors, HEIGHT, WIDTH)
+            return self.model(rgb, landmarks, self.garment, self.anchors, conditions=terms, **options)
+        if raster is None:
+            raster = rasterize_pose_9ch(points, HEIGHT, WIDTH)
+        pose = torch.from_numpy(raster)[None].to("mps", torch.float16, memory_format=self.format)
+        return self.model(rgb, pose, self.garment, garment_features=self.garment_features, **options)
 
 
 class StreamState:
@@ -110,7 +149,9 @@ def create_service(weights):
         engine = app.state.engine
         return {"ready": engine is not None, "device": "mps", "dtype": "float16",
                 "error": app.state.error, "size": [WIDTH, HEIGHT],
-                "model_config": engine.config if engine else None}
+                "model_config": engine.config if engine else None,
+                "model_version": ("v20" if engine.is_v20 else "v11") if engine else None,
+                "conditioning": engine.condition_mode if engine else None}
 
     @app.get("/metrics")
     async def metrics():
@@ -146,16 +187,15 @@ def create_service(weights):
                     await socket.close(code=1007)
                     return
                 frame = np.frombuffer(packet, dtype=np.uint8, offset=offset).reshape(HEIGHT, WIDTH, 4)
-                raster = await asyncio.to_thread(rasterize_pose_9ch, points, HEIGHT, WIDTH)
-                await pending.put((frame_id, sent, frame, points, raster, begin))
+                await pending.put((frame_id, sent, frame, points, begin))
                 last_id = frame_id
 
         async def send_results():
             while True:
-                frame_id, sent, frame, points, raster, begin = await pending.get()
+                frame_id, sent, frame, points, begin = await pending.get()
                 async with app.state.lock:
                     work = asyncio.create_task(asyncio.to_thread(
-                        app.state.engine.infer, frame, points, state, raster, begin))
+                        app.state.engine.infer, frame, points, state, None, begin))
                     try:
                         patch, model_ms, total_ms = await asyncio.shield(work)
                     except asyncio.CancelledError:

@@ -31,98 +31,151 @@ function videoCrop(landmarks, width, height, previous) {
 }
 
 export function createNeuralStream(stage, onStatus, onFrame) {
-  const crop = document.createElement("canvas");
-  crop.width = WIDTH;
-  crop.height = HEIGHT;
-  const input = crop.getContext("2d", { willReadFrequently: true });
-  const pool = Array.from({ length: 2 }, () => {
-    const snapshot = document.createElement("canvas");
-    snapshot.width = stage.width;
-    snapshot.height = stage.height;
-    return snapshot;
-  });
   const output = document.createElement("canvas");
   output.width = WIDTH;
   output.height = HEIGHT;
   const patch = output.getContext("2d");
   const view = stage.getContext("2d");
+  const workerUrl = new URL("./neural-capture-worker.js", import.meta.url);
+  let capture;
   let socket;
-  const jobs = new Map();
+  let latest;
   let box;
   let id = 0;
+  const jobs = new Map();
 
   function stop() {
-    socket?.close();
+    const previous = socket;
     socket = undefined;
-    box = undefined;
-    for (const { snapshot } of jobs.values()) pool.push(snapshot);
+    previous?.close();
+    capture?.terminate();
+    capture = undefined;
+    latest = box = undefined;
+    for (const job of jobs.values()) job.bitmap?.close();
     jobs.clear();
   }
 
   function start() {
     stop();
     onStatus("正在连接本机 M5 神经试衣服务");
+    const worker = new Worker(workerUrl);
+    capture = worker;
     const stream = new WebSocket("ws://127.0.0.1:8769/ws");
     socket = stream;
     stream.binaryType = "arraybuffer";
+    worker.onmessage = ({data}) => {
+      if (capture !== worker || !jobs.has(data.id)) return;
+      if (!data.packet || socket?.readyState !== WebSocket.OPEN) {
+        jobs.delete(data.id);
+        if (data.error) onStatus("摄像头帧读取失败。可切换原画面或旧版 2D 网格。");
+        return;
+      }
+      stream.send(data.packet);
+    };
+    worker.onerror = () => {
+      if (capture === worker) {
+        stop();
+        onStatus("摄像头帧读取失败。可切换原画面或旧版 2D 网格。");
+      }
+    };
     stream.onopen = () => {
-      if (socket === stream) onStatus("神经试衣已连接，请让双肩和腰部入镜");
+      if (socket === stream) onStatus("神经试衣已连接，请让头部和双肩入镜");
     };
     stream.onclose = () => {
       if (socket !== stream) return;
       stop();
-      onStatus("本机神经试衣服务等待已训练的权重。可切换原画面或 2D 网格。");
+      onStatus("本机神经试衣服务未连接。可切换原画面或旧版 2D 网格。");
     };
-    stream.onmessage = ({ data }) => {
+    stream.onmessage = ({data}) => {
       if (socket !== stream || data.byteLength !== REPLY_HEADER + FRAME_BYTES) return;
       const meta = new DataView(data);
-      const id = meta.getUint32(0, true);
-      const job = jobs.get(id);
+      const frameId = meta.getUint32(0, true);
+      const job = jobs.get(frameId);
       if (!job) return;
+      jobs.delete(frameId);
+      if (latest && frameId <= latest.id) return;
+      const now = performance.now();
       const image = new ImageData(new Uint8ClampedArray(data, REPLY_HEADER), WIDTH, HEIGHT);
       patch.putImageData(image, 0, 0);
-      const { frame, roi, mirror, snapshot } = job;
-      view.save();
-      if (mirror) {
-        view.translate(stage.width, 0);
-        view.scale(-1, 1);
-      }
-      view.drawImage(snapshot, 0, 0);
-      view.drawImage(output, frame.x + roi.x * frame.w / job.width, frame.y + roi.y * frame.h / job.height,
-        roi.w * frame.w / job.width, roi.h * frame.h / job.height);
-      view.restore();
-      onFrame(performance.now() - meta.getFloat64(4, true), meta.getFloat32(12, true), meta.getFloat32(16, true));
-      jobs.delete(id);
-      pool.push(snapshot);
+      latest = {id: frameId, received: now};
+      onFrame(now - meta.getFloat64(4, true), meta.getFloat32(12, true), meta.getFloat32(16, true));
     };
   }
 
-  function submit(video, frame, landmarks, mirror, started) {
-    if (!pool.length || socket?.readyState !== WebSocket.OPEN || socket.bufferedAmount > FRAME_BYTES) return false;
+  function track(video, landmarks) {
+    const next = videoCrop(landmarks, video.videoWidth, video.videoHeight, box);
+    if (!next) latest = undefined;
+    box = next;
+  }
+
+  function draw(video, frame, mirror, now) {
+    view.save();
+    if (mirror) {
+      view.translate(stage.width, 0);
+      view.scale(-1, 1);
+    }
+    view.drawImage(video, frame.x, frame.y, frame.w, frame.h);
+    if (box && latest && now - latest.received < 180) {
+      const xScale = frame.w / video.videoWidth;
+      const yScale = frame.h / video.videoHeight;
+      view.drawImage(output, frame.x + box.x * xScale, frame.y + box.y * yScale, box.w * xScale, box.h * yScale);
+    }
+    view.restore();
+  }
+
+  function submit(video, landmarks, started) {
+    if (!box || !capture || jobs.size >= 2 || socket?.readyState !== WebSocket.OPEN ||
+        socket.bufferedAmount > FRAME_BYTES) return false;
     const width = video.videoWidth;
     const height = video.videoHeight;
-    box = videoCrop(landmarks, width, height, box);
-    if (!box) return false;
-    input.drawImage(video, box.x, box.y, box.w, box.h, 0, 0, WIDTH, HEIGHT);
-    const snapshot = pool.pop();
-    snapshot.getContext("2d").drawImage(video, frame.x, frame.y, frame.w, frame.h);
-    const pixels = input.getImageData(0, 0, WIDTH, HEIGHT).data;
-    const buffer = new ArrayBuffer(REQUEST_HEADER + POINTS * 4 + FRAME_BYTES);
-    const header = new DataView(buffer);
-    header.setUint32(0, ++id, true);
+    const roi = {
+      x: Math.round(box.x), y: Math.round(box.y),
+      w: Math.round(box.w), h: Math.round(box.h),
+    };
+    const packet = new ArrayBuffer(REQUEST_HEADER + POINTS * 4 + FRAME_BYTES);
+    const header = new DataView(packet);
+    const frameId = ++id;
+    header.setUint32(0, frameId, true);
     header.setFloat64(4, started, true);
-    const points = new Float32Array(buffer, REQUEST_HEADER, POINTS);
+    const points = new Float32Array(packet, REQUEST_HEADER, POINTS);
     landmarks.forEach((point, i) => points.set([
-      (point.x * width - box.x) / box.w,
-      (point.y * height - box.y) / box.h,
-      point.z * width / box.w,
+      (point.x * width - roi.x) / roi.w,
+      (point.y * height - roi.y) / roi.h,
+      point.z * width / roi.w,
       point.visibility ?? 0,
     ], i * 4));
-    new Uint8Array(buffer, REQUEST_HEADER + POINTS * 4).set(pixels);
-    jobs.set(id, { frame, roi: box, mirror, snapshot, width, height });
-    socket.send(buffer);
+    jobs.set(frameId, {roi});
+    const worker = capture;
+    // Starting the bitmap in capture order and feeding one worker preserves WebSocket frame IDs.
+    // A locked browser path can resolve bitmap promises out of order, so queue before sending.
+    const job = jobs.get(frameId);
+    job.bitmapPending = true;
+    createImageBitmap(video, roi.x, roi.y, roi.w, roi.h, {resizeWidth: WIDTH, resizeHeight: HEIGHT})
+      .then(bitmap => {
+        if (capture !== worker || !jobs.has(frameId)) {
+          bitmap.close();
+          return;
+        }
+        job.bitmap = bitmap;
+        job.packet = packet;
+        flushBitmapQueue(worker);
+      }, () => {
+        jobs.delete(frameId);
+        if (capture === worker) flushBitmapQueue(worker);
+      });
     return true;
   }
 
-  return { start, stop, submit };
+  function flushBitmapQueue(worker) {
+    for (const [frameId, job] of jobs) {
+      if (!job.bitmapPending) continue;
+      if (!job.bitmap) return;
+      worker.postMessage({id: frameId, bitmap: job.bitmap, packet: job.packet}, [job.bitmap, job.packet]);
+      delete job.bitmap;
+      delete job.packet;
+      job.bitmapPending = false;
+    }
+  }
+
+  return {start, stop, track, draw, submit};
 }

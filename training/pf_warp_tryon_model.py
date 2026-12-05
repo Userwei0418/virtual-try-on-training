@@ -21,6 +21,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from training.pose_and_losses import camera_conditions
+
 
 class DepthwiseSeparableResBlock(nn.Module):
     """Fast MPS/GPU-friendly residual block with BatchNorm + SiLU + Squeeze-Excite."""
@@ -230,7 +232,7 @@ class TryOnResUNet(nn.Module):
         #   7..8 : alpha_roi (change region vs untouched person face/arms/background)
         self.out_head = nn.Conv2d(c1, 8, kernel_size=3, padding=1)
 
-    def forward(self, x: torch.Tensor) -> dict[str, torch.Tensor]:
+    def decode(self, x: torch.Tensor) -> torch.Tensor:
         s1 = self.stem(x)
         s2 = self.down1(s1)
         s3 = self.down2(s2)
@@ -238,8 +240,10 @@ class TryOnResUNet(nn.Module):
         b = self.bottleneck(s4)
         u3 = self.up3(b, s3)
         u2 = self.up2(u3, s2)
-        u1 = self.up1(u2, s1)
-        raw = self.out_head(u1)
+        return self.up1(u2, s1)
+
+    def forward(self, x: torch.Tensor) -> dict[str, torch.Tensor]:
+        raw = self.out_head(self.decode(x))
         if raw.shape[-2:] != x.shape[-2:]:
             raw = F.interpolate(raw, size=x.shape[-2:], mode="bilinear", align_corners=False)
         return {
@@ -363,3 +367,101 @@ def fuse_student_for_inference(model: PFWarpTryOnLite) -> PFWarpTryOnLite:
                     module[index] = fuse_conv_bn_eval(conv, norm)
                     module[index + 1] = nn.Identity()
     return fused
+
+
+class PoseAnchoredFlowNet(nn.Module):
+    """Predict a bounded residual around the analytical garment sampling grid."""
+
+    def __init__(self, base_ch=32, divisor=2):
+        super().__init__()
+        self.divisor = divisor
+        c1, c2, c3 = base_ch, 2 * base_ch, 3 * base_ch
+        self.stem = DownStage(19, c1, num_blocks=1)
+        self.down2 = DownStage(c1, c2, num_blocks=1)
+        self.down3 = DownStage(c2, c3, num_blocks=2)
+        self.up2 = UpStage(c3, c2, c2, num_blocks=1)
+        self.up1 = UpStage(c2, c1, c1, num_blocks=1)
+        self.head = nn.Conv2d(c1, 3, 3, padding=1)
+        nn.init.zeros_(self.head.weight)
+        nn.init.zeros_(self.head.bias)
+        with torch.no_grad():
+            self.head.bias[2] = 2
+
+    def forward(self, person, pose, coarse_warp, uv_prior):
+        joined = torch.cat((person, pose, coarse_warp, uv_prior.permute(0, 3, 1, 2).to(person.dtype)), dim=1)
+        x = F.avg_pool2d(joined, self.divisor)
+        p1 = self.stem(x)
+        p2 = self.down2(p1)
+        p3 = self.down3(p2)
+        raw = self.head(self.up1(self.up2(p3, p2), p1))
+        raw = F.interpolate(raw, size=person.shape[-2:], mode="bilinear", align_corners=False)
+        return .28 * torch.tanh(raw[:, :2]), raw[:, 2:]
+
+
+class FullResSkipTryOnUNet(TryOnResUNet):
+    """Refine seam, shadow and blend logits on the same pixel grid as the camera crop."""
+
+    def __init__(self, base_ch=48):
+        super().__init__(18, base_ch, stem_stride=2)
+        self.hr_stem = nn.Sequential(
+            nn.Conv2d(18, 24, 3, padding=1, bias=False), nn.BatchNorm2d(24), nn.SiLU(inplace=True),
+        )
+        self.out_head = nn.Sequential(
+            nn.Conv2d(base_ch + 24, 24, 1, bias=False), nn.BatchNorm2d(24), nn.SiLU(inplace=True),
+            DepthwiseSeparableResBlock(24), nn.Conv2d(24, 8, 3, padding=1),
+        )
+
+    def forward(self, x):
+        context = F.interpolate(self.decode(x), size=x.shape[-2:], mode="bilinear", align_corners=False)
+        raw = self.out_head(torch.cat((context, self.hr_stem(x)), dim=1))
+        return {
+            "i_gen": raw[:, :3].sigmoid(), "shading": .5 + raw[:, 3:6].sigmoid(),
+            "alpha_comp_logits": raw[:, 6:7], "alpha_roi_logits": raw[:, 7:8],
+        }
+
+
+class PFWarpTryOnV20(nn.Module):
+    """Full V2.0 student with analytical conditioning shared across training and serving."""
+
+    def __init__(self, flow_base_ch=32, gen_base_ch=48, flow_divisor=2):
+        super().__init__()
+        self.flow_net = PoseAnchoredFlowNet(flow_base_ch, flow_divisor)
+        self.generator = FullResSkipTryOnUNet(gen_base_ch)
+
+    def forward(self, person, points, garment, anchors, prev_flow=None, flow_ema_alpha=1.,
+                prev_shading=None, compose_output=True, flow_only=False, conditions=None):
+        if conditions is None:
+            conditions = camera_conditions(points.float(), anchors, *person.shape[-2:])
+        pose, uv = conditions
+        pose = pose.to(person.dtype)
+        coarse_warp = F.grid_sample(garment, uv.to(garment.dtype), align_corners=False)
+        delta, vis_logits = self.flow_net(person, pose, coarse_warp, uv)
+        if prev_flow is not None:
+            delta = torch.lerp(prev_flow, delta, flow_ema_alpha)
+        grid = uv + delta.permute(0, 2, 3, 1).float()
+        warped = F.grid_sample(garment, grid.to(garment.dtype), align_corners=False)
+        vis = vis_logits.sigmoid()
+        rgb, alpha = warped[:, :3], warped[:, 3:4]
+        head = pose[:, 9:10]
+        out = {
+            "flow": delta, "uv_prior": uv, "sample_grid": grid, "vis_logits": vis_logits, "vis_mask": vis,
+            "warped_rgb": rgb, "warped_alpha": alpha, "head_keepout": head,
+        }
+        if flow_only:
+            roi = vis * alpha * (1 - head) * (1 - pose[:, 8:9].clamp(0, 1))
+            out.update(alpha_roi=roi, shading=torch.ones_like(rgb), output_rgb=torch.lerp(person, rgb, roi))
+            return out
+        result = self.generator(torch.cat((person, pose, warped, vis.to(person.dtype)), dim=1))
+        shading = result["shading"]
+        if prev_shading is not None:
+            shading = torch.lerp(prev_shading, shading, flow_ema_alpha)
+        alpha_comp = result["alpha_comp_logits"].sigmoid() * alpha
+        roi_logits = result["alpha_roi_logits"] - 12. * head
+        # The soft prior makes the seam trainable. The core head region is an exact identity constraint.
+        roi = roi_logits.sigmoid() * (1. - head)
+        inner = torch.lerp(result["i_gen"].to(person.dtype), (rgb * shading).clamp(0, 1), alpha_comp)
+        out.update(result, shading=shading, alpha_comp=alpha_comp, alpha_roi_logits=roi_logits,
+                   alpha_roi=roi, inner_rgb=inner)
+        if compose_output:
+            out["output_rgb"] = torch.lerp(person, inner, roi)
+        return out

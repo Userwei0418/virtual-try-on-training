@@ -22,11 +22,12 @@
         <div class="viewport">
           <canvas id="stage" width="1280" height="720" aria-label="试衣实时合成画面"></canvas>
           <div class="view-status"><span id="source-dot"></span><span id="source-status">示范</span></div>
-          <div id="guide" class="view-guide" hidden>请让双肩和腰部入镜</div>
+          <div id="guide" class="view-guide" hidden>请让头部和双肩入镜</div>
         </div>
         <div class="monitor-bar">
           <p id="status" role="status" aria-live="polite">正在加载试衣模型…</p>
-          <span id="frame-rate" aria-label="合成帧率">— FPS</span>
+          <span id="frame-rate" aria-label="显示帧率">— FPS</span>
+          <span id="neural-rate" aria-label="神经合成帧率" hidden>神经合成 — FPS</span>
         </div>
       </section>
       <aside class="controls" aria-label="试衣设置">
@@ -42,8 +43,8 @@
           <span>摄像头画面</span>
           <select id="render-mode">
             <option value="raw">原画面</option>
-            <option value="mesh" selected>旧版 2D 网格</option>
-            <option value="neural">神经实时试衣（PF-WarpTryOn-Lite）</option>
+            <option value="mesh">旧版 2D 网格</option>
+            <option value="neural" selected>神经实时试衣（PF-WarpTryOn-Lite V2）</option>
           </select>
         </label>
         <label class="switch-row">

@@ -4,7 +4,7 @@ import { createNeuralStream } from "./neural-stream.js";
 
 const ui = Object.fromEntries([
   "stage", "video", "camera", "demo", "occlusion", "mirror", "source-dot", "source-status",
-  "guide", "status", "frame-rate", "tracker-status", "model-status", "sample-garment", "material-status",
+  "guide", "status", "frame-rate", "neural-rate", "tracker-status", "model-status", "sample-garment", "material-status",
 ].map(id => [id, document.getElementById(id)]));
 const { width, height } = ui.stage;
 const demo = createDemo(width, height);
@@ -21,7 +21,7 @@ let poseBusy = false;
 let maskBusy = false;
 let posePoints = null;
 let lastLandmarks = null;
-let rendering = "mesh";
+let rendering = "neural";
 let skin = null;
 let skinPixels = null;
 let clothing = null;
@@ -40,10 +40,19 @@ let renderFrame;
 let demoStarted = performance.now();
 let frames = 0;
 let fpsStarted = performance.now();
+let updateFrames = 0;
+let updateStarted = performance.now();
 const neural = createNeuralStream(ui.stage, showStatus, (e2e, model) => {
-  countFrame(performance.now());
-  if (performance.now() - sourceStatusAt > 300) {
-    sourceStatusAt = performance.now();
+  const now = performance.now();
+  updateFrames++;
+  if (now - updateStarted >= 950) {
+    const fps = (updateFrames * 1000 / (now - updateStarted)).toFixed(1);
+    ui["neural-rate"].textContent = `神经合成 ${fps} FPS`;
+    updateStarted = now;
+    updateFrames = 0;
+  }
+  if (now - sourceStatusAt > 300) {
+    sourceStatusAt = now;
     showStatus(`神经试衣 · 模型 ${model.toFixed(1)} ms · 本机往返 ${e2e.toFixed(1)} ms`);
   }
 });
@@ -69,6 +78,15 @@ function setMode(next) {
   ui.camera.textContent = next === "camera" ? "关闭摄像头" : "打开摄像头";
   ui.camera.disabled = next !== "camera" && !poseReady;
   ui.guide.hidden = true;
+  resetNeuralCounter();
+  setMaskWorker(next === "camera" && rendering === "mesh");
+}
+
+function resetNeuralCounter() {
+  updateFrames = 0;
+  updateStarted = performance.now();
+  ui["neural-rate"].textContent = "神经合成 — FPS";
+  ui["neural-rate"].hidden = mode !== "camera" || rendering !== "neural";
 }
 
 function stopCamera() {
@@ -135,7 +153,7 @@ async function toggleCamera() {
     if (ui.video.requestVideoFrameCallback) countVideoFrames();
     fpsStarted = performance.now();
     frames = 0;
-    showStatus("摄像头已开启。请让双肩和腰部入镜。");
+    if (rendering !== "neural") showStatus("摄像头已开启。请让头部和双肩入镜。");
   } catch (error) {
     if (request !== sequence) return;
     stopCamera();
@@ -250,7 +268,10 @@ function onFrame(now) {
   const source = live ? cameraFrame(now) : demo((now - demoStarted) / 1000);
   if (live && rendering === "neural") {
     ui.guide.hidden = !!lastLandmarks;
-    neural.submit(ui.video, source.frame, lastLandmarks, ui.mirror.checked, now);
+    neural.track(ui.video, lastLandmarks);
+    neural.draw(ui.video, source.frame, ui.mirror.checked, now);
+    neural.submit(ui.video, lastLandmarks, now);
+    countFrame(now);
     return;
   }
   if (live && rendering === "raw") {
@@ -289,7 +310,6 @@ function onFrame(now) {
 function enableTracking() {
   const workerUrl = new URL("./vision-worker.js", import.meta.url);
   poseWorker = new Worker(workerUrl);
-  maskWorker = new Worker(workerUrl);
   const updateTracker = () => {
     if (poseReady) ui["tracker-status"].textContent = maskReady ? "姿态追踪与手臂分割就绪" : "姿态追踪就绪";
   };
@@ -316,25 +336,38 @@ function enableTracking() {
     if (data.type === "error" && (data.sequence === sequence || data.sequence === undefined)) poseFailed(data.message);
     if (data.type === "pose" && data.sequence === sequence) acceptPose(data.points);
   };
-  const maskFailed = message => {
-    console.warn("Mask worker unavailable", message);
-    maskReady = false;
+  poseWorker.postMessage({ type: "init", kind: "pose" });
+}
+
+function setMaskWorker(enabled) {
+  if (!enabled) {
+    maskWorker?.terminate();
+    maskWorker = null;
+    maskReady = maskBusy = false;
     lastMaskAt = -Infinity;
-    updateTracker();
+    if (poseReady) ui["tracker-status"].textContent = "姿态追踪就绪";
+    return;
+  }
+  if (maskWorker) return;
+  const worker = new Worker(new URL("./vision-worker.js", import.meta.url));
+  maskWorker = worker;
+  const failed = message => {
+    console.warn("Mask worker unavailable", message);
+    setMaskWorker(false);
   };
-  maskWorker.onerror = event => maskFailed(event.message);
-  maskWorker.onmessage = ({ data }) => {
+  worker.onerror = event => failed(event.message);
+  worker.onmessage = ({ data }) => {
+    if (maskWorker !== worker) return;
     if (data.type === "ready") {
       maskReady = true;
-      updateTracker();
+      if (poseReady) ui["tracker-status"].textContent = "姿态追踪与手臂分割就绪";
       return;
     }
     maskBusy = false;
-    if (data.type === "error" && (data.sequence === sequence || data.sequence === undefined)) maskFailed(data.message);
+    if (data.type === "error" && (data.sequence === sequence || data.sequence === undefined)) failed(data.message);
     if (data.type === "mask" && data.sequence === sequence) copyPersonMask(data);
   };
-  poseWorker.postMessage({ type: "init", kind: "pose" });
-  maskWorker.postMessage({ type: "init", kind: "mask" });
+  worker.postMessage({ type: "init", kind: "mask" });
 }
 
 async function boot() {
@@ -368,7 +401,9 @@ ui.demo.addEventListener("click", () => {
 });
 document.getElementById("render-mode").addEventListener("change", event => {
   rendering = event.target.value;
+  setMaskWorker(mode === "camera" && rendering === "mesh");
   neural.stop();
+  resetNeuralCounter();
   fpsStarted = performance.now();
   frames = 0;
   ui["frame-rate"].textContent = "— FPS";

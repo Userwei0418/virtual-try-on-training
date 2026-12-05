@@ -20,11 +20,14 @@ import torch
 from engine.realtime_server import RealtimeEngine, StreamState, WEIGHTS
 from training.archive import read_lines, write_json
 from training.coordinates import HEIGHT, WIDTH, crop_box, crop_landmarks
-from training.pose_and_losses import rasterize_pose_9ch
 from training.teacher_factory import PoseReader
 
 POSES = ("front", "side", "arm", "contrast", "turn40", "crossed")
-ROOT = Path("artifacts_archive")
+ROOT = Path("artifacts_archive/v20")
+
+
+def reference_archive(archive):
+    return archive.parent if archive.name == "v20" else archive
 
 
 @dataclass
@@ -72,16 +75,16 @@ def compare(output, teacher, score):
 
 @torch.inference_mode()
 def static_layers(frame, engine, path):
-    raster = rasterize_pose_9ch(frame.pose, HEIGHT, WIDTH)
-    pose = torch.from_numpy(raster)[None].to("mps", torch.float16, memory_format=engine.format)
     person = engine.tensor(np.ascontiguousarray(frame.crop[:, :, :3]))
-    out = engine.model(person, pose, engine.garment, garment_features=engine.garment_features, compose_output=False)
+    out = engine.predict(person, frame.pose, StreamState())
     flow = torch.cat((out["flow"] * .4 + .5, torch.full_like(out["alpha_roi"], .45)), dim=1)
     warp = torch.cat((out["warped_rgb"], out["warped_alpha"]), dim=1)
     panels = (
         ("Flow", flow), ("Warped garment", warp), ("Shading", out["shading"] / 1.5),
         ("Visibility", out["vis_mask"]), ("Alpha ROI", out["alpha_roi"]),
     )
+    if "head_keepout" in out:
+        panels += (("Head keepout", out["head_keepout"]),)
     strip = Image.new("RGB", (len(panels) * 198, 315), "#212621")
     labels = ImageDraw.Draw(strip)
     for index, (name, layer) in enumerate(panels):
@@ -92,11 +95,18 @@ def static_layers(frame, engine, path):
         labels.text((left, 4), name, fill="white")
         strip.paste(tile, (left, 21), tile if tile.mode == "RGBA" else None)
     strip.save(path, quality=93)
+    if "head_keepout" not in out:
+        return {}
+    head = out["head_keepout"] >= .999
+    face_area = int(head.sum().item())
+    face_max_alpha = float((out["alpha_roi"] * head).amax().item())
+    return {"protected_head_pixels": face_area, "face_core_max_alpha": face_max_alpha}
 
 
 def static_run(root, engine, detect):
     directory = root/"evaluations/static_6pose_quads"
-    blind = root/"datasets/blind_test_6"
+    directory.mkdir(parents=True, exist_ok=True)
+    blind = reference_archive(root)/"datasets/blind_test_6"
     results = {}
     score = lpips.LPIPS(net="vgg").eval().requires_grad_(False)
     for pose in POSES:
@@ -105,10 +115,10 @@ def static_run(root, engine, detect):
         output,alpha,model_ms,server_ms = render(frame,engine,StreamState())
         output.save(directory/f"student-{pose}.png")
         Image.fromarray((255*alpha).astype(np.uint8)).save(directory/f"alpha-{pose}.png")
-        static_layers(frame, engine, directory/f"layers-{pose}.jpg")
+        protection = static_layers(frame, engine, directory/f"layers-{pose}.jpg")
         with Image.open(blind/f"fashn-{pose}.png") as teacher:
             metrics = compare(output,teacher.convert("RGB"),score)
-        results[pose] = {"model_ms":model_ms,"server_ms":server_ms,"crop":frame.rectangle,**metrics}
+        results[pose] = {"model_ms":model_ms,"server_ms":server_ms,"crop":frame.rectangle,**protection,**metrics}
     write_json(directory/"metrics.json",results)
 
 
@@ -172,11 +182,13 @@ def temporal_run(root, source, engine, detect):
 def publish_comparison(archive, destination):
     baseline_folder = destination.parent / "neural-inputs"
     baseline = json.loads((destination.parent / "neural-metrics.json").read_text())
-    blind = archive / "datasets/blind_test_6"
+    references = reference_archive(archive)
+    blind = references / "datasets/blind_test_6"
+    version = "V2.0" if archive.name == "v20" else "V1.1"
     evaluation = archive / "evaluations/static_6pose_quads"
     student = json.loads((evaluation / "metrics.json").read_text())
     validation = json.loads((archive / "training_logs/best_validation.json").read_text())
-    teacher_rows = {row["sample_id"]: row for row in read_lines(archive / "datasets/dataset_manifest.jsonl")
+    teacher_rows = {row["sample_id"]: row for row in read_lines(references / "datasets/dataset_manifest.jsonl")
                     if row["split"] == "blind_test"}
     display = ("正面", "侧身", "抬手横胸", "亮色领袖", "约 40° 侧身", "双臂交叉")
     destination.mkdir(exist_ok=True, parents=True)
@@ -184,7 +196,7 @@ def publish_comparison(archive, destination):
     sections = []
     for pose, title in zip(POSES, display, strict=True):
         teacher = baseline["teacher"].get(pose, {}).copy()
-        row = teacher_rows[pose]
+        row = teacher_rows.get(pose, {})
         if "teacher_batch_seconds" in row:
             teacher.update(batch_seconds=row["teacher_batch_seconds"], batch_size=row["teacher_batch_size"])
             teacher_caption = f"{teacher['batch_seconds']:.2f} s / {teacher['batch_size']} 张"
@@ -194,7 +206,7 @@ def publish_comparison(archive, destination):
         panels = (
             (blind / f"{pose}.png", "原图"),
             (baseline_folder / f"mirror-{pose}.png", f"2D 网格 · {stats['mesh']['ms']:.1f} ms"),
-            (evaluation / f"student-{pose}.png", f"PF-WarpTryOn-Lite · {student[pose]['model_ms']:.1f} ms"),
+            (evaluation / f"student-{pose}.png", f"PF-WarpTryOn-Lite {version} · {student[pose]['model_ms']:.1f} ms"),
             (blind / f"fashn-{pose}.png", f"FASHN Teacher · {teacher_caption}"),
         )
         figures = []
@@ -214,7 +226,7 @@ def publish_comparison(archive, destination):
     cards = "\n".join(sections)
     (destination / "index.html").write_text(f"""<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>神经试衣 V1.1 盲测</title>
+<title>神经试衣 {version} 盲测</title>
 <style>
 body {{ margin: 2rem auto; padding: 1rem; max-width: 76rem; background: #161c19;
         color: #edf2ee; font: 16px/1.5 system-ui, sans-serif }}
@@ -224,7 +236,7 @@ figure {{ margin: 0 }} figcaption {{ margin-bottom: .4rem; font-size: .86rem }}
 img {{ width: 100%; display: block; aspect-ratio: 2 / 3; object-fit: contain; background: #222926 }}
 @media (max-width: 680px) {{ section div {{ grid-template-columns: repeat(2,minmax(0,1fr)) }} }}
 </style>
-<main><h1>神经试衣 V1.1 盲测</h1>
+<main><h1>神经试衣 {version} 盲测</h1>
 <p>留出验证集 PSNR {validation['psnr']:.2f} dB · SSIM {validation['ssim']:.3f}
  · LPIPS {validation['lpips']:.3f}。<a href="metrics.json">指标 JSON</a></p>
 <p>Apple M5 FP16 模型 p50 {latency['model_p50_ms']:.1f} ms，p95 {latency['model_p95_ms']:.1f} ms。
