@@ -29,3 +29,4 @@
 {"completed": 232, "total": 504, "batch_size": 8, "seconds": 32.39693540899998, "gpu": "A100", "steps": 30}
 {"completed": 240, "total": 504, "batch_size": 8, "seconds": 32.37377767299995, "gpu": "A100", "steps": 30}
 {"completed": 248, "total": 504, "batch_size": 8, "seconds": 32.382890078999935, "gpu": "A100", "steps": 30}
+{"completed": 256, "total": 504, "batch_size": 8, "seconds": 32.37986303100001, "gpu": "A100", "steps": 30}
