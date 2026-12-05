@@ -1,0 +1,14 @@
+{
+  "curated": 4800,
+  "screened_this_run": 8426,
+  "screening": {
+    "selected": 4800,
+    "shoulder_span": 1845,
+    "shoulders_not_visible": 1222,
+    "insufficient_clothes_or_background": 445,
+    "multiple_foregrounds": 85,
+    "source_unavailable": 28,
+    "small_source": 1
+  },
+  "source": "https://storage.googleapis.com/openimages/web/download_v7.html"
+}

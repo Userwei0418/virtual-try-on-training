@@ -3,7 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 import json
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
+from urllib.error import URLError
 from urllib.request import urlopen
 import hashlib
 import re
@@ -77,6 +78,19 @@ def rehydrate(row):
     return np.array(photo, copy=True)
 
 
+def fetch_candidate(row):
+    for attempt in range(3):
+        try:
+            return rehydrate(row), None
+        except (URLError, OSError) as error:
+            reason = f"source_{type(error).__name__}"
+            if attempt < 2:
+                sleep(1 + attempt)
+        except ValueError:
+            return None, "source_content_mismatch"
+    return None, reason
+
+
 def label(archive, weights, gpu, publisher, limit=None):
     data = archive / "datasets"
     held = data / "v40_heldout_groups.json"
@@ -119,8 +133,23 @@ def label(archive, weights, gpu, publisher, limit=None):
     with ThreadPoolExecutor(max_workers=8) as download:
         while todo:
             started = perf_counter()
-            group = todo[:batch_size]
-            people = list(download.map(rehydrate, group))
+            attempted = todo[:batch_size]
+            fetched = list(download.map(fetch_candidate, attempted))
+            group, people, retrieval_failures = [], [], []
+            for row, (image, failure) in zip(attempted, fetched, strict=True):
+                if failure:
+                    retrieval_failures.append({**row, "accepted": False, "qc_reasons": [failure],
+                                               "stage": "source_rehydration"})
+                else:
+                    group.append(row)
+                    people.append(image)
+            if not group:
+                for record in retrieval_failures:
+                    append_record(output, record)
+                done += len(attempted)
+                todo = todo[len(attempted):]
+                publisher.publish(f"Archive V3.1 source retrieval failures through {done}/{len(merged)}")
+                continue
             padded = people + people[-1:] * (batch_size - len(people))
             seeds = [int(row["input_sha256"][:16], 16) % (2**63 - 1) for row in group]
             seeds += seeds[-1:] * (batch_size - len(seeds))
@@ -139,6 +168,8 @@ def label(archive, weights, gpu, publisher, limit=None):
                 batch_size = max(1, batch_size // 2)
                 torch.cuda.empty_cache()
                 continue
+            for record in retrieval_failures:
+                append_record(output, record)
             for row_index, (row, person, image) in enumerate(zip(group, people, predictions[:len(group)], strict=True)):
                 teacher = np.asarray(image)
                 points = restore_pose(person, poses)
@@ -161,9 +192,9 @@ def label(archive, weights, gpu, publisher, limit=None):
                            pose_condition_sha256=sha256(directory / "fashn_pose.png"),
                            teacher_input_transform="2:3 in-bounds Lanczos crop; no repeated source edges")
                 shard.append((f"labeled_real_v31/{name}", row))
-            done += len(group)
+            done += len(attempted)
             batches += 1
-            todo = todo[len(group):]
+            todo = todo[len(attempted):]
             duration = perf_counter() - started
             print(f"V3.1 FASHN step {done}/{len(merged)} · {duration:.1f}s · batch={batch_size}", flush=True)
             if len(shard) >= 48 or not todo:
@@ -172,6 +203,10 @@ def label(archive, weights, gpu, publisher, limit=None):
                     append_record(output, row)
                 shard.clear()
                 publisher.publish(f"Archive V3.1 labels through {done}/{len(merged)}")
+        if shard:
+            pack(archive, f"v31_real_labels_{done:05d}", [name for name, _ in shard])
+            for _, row in shard:
+                append_record(output, row)
     all_rows = read_lines(output)
     summary = {"submitted": len(all_rows), "accepted_train_real": sum(r["accepted"] and r["split"] == "train" for r in all_rows),
                "accepted_val_real": sum(r["accepted"] and r["split"] == "val" for r in all_rows),

@@ -20,7 +20,7 @@ let previous, latest;
 let mirrorMode;
 let poseFailed = false;
 
-async function init(semanticEnabled) {
+async function init(semanticEnabled, nativeSemantic) {
   modelVersion = semanticEnabled ? 4 : 3;
   const files = await FilesetResolver.forVisionTasks(path("vision/wasm"));
   landmarker = await PoseLandmarker.createFromOptions(files, {
@@ -28,7 +28,7 @@ async function init(semanticEnabled) {
     runningMode: "VIDEO", numPoses: 1, minPoseDetectionConfidence: .35,
     minPosePresenceConfidence: .38, minTrackingConfidence: .45,
   });
-  if (semanticEnabled) {
+  if (semanticEnabled && !nativeSemantic) {
     segmenter = await ImageSegmenter.createFromOptions(files, {
       baseOptions: {modelAssetPath: path("selfie_multiclass_256x256.tflite"), delegate: "CPU"},
       runningMode: "VIDEO", outputCategoryMask: false, outputConfidenceMasks: true,
@@ -116,7 +116,7 @@ function capture(data) {
     updateParse(sent);
     const points = framePoints(sent);
     const canUsePose = points && points[11][3] >= .35 && points[12][3] >= .35;
-    if (!canUsePose && !newestParse) {
+    if (!canUsePose && modelVersion === 3) {
       self.postMessage({id, acquiringPose: true});
       return;
     }
@@ -157,6 +157,6 @@ function capture(data) {
 }
 
 self.onmessage = ({data}) => {
-  if (data.init) init(data.semantic).catch(error => self.postMessage({error: error.message}));
+  if (data.init) init(data.semantic, data.nativeSemantic).catch(error => self.postMessage({error: error.message}));
   else capture(data);
 };

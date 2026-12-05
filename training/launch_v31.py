@@ -37,9 +37,13 @@ def launch(before, mode, resume=False):
     remote_args = ["-u", "-m", "training.colab_v31", "--branch", branch, "--usage-before", str(before), "--mode", mode]
     run(cli, session, script, f"""
 import os
+import shutil
 import subprocess
 import sys
 os.chdir({REMOTE_WORKSPACE!r})
+if shutil.which("zstd") is None:
+    subprocess.run(["apt-get", "-qq", "update"], check=True)
+    subprocess.run(["apt-get", "-qq", "install", "-y", "zstd"], check=True)
 subprocess.run(['git','pull','--ff-only'], check=True, env={{**os.environ,'GIT_LFS_SKIP_SMUDGE':'1'}})
 subprocess.run(['git','lfs','pull','--include',{include!r}], check=True)
 with subprocess.Popen([sys.executable,*{remote_args!r}], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

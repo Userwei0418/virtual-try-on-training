@@ -1,0 +1,17 @@
+{
+  "checkpoint_state": "pretrained encoder and RAFT with initial task heads",
+  "checkpoint_sha256": "85d2399eabd95dafea0edff70392757ebcc23d6e6a1e237d55e44cab12f96bdc",
+  "conditioning": "mps_inductor",
+  "model_timings": {
+    "576x320": {
+      "sample_count": 60,
+      "model_p50": 166.664395830594,
+      "model_p95": 396.0553563432767
+    },
+    "384x576": {
+      "sample_count": 60,
+      "model_p50": 224.12449994590133,
+      "model_p95": 619.230887549929
+    }
+  }
+}

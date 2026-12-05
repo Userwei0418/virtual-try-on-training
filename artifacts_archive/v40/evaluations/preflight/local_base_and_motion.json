@@ -1,0 +1,60 @@
+{
+  "base_sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a",
+  "checkpoint": "FASHN pretrained base without LoRA",
+  "mps_dtype": "float16",
+  "base_load_ms": 20180.344542022794,
+  "canvas_wh": [
+    384,
+    576
+  ],
+  "input_motion": "licensed real photos with controlled translations",
+  "gate_status": "diagnostic",
+  "results": {
+    "normal_indoor_shirt": {
+      "input_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "native_size": [
+        1280,
+        720
+      ],
+      "model_roi_xyxy": [
+        0,
+        0,
+        576,
+        320
+      ],
+      "pose_source": "semantic_clothing",
+      "base_4_step_cfg_free_ms": 8679.070666898042,
+      "frames": 90,
+      "frames_with_nonzero_edit": 90,
+      "max_face_alpha": 0,
+      "fade_frames": 5,
+      "optical_flow_p50": 1.8344999989494681,
+      "optical_flow_p95": 2.9493909096345288,
+      "compositor_p50": 3.499166457913816,
+      "compositor_p95": 10.846174939069893
+    },
+    "wide_outerwear": {
+      "input_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "native_size": [
+        1280,
+        720
+      ],
+      "model_roi_xyxy": [
+        0,
+        0,
+        576,
+        320
+      ],
+      "pose_source": "mediapipe",
+      "base_4_step_cfg_free_ms": 5406.806124839932,
+      "frames": 90,
+      "frames_with_nonzero_edit": 90,
+      "max_face_alpha": 0,
+      "fade_frames": 5,
+      "optical_flow_p50": 1.8390839686617255,
+      "optical_flow_p95": 2.114537567831576,
+      "compositor_p50": 3.5992920165881515,
+      "compositor_p95": 5.063134967349469
+    }
+  }
+}

@@ -115,6 +115,40 @@ def map_coordinates(width, height):
     return xx, yy
 
 
+class NativeParseSession:
+    """One in-flight CPU parser job per stream; frame processing uses the latest map."""
+
+    def __init__(self, parser):
+        self.parser = parser
+        self.latest, self.task = None, None
+        self.last_submit = -float("inf")
+        self.last_result = -float("inf")
+        self.input_shape = None
+
+    def submit(self, pixels):
+        now = perf_counter()
+        shape_changed = self.input_shape != pixels.shape[:2]
+        if shape_changed:
+            self.latest = None
+            self.input_shape = pixels.shape[:2]
+        if self.task is not None and self.task.done():
+            shape, captured, maps = self.task.result()
+            if shape == self.input_shape:
+                self.latest, self.last_result = maps, captured
+            self.task = None
+        if self.task is None and now - self.last_submit >= 1. / 15:
+            self.last_submit = now
+            self.task = asyncio.create_task(asyncio.to_thread(self._parse, pixels, now))
+        return self.latest if now - self.last_result < .4 else None
+
+    def _parse(self, rgb, captured):
+        return rgb.shape[:2], captured, self.parser(rgb)
+
+    def close(self):
+        if self.task is not None:
+            self.task.add_done_callback(_drain)
+
+
 class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps"):
         self.base_weights, self.lora = Path(base_weights), Path(lora)

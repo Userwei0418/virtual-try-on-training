@@ -1,0 +1,39 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "fashn_livemirror",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "seconds": 10,
+  "display_frames": 293,
+  "neural_painted_frames": 218,
+  "browser_display_fps": 29.29903072370642,
+  "browser_e2e_fps": 21.773594750151688,
+  "e2e_p50_ms": 51.34999983310718,
+  "e2e_p95_ms": 101.25999984979562,
+  "browser_model_p95_ms": 20.322511863708467,
+  "active_ui": "神经试衣 · 模型 10.1 ms · 本机往返 33.3 ms",
+  "socket": [
+    {
+      "status": "open",
+      "protocol": "fashn-livemirror-v4"
+    }
+  ],
+  "last_outbound_packet": {
+    "bytes": 553512,
+    "nonfinite": 0,
+    "max": 4.59152889251709
+  },
+  "capture": {
+    "ready": 1,
+    "sent": 293
+  },
+  "fashn_optical_flow_frames": 218,
+  "fashn_optical_flow_fps": 21.773594750151688,
+  "warm_start_frames": 0,
+  "clip_sha256": "09f50f2d87b424b28c8aa6193ccc3efcd3b4081ab7e25b711d488498f413a2c3",
+  "checkpoint_state": "untrained_preflight",
+  "test_scope": "precomputed unadapted FASHN keyframe replay; measures transport and flow only"
+}

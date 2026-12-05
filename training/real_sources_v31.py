@@ -37,15 +37,19 @@ class SemanticParser:
             running_mode=mp.tasks.vision.RunningMode.IMAGE, output_category_mask=False,
             output_confidence_masks=True)
         self.segmenter = mp.tasks.vision.ImageSegmenter.create_from_options(options)
+        self._lock = threading.Lock()
 
     def __call__(self, rgb):
         size = (256, max(1, round(256 * rgb.shape[0] / rgb.shape[1])))
         reduced = cv2.resize(rgb, size, interpolation=cv2.INTER_AREA)
         image = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(reduced))
-        maps = self.segmenter.segment(image).confidence_masks
-        if len(maps) != 6:
-            raise ValueError(f"Expected six human parse maps, got {len(maps)}")
-        return np.stack([mask.numpy_view().reshape(mask.height, mask.width).copy() for mask in maps]).astype(np.float32)
+        with self._lock:
+            result = self.segmenter.segment(image)
+            maps = result.confidence_masks
+            if len(maps) != 6:
+                raise ValueError(f"Expected six human parse maps, got {len(maps)}")
+            return np.stack([mask.numpy_view().reshape(mask.height, mask.width).copy()
+                             for mask in maps]).astype(np.float32)
 
 
 def phash(rgb):

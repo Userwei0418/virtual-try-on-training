@@ -52,7 +52,7 @@ const neural = neuralFactory(ui.stage, showStatus, (e2e, model) => {
   updateFrames++;
   if (now - updateStarted >= 950) {
     const fps = (updateFrames * 1000 / (now - updateStarted)).toFixed(1);
-    ui["neural-rate"].textContent = `神经合成 ${fps} FPS`;
+    ui["neural-rate"].textContent = `${rendering === "fashn_livemirror" ? "试衣更新" : "神经合成"} ${fps} FPS`;
     updateStarted = now;
     updateFrames = 0;
   }
@@ -267,13 +267,19 @@ function onFrame(now) {
     const cameraFrameNumber = ui.video.requestVideoFrameCallback
       ? presentedFrame
       : Math.floor(ui.video.currentTime * 30);
-    if (cameraFrameNumber === drawnFrame) return;
+    if (cameraFrameNumber === drawnFrame) {
+      if (fullFrameNeural && isNeural() && neural.needsPaint(now)) {
+        neural.draw(ui.video, null, ui.mirror.checked, now);
+      }
+      return;
+    }
     drawnFrame = cameraFrameNumber;
   }
   const source = live ? cameraFrame(now) : demo((now - demoStarted) / 1000);
   if (live && isNeural()) {
     if (fullFrameNeural) {
       neural.draw(ui.video, source.frame, ui.mirror.checked, now);
+      ui.stage.dispatchEvent(new CustomEvent("vton-camera-paint", {detail: {frame: drawnFrame}}));
       ui.guide.hidden = neural.hasPatch();
       neural.submit(ui.video, now);
     } else {

@@ -64,7 +64,7 @@ CanvasRenderingContext2D.prototype.drawImage = function(source, ...args) {
   const result = drawImage.call(this, source, ...args);
   if (this.canvas.id !== "stage") return result;
   const now = performance.now();
-  if (source instanceof HTMLVideoElement && source.currentTime !== samples.time) {
+  if (!document.body.dataset.neuralVersion && source instanceof HTMLVideoElement && source.currentTime !== samples.time) {
     samples.time = source.currentTime;
     samples.display.push(now);
   }
@@ -76,6 +76,11 @@ CanvasRenderingContext2D.prototype.drawImage = function(source, ...args) {
   }
   return result;
 };
+document.querySelector("#stage").addEventListener("vton-camera-paint", event => {
+  if (samples.lastCameraFrame === event.detail.frame) return;
+  samples.lastCameraFrame = event.detail.frame;
+  samples.display.push(performance.now());
+});
 document.querySelector("#stage").addEventListener("vton-neural-paint", ({detail}) => {
   if (detail.id <= samples.last) return;
   const now = performance.now();

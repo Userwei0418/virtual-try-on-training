@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T11:14:40.464585+00:00",
+  "created_utc": "2026-12-05T11:30:34.070684+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -21,16 +21,20 @@
       "sha256": "4778e7121fb6a149ad5ed619705fcc15594889b471f30d3382c2d285786807b2"
     },
     "datasets/open_images_train.jsonl": {
-      "bytes": 4648350,
-      "sha256": "16ac2032a5e54343e3abb7fdd9a1a8a1a6142901e56759828f0d0243d26eff96"
+      "bytes": 6169706,
+      "sha256": "e2c4863f6fc5883884d0a5191655df7c05a86e28ba53b20ebb47ac6d8b827adb"
     },
     "datasets/open_images_train_asset_packs.json": {
       "bytes": 1057386,
       "sha256": "79a015eedcf1a03ca09b7dddfac3edf2ccc55bba8a965127813a5b1bb41695db"
     },
     "datasets/open_images_train_screening.jsonl": {
-      "bytes": 380561,
-      "sha256": "e88bcb8638dcde5b8ebe741101bfea50d58a35d95d26edf2286212ecc2c7ab1d"
+      "bytes": 506319,
+      "sha256": "ed4690885f074007f8eab6842933c31c3693a74d714c83373f7583d1ff64c944"
+    },
+    "datasets/open_images_train_summary.json": {
+      "bytes": 366,
+      "sha256": "bf79e6a7d1fdcea4e703f1350da4ecdfa869ff636b33cee1bf0b149e27c4e74d"
     },
     "datasets/open_images_validation.jsonl": {
       "bytes": 193553,

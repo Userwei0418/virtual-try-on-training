@@ -1,0 +1,28 @@
+{
+  "fashn_v15_base": {
+    "filename": "model.safetensors",
+    "bytes": 1943668048,
+    "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a",
+    "source": "https://huggingface.co/fashn-ai/fashn-vton-1.5",
+    "publisher_license": "Apache-2.0"
+  },
+  "raft_small_c_t_v2": {
+    "filename": "raft_small_C_T_V2-01064c6d.pth",
+    "bytes": 4006189,
+    "sha256": "01064c6dba73b0fc9fc8edf772248560a00a3acfd62ac6677e9eeebad9680e27",
+    "source": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.optical_flow.raft_small.html"
+  },
+  "resnet34_imagenet1k_v1": {
+    "filename": "resnet34-b627a593.pth",
+    "bytes": 87319819,
+    "sha256": "b627a593bcbe140c234610266fe4f8ae95ea42fc881d091c9b6052e6b1d0590f",
+    "source": "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet34.html"
+  },
+  "mediapipe_selfie_multiclass": {
+    "filename": "selfie_multiclass_256x256.tflite",
+    "bytes": 16371837,
+    "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+    "source": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"
+  },
+  "torchvision_license_note": "https://docs.pytorch.org/vision/stable/models.html#general-information-on-pre-trained-weights"
+}

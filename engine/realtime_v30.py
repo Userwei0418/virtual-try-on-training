@@ -160,11 +160,11 @@ def decode_request(packet, protocol=PROTO):
     magic, version, flags, w, h, frame_id, sent = REQUEST.unpack_from(packet)
     semantic = protocol in (V31_PROTO, LIVEMIRROR_PROTO)
     if (magic != MAGIC or version != (4 if semantic else VERSION)
-            or flags != int(semantic) or (w, h) not in SHAPES):
+            or flags not in ((0, 1) if semantic else (0,)) or (w, h) not in SHAPES):
         raise ValueError("Invalid VTON frame header")
     parse_shape = (6, *PARSE_SHAPES[w, h])
     n_rgb = w * h * 3
-    n_semantic = int(np.prod(parse_shape)) if semantic else 0
+    n_semantic = int(np.prod(parse_shape)) if flags & 1 else 0
     if len(packet) != PIXELS + n_rgb + n_semantic or not np.isfinite(sent):
         raise ValueError("Invalid VTON frame length or timestamp")
     coords = np.frombuffer(packet, dtype="<f4", count=POSE_FLOATS, offset=REQUEST.size).reshape(33, 4)
@@ -172,7 +172,7 @@ def decode_request(packet, protocol=PROTO):
         raise ValueError("Invalid pose conditions")
     pixels = np.frombuffer(packet, dtype=np.uint8, count=n_rgb, offset=PIXELS).reshape(h, w, 3)
     parse = None
-    if semantic:
+    if n_semantic:
         proba = np.frombuffer(packet, dtype=np.uint8, offset=PIXELS + n_rgb).reshape(parse_shape)
         parse = proba.astype(np.float32) / 255.
         if abs(parse.sum(0).mean() - 1) > .22:
@@ -180,14 +180,7 @@ def decode_request(packet, protocol=PROTO):
     if (coords[11:13, 3] < .35).any():
         if not semantic:
             raise ValueError("Missing shoulders")
-        from engine.livemirror_engine import semantic_pose
-        estimate = semantic_pose(parse)
-        if estimate is not None:
-            coords = estimate
-        else:
-            # No person yet. The socket can continue receiving camera frames
-            # and display the untouched image until segmentation recovers.
-            coords = None
+        coords = None
     return w, h, frame_id, sent, pixels.copy(), coords.copy() if coords is not None else None, parse
 
 
@@ -198,6 +191,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
             import cv2
             cv2.setNumThreads(2)
         app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights)
+        if app.state.engine.semantic:
+            from training.real_sources_v31 import SemanticParser
+            app.state.native_parser = await asyncio.to_thread(SemanticParser)
         app.state.gpu = asyncio.Lock()
         app.state.times = defaultdict(lambda: deque(maxlen=600))
         app.state.keyframes = deque(maxlen=600)
@@ -232,6 +228,11 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
             mirror = LiveMirror(keyframe_renderer, secrets.randbits(62))
         else:
             mirror = None
+        if engine.semantic:
+            from engine.livemirror_engine import NativeParseSession, semantic_pose
+            parser = NativeParseSession(app.state.native_parser)
+        else:
+            parser = None
         await socket.accept(subprotocol=protocol)
         pending = asyncio.Queue(maxsize=2)
         previous = StreamState()
@@ -256,10 +257,14 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
             while True:
                 (w, h, frame_id, sent, pixels, points, parse), begin = await pending.get()
                 tracked = None
-                if mirror is not None and points is not None:
+                if parser is not None and parse is None:
+                    parse = parser.submit(pixels)
+                if points is None and parse is not None:
+                    points = semantic_pose(parse)
+                if mirror is not None and points is not None and parse is not None:
                     mirror.submit(pixels, parse, points, frame_id)
                     tracked = await asyncio.to_thread(mirror.render, pixels, parse)
-                if points is None:
+                if points is None or (engine.semantic and parse is None):
                     patch, model_ms, method = bytes(w * h * 4), 0., 3
                 elif tracked is not None:
                     patch, model_ms = tracked
@@ -293,6 +298,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
             await asyncio.gather(*tasks, return_exceptions=True)
             if mirror is not None:
                 await mirror.shutdown()
+            if parser is not None:
+                parser.close()
 
     return app
 

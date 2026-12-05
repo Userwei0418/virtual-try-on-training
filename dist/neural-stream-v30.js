@@ -36,7 +36,8 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
     socket.binaryType = "arraybuffer";
     const worker = new Worker(workerUrl);
     capture = worker;
-    worker.postMessage({init: true, semantic});
+    worker.postMessage({init: true, semantic,
+      nativeSemantic: document.body.dataset.semanticEngine !== "browser"});
     worker.onmessage = ({data}) => {
       if (capture !== worker) return;
       if (data.ready) {
@@ -161,5 +162,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame) {
     return true;
   }
 
-  return {start: connect, stop, draw, submit, hasPatch: () => Boolean(latest && latest.method !== 3)};
+  return {start: connect, stop, draw, submit,
+    hasPatch: () => Boolean(latest && latest.method !== 3),
+    needsPaint: now => Boolean(latest && latest.method !== 3 && latest.id !== painted && now - latest.received < 180)};
 }

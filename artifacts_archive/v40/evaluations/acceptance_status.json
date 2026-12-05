@@ -1,0 +1,32 @@
+{
+  "release_ready": false,
+  "accepted_real_pairs": 0,
+  "gates": {
+    "distinct_qc_approved_real_training_pairs": false,
+    "trained_checkpoints_match_acceptance": false,
+    "pretrained_backbone_provenance": false,
+    "fast_lora_teacher_similarity": false,
+    "student_teacher_similarity_portrait_and_closeup": false,
+    "six_blind_visual_approval": false,
+    "six_blind_zero_face_alpha": false,
+    "real_normal_and_wide_720p_visual_approval": false,
+    "real_normal_and_wide_full_frame_zero_face_alpha": false,
+    "m5_fp16_model_latency": false,
+    "chrome_v31_720p": false,
+    "chrome_fashn_720p": false
+  },
+  "outstanding": [
+    "distinct_qc_approved_real_training_pairs",
+    "trained_checkpoints_match_acceptance",
+    "pretrained_backbone_provenance",
+    "fast_lora_teacher_similarity",
+    "student_teacher_similarity_portrait_and_closeup",
+    "six_blind_visual_approval",
+    "six_blind_zero_face_alpha",
+    "real_normal_and_wide_720p_visual_approval",
+    "real_normal_and_wide_full_frame_zero_face_alpha",
+    "m5_fp16_model_latency",
+    "chrome_v31_720p",
+    "chrome_fashn_720p"
+  ]
+}

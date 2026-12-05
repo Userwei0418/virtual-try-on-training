@@ -1,9 +1,13 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T11:14:41.545175+00:00",
+  "created_utc": "2026-12-05T11:30:34.974775+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
+    "evaluations/acceptance_status.json": {
+      "bytes": 1117,
+      "sha256": "a8dba2435f3d05103ee93ce8b511cfbb40253c4499eff4dd12d194d4cc9cdd22"
+    },
     "evaluations/live_closeup_gate/normal_indoor_shirt.jpg": {
       "bytes": 107758,
       "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e"
@@ -16,9 +20,45 @@
       "bytes": 132147,
       "sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97"
     },
+    "evaluations/preflight/base4-diagnostic-normal_indoor_shirt.jpg": {
+      "bytes": 65332,
+      "sha256": "7462239a9e62332c05749619e0012797c0a3570d204f400dd057149d24a63bca"
+    },
+    "evaluations/preflight/base4-diagnostic-wide_outerwear.jpg": {
+      "bytes": 69081,
+      "sha256": "95b87caf9eeb0c697bad4f2e01490e05454034cb616d826ca4bc10f4161926e3"
+    },
+    "evaluations/preflight/base_model_provenance.json": {
+      "bytes": 1284,
+      "sha256": "97574dac00afa6988809fe1e19d3f785d6eb6c05d8a6f8da4a01045ee65a19bd"
+    },
+    "evaluations/preflight/chrome_livemirror_cached_browser_parse.json": {
+      "bytes": 1084,
+      "sha256": "02ba7974f2c31814b1639eb7aa610bac905d6c7334de5abfa071dd9f7021f6c8"
+    },
+    "evaluations/preflight/chrome_livemirror_cached_native_parse.json": {
+      "bytes": 1087,
+      "sha256": "e5371457410b1ee8008d36d3bc99f9c80f7c441b17fafbb6c36d20b360aee14d"
+    },
+    "evaluations/preflight/chrome_v31_initial_transport.json": {
+      "bytes": 880,
+      "sha256": "98f7891d04b0a7a3f41ec8fcf9da51e3e10f52ec3a0c6496b3b68a31badaa353"
+    },
+    "evaluations/preflight/local_base_and_motion.json": {
+      "bytes": 1646,
+      "sha256": "2688b67c3315c444c8fe35614c7dd93b14e8837d8eacecc1ab4cff290ca3f14f"
+    },
+    "evaluations/preflight/student_fp16_timing.json": {
+      "bytes": 479,
+      "sha256": "8c8d6728bbaebbf311c11b6b45c5ddda0a58b204102de9f7bdd80ab51b947bbd"
+    },
+    "evaluations/preflight/student_fp16_timing_isolated.json": {
+      "bytes": 509,
+      "sha256": "667f355613f0268ceafc6f4e76d8c686909d14c63306e94cbc9e0c093f747143"
+    },
     "intake_snapshot.json": {
-      "bytes": 362,
-      "sha256": "72050be1d6dede0dc873f59a606bf66b7b69791d0de0f00f26ea077b8138195f"
+      "bytes": 357,
+      "sha256": "bcf33164844339afccbf6dedc5fc0602f7f9ead8b1835d42b54484acb4e4e1a9"
     }
   }
 }
