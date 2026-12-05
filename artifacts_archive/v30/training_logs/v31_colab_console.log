@@ -190,3 +190,9 @@ Sealed train 9394/9882: v31_curated_train_09194.tar.zst
 Sealed train 9594/9882: v31_curated_train_09394.tar.zst
 Sealed train 9794/9882: v31_curated_train_09594.tar.zst
 Sealed train 9882/9882: v31_curated_train_09794.tar.zst
+V3.1 FASHN step 1208/9991 · 56.0s · batch=8
+V3.1 FASHN step 1216/9991 · 30.6s · batch=8
+V3.1 FASHN step 1224/9991 · 29.4s · batch=8
+V3.1 FASHN step 1232/9991 · 30.1s · batch=8
+V3.1 FASHN step 1240/9991 · 30.0s · batch=8
+V3.1 FASHN step 1248/9991 · 29.2s · batch=8

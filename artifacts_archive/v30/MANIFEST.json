@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T12:58:57.208915+00:00",
+  "created_utc": "2026-12-05T13:03:15.323732+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -33,8 +33,8 @@
       "sha256": "f40ac7fa15e3be8852f7f0017fedd18a00d450103fb9a32ab2930922ee55cd4e"
     },
     "datasets/dataset_manifest_v31_real.jsonl": {
-      "bytes": 2672220,
-      "sha256": "723bcd91b5dca1b02a6c8059d5d80d329c7efa3b79151d5186b0c4231addec06"
+      "bytes": 2779027,
+      "sha256": "bc632e7d83b1910a887fe5580a61d160d267651609d46ec97a49a86113832dbb"
     },
     "datasets/historical_teacher_pairs.tar.zst": {
       "bytes": 271972435,
@@ -293,8 +293,8 @@
       "sha256": "fa2a2081355bedc54e01fbe25644db0fbd63e9c6a9f8ddb6910fffe5c1f470bf"
     },
     "datasets/v31_depiction_title_exclusions.json": {
-      "bytes": 108,
-      "sha256": "31560c177dc3926845e062b7824da52e0b50c43d1fc69252066921e1a153408f"
+      "bytes": 324,
+      "sha256": "44e0fa2bb46cab905f69aac8522faab5a45a8ec345e2ac4af40e51b15071e35d"
     },
     "datasets/v31_local_source_reserve_lfs.json": {
       "bytes": 113,
@@ -404,6 +404,10 @@
       "bytes": 65695662,
       "sha256": "a4364972372c5d18cd5c681ca081aa89fa4771c4ffedd4883e3390aa2c2b062f"
     },
+    "datasets/v31_real_labels_01248.tar.zst": {
+      "bytes": 65958618,
+      "sha256": "1987d97cf3562e7099103279170b78b99bf53f110f5095a18dbdc1e85802d438"
+    },
     "datasets/v40_heldout_groups.json": {
       "bytes": 232,
       "sha256": "5ada67c7db5b095ebf487f3217d8f5afbdbf2325043d71815178510ce6513b58"
@@ -429,8 +433,8 @@
       "sha256": "870591dc0fe948d38b47a2a7fb23381e5c150809588ab494163fdc88a3289c16"
     },
     "training_logs/v31_colab_console.log": {
-      "bytes": 9042,
-      "sha256": "181f3030b899f99847768daf01c962cb2cf06ad59e5792ced72072eae79ba88f"
+      "bytes": 9318,
+      "sha256": "0b056e3ae22a7b80262bbc60a6f6cef061163882fbe55e04d0821cdde1cb9c92"
     },
     "training_logs/v31_teacher_schedule.json": {
       "bytes": 145,
