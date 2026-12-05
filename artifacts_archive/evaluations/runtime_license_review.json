@@ -1,0 +1,344 @@
+{
+  "review_passed": false,
+  "strict_apache_mit_only": false,
+  "deployed_neural_stack_uses_media_pipe_and_pytorch": true,
+  "scope": "The requested PyTorch has a BSD-style license; some transitive dependencies use other permissive licenses, including PSF-2.0.",
+  "installed_python_metadata": {
+    "safetensors": {
+      "version": "0.8.0",
+      "license_expression": null,
+      "license": "",
+      "classifiers": [
+        "Apache Software License"
+      ],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "websockets": {
+      "version": "17.4",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "uvicorn": {
+      "version": "0.55.0",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE.md"
+      ]
+    },
+    "h11": {
+      "version": "0.16.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "MIT License"
+      ],
+      "license_files": [
+        "LICENSE.txt"
+      ]
+    },
+    "click": {
+      "version": "8.5.1",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE.txt"
+      ]
+    },
+    "fastapi": {
+      "version": "0.116.1",
+      "license_expression": null,
+      "license": "",
+      "classifiers": [
+        "MIT License"
+      ],
+      "license_files": []
+    },
+    "typing-extensions": {
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "pydantic": {
+      "version": "2.14.4",
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "typing-inspection": {
+      "version": "0.4.5",
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "pydantic-core": {
+      "version": "2.50.5",
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "annotated-types": {
+      "version": "0.8.0",
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [
+        "MIT License"
+      ],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "starlette": {
+      "version": "0.47.3",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [
+        "BSD License"
+      ],
+      "license_files": [
+        "LICENSE.md"
+      ]
+    },
+    "anyio": {
+      "version": "4.16.0",
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "typing_extensions": {
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "idna": {
+      "version": "3.21",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE.md"
+      ]
+    },
+    "pillow": {
+      "version": "13.0.0",
+      "license_expression": "MIT-CMU",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE.txt",
+        "numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "numpy/_core/src/highway/LICENSE",
+        "numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "numpy/_core/src/umath/svml/LICENSE",
+        "numpy/fft/pocketfft/LICENSE.md",
+        "numpy/linalg/lapack_lite/LICENSE.txt",
+        "numpy/ma/LICENSE",
+        "numpy/random/LICENSE.md",
+        "numpy/random/src/distributions/LICENSE.md",
+        "numpy/random/src/mt19937/LICENSE.md",
+        "numpy/random/src/pcg64/LICENSE.md",
+        "numpy/random/src/philox/LICENSE.md",
+        "numpy/random/src/sfc64/LICENSE.md",
+        "numpy/random/src/splitmix64/LICENSE.md"
+      ]
+    },
+    "torch": {
+      "version": "2.15.0",
+      "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE",
+        "third_party/FP16/LICENSE",
+        "third_party/FXdiv/LICENSE",
+        "third_party/NNPACK/LICENSE",
+        "third_party/NVTX/LICENSE.txt",
+        "third_party/VulkanMemoryAllocator/LICENSE.txt",
+        "third_party/XNNPACK/LICENSE",
+        "third_party/aiter/3rdparty/composable_kernel/LICENSE",
+        "third_party/aiter/LICENSE",
+        "third_party/composable_kernel/LICENSE",
+        "third_party/concurrentqueue/moodycamel/LICENSE.md",
+        "third_party/cpp-httplib/LICENSE",
+        "third_party/cpuinfo/LICENSE",
+        "third_party/cpuinfo/deps/clog/LICENSE",
+        "third_party/cudnn_frontend/LICENSE-MIT.txt",
+        "third_party/cudnn_frontend/LICENSE.txt",
+        "third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
+        "third_party/cutlass/LICENSE.txt",
+        "third_party/fbgemm/LICENSE",
+        "third_party/fbgemm/external/asmjit/LICENSE.md",
+        "third_party/fbgemm/external/composable_kernel/LICENSE",
+        "third_party/fbgemm/external/cpuinfo/LICENSE",
+        "third_party/fbgemm/external/cpuinfo/deps/clog/LICENSE",
+        "third_party/fbgemm/external/cutlass/LICENSE.txt",
+        "third_party/flash-attention/LICENSE",
+        "third_party/flash-attention/csrc/composable_kernel/LICENSE",
+        "third_party/flash-attention/csrc/cutlass/LICENSE.txt",
+        "third_party/flash-attention/flash_attn/cute/LICENSE",
+        "third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+        "third_party/flash-attention/third_party/aiter/LICENSE",
+        "third_party/flatbuffers/LICENSE",
+        "third_party/fmt/LICENSE",
+        "third_party/gemmlowp/gemmlowp/LICENSE",
+        "third_party/gloo/LICENSE",
+        "third_party/gloo/gloo/transport/uv/LICENSE.uvw",
+        "third_party/ideep/LICENSE",
+        "third_party/ideep/mkl-dnn/LICENSE",
+        "third_party/ideep/mkl-dnn/third_party/ittnotify/LICENSE.BSD",
+        "third_party/ideep/mkl-dnn/third_party/opencl/LICENSE",
+        "third_party/kineto/LICENSE",
+        "third_party/kineto/libkineto/third_party/dynolog_headers/LICENSE",
+        "third_party/llvm-openmp/LICENSE.txt",
+        "third_party/mimalloc/LICENSE",
+        "third_party/miniz-3.0.2/LICENSE",
+        "third_party/mslk/LICENSE",
+        "third_party/mslk/external/composable_kernel/LICENSE",
+        "third_party/mslk/external/cutlass/LICENSE.txt",
+        "third_party/mslk/mslk/attention/flash_attn/LICENSE",
+        "third_party/nlohmann/LICENSE.MIT",
+        "third_party/onnx/LICENSE",
+        "third_party/perfetto/LICENSE",
+        "third_party/pocketfft/LICENSE.md",
+        "third_party/protobuf/LICENSE",
+        "third_party/psimd/LICENSE",
+        "third_party/pthreadpool/LICENSE",
+        "third_party/pybind11/LICENSE",
+        "third_party/sleef/LICENSE.txt",
+        "third_party/tensorpipe/LICENSE.txt",
+        "third_party/tensorpipe/third_party/libnop/LICENSE",
+        "third_party/tensorpipe/third_party/libuv/LICENSE",
+        "third_party/tensorpipe/third_party/libuv/LICENSE-extra"
+      ]
+    },
+    "fsspec": {
+      "version": "2026.9.0",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "jinja2": {
+      "version": "3.1.6",
+      "license_expression": null,
+      "license": "",
+      "classifiers": [
+        "BSD License"
+      ],
+      "license_files": [
+        "LICENSE.txt"
+      ]
+    },
+    "markupsafe": {
+      "version": "3.0.4",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE.txt"
+      ]
+    },
+    "networkx": {
+      "version": "3.7",
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE.txt"
+      ]
+    },
+    "sympy": {
+      "version": "1.14.0",
+      "license_expression": null,
+      "license": "BSD",
+      "classifiers": [
+        "BSD License"
+      ],
+      "license_files": [
+        "LICENSE",
+        "AUTHORS"
+      ]
+    },
+    "mpmath": {
+      "version": "1.3.0",
+      "license_expression": null,
+      "license": "BSD",
+      "classifiers": [
+        "BSD License"
+      ],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "setuptools": {
+      "version": "84.2.1",
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "filelock": {
+      "version": "4.3.2",
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [],
+      "license_files": [
+        "LICENSE"
+      ]
+    }
+  },
+  "first_party_sources": {
+    "pytorch": "https://github.com/pytorch/pytorch/blob/main/LICENSE",
+    "web_vision": "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE",
+    "pose_landmarker_lite": "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite",
+    "legacy_selfie_segmenter": "https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass"
+  },
+  "browser_assets": {
+    "pose_landmarker_lite.task": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "selfie_multiclass_256x256.tflite": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+    "vision/LICENSE": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+  }
+}

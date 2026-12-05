@@ -276,9 +276,10 @@ class PFWarpTryOnLite(nn.Module):
 
     def predict_flow(self, person_cond: torch.Tensor, garment: torch.Tensor,
                      garment_features: tuple[torch.Tensor, ...] | None = None):
+        garment_input = self.reduce_features(garment, self.flow_divisor) if garment_features is None else garment
         flow, visibility, pyramid = self.flow_net(
             self.reduce_features(person_cond, self.flow_divisor),
-            self.reduce_features(garment, self.flow_divisor),
+            garment_input,
             garment_features,
         )
         if self.flow_divisor != 1:
@@ -308,7 +309,7 @@ class PFWarpTryOnLite(nn.Module):
         warped_rgb = warped_rgba[:, :3]
         warped_alpha = warped_rgba[:, 3:4]
 
-        gen_in = torch.cat([person_rgb, pose_map, warped_rgb, warped_alpha, vis_mask], dim=1)
+        gen_in = torch.cat([person_cond, warped_rgba, vis_mask], dim=1)
         gen_out = self.generator(gen_in)
         if prev_shading is not None and flow_ema_alpha < 1.0:
             gen_out["shading"] = torch.lerp(prev_shading, gen_out["shading"], flow_ema_alpha)

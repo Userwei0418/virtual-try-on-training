@@ -1,0 +1,12 @@
+{
+  "tested_utc": "2026-12-05T07:26:00Z",
+  "browser": "Google Chrome",
+  "site": "http://127.0.0.1:8768/",
+  "camera_status": "active",
+  "render_mode": "PF-WarpTryOn-Lite",
+  "metric_source": "one observed UI refresh, individual frame times and rounded display FPS",
+  "ui_fps": 8,
+  "displayed_model_ms": 170.3,
+  "displayed_loopback_ms": 306.7,
+  "collection": "text-only UI observation"
+}

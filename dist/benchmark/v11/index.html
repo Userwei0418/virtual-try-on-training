@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神经试衣 V1.1 盲测</title>
+<style>
+body { margin: 2rem auto; padding: 1rem; max-width: 76rem; background: #161c19;
+        color: #edf2ee; font: 16px/1.5 system-ui, sans-serif }
+a { color: #c5eead } h1, h2 { margin: 1rem 0 .5rem }
+section div { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem }
+figure { margin: 0 } figcaption { margin-bottom: .4rem; font-size: .86rem }
+img { width: 100%; display: block; aspect-ratio: 2 / 3; object-fit: contain; background: #222926 }
+@media (max-width: 680px) { section div { grid-template-columns: repeat(2,minmax(0,1fr)) } }
+</style>
+<main><h1>神经试衣 V1.1 盲测</h1>
+<p>留出验证集 PSNR 21.57 dB · SSIM 0.833
+ · LPIPS 0.242。<a href="metrics.json">指标 JSON</a></p>
+<p>Apple M5 FP16 模型 p50 26.5 ms，p95 247.4 ms。
+Chrome 720p 视频回放 9.3 FPS。90 帧运动测试中，未平滑与 EMA 的光流对齐误差比 1.00 倍。</p>
+<section><h2>正面</h2><div><figure><figcaption>原图</figcaption><a href="front.png"><img src="front.png" alt="原图"></a></figure><figure><figcaption>2D 网格 · 380.3 ms</figcaption><a href="mirror-front.png"><img src="mirror-front.png" alt="2D 网格 · 380.3 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite · 804.0 ms</figcaption><a href="student-front.png"><img src="student-front.png" alt="PF-WarpTryOn-Lite · 804.0 ms"></a></figure><figure><figcaption>FASHN Teacher · 26.19 s / 张</figcaption><a href="fashn-front.png"><img src="fashn-front.png" alt="FASHN Teacher · 26.19 s / 张"></a></figure></div></section>
+<section><h2>侧身</h2><div><figure><figcaption>原图</figcaption><a href="side.png"><img src="side.png" alt="原图"></a></figure><figure><figcaption>2D 网格 · 326.0 ms</figcaption><a href="mirror-side.png"><img src="mirror-side.png" alt="2D 网格 · 326.0 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite · 638.9 ms</figcaption><a href="student-side.png"><img src="student-side.png" alt="PF-WarpTryOn-Lite · 638.9 ms"></a></figure><figure><figcaption>FASHN Teacher · 26.96 s / 张</figcaption><a href="fashn-side.png"><img src="fashn-side.png" alt="FASHN Teacher · 26.96 s / 张"></a></figure></div></section>
+<section><h2>抬手横胸</h2><div><figure><figcaption>原图</figcaption><a href="arm.png"><img src="arm.png" alt="原图"></a></figure><figure><figcaption>2D 网格 · 320.3 ms</figcaption><a href="mirror-arm.png"><img src="mirror-arm.png" alt="2D 网格 · 320.3 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite · 304.4 ms</figcaption><a href="student-arm.png"><img src="student-arm.png" alt="PF-WarpTryOn-Lite · 304.4 ms"></a></figure><figure><figcaption>FASHN Teacher · 26.90 s / 张</figcaption><a href="fashn-arm.png"><img src="fashn-arm.png" alt="FASHN Teacher · 26.90 s / 张"></a></figure></div></section>
+<section><h2>亮色领袖</h2><div><figure><figcaption>原图</figcaption><a href="contrast.png"><img src="contrast.png" alt="原图"></a></figure><figure><figcaption>2D 网格 · 400.7 ms</figcaption><a href="mirror-contrast.png"><img src="mirror-contrast.png" alt="2D 网格 · 400.7 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite · 613.9 ms</figcaption><a href="student-contrast.png"><img src="student-contrast.png" alt="PF-WarpTryOn-Lite · 613.9 ms"></a></figure><figure><figcaption>FASHN Teacher · 20.32 s / 5 张</figcaption><a href="fashn-contrast.png"><img src="fashn-contrast.png" alt="FASHN Teacher · 20.32 s / 5 张"></a></figure></div></section>
+<section><h2>约 40° 侧身</h2><div><figure><figcaption>原图</figcaption><a href="turn40.png"><img src="turn40.png" alt="原图"></a></figure><figure><figcaption>2D 网格 · 530.6 ms</figcaption><a href="mirror-turn40.png"><img src="mirror-turn40.png" alt="2D 网格 · 530.6 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite · 225.5 ms</figcaption><a href="student-turn40.png"><img src="student-turn40.png" alt="PF-WarpTryOn-Lite · 225.5 ms"></a></figure><figure><figcaption>FASHN Teacher · 20.32 s / 5 张</figcaption><a href="fashn-turn40.png"><img src="fashn-turn40.png" alt="FASHN Teacher · 20.32 s / 5 张"></a></figure></div></section>
+<section><h2>双臂交叉</h2><div><figure><figcaption>原图</figcaption><a href="crossed.png"><img src="crossed.png" alt="原图"></a></figure><figure><figcaption>2D 网格 · 429.9 ms</figcaption><a href="mirror-crossed.png"><img src="mirror-crossed.png" alt="2D 网格 · 429.9 ms"></a></figure><figure><figcaption>PF-WarpTryOn-Lite · 393.4 ms</figcaption><a href="student-crossed.png"><img src="student-crossed.png" alt="PF-WarpTryOn-Lite · 393.4 ms"></a></figure><figure><figcaption>FASHN Teacher · 20.32 s / 5 张</figcaption><a href="fashn-crossed.png"><img src="fashn-crossed.png" alt="FASHN Teacher · 20.32 s / 5 张"></a></figure></div></section></main></html>

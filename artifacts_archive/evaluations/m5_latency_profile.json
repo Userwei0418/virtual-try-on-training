@@ -1,0 +1,12 @@
+{
+  "device": "Apple M5 MPS",
+  "dtype": "float16",
+  "n": 85,
+  "model_p50_ms": 26.494499994441867,
+  "model_p95_ms": 247.43590825237303,
+  "server_p50_ms": 49.44304213859141,
+  "server_p95_ms": 350.32704197801627,
+  "browser_e2e_fps": 9.30934851587165,
+  "browser_input": "720p virtual camera replay",
+  "physical_camera_rounded_ui_fps": 8
+}

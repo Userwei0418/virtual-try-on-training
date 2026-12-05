@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T07:35:14.964696+00:00",
+  "created_utc": "2026-12-05T07:36:08.029360+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -7564,6 +7564,134 @@
     "training_logs/github_verification.json": {
       "bytes": 204,
       "sha256": "6aec51ed78b2e9a1d46d38574972809bffbd677c6510c7c6a442f44aa11aa16d"
+    },
+    "evaluations/chrome_720p_transport.png": {
+      "bytes": 97958,
+      "sha256": "8170e7e9d0d2a3011ff50201ff4f009fcc4f779ea932352834401dbe9203c49e"
+    },
+    "evaluations/chrome_720p_transport.json": {
+      "bytes": 503,
+      "sha256": "008f5f520fa0a7cdf4b3132f342da3cbb998863e524a52a0224c2355aa768ccb"
+    },
+    "evaluations/m5_latency_profile.json": {
+      "bytes": 344,
+      "sha256": "408e7ec63cb64f8b5827ff0d36050cdbbfe3707b4a647549498ae8df8f4ffea3"
+    },
+    "evaluations/visual_review.json": {
+      "bytes": 1525,
+      "sha256": "e8f5950077592ea60a0051824f43c1502476d5d2e1e69be57abe8f3dbef9ab65"
+    },
+    "evaluations/runtime_license_review.json": {
+      "bytes": 10181,
+      "sha256": "248b591603adea6349be0515886c2dca9739fbef83851bb02868cf038141b267"
+    },
+    "evaluations/physical_camera_check.json": {
+      "bytes": 394,
+      "sha256": "98713c7ed51dc188eb9777d113dd51e1c3ffd3115d4e6c2894e0f0b7646fc5a6"
+    },
+    "evaluations/temporal_90f_clip/ema_frames.mp4": {
+      "bytes": 190007,
+      "sha256": "000e749594f3f1295170adf12ee4037c154b6add8ea675d6a1d430234eecb4ad"
+    },
+    "evaluations/temporal_90f_clip/output-png-frames.zip": {
+      "bytes": 38843167,
+      "sha256": "1a7e6d3776184aede68fa58ba0b764e9664952ad4e5d9ffed5be77305a78b714"
+    },
+    "evaluations/temporal_90f_clip/contact-sheet.jpg": {
+      "bytes": 108878,
+      "sha256": "24fe936cf03809e5abe7ae5b2ca210c9b082895a031afd2bc6db358bfd0cd2b8"
+    },
+    "evaluations/temporal_90f_clip/unfiltered_frames.mp4": {
+      "bytes": 189304,
+      "sha256": "f521ebde0e40b037faa627b2fc6dc6f3837e3af627fc7fa904c0bc5cef53407a"
+    },
+    "evaluations/temporal_90f_clip/warp_error.json": {
+      "bytes": 18606,
+      "sha256": "c048b7074990a533d6ae5c8af417796e1666c35cf7e8800838d1c202f28b8703"
+    },
+    "evaluations/static_6pose_quads/metrics.json": {
+      "bytes": 1473,
+      "sha256": "fa0a3971e97bb2c79206c189e07b93586214679342f484e4a442f64d3fe35ff6"
+    },
+    "evaluations/static_6pose_quads/alpha-arm.png": {
+      "bytes": 32842,
+      "sha256": "d01e12835eae55b9f606ca5d12c62fddb02915a56ef13b86584761ef442cc539"
+    },
+    "evaluations/static_6pose_quads/layers-arm.jpg": {
+      "bytes": 41148,
+      "sha256": "6853a0c9bafc606e7e411d020856819c1cda51a7ae894c0a65d107c252de97e2"
+    },
+    "evaluations/static_6pose_quads/student-turn40.png": {
+      "bytes": 548914,
+      "sha256": "a4d4a0d5900ecc76cfdc1bd3e74ef32a1b96364aac6c6d497e34dbb30db3b8ea"
+    },
+    "evaluations/static_6pose_quads/layers-side.jpg": {
+      "bytes": 38757,
+      "sha256": "63b69b6d97b710c7aaade047f9d75f67bb2e75b1d7b4d6fa37029d49dd7b4b86"
+    },
+    "evaluations/static_6pose_quads/student-front.png": {
+      "bytes": 475151,
+      "sha256": "c59ef8b6ee8b2334264d11eb164196543c09f0bdb826e0a33a7cddd76ede30a5"
+    },
+    "evaluations/static_6pose_quads/alpha-crossed.png": {
+      "bytes": 63080,
+      "sha256": "50fb5032fc4f65d57485e398d099228e7f28ec613c708567dfca83a7bbdb7434"
+    },
+    "evaluations/static_6pose_quads/overview.jpg": {
+      "bytes": 388924,
+      "sha256": "748f843b4331b1448676a1c40752a4cff8ced8324a0b1e98553151a34de856e8"
+    },
+    "evaluations/static_6pose_quads/student-arm.png": {
+      "bytes": 504657,
+      "sha256": "c88fed52308bd91095da42202b3bc43268c3e25b463966e3bbb34f60464ef30a"
+    },
+    "evaluations/static_6pose_quads/alpha-side.png": {
+      "bytes": 21542,
+      "sha256": "b89ac2b57049101de207176d043e2c73a30aad03d75bc416046b429597002dde"
+    },
+    "evaluations/static_6pose_quads/alpha-front.png": {
+      "bytes": 25194,
+      "sha256": "4790e82997023ac684bfb679ce00424e70153aa80afa71dd5afa8edc3db5ef92"
+    },
+    "evaluations/static_6pose_quads/layers-contrast.jpg": {
+      "bytes": 46792,
+      "sha256": "a5d45623c93600011fe327f654e7c9dd06ce981584ddac03dad6e2a6236e6388"
+    },
+    "evaluations/static_6pose_quads/alpha-contrast.png": {
+      "bytes": 75082,
+      "sha256": "a9a42155380cdd00dd825235f7dbdd622c9fc98f82f01c531c545daf138ef95c"
+    },
+    "evaluations/static_6pose_quads/layers-front.jpg": {
+      "bytes": 40837,
+      "sha256": "b2a06cfd28c4713be2d12a4d7d6c8d00f55cc2c3a8e363ec10f44378355ac963"
+    },
+    "evaluations/static_6pose_quads/student-crossed.png": {
+      "bytes": 588636,
+      "sha256": "e014747dd04785b2163e07f6f2ef9fbf190889d59afa17af44f59682545024e5"
+    },
+    "evaluations/static_6pose_quads/alpha-turn40.png": {
+      "bytes": 50979,
+      "sha256": "5f15406c25c6cb108db92cfceb56aaa4fd6453cae2722db8e421a1a01c9bf982"
+    },
+    "evaluations/static_6pose_quads/student-side.png": {
+      "bytes": 503798,
+      "sha256": "537ff7d7bf52ced23dbce5840fe4bd575c6f57c67289da3ecb9043db68a398b8"
+    },
+    "evaluations/static_6pose_quads/student-contrast.png": {
+      "bytes": 425324,
+      "sha256": "9d3708806f6200bb3ddf8528e8efef66406130241fcf939d576eef37c4484d81"
+    },
+    "evaluations/static_6pose_quads/layers-turn40.jpg": {
+      "bytes": 43053,
+      "sha256": "f2b465761172ade0b5f3cfd9dd8dba00c81d393d80739028e3bec9f4d6538abd"
+    },
+    "evaluations/static_6pose_quads/layers-crossed.jpg": {
+      "bytes": 47863,
+      "sha256": "835ed249e91db1bba26c16673eda185d3a4b917d6eb855fa37b76a0487538f3a"
+    },
+    "training_logs/upstream_models.json": {
+      "bytes": 944,
+      "sha256": "dd5f4fb2e97dc0e381be3bd17a2ef12f15c1906394ea38cc52fa2506369207bf"
     }
   }
 }

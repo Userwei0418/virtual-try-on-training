@@ -1,0 +1,16 @@
+{
+  "browser": "Google Chrome",
+  "version": "Chrome/158.0.8127.108",
+  "capture": "90-frame perspective synthetic clip, replayed through Chrome virtual camera",
+  "window_seconds": 18,
+  "ui_status": "\u795e\u7ecf\u8bd5\u8863 \u00b7 \u6a21\u578b 68.4 ms \u00b7 \u672c\u673a\u5f80\u8fd4 233.6 ms",
+  "resolution": [
+    1280,
+    720
+  ],
+  "processed_frames": 165,
+  "fps": 9.30934851587165,
+  "e2e_p50_ms": 139.29999995231628,
+  "e2e_p95_ms": 569.9600000572207,
+  "model_p95_ms": 187.47192687988252
+}

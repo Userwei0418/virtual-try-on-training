@@ -13,13 +13,14 @@ from time import perf_counter
 import cv2
 import lpips
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from skimage.metrics import structural_similarity
 import torch
 
 from engine.realtime_server import RealtimeEngine, StreamState, WEIGHTS
 from training.archive import read_lines, write_json
 from training.coordinates import HEIGHT, WIDTH, crop_box, crop_landmarks
+from training.pose_and_losses import rasterize_pose_9ch
 from training.teacher_factory import PoseReader
 
 POSES = ("front", "side", "arm", "contrast", "turn40", "crossed")
@@ -69,6 +70,30 @@ def compare(output, teacher, score):
             "lpips": perceptual}
 
 
+@torch.inference_mode()
+def static_layers(frame, engine, path):
+    raster = rasterize_pose_9ch(frame.pose, HEIGHT, WIDTH)
+    pose = torch.from_numpy(raster)[None].to("mps", torch.float16, memory_format=engine.format)
+    person = engine.tensor(np.ascontiguousarray(frame.crop[:, :, :3]))
+    out = engine.model(person, pose, engine.garment, garment_features=engine.garment_features, compose_output=False)
+    flow = torch.cat((out["flow"] * .4 + .5, torch.full_like(out["alpha_roi"], .45)), dim=1)
+    warp = torch.cat((out["warped_rgb"], out["warped_alpha"]), dim=1)
+    panels = (
+        ("Flow", flow), ("Warped garment", warp), ("Shading", out["shading"] / 1.5),
+        ("Visibility", out["vis_mask"]), ("Alpha ROI", out["alpha_roi"]),
+    )
+    strip = Image.new("RGB", (len(panels) * 198, 315), "#212621")
+    labels = ImageDraw.Draw(strip)
+    for index, (name, layer) in enumerate(panels):
+        pixels = layer[0].clamp(0, 1).mul(255).round().to(torch.uint8).permute(1, 2, 0).cpu().numpy()
+        tile = Image.fromarray(pixels.squeeze(-1) if pixels.shape[-1] == 1 else pixels)
+        tile = tile.resize((192, 288), Image.Resampling.BILINEAR)
+        left = index * 198 + 3
+        labels.text((left, 4), name, fill="white")
+        strip.paste(tile, (left, 21), tile if tile.mode == "RGBA" else None)
+    strip.save(path, quality=93)
+
+
 def static_run(root, engine, detect):
     directory = root/"evaluations/static_6pose_quads"
     blind = root/"datasets/blind_test_6"
@@ -80,6 +105,7 @@ def static_run(root, engine, detect):
         output,alpha,model_ms,server_ms = render(frame,engine,StreamState())
         output.save(directory/f"student-{pose}.png")
         Image.fromarray((255*alpha).astype(np.uint8)).save(directory/f"alpha-{pose}.png")
+        static_layers(frame, engine, directory/f"layers-{pose}.jpg")
         with Image.open(blind/f"fashn-{pose}.png") as teacher:
             metrics = compare(output,teacher.convert("RGB"),score)
         results[pose] = {"model_ms":model_ms,"server_ms":server_ms,"crop":frame.rectangle,**metrics}
@@ -181,6 +207,10 @@ def publish_comparison(archive, destination):
     temporal = json.loads((archive / "evaluations/temporal_90f_clip/warp_error.json").read_text())
     write_json(destination / "metrics.json", {"poses": statistics, "teacher_validation": validation,
                "m5_latency": latency, "temporal": temporal})
+    fps = latency.get("browser_e2e_fps")
+    browser_summary = f"Chrome 720p 视频回放 {fps:.1f} FPS" if fps is not None else "Chrome 端到端帧率待测"
+    temporal_ratio = temporal.get("independent_over_ema")
+    temporal_summary = f"未平滑与 EMA 的光流对齐误差比 {temporal_ratio:.2f} 倍" if temporal_ratio is not None else "光流对齐误差比待测"
     cards = "\n".join(sections)
     (destination / "index.html").write_text(f"""<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -197,6 +227,8 @@ img {{ width: 100%; display: block; aspect-ratio: 2 / 3; object-fit: contain; ba
 <main><h1>神经试衣 V1.1 盲测</h1>
 <p>留出验证集 PSNR {validation['psnr']:.2f} dB · SSIM {validation['ssim']:.3f}
  · LPIPS {validation['lpips']:.3f}。<a href="metrics.json">指标 JSON</a></p>
+<p>Apple M5 FP16 模型 p50 {latency['model_p50_ms']:.1f} ms，p95 {latency['model_p95_ms']:.1f} ms。
+{browser_summary}。{len(temporal['frames'])} 帧运动测试中，{temporal_summary}。</p>
 {cards}</main></html>
 """, encoding="utf-8")
 

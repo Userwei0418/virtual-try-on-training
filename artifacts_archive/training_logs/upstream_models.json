@@ -1,0 +1,23 @@
+{
+  "files": {
+    "dw-ll_ucoco_384.onnx": {
+      "repository": "fashn-ai/DWPose",
+      "revision": "548b5df25b84d9f4aac0611dfa1c2a7a12f15571",
+      "sha256": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843",
+      "published_license": "Apache-2.0"
+    },
+    "yolox_l.onnx": {
+      "repository": "fashn-ai/DWPose",
+      "revision": "548b5df25b84d9f4aac0611dfa1c2a7a12f15571",
+      "sha256": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411",
+      "published_license": "Apache-2.0"
+    },
+    "model.safetensors": {
+      "repository": "fashn-ai/fashn-vton-1.5",
+      "revision": "7720683168567eb5a2a4c67f15116c6e29c83ded",
+      "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a",
+      "published_license": "Apache-2.0"
+    }
+  },
+  "acquisition": "Publisher model revisions referenced by training run; training outputs and student checkpoints are mirrored as binaries."
+}

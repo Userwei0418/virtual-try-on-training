@@ -1,0 +1,27 @@
+{
+  "trained_weight_sha256": "752864c7584aab84c9f5563077704161bd9fb2d88a9bf5bfa2b8e98b073d31de",
+  "reviewed_poses": [
+    "front",
+    "side",
+    "arm",
+    "contrast",
+    "turn40",
+    "crossed"
+  ],
+  "approved_poses": [],
+  "observations": {
+    "front": "Target garment body appears in place, with blurred seams and missing mountain print.",
+    "side": "Basic side silhouette appears, with soft sleeve borders and missing print.",
+    "arm": "Raised forearm remains visible, with blurred edges and missing print.",
+    "contrast": "Red source polo and trims remain visible; black overlay extends onto the face.",
+    "turn40": "Source yellow shirt dominates; black overlay extends onto the face.",
+    "crossed": "Blue source hem remains, and gray contamination is visible beside the crossed arms."
+  },
+  "temporal_inspection": "Compared EMA and independent composites at 11 frames, including seven consecutive frames around the maximum EMA warp error.",
+  "collar_popping_observed": null,
+  "layers_observation": {
+    "front": "The warped garment contains narrow broken traces instead of a contiguous chest patch, so the orange logo is missing before compositing.",
+    "contrast": "Raw alpha ROI is high over the face and background above the original shirt, matching the black spill visible in the rendered output.",
+    "training_loss_limit": "Logo supervision uses the predicted warped UV logo multiplied by the target fabric mask; a collapsed warp can reduce supervision at the intended logo location."
+  }
+}
