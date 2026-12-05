@@ -1,0 +1,10 @@
+{
+  "frames": 504,
+  "job_groups": 16,
+  "splits": {
+    "train": 404,
+    "val": 4,
+    "blind_video_test": 96
+  },
+  "catalog_sha256": "13eb8bcba49dcb0aced3c2bddf963405290cf81c4a84a3f31504e67c8479e80a"
+}

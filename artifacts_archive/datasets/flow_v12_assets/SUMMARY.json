@@ -1,0 +1,9 @@
+{
+  "total_curated_assets": 16,
+  "videos": 10,
+  "quad_sheets": 6,
+  "total_extracted_576x864_frames": 504,
+  "bundle_zip": "/Users/zhouwei5/Documents/codex-macpro/2026-12-05/virtual-try-on/artifacts_archive/datasets/flow_v12_assets/flow-v12-frames.zip",
+  "bundle_sha256": "e73a0aa8b582c4ff25945ca450017ce405d1f61b6e59d0f45429b58ffe8c5549",
+  "bundle_bytes": 34918468
+}
