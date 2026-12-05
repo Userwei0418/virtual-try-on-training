@@ -159,6 +159,7 @@
         "bytes": 1943668048,
         "sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
       }
-    }
+    },
+    "elapsed_seconds": 5430.698690712
   }
 }
