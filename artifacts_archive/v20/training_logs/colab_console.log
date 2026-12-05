@@ -124,3 +124,23 @@ V2.0 Phase A epoch 10/15 step 1/44 · 1.31306
 V2.0 Phase A epoch 10/15 step 20/44 · 1.48926
 V2.0 Phase A epoch 10/15 step 40/44 · 1.46914
 V2.0 Phase A epoch 10/15 · PSNR 18.089 · SSIM 0.7532 · LPIPS 0.2986
+V2.0 Phase A epoch 11/15 step 1/44 · 1.37609
+V2.0 Phase A epoch 11/15 step 20/44 · 1.50856
+V2.0 Phase A epoch 11/15 step 40/44 · 1.45394
+V2.0 Phase A epoch 11/15 · PSNR 18.093 · SSIM 0.7538 · LPIPS 0.2986
+V2.0 Phase A epoch 12/15 step 1/44 · 1.72459
+V2.0 Phase A epoch 12/15 step 20/44 · 1.56955
+V2.0 Phase A epoch 12/15 step 40/44 · 1.49274
+V2.0 Phase A epoch 12/15 · PSNR 18.189 · SSIM 0.7559 · LPIPS 0.2977
+V2.0 Phase A epoch 13/15 step 1/44 · 1.41820
+V2.0 Phase A epoch 13/15 step 20/44 · 1.76806
+V2.0 Phase A epoch 13/15 step 40/44 · 1.51348
+V2.0 Phase A epoch 13/15 · PSNR 18.153 · SSIM 0.7559 · LPIPS 0.2980
+V2.0 Phase A epoch 14/15 step 1/44 · 1.81581
+V2.0 Phase A epoch 14/15 step 20/44 · 1.39150
+V2.0 Phase A epoch 14/15 step 40/44 · 1.73173
+V2.0 Phase A epoch 14/15 · PSNR 18.197 · SSIM 0.7568 · LPIPS 0.2978
+V2.0 Phase A epoch 15/15 step 1/44 · 1.87542
+V2.0 Phase A epoch 15/15 step 20/44 · 1.54788
+V2.0 Phase A epoch 15/15 step 40/44 · 1.36227
+V2.0 Phase A epoch 15/15 · PSNR 18.200 · SSIM 0.7576 · LPIPS 0.2981
