@@ -1,3 +1,4 @@
 {"completed": 8, "total": 504, "batch_size": 8, "seconds": 112.21328664999999, "gpu": "A100", "steps": 30}
 {"completed": 16, "total": 504, "batch_size": 8, "seconds": 32.647005401, "gpu": "A100", "steps": 30}
 {"completed": 24, "total": 504, "batch_size": 8, "seconds": 32.622527020999996, "gpu": "A100", "steps": 30}
+{"completed": 32, "total": 504, "batch_size": 8, "seconds": 32.666462099, "gpu": "A100", "steps": 30}
