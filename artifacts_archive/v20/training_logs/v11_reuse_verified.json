@@ -1,0 +1,9 @@
+{
+  "count": 310,
+  "by_split": {
+    "train": 269,
+    "val": 41
+  },
+  "remasked_locally": true,
+  "teacher_diffusion_repeated": 0
+}

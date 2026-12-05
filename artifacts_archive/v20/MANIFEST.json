@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-05T08:12:09.589566+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "datasets/dataset_manifest.jsonl": {
+      "bytes": 2282271,
+      "sha256": "ff7f78e9fc2089bfd8955b5019422d8ac85d535637976d0e9ba34bd86214cf44"
+    },
+    "datasets/flow_source_pool.jsonl": {
+      "bytes": 300868,
+      "sha256": "31f227606aca93282d07908820b242a71385a675252875717aa0d128f7419ca0"
+    },
+    "datasets/flow_source_pool_summary.json": {
+      "bytes": 206,
+      "sha256": "6050845410fa11611be3a48d16b1d839f9eb52023f5f2b4f1f39b11b96ebfc59"
+    },
+    "datasets/teacher_shards/batch-00001.tar.zst": {
+      "bytes": 5082544,
+      "sha256": "35a75ffee1c60c7af1af75d817f1f9c90862de4b70236af5fcea5b625d73f69b"
+    },
+    "datasets/teacher_shards/index.jsonl": {
+      "bytes": 133838,
+      "sha256": "3dceffa025f465a70db5b5f8a16933ed73f0114ff8f8f7a66b2fedfd9a142dc0"
+    },
+    "training_logs/v11_reuse_verified.json": {
+      "bytes": 135,
+      "sha256": "3ac794417217493a2d39154851875d262291beac37a699affbce85e1852c6bd9"
+    }
+  }
+}
