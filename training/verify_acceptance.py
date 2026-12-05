@@ -26,7 +26,7 @@ def acceptance(archive):
     temporal = read(archive/"evaluations/temporal_90f_clip/warp_error.json")
     static = read(archive/"evaluations/static_6pose_quads/metrics.json")
     visual = read(archive/"evaluations/visual_review.json")
-    mirror = read(archive/"training_logs/drive_verification.json")
+    mirror = read(archive/"training_logs/github_verification.json")
     license_report = read(archive/"evaluations/runtime_license_review.json")
     present = [(archive/"checkpoints"/name).is_file() for name in CHECKPOINTS]
     manifest = archive/"MANIFEST.json"

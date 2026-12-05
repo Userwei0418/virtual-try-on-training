@@ -46,8 +46,12 @@ def inventory(directory):
     environment = directory / "training_logs/environment.json"
     files = {}
     for path in sorted(directory.rglob("*")):
-        if path.is_file() and path != manifest and not path.name.endswith(".tmp"):
-            files[path.relative_to(directory).as_posix()] = {
+        relative = path.relative_to(directory)
+        expanded_pair = relative.is_relative_to("datasets/teacher_pairs")
+        expanded_reject = relative.is_relative_to("datasets/rejected_qc") and len(relative.parts) > 3
+        if (path.is_file() and path != manifest and not path.name.endswith(".tmp")
+                and path.name != ".DS_Store" and not expanded_pair and not expanded_reject):
+            files[relative.as_posix()] = {
                 "bytes": path.stat().st_size, "sha256": sha256(path),
             }
     return {
@@ -74,11 +78,16 @@ def restore_sources(directory):
     for package, target in (
         ("cc0-source-frames.zip", "cc0_frames"),
         ("temporal-source-frames.zip", "temporal_90f"),
+        ("v11-source-frames.zip", "v11_source_frames"),
+        ("temporal-perspective-frames.zip", "temporal_persp_90f"),
     ):
         bundle = sources / package
         parent = sources / target
         prefix = parent.relative_to(directory).as_posix() + "/"
-        bundle_entry = expected[bundle.relative_to(directory).as_posix()]
+        key = bundle.relative_to(directory).as_posix()
+        if key not in expected:
+            continue
+        bundle_entry = expected[key]
         if bundle.stat().st_size != bundle_entry["bytes"] or sha256(bundle) != bundle_entry["sha256"]:
             raise ValueError(f"Missing or changed source package: {bundle}")
         members = {name[len(prefix):]: info for name, info in expected.items() if name.startswith(prefix)}

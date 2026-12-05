@@ -6,3 +6,5 @@ artifacts_archive/datasets/teacher_pairs/
 artifacts_archive/datasets/rejected_qc/*/
 artifacts_archive/datasets/sources/cc0_frames/
 artifacts_archive/datasets/sources/temporal_90f/
+artifacts_archive/datasets/sources/temporal_persp_90f/
+artifacts_archive/datasets/sources/v11_source_frames/

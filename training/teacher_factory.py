@@ -1,4 +1,4 @@
-"""Batch FASHN VTON 1.5 labels into a resumable Google Drive archive."""
+"""Batch FASHN VTON 1.5 labels into a resumable project archive."""
 from __future__ import annotations
 
 import argparse
@@ -6,7 +6,6 @@ from functools import lru_cache
 import json
 from pathlib import Path
 import shutil
-import statistics
 from time import perf_counter
 
 import cv2
@@ -17,10 +16,11 @@ import torch
 
 from training.archive import SEED, append_record, read_lines, sha256, write_json
 from training.coordinates import HEIGHT, WIDTH, canonical_garment, crop_box, crop_landmarks
+from training.hardware import TEACHER_BATCH_SIZES, gpu_profile
 from training.pose_and_losses import rasterize_pose_9ch
+from training.source_pool import asset_path, validate_candidates
 
 REVISION = "7c0f10af3f91ad4048fe9729c470a13ef905d25a"
-GPU_ALLOWLIST = ("H100", "A100")
 MEDIA_POSE = Path("dist/assets/pose_landmarker_lite.task")
 GARMENT = Path("dist/assets/field-tee-photo.png")
 SIZE = (576, 864)
@@ -45,7 +45,7 @@ class PoseReader:
         return np.array([(p.x, p.y, p.z, p.visibility) for p in result[0]], dtype=np.float32)
 
 
-def batch_teacher(weights, compile_model):
+def batch_teacher(weights, compile_model, flat_lay):
     from fashn_vton import TryOnPipeline
     from fashn_vton.dwpose import draw_pose
     from fashn_vton.utils import get_dummy_dw_keypoints, normalize_uint8_to_neg1_1, numpy_to_torch
@@ -55,8 +55,21 @@ def batch_teacher(weights, compile_model):
             # Both masking functions return the input immediately in this fixed mode.
             self.hp_model = None
 
+        def condition_tensor(self, items):
+            return normalize_uint8_to_neg1_1(torch.stack([numpy_to_torch(a) for a in items])).to(
+                device=self.device, dtype=self.inference_dtype)
+
         @torch.inference_mode()
-        def run_batch(self, images, flat_lay, steps, seed):
+        def cache_garment(self, image):
+            cloth = np.array(self.pre_resize(image, allow_upsampling=False))
+            pose = draw_pose(get_dummy_dw_keypoints(), *cloth.shape[:2], grayscale=True)
+            self.flat_garment = self.condition_tensor([self.resize_pad_fn(cloth)])
+            self.flat_garment_pose = self.condition_tensor([
+                self.resize_pad_fn(pose, interpolation=cv2.INTER_NEAREST_EXACT)
+            ])
+
+        @torch.inference_mode()
+        def run_batch(self, images, steps, seed):
             if any(image.size != SIZE for image in images):
                 raise ValueError("Batch inputs must share a fixed 2:3 canvas")
             torch.manual_seed(seed)
@@ -66,18 +79,10 @@ def batch_teacher(weights, compile_model):
                 keypoints = self.pose_model(image[..., ::-1])
                 pose = draw_pose(keypoints, *image.shape[:2], grayscale=True)
                 poses.append(self.resize_pad_fn(pose, interpolation=cv2.INTER_NEAREST_EXACT))
-            cloth = np.array(self.pre_resize(flat_lay, allow_upsampling=False))
-            fabric_pose = draw_pose(get_dummy_dw_keypoints(), *cloth.shape[:2], grayscale=True)
-            fabric_pose = self.resize_pad_fn(fabric_pose, interpolation=cv2.INTER_NEAREST_EXACT)
-
-            def tensor(items):
-                return normalize_uint8_to_neg1_1(torch.stack([numpy_to_torch(a) for a in items])).to(
-                    device=self.device, dtype=self.inference_dtype)
-
-            garments = tensor([self.resize_pad_fn(cloth)]).expand(len(images), -1, -1, -1)
-            garment_poses = tensor([fabric_pose]).expand(len(images), -1, -1, -1)
-            person_poses = tensor(poses)
-            conditions = tensor([self.resize_pad_fn(img, mem_padding=True) for img in arrays])
+            garments = self.flat_garment.expand(len(images), -1, -1, -1)
+            garment_poses = self.flat_garment_pose.expand(len(images), -1, -1, -1)
+            person_poses = self.condition_tensor(poses)
+            conditions = self.condition_tensor([self.resize_pad_fn(img, mem_padding=True) for img in arrays])
             output = self._sample(ca_images=conditions, garment_images=garments, person_poses=person_poses,
                                   garment_poses=garment_poses, num_timesteps=steps,
                                   garment_categories=torch.ones(len(images), dtype=torch.long, device=self.device),
@@ -85,6 +90,7 @@ def batch_teacher(weights, compile_model):
             return [self.resize_pad_fn.unpad(image).convert("RGB") for image in output]
 
     teacher = FlatLayTeacher(weights_dir=str(weights), device="cuda")
+    teacher.cache_garment(flat_lay)
     if compile_model:
         teacher.tryon_model.forward_for_cfg = torch.compile(teacher.tryon_model.forward_for_cfg, mode="reduce-overhead")
     return teacher
@@ -183,46 +189,39 @@ def save_pair(directory, person, output, mask, fabric, points, cloth, box):
 
 
 def valid_archive(archive):
-    root = Path("/content/drive/MyDrive/codex-virtual-try-on-2026-12-05")
-    if not Path("/content/drive/MyDrive").is_dir() or root not in (archive.resolve(), *archive.resolve().parents):
-        raise RuntimeError("Mount the designated Drive archive before Stage 1")
-    if not torch.cuda.is_available() or not any(name in torch.cuda.get_device_name() for name in GPU_ALLOWLIST):
-        raise RuntimeError("This run requires the requested H100 or A100 runtime")
-    if not torch.cuda.is_bf16_supported():
-        raise RuntimeError("CUDA BF16 required")
+    archive.mkdir(exist_ok=True, parents=True)
+    cuda = torch.cuda.is_available()
+    gpu = torch.cuda.get_device_name() if cuda else "CPU"
+    return gpu_profile(gpu, cuda and torch.cuda.is_bf16_supported(including_emulation=False))
 
 
-def stage1(args):
-    valid_archive(args.archive)
+def stage1(args, on_batch=None):
+    gpu_kind = valid_archive(args.archive)
     target = args.archive / "datasets"
     output = target / "teacher_pairs"
     output.mkdir(parents=True, exist_ok=True)
     index = target / "dataset_manifest.jsonl"
     rejected = target / "rejected_qc"
     rejected.mkdir(exist_ok=True)
-    records = read_lines(args.source / "source_pool.jsonl")
-    blind_list = read_lines(target / "blind_test_6/blind_sources.jsonl")
-    blind_hash = {sha256(target / "blind_test_6" / row["file"]) for row in blind_list}
-    seen_ids = {row["sample_id"] for row in read_lines(index) if row.get("teacher_revision")}
-    candidates = [(args.source / row["file"], row) for row in records
-                  if row["split"] in {"train", "val"}]
-    train_ids = {row["identity"] for _, row in candidates if row["split"] == "train"}
-    if len(candidates) < 600:
-        raise RuntimeError(f"Only {len(candidates)} base train/validation frames; at least 600 required")
-    if train_ids & {row["identity"] for _, row in candidates if row["split"] == "val"}:
-        raise RuntimeError("Train and validation subjects overlap")
-    candidates.extend((target / "blind_test_6" / row["file"], row) for row in blind_list)
+    blind_folder = target / "blind_test_6"
+    records = validate_candidates(args.source, blind_folder)
+    blind_list = read_lines(blind_folder / "blind_sources.jsonl")
+    indexed = read_lines(index)
+    seen = {row["sample_id"]: row for row in indexed if row.get("teacher_revision")}
+    candidates = [(asset_path(args.source, row["file"]), row) for row in records]
+    candidates.extend((asset_path(blind_folder, row["file"]), row) for row in blind_list)
     selected = []
     for path, row in candidates:
         digest = sha256(path)
-        if row["split"] != "blind_test" and digest in blind_hash:
-            raise RuntimeError(f"Blind data leakage: {path.name}")
+        previous = seen.get(row["sample_id"])
+        if previous and previous["input_sha256"] != digest:
+            raise RuntimeError(f"Source changed under a previously labeled sample ID: {path.name}")
         if row["split"] == "blind_test" and (target / "blind_test_6" / f"fashn-{row['sample_id']}.png").exists():
-            if row["sample_id"] not in seen_ids:
+            if previous is None:
                 append_record(index, {**row, "input_sha256": digest, "teacher_revision": REVISION,
                                       "status": "prior_teacher_reference", "accepted": False})
             continue
-        if row["sample_id"] not in seen_ids:
+        if previous is None:
             selected.append((path, {**row, "input_sha256": digest}))
     if not selected:
         return
@@ -231,17 +230,20 @@ def stage1(args):
         cloth = canonical_garment(photo)
         flat_lay = Image.new("RGB", photo.size, "white")
         flat_lay.paste(photo, mask=photo.getchannel("A"))
-    teacher = batch_teacher(args.weights, args.compile)
+    teacher = batch_teacher(args.weights, args.compile, flat_lay)
     speed_log = args.archive / "training_logs/teacher_batches.jsonl"
     schedule_file = args.archive / "training_logs/teacher_schedule.json"
-    if schedule_file.is_file():
+    if gpu_kind == "L4":
+        steps = 20
+        write_json(schedule_file, {"chosen_steps": steps, "gpu": gpu_kind, "basis": "v1.1 L4 profile"})
+    elif schedule_file.is_file():
         steps = json.loads(schedule_file.read_text())["chosen_steps"]
     else:
         import lpips
         metric = lpips.LPIPS(net="vgg").eval().to("cuda")
         probes = [Image.open(path).convert("RGB").resize(SIZE) for path, _ in selected[:3]]
-        full = teacher.run_batch(probes, flat_lay, 30, SEED)
-        fast = teacher.run_batch(probes, flat_lay, 20, SEED)
+        full = teacher.run_batch(probes, 30, SEED)
+        fast = teacher.run_batch(probes, 20, SEED)
 
         def image_tensor(image):
             value = torch.from_numpy(np.array(image)).permute(2,0,1).float().to("cuda")
@@ -255,15 +257,16 @@ def stage1(args):
         del metric
         torch.cuda.empty_cache()
 
-    batch_size = args.batch_size
+    batch_size = args.batch_size or TEACHER_BATCH_SIZES[gpu_kind]
     offset = 0
+    completed = len(candidates) - len(selected)
     while offset < len(selected):
         batch = selected[offset:offset + batch_size]
         images = [Image.open(path).convert("RGB").resize(SIZE, Image.Resampling.LANCZOS) for path,_ in batch]
         seed = int(batch[0][1]["input_sha256"][:8], 16)
         start = perf_counter()
         try:
-            generated = teacher.run_batch(images, flat_lay, steps, seed)
+            generated = teacher.run_batch(images, steps, seed)
             torch.cuda.synchronize()
         except torch.OutOfMemoryError:
             if batch_size <= 1:
@@ -271,6 +274,7 @@ def stage1(args):
             torch.cuda.empty_cache()
             batch_size = max(1, batch_size // 2)
             continue
+        inference_seconds = perf_counter() - start
         for (path, row), person, label in zip(batch, images, generated, strict=True):
             sample = row["sample_id"]
             before, after = people(np.array(person)), people(np.array(label))
@@ -288,7 +292,8 @@ def stage1(args):
             row.update(pose_33=None if before is None else before.tolist(),
                        teacher_pose_33=None if after is None else after.tolist(),
                        qc_metrics=stats, qc_reasons=errors, crop_xywh=box, seed=seed, diffusion_steps=steps,
-                       teacher_revision=REVISION, accepted=not errors and not blind)
+                       teacher_revision=REVISION, accepted=not errors and not blind,
+                       teacher_batch_seconds=inference_seconds, teacher_batch_size=len(batch))
             if blind:
                 legacy = target / "blind_test_6" / f"fashn-{sample}.png"
                 if not legacy.exists():
@@ -308,7 +313,10 @@ def stage1(args):
         append_record(speed_log, {"completed": offset, "remaining": len(selected) - offset,
                                    "seconds": perf_counter() - start, "steps": steps, "batch_size": len(batch),
                                    "gpu": torch.cuda.get_device_name()})
-        print(f"Teacher: {offset}/{len(selected)}", flush=True)
+        print(f"Teacher step {completed + offset}/{len(candidates)} "
+              f"batch_size={len(batch)} batch_seconds={perf_counter() - start:.2f}", flush=True)
+        if on_batch:
+            on_batch()
 
 
 def main():
@@ -316,7 +324,7 @@ def main():
     p.add_argument("--archive", type=Path, required=True)
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--weights", type=Path, required=True)
-    p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--batch-size", type=int)
     p.add_argument("--compile", action="store_true")
     stage1(p.parse_args())
 

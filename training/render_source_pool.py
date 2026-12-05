@@ -129,7 +129,7 @@ def setup_scene(assets, actor, rng):
                if female else ["male_casualsuit01", "male_casualsuit03", "male_casualsuit04", "male_casualsuit06"])
     outfit = outfits[(actor // 2) % len(outfits)]
     clothes = add_asset(assets, base, "clothes", outfit, "Clothes")
-    tint_clothes(clothes, PALETTE[actor % len(PALETTE)], False)
+    tint_clothes(clothes, PALETTE[actor % len(PALETTE)], actor % 7 == 4)
     height = (rig.matrix_world @ rig.pose.bones["head"].tail).z
     chest = (rig.matrix_world @ rig.pose.bones["spine_03"].head).z
     if not .9 < height < 2.3:
@@ -143,15 +143,18 @@ def setup_scene(assets, actor, rng):
     wall.data.materials.append(surface)
     light("Softbox", (-1.5,-2.0,height+1), 330, (1,.89,.79), (0,0,chest))
     light("Fill", (1.5,-1.5,height+.15), 115, (.78,.89,1), (0,0,chest))
-    bpy.ops.object.camera_add(location=(0, -3.1, height - .04))
+    distance = 1.27 + rng.uniform(-.08, .10)
+    bpy.ops.object.camera_add(location=(0, -distance, height - .13))
     camera = bpy.context.object
     center_z = height - .54
     point_at(camera, (0, 0, center_z))
-    camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 1.30 + rng.uniform(-.06,.17)
+    camera.data.type = "PERSP"
+    camera.data.lens = 32
+    camera.data.sensor_fit = "VERTICAL"
+    camera.data.sensor_height = 36
     scene.camera = camera
     scene.render.engine = "BLENDER_EEVEE"
-    scene.eevee.taa_render_samples = 16
+    scene.eevee.taa_render_samples = 48
     scene.render.resolution_x, scene.render.resolution_y = 576, 864
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "JPEG"
@@ -171,7 +174,7 @@ def render(args):
         temporal = actor >= 100
         split = "temporal_test" if temporal else "val" if actor % 10 == 9 else "train"
         for index in range(args.frames):
-            sample = f"cc0_{actor:03d}_{index:03d}"
+            sample = f"persp_{actor:03d}_{index:03d}"
             path = args.output / f"{sample}.jpg"
             if sample in completed and path.is_file():
                 continue
@@ -199,6 +202,7 @@ def render(args):
             bpy.ops.render.render(write_still=True)
             row = {"sample_id": sample, "file": path.name, "identity": f"mpfb_{actor:03d}",
                    "source": ASSET_HOME, "license": "CC0-1.0", "split": split, "seed": SEED + actor,
+                   "source_kind": "perspective_cg", "camera_projection": "PERSP", "lens_mm": 32,
                    "yaw_degrees": yaw, "pose_family": pose, "outfit": outfit, "height_m": height}
             with source.open("a") as stream:
                 stream.write(json.dumps(row) + "\n")

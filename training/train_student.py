@@ -20,6 +20,7 @@ from safetensors.torch import save_file
 from skimage.metrics import structural_similarity
 import torch
 from torch.nn import functional as F
+from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import DataLoader, Dataset
 
 from training.archive import SEED, append_record, read_lines, write_json
@@ -28,6 +29,7 @@ from training.pf_warp_tryon_model import (
 )
 from training.pose_and_losses import GradientEdgeLoss, MultiScalePatchDiscriminator
 from training.teacher_factory import valid_archive
+from training.source_pool import CG, PHOTO
 
 MODEL_CONFIG = {"flow_base_ch": 32, "gen_base_ch": 48, "flow_divisor": 2, "generator_divisor": 2}
 
@@ -35,8 +37,14 @@ MODEL_CONFIG = {"flow_base_ch": 32, "gen_base_ch": 48, "flow_divisor": 2, "gener
 class TeacherPairs(Dataset):
     def __init__(self, archive, split):
         manifest = read_lines(archive / "datasets/dataset_manifest.jsonl")
-        self.samples = [archive / "datasets/teacher_pairs" / row["sample_id"] for row in manifest
-                        if row["split"] == split and row["accepted"]]
+        accepted = {row["sample_id"]: row for row in manifest
+                    if row["split"] == split and row["accepted"]}
+        photos = [row for row in accepted.values() if row.get("source_kind") in PHOTO]
+        cg = [row for row in accepted.values()
+              if row.get("source_kind") == CG and row.get("camera_projection") == "PERSP"]
+        cg.sort(key=lambda row: (row["sample_id"].rsplit("_", 1)[-1], row["sample_id"]))
+        self.samples = [archive / "datasets/teacher_pairs" / row["sample_id"]
+                        for row in photos + cg[:len(photos) * 3 // 7]]
         if not self.samples:
             raise ValueError(f"No QC-accepted {split} data")
         self.training = split == "train"
@@ -76,7 +84,7 @@ def weighted_mean(value, weights):
     return (value * weights).sum() / (weights.sum() * value.shape[1]).clamp_min(1)
 
 
-def jitter_loss(model, person, pose, garment, prediction):
+def jitter_loss(ema, person, pose, garment, prediction):
     batch, _, height, width = person.shape
     translation = (torch.rand(batch,2,device=person.device) * 2 - 1) * person.new_tensor([6/width,6/height])
     angle = (torch.rand(batch,device=person.device) * 2 - 1) * math.radians(1.5)
@@ -88,8 +96,22 @@ def jitter_loss(model, person, pose, garment, prediction):
     def move(value):
         return F.grid_sample(value, grid, padding_mode="border", align_corners=False)
 
-    moved = model(move(person), move(pose), garment)["output_rgb"]
-    return F.l1_loss(moved, move(prediction.detach()))
+    with torch.no_grad():
+        target_moved = ema(move(person), move(pose), garment)["output_rgb"]
+    return F.l1_loss(move(prediction), target_moved)
+
+
+class PhaseBCosineSchedule(CosineAnnealingLR):
+    def get_lr(self):
+        return self._get_closed_form_lr()
+
+    def _get_closed_form_lr(self):
+        progress = (1 + math.cos(math.pi * self.last_epoch / self.T_max)) / 2
+        largest_base_lr = max(self.base_lrs)
+        return [
+            base * (progress + (1 - progress) * self.eta_min / largest_base_lr)
+            for base in self.base_lrs
+        ]
 
 
 def update_ema(ema, model):
@@ -106,9 +128,10 @@ def save_atomic(path, value):
     os.replace(temporary, path)
 
 
-def checkpoint(model, ema, discriminator, optimizer, disc_opt, epoch, phase, best, config):
+def checkpoint(model, ema, discriminator, optimizer, disc_opt, scheduler, epoch, phase, best, config):
     return {"model": model.state_dict(), "ema": ema.state_dict(), "discriminator": discriminator.state_dict(),
             "optimizer": optimizer.state_dict(), "disc_optimizer": disc_opt.state_dict(),
+            "scheduler": scheduler.state_dict() if scheduler else None,
             "epoch": epoch, "phase": phase, "best": best, "model_config": config,
             "seed": SEED, "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all(),
             "python_rng": random.getstate()}
@@ -203,7 +226,7 @@ def export_m5(archive, config, model):
     os.replace(temporary, out)
 
 
-def train(args):
+def train(args, on_epoch=None):
     valid_archive(args.archive)
     random.seed(SEED)
     torch.manual_seed(SEED)
@@ -255,10 +278,17 @@ def train(args):
         if phase == "B":
             param_groups.append({"params": student.generator.parameters(), "lr": 2e-4})
         opt = torch.optim.AdamW(param_groups, betas=(.9,.99))
+        scheduler = PhaseBCosineSchedule(opt, T_max=count - 1, eta_min=1e-5) if phase == "B" else None
         if resume and phase == resume["phase"]:
             opt.load_state_dict(resume["optimizer"])
+            if scheduler:
+                if resume.get("scheduler"):
+                    scheduler.load_state_dict(resume["scheduler"])
+                else:
+                    scheduler.step(first - 1)
         for epoch in range(first,count+1):
             student.train()
+            learning_rates = [group["lr"] for group in opt.param_groups]
             step_losses = []
             for step, batch in enumerate(train_batches,1):
                 person, pose, garment, target, mask, fabric = [t.to(device,non_blocking=True) for t in batch]
@@ -287,7 +317,7 @@ def train(args):
                         identity = weighted_mean((result-person).abs(),1-mask)
                         alpha = F.binary_cross_entropy_with_logits(out["alpha_roi_logits"].float(),mask)
                         smooth = torch.stack([second_order_flow_smoothness(s) for s in out["pyramid_flows"]]).mean()
-                        temporal = jitter_loss(student,person,pose,garment,result)
+                        temporal = jitter_loss(ema,person,pose,garment,result)
                         adv = result.new_zeros(())
                         d_loss = result.new_zeros(())
                         if epoch > 15:
@@ -315,14 +345,20 @@ def train(args):
                 step_losses.append(float(loss))
                 append_record(history, {"event":"step","phase":phase,"epoch":epoch,"step":step,
                                         "loss":step_losses[-1], **detached})
+                if step == 1 or step % 20 == 0:
+                    print(f"Phase {phase} epoch {epoch}/{count} step {step}/{len(train_batches)} "
+                          f"loss={step_losses[-1]:.6f}", flush=True)
             val = evaluate(ema,val_batches,perceptual,device,grids/f"phase{phase}_epoch_{epoch:03}.jpg",phase)
+            mean_loss = float(np.mean(step_losses))
             append_record(history, {"event":"epoch","phase":phase,"epoch":epoch,
-                                    "mean_loss":float(np.mean(step_losses)),"validation":val})
+                                    "mean_loss":mean_loss,"learning_rates":learning_rates,"validation":val})
             score = val["psnr"] + 20*val["ssim"] - 35*val["lpips"]
             improved = phase == "B" and score > best
             if improved:
                 best = score
-            state = checkpoint(student,ema,discriminator,opt,disc_opt,epoch,phase,best,config)
+            if scheduler and epoch < count:
+                scheduler.step()
+            state = checkpoint(student,ema,discriminator,opt,disc_opt,scheduler,epoch,phase,best,config)
             save_atomic(latest,state)
             if phase == "A" and epoch == 15:
                 save_atomic(checkpoints/"phaseA_flow_warmup_last.pt",state)
@@ -332,7 +368,11 @@ def train(args):
                 save_atomic(checkpoints/"pf_warptryon_best_ema.pt",state)
                 write_json(logs/"best_validation.json",{"phase":phase,"epoch":epoch,**val})
             curves(logs/"loss_curves.png",history)
-            print(phase,epoch,val,flush=True)
+            print(f"Phase {phase} epoch {epoch}/{count} loss={mean_loss:.6f} "
+                  f"PSNR={val['psnr']:.4f} SSIM={val['ssim']:.6f} LPIPS={val['lpips']:.6f} "
+                  f"lr={learning_rates[-1]:.8f}", flush=True)
+            if on_epoch:
+                on_epoch(phase, epoch)
     winner = torch.load(checkpoints/"pf_warptryon_best_ema.pt",map_location="cpu",weights_only=False)
     ema.load_state_dict(winner["ema"])
     export_m5(args.archive, config, ema)

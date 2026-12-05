@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from html import escape
+import json
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 from time import perf_counter
 
@@ -15,7 +18,7 @@ from skimage.metrics import structural_similarity
 import torch
 
 from engine.realtime_server import RealtimeEngine, StreamState, WEIGHTS
-from training.archive import write_json
+from training.archive import read_lines, write_json
 from training.coordinates import HEIGHT, WIDTH, crop_box, crop_landmarks
 from training.teacher_factory import PoseReader
 
@@ -140,16 +143,77 @@ def temporal_run(root, source, engine, detect):
                "browser_e2e_fps":None})
 
 
+def publish_comparison(archive, destination):
+    baseline_folder = destination.parent / "neural-inputs"
+    baseline = json.loads((destination.parent / "neural-metrics.json").read_text())
+    blind = archive / "datasets/blind_test_6"
+    evaluation = archive / "evaluations/static_6pose_quads"
+    student = json.loads((evaluation / "metrics.json").read_text())
+    validation = json.loads((archive / "training_logs/best_validation.json").read_text())
+    teacher_rows = {row["sample_id"]: row for row in read_lines(archive / "datasets/dataset_manifest.jsonl")
+                    if row["split"] == "blind_test"}
+    display = ("正面", "侧身", "抬手横胸", "亮色领袖", "约 40° 侧身", "双臂交叉")
+    destination.mkdir(exist_ok=True, parents=True)
+    statistics = {}
+    sections = []
+    for pose, title in zip(POSES, display, strict=True):
+        teacher = baseline["teacher"].get(pose, {}).copy()
+        row = teacher_rows[pose]
+        if "teacher_batch_seconds" in row:
+            teacher.update(batch_seconds=row["teacher_batch_seconds"], batch_size=row["teacher_batch_size"])
+            teacher_caption = f"{teacher['batch_seconds']:.2f} s / {teacher['batch_size']} 张"
+        else:
+            teacher_caption = f"{teacher['seconds']:.2f} s / 张"
+        stats = statistics[pose] = {"mesh": baseline["baseline"][pose], "student": student[pose], "teacher": teacher}
+        panels = (
+            (blind / f"{pose}.png", "原图"),
+            (baseline_folder / f"mirror-{pose}.png", f"2D 网格 · {stats['mesh']['ms']:.1f} ms"),
+            (evaluation / f"student-{pose}.png", f"PF-WarpTryOn-Lite · {student[pose]['model_ms']:.1f} ms"),
+            (blind / f"fashn-{pose}.png", f"FASHN Teacher · {teacher_caption}"),
+        )
+        figures = []
+        for file, caption in panels:
+            copyfile(file, destination / file.name)
+            figures.append(f'<figure><figcaption>{escape(caption)}</figcaption>'
+                           f'<a href="{file.name}"><img src="{file.name}" alt="{escape(caption)}"></a></figure>')
+        sections.append(f'<section><h2>{title}</h2><div>{"".join(figures)}</div></section>')
+    latency = json.loads((archive / "evaluations/m5_latency_profile.json").read_text())
+    temporal = json.loads((archive / "evaluations/temporal_90f_clip/warp_error.json").read_text())
+    write_json(destination / "metrics.json", {"poses": statistics, "teacher_validation": validation,
+               "m5_latency": latency, "temporal": temporal})
+    cards = "\n".join(sections)
+    (destination / "index.html").write_text(f"""<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神经试衣 V1.1 盲测</title>
+<style>
+body {{ margin: 2rem auto; padding: 1rem; max-width: 76rem; background: #161c19;
+        color: #edf2ee; font: 16px/1.5 system-ui, sans-serif }}
+a {{ color: #c5eead }} h1, h2 {{ margin: 1rem 0 .5rem }}
+section div {{ display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem }}
+figure {{ margin: 0 }} figcaption {{ margin-bottom: .4rem; font-size: .86rem }}
+img {{ width: 100%; display: block; aspect-ratio: 2 / 3; object-fit: contain; background: #222926 }}
+@media (max-width: 680px) {{ section div {{ grid-template-columns: repeat(2,minmax(0,1fr)) }} }}
+</style>
+<main><h1>神经试衣 V1.1 盲测</h1>
+<p>留出验证集 PSNR {validation['psnr']:.2f} dB · SSIM {validation['ssim']:.3f}
+ · LPIPS {validation['lpips']:.3f}。<a href="metrics.json">指标 JSON</a></p>
+{cards}</main></html>
+""", encoding="utf-8")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--archive",type=Path,default=ROOT)
     p.add_argument("--clip",type=Path)
     p.add_argument("--weights",type=Path,default=WEIGHTS)
+    p.add_argument("--publish-dir",type=Path)
     args = p.parse_args()
     engine,detect = RealtimeEngine(args.weights),PoseReader()
     static_run(args.archive,engine,detect)
     if args.clip:
         temporal_run(args.archive,args.clip,engine,detect)
+    if args.publish_dir:
+        publish_comparison(args.archive,args.publish_dir)
 
 
 if __name__ == "__main__":

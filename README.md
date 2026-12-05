@@ -26,10 +26,10 @@ Use case: sketch-to-render. Edit target is the attached flat T-shirt diagram, us
 
 [六姿态盲测页](http://127.0.0.1:8768/benchmark/neural.html)会根据落盘结果显示原图、旧版 2D 网格、学生模型和 FASHN Teacher。待训练或待生成图标识对应的空缺。原 FASHN 对照页仍可访问。
 
-训练入口位于 `training/colab_job.py`。已存档的 Colab notebook 先检查实际 GPU，再挂载指定 Drive 目录。Stage 1 批量生成 Teacher 对并把配对、拒收样本和审计记录写入 Drive。Stage 2 跑 15 轮稠密流预热和 60 轮联合训练，保存训练状态、EMA、曲线和验证图。训练成功后导出已融合 BatchNorm 的 MPS FP16 权重。
+训练入口位于 `training/colab_job.py`。[V1.1](ALGORITHM_SPEC_V1_1_PATCH.md) 先核对照片级源池、六张盲测隔离及实际 GPU，支持 H100、A100 和 L4。Stage 1 每批通过 Git LFS 保存配对和 QC，Stage 2 跑 15 轮稠密流预热和 60 轮联合训练，每 10 轮同步 Phase B 状态。训练结束后导出已融合 BatchNorm 的 MPS FP16 权重。
 
 本机服务入口是 `engine/realtime_server.py`，监听 `127.0.0.1:8769`。Chrome 只发送当前上半身裁切和姿态点，通过独立视图比较原画面、旧版网格、神经试衣。服务使用已导出的 `artifacts_archive/checkpoints/pf_warptryon_m5_fp16.safetensors` 作为默认权重。如果权重缺失，神经试衣会显示等待状态。正式权重进入本机后执行 `engine/evaluate_student.py` 生成静态和 90 帧验收产物，再实测 Chrome 摄像头端到端帧率。
 
-训练素材来源、种子、笔记本、实际 GPU 预检和 SHA-256 清单见 `artifacts_archive/`。当前源帧由 CC0 MakeHuman 角色合成。20 个训练角色、2 个留出验证角色与六张独立盲测照分开。未训练骨架的性能测试单独保存，包含参数布局对照和 90 帧 WebSocket 传输实测。
+训练素材来源、种子、笔记本、实际 GPU 预检和 SHA-256 清单见 `artifacts_archive/`。V1.1 使用照片级主池及透视 CG 补充，并保留六张独立盲测照。早期正交 CG 已在数据清单标记为 `deprecated_ortho_cg`。未训练骨架的参数布局和 WebSocket 性能测试单独保存。
 
-克隆仓库后，在仓库目录运行 `git lfs install --local` 启用 Git LFS，再运行 `git lfs pull` 下载并检出二进制资产。运行 `python3.12 -m training.archive --restore-sources` 恢复训练源帧和 90 帧测试序列的原始文件，并逐项核对完整归档的 SHA-256。
+克隆仓库或切换到训练分支后，在仓库目录运行 `git lfs install --local` 和 `git lfs pull`。运行 `python3.12 -m training.archive --restore-sources` 恢复源帧并核对归档 SHA-256。带 Teacher 数据的训练分支可使用安装了 `zstandard` 的环境运行 `python -m training.repo_sync`，一并恢复 QC 前后的 Teacher 数据。
