@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T06:31:51.203993+00:00",
+  "created_utc": "2026-12-05T06:32:38.680428+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -213,12 +213,12 @@
       "sha256": "2334e27d96ad8a7008a7fe82263924c98940d20ab7dc879899619f64fde9e73d"
     },
     "datasets/dataset_manifest.jsonl": {
-      "bytes": 5803296,
-      "sha256": "ba00eb1e4609243ef9aab0106e258e24fe951795cb0ee3902757b9b30b5c1d18"
+      "bytes": 5863377,
+      "sha256": "7a8814b76200478a7844200fa7402bb1a5f95d7f4658f3b06ec7554c75de9c6c"
     },
     "datasets/rejected_qc/reasons.jsonl": {
-      "bytes": 1848090,
-      "sha256": "e203455c75851e9fd7319dc95a409ab75a2001bc61bf4230ed5d0d49bc2a64cf"
+      "bytes": 1885737,
+      "sha256": "247833586095ccdfe312045353f4ea5f094618934f2cc0560a75d29056266de1"
     },
     "datasets/sources/cc0-source-frames.zip": {
       "bytes": 45380321,
@@ -6944,9 +6944,13 @@
       "bytes": 12332512,
       "sha256": "04e09c89d68460c3ce147efc8a2bff0b45d23c63fff7661003596356eebf319f"
     },
+    "datasets/teacher_shards/batch-00055.tar.zst": {
+      "bytes": 9955357,
+      "sha256": "5f649707c72a371afb8c6ed70ddaaf34e1a6896544f9fd77c0c8fa190237ebcd"
+    },
     "datasets/teacher_shards/index.jsonl": {
-      "bytes": 268772,
-      "sha256": "b5857bf25806885000b0a9ade0fc24b388ef8eab96fcf8f104fbb9c192d082a8"
+      "bytes": 273451,
+      "sha256": "63dc3e215fd59435049cfabd90e2c552264f38eb0285685444de9d39162e85a4"
     },
     "evaluations/fashn-timings.json": {
       "bytes": 1160,
@@ -7029,8 +7033,8 @@
       "sha256": "8625760a3e7a1b805982da10e5d2ccd8b4f5c70242d0aec9f2b877e679c0899b"
     },
     "training_logs/colab_console.log": {
-      "bytes": 12146,
-      "sha256": "028b3d18953ecaab26c80a0dbeabaccb8af58cc49e1e6345deaab73e4e67e6c1"
+      "bytes": 12200,
+      "sha256": "ca3289a851c5a4af71bef3f57562b384219095fa1f24e3fe1e24f860bfd20852"
     },
     "training_logs/colab_transport_preflight.json": {
       "bytes": 224,
@@ -7057,8 +7061,8 @@
       "sha256": "91b5b88654a13a85f2190e5eed2c1faefd35f4f09715011a520649566f2fd980"
     },
     "training_logs/teacher_batches.jsonl": {
-      "bytes": 6977,
-      "sha256": "737c14d696b45e10d8bd68efeb29a769b09185a487fac5cea5b6adbb6714b69f"
+      "bytes": 7106,
+      "sha256": "853e8bdc01038140508340844f3d5bc8274693855677d80e0fd5e8f4568f7748"
     },
     "training_logs/teacher_schedule.json": {
       "bytes": 234,
