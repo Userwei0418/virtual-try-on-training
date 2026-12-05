@@ -60,3 +60,19 @@ def border_feather(height, width):
     y, x = np.ogrid[:height, :width]
     return (np.clip(np.minimum(y, height - 1 - y) / 10, 0, 1) *
             np.clip(np.minimum(x, width - 1 - x) / 10, 0, 1)).astype(np.float32)
+
+
+def canonical_garment_anchors(image):
+    """Return canonical RS, LS, RH, LH corners from the alpha silhouette."""
+    alpha = image.getchannel("A")
+    x0, y0, x1, y1 = alpha.getbbox()
+    bh = y1 - y0
+    rows = np.asarray(alpha)[round(y0 + .58 * bh):round(y0 + .90 * bh)] > 96
+    rows = rows[rows.any(axis=1)]
+    if not len(rows):
+        raise ValueError("Canonical garment has no fabric across the lower trunk")
+    left = float(np.median(rows.argmax(axis=1)))
+    right = float(np.median(rows.shape[1] - rows[:, ::-1].argmax(axis=1)))
+    top, bottom = (y0 + .14 * bh) / image.height, (y1 - .03 * bh) / image.height
+    left, right = left / image.width, right / image.width
+    return np.array(((left, top), (right, top), (left, bottom), (right, bottom)), dtype=np.float32)

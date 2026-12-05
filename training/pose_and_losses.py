@@ -1,11 +1,4 @@
-"""Deterministic 9-Channel Skeletal & Depth Affinity Rasterizer + Loss Suite for PF-WarpTryOn-Lite.
-
-Shared identically between:
-  1. Colab H100 Teacher-Student Training (`training/`)
-  2. Local Apple M5 MPS Real-Time Webcam Inference (`engine/`)
-
-Guarantees zero train-serve skew, <1ms CPU/GPU execution, and strict 100% Apache-2.0/MIT compliance.
-"""
+"""Shared skeletal conditioning, analytical garment alignment, and training losses."""
 
 from __future__ import annotations
 
@@ -102,15 +95,9 @@ def rasterize_pose_9ch(
     if span < 0.04:
         return out
 
-    # Fallback hip estimation if lower torso is near bottom edge
-    s_mid = 0.5 * (ls[:2] + rs[:2])
-    if lh[3] < 0.35 or rh[3] < 0.35:
-        dx, dy = (rs[0] - ls[0]) / span, (rs[1] - ls[1]) / span
-        down_x, down_y = -dy, dx
-        lh_xy = (s_mid[0] - dx * span * 0.42 + down_x * span * 1.18, s_mid[1] - dy * span * 0.42 + down_y * span * 1.18)
-        rh_xy = (s_mid[0] + dx * span * 0.42 + down_x * span * 1.18, s_mid[1] + dy * span * 0.42 + down_y * span * 1.18)
-    else:
-        lh_xy, rh_xy = (float(lh[0]), float(lh[1])), (float(rh[0]), float(rh[1]))
+    shoulder, hips, center, _, _, _, _ = pose_geometry_torch(torch.from_numpy(pts[None]), height, width)
+    s_mid = center[0].numpy()
+    lh_xy, rh_xy = hips[0].numpy()
 
     # Ch 0: Soft torso quad
     out[0] = _quad_mask(
@@ -163,6 +150,153 @@ def rasterize_pose_9ch(
     r_near = float(np.clip((torso_z - 0.5 * (re[2] + ri[2])) / max(span, 1e-4), 0.0, 1.5) / 1.5)
     out[8] = np.clip(np.maximum(out[4] * l_near + 0.5 * out[2] * l_near, out[5] * r_near + 0.5 * out[3] * r_near), 0.0, 1.0)
     return out
+
+
+@lru_cache(maxsize=24)
+def pixel_centers(height, width, device, dtype=torch.float32):
+    with torch.inference_mode(False):
+        x = (torch.arange(width, device=device, dtype=torch.float32) + .5) / width
+        y = (torch.arange(height, device=device, dtype=torch.float32) + .5) / height
+        return x.to(dtype)[None, None, None, :], y.to(dtype)[None, None, :, None]
+
+
+def pose_geometry_torch(points, height, width):
+    """Return torso anchors, orientation and span in aspect-correct image units."""
+    aspect = points.new_tensor((1., height / width))
+    xy = points[..., :2] * aspect
+    shoulders, hips = xy[:, 11:13], xy[:, 23:25]
+    center = shoulders.mean(1)
+    shoulder_axis = shoulders[:, 0] - shoulders[:, 1]
+    span = shoulder_axis.square().sum(-1).clamp_min(1e-8).sqrt()
+    right = shoulder_axis / span[:, None]
+    down = torch.stack((-right[:, 1], right[:, 0]), -1)
+    face_alignment = (down * (center - xy[:, 0])).sum(-1)
+    flip = torch.where(points[:, 0, 3] > .2, face_alignment < 0, down[:, 1] < 0)
+    down = torch.where(flip[:, None], -down, down)
+    low = center + down * (.985 * span[:, None])
+    side = right * (.39 * span[:, None])
+    estimate = torch.stack((low + side, low - side), 1)
+    reliability = ((points[:, 23:25, 3].amin(1) - .25) / .35).clamp(0, 1)
+    in_frame = (points[:, 23:25, 1].amax(1) <= .98)
+    anatomically_below = (((hips - center[:, None]) * down[:, None]).sum(-1).amin(1) > .20 * span)
+    blend = (reliability * in_frame * anatomically_below)[:, None, None]
+    hips = torch.lerp(estimate, hips, blend)
+    yaw = ((points[:, 12, 2] - points[:, 11, 2]) / span).clamp(-1, 1)
+    return shoulders / aspect, hips / aspect, center / aspect, right, down, span, yaw
+
+
+def _face_keepout(points, x, y, center, right, down, span, height, width):
+    aspect = points.new_tensor((1., height / width))
+    face = (points[:, :11, :2] - center[:, None]) * aspect
+    valid = points[:, :11, 3] > .2
+    # A conservative head box is still defined if all face points are unavailable.
+    horiz = (face * right[:, None]).sum(-1)
+    vert = (face * down[:, None]).sum(-1)
+    positive_inf, negative_inf = torch.inf, -torch.inf
+    vis = valid.any(1)
+    rl = torch.where(vis, horiz.masked_fill(~valid, positive_inf).amin(1), -.21 * span)
+    rr = torch.where(vis, horiz.masked_fill(~valid, negative_inf).amax(1), .21 * span)
+    vt = torch.where(vis, vert.masked_fill(~valid, positive_inf).amin(1), -.57 * span)
+    vb = torch.where(vis, vert.masked_fill(~valid, negative_inf).amax(1), -.22 * span)
+    x = x - center[:, None, None, 0:1]
+    y = (y - center[:, None, None, 1:2]) * aspect[1]
+    hx = x * right[:, 0, None, None, None] + y * right[:, 1, None, None, None]
+    hy = x * down[:, 0, None, None, None] + y * down[:, 1, None, None, None]
+    left, right_edge = rl - .24 * span, rr + .24 * span
+    top, bottom = vt - .28 * span, torch.minimum(vb + .28 * span, -.13 * span)
+    pad = (.035 * span).clamp_min(1 / height)[:, None, None, None]
+    horizontal = torch.minimum(hx - left[:, None, None, None], right_edge[:, None, None, None] - hx)
+    vertical = torch.minimum(hy - top[:, None, None, None], bottom[:, None, None, None] - hy)
+    return (torch.minimum(horizontal, vertical) / pad).clamp(0, 1)
+
+
+def rasterize_pose_10ch_torch(points, height=576, width=384, geometry=None):
+    """Batched MediaPipe conditioning on the same device and pixel grid as the model."""
+    if geometry is None:
+        geometry = pose_geometry_torch(points, height, width)
+    shoulders, hips, center, right, down, span, yaw = geometry
+    x, y = pixel_centers(height, width, points.device, points.dtype)
+    aspect = height / width
+    ls, rs = shoulders.unbind(1)
+    lh, rh = hips.unbind(1)
+    left_elbow, right_elbow, left_wrist, right_wrist = points[:, 13:17, :2].unbind(1)
+    left_hand = torch.where((points[:, 19, 3] > .4)[:, None], points[:, 19, :2], left_wrist)
+    right_hand = torch.where((points[:, 20, 3] > .4)[:, None], points[:, 20, :2], right_wrist)
+    a = torch.stack((points[:, 0, :2], ls, rs, left_elbow, right_elbow, left_wrist, right_wrist, lh), 1)
+    b = torch.stack((center, left_elbow, right_elbow, left_wrist, right_wrist, left_hand, right_hand, rh), 1)
+    u, v = (b - a).unbind(-1)
+    v = v * aspect
+    gx, gy = x - a[..., 0, None, None], (y - a[..., 1, None, None]) * aspect
+    u, v = u[..., None, None], v[..., None, None]
+    t = ((gx * u + gy * v) / (u.square() + v.square()).clamp_min(1e-8)).clamp(0, 1)
+    d2 = (gx - t * u).square() + (gy - t * v).square()
+    widths = points.new_tensor((.16, .12, .12, .105, .105, .095, .095, .11))
+    sigma = (span[:, None] * widths).clamp_min(1e-4)
+    line = torch.exp(d2 * (-.5 / sigma.square())[..., None, None])
+    visibility = points[..., 3].clamp(0, 1)
+    la = line[:, 1] * visibility[:, 11].minimum(visibility[:, 13])[:, None, None]
+    ra = line[:, 2] * visibility[:, 12].minimum(visibility[:, 14])[:, None, None]
+    lf = line[:, 3].maximum(line[:, 5]) * visibility[:, 13].minimum(visibility[:, 15])[:, None, None]
+    rf = line[:, 4].maximum(line[:, 6]) * visibility[:, 14].minimum(visibility[:, 16])[:, None, None]
+    poly = torch.stack((rs, ls, lh, rh), 1)
+    nxt = torch.cat((poly[:, 1:], poly[:, :1]), 1)
+    ex, ey = (nxt - poly).unbind(-1)
+    ey = ey * aspect
+    nx, ny = -ey, ex
+    mid = poly.mean(1)
+    sign = torch.where((mid[:, None, 0] - poly[..., 0]) * nx
+                       + (mid[:, None, 1] - poly[..., 1]) * aspect * ny < 0, -1., 1.)
+    normalizer = sign / (ex.square() + ey.square()).clamp_min(1e-8).sqrt()
+    sx = (x - poly[..., 0, None, None]) * (nx * normalizer)[..., None, None]
+    sy = (y - poly[..., 1, None, None]) * (ny * normalizer * aspect)[..., None, None]
+    torso = torch.sigmoid((sx + sy) / (.08 * span).clamp_min(.018)[:, None, None, None]).prod(1)
+    depth = points[..., 2]
+    shoulder_depth = depth[:, 11:13].mean(1)
+    lnear = ((shoulder_depth - (depth[:, 13] + depth[:, 19]) * .5) / (1.5 * span)).clamp(0, 1)
+    rnear = ((shoulder_depth - (depth[:, 14] + depth[:, 20]) * .5) / (1.5 * span)).clamp(0, 1)
+    occluder = ((lf + .5 * la) * lnear[:, None, None]).maximum((rf + .5 * ra) * rnear[:, None, None])
+    head = _face_keepout(points, x, y, center, right, down, span, height, width)[:, 0]
+    return torch.stack((torso, line[:, 0], la, ra, lf, rf, line[:, 7], torso * yaw[:, None, None],
+                        occluder.clamp(0, 1), head), 1)
+
+
+def compute_uv_prior_torch(points, garment_anchors, height=576, width=384, geometry=None):
+    """Analytical batched affine least squares mapping output pixel centers to garment UV."""
+    if geometry is None:
+        geometry = pose_geometry_torch(points, height, width)
+    shoulders, hips, center, right, _, span, yaw = geometry
+    aspect = points.new_tensor((1., height / width))
+    seam = center[:, None] + 1.04 * (shoulders - center[:, None])
+    corners = torch.cat((seam.flip(1), hips.flip(1)), 1)
+    corners = corners + (.06 * yaw * span)[:, None, None] * right[:, None] / aspect
+    origin = corners.mean(1)
+    offsets = corners - origin[:, None]
+    garment_anchors = garment_anchors.reshape(-1, 4, 2).to(points)
+    uv_center = garment_anchors.mean(1)
+    uv_offsets = garment_anchors - uv_center[:, None]
+    ox, oy = offsets.unbind(-1)
+    cxx, cyy = ox.square().sum(1) + 1e-6, oy.square().sum(1) + 1e-6
+    cxy = (ox * oy).sum(1)
+    px = (ox[..., None] * uv_offsets).sum(1)
+    py = (oy[..., None] * uv_offsets).sum(1)
+    det = (cxx * cyy - cxy.square()).clamp_min(1e-12)
+    ax = (cyy[:, None] * px - cxy[:, None] * py) / det[:, None]
+    ay = (cxx[:, None] * py - cxy[:, None] * px) / det[:, None]
+    x, y = pixel_centers(height, width, points.device, points.dtype)
+    u = (x - origin[:, 0, None, None, None]) * ax[..., None, None]
+    v = (y - origin[:, 1, None, None, None]) * ay[..., None, None]
+    return ((u + v + uv_center[..., None, None]) * 2 - 1).permute(0, 2, 3, 1)
+
+
+def jacobian_folding_loss(grid):
+    """Penalize orientation reversal after normalizing for pixel resolution."""
+    _, h, w, _ = grid.shape
+    grid = grid.float()
+    center = grid[:, :-1, :-1]
+    dx = (grid[:, :-1, 1:] - center) * (w / 2)
+    dy = (grid[:, 1:, :-1] - center) * (h / 2)
+    determinant = dx[..., 0] * dy[..., 1] - dx[..., 1] * dy[..., 0]
+    return F.relu(.01 - determinant).mean()
 
 
 class GradientEdgeLoss(nn.Module):

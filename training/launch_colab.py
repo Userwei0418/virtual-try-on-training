@@ -45,8 +45,8 @@ def remote_code(colab, session, script, code, log=None):
                 raise subprocess.CalledProcessError(child.returncode, command)
 
 
-def provision(colab, session, script):
-    for expected in GPU_ALLOWLIST:
+def provision(colab, session, script, candidates=GPU_ALLOWLIST):
+    for expected in candidates:
         print(f"Requesting Colab {expected}", flush=True)
         request = subprocess.run([colab, "new", "-s", session, "--gpu", expected])
         if request.returncode:
@@ -60,14 +60,14 @@ print('VTON_GPU=' + json.dumps({'name': torch.cuda.get_device_name() if cuda els
 """)
         device = next(json.loads(line.split("VTON_GPU=", 1)[1]) for line in probe.splitlines()
                       if line.startswith("VTON_GPU="))
-        if device["bf16"] and any(gpu in device["name"] for gpu in GPU_ALLOWLIST):
+        if device["bf16"] and any(gpu in device["name"] for gpu in candidates):
             print(f"Assigned {device['name']} with native BF16", flush=True)
             return
         subprocess.run([colab, "stop", "-s", session], check=True)
-    raise RuntimeError("Colab had no supported H100, A100 or L4 assignment")
+    raise RuntimeError(f"Colab had no supported assignment among {candidates}")
 
 
-def prepare_worker(colab, session, script, key_record, branch):
+def prepare_worker(colab, session, script, key_record, branch, lfs_include=None):
     # Only the public half of the deploy key leaves the VM.
     public = remote_code(colab, session, script, """
 from pathlib import Path
@@ -107,7 +107,8 @@ if not Path(workspace).exists():
                    env={{**os.environ,'GIT_LFS_SKIP_SMUDGE':'1'}},check=True)
 os.chdir(workspace)
 subprocess.run(['git','lfs','install','--local'],check=True)
-subprocess.run(['git','lfs','pull'],check=True)
+include = {lfs_include!r}
+subprocess.run(['git','lfs','pull'] + (['--include', include] if include else []),check=True)
 subprocess.run(['git','config','--local','core.sshCommand',ssh_command],check=True)
 subprocess.run(['git','config','--local','user.name','Virtual Try-On Colab'],check=True)
 subprocess.run(['git','config','--local','user.email','colab-training@users.noreply.github.com'],check=True)

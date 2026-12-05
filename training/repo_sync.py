@@ -20,8 +20,8 @@ def add_teacher_shard(archive):
     indexed = {sample for entry in read_lines(index) for sample in entry["samples"]}
     pending = {
         row["sample_id"]: row for row in read_lines(datasets / "dataset_manifest.jsonl")
-        if row.get("teacher_revision") and row["split"] in {"train", "val"}
-        and row.get("source_kind") in {"imagegen_photo", "licensed_photo", "perspective_cg"}
+        if row.get("teacher_revision") and row["split"] in {"train", "val", "blind_video_test"}
+        and row.get("source_kind") in {"imagegen_photo", "licensed_photo", "perspective_cg", "flow_photoreal"}
         and row["sample_id"] not in indexed
     }
     if not pending:
@@ -121,12 +121,13 @@ def restore_teacher_shards(archive):
 class ArchivePublisher:
     def __init__(self, archive, branch):
         self.archive = archive.resolve()
-        self.repository = self.archive.parent
+        self.repository = self.archive.parent if self.archive.name != "v20" else self.archive.parent.parent
         self.branch = branch
         if branch:
             current = self.git("branch", "--show-current", capture=True).stdout.strip()
-            if not branch.startswith("runs/v11-") or current != branch:
-                raise ValueError(f"Expected a checked-out runs/v11-* branch, got {current}")
+            prefix = "runs/v20-" if self.archive.name == "v20" else "runs/v11-"
+            if not branch.startswith(prefix) or current != branch:
+                raise ValueError(f"Expected a checked-out {prefix} branch, got {current}")
 
     def git(self, *args, capture=False, check=True):
         return subprocess.run(["git", "-C", str(self.repository), *args],
