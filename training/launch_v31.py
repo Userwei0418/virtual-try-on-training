@@ -48,11 +48,9 @@ if shutil.which("zstd") is None:
     subprocess.run(["apt-get", "-qq", "install", "-y", "zstd"], check=True)
 subprocess.run(['git','pull','--ff-only'], check=True, env={{**os.environ,'GIT_LFS_SKIP_SMUDGE':'1'}})
 subprocess.run(['git','lfs','pull','--include',{include!r}], check=True)
-with subprocess.Popen([sys.executable,*{remote_args!r}], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                      text=True, bufsize=1) as p:
-    for line in p.stdout:
-        print(line,end='',flush=True)
-    sys.exit(p.wait())
+from pathlib import Path
+from training.colab_worker import follow
+sys.exit(follow(Path(".cache/v31-colab/detached") / {mode!r}, {remote_args!r}))
 """, log=log)
     # A failing SSH command is recoverable. On normal termination the durable
     # publish is done, so return the GPU before local LFS readback.
