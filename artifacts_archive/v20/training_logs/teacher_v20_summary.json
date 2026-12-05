@@ -1,0 +1,10 @@
+{
+  "reused_v11": 310,
+  "new_flow_labeled": 504,
+  "accepted_flow_by_split": {
+    "train": 55,
+    "val": 2
+  },
+  "strict_blind_6_diffused": 0,
+  "manifest_sha256": "85c59ea2b1088008ab87518c75081daa39cd166887ab9c025d9b19ca6431d1eb"
+}

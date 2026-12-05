@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T09:10:30.708443+00:00",
+  "created_utc": "2026-12-05T09:10:41.771530+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -359,6 +359,10 @@
     "training_logs/teacher_batches.jsonl": {
       "bytes": 6795,
       "sha256": "522fa37f21a8f9d1fab6dd0126f7bd2093e5ae52466ae30931fe5bbbc7719621"
+    },
+    "training_logs/teacher_v20_summary.json": {
+      "bytes": 237,
+      "sha256": "25de489b93a43f82fd0b30ba6c979a27fd62d3e3b8e095f7b29236628251c1c6"
     },
     "training_logs/v11_reuse_verified.json": {
       "bytes": 135,
