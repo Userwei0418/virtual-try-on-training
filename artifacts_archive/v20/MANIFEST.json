@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T09:31:35.302878+00:00",
+  "created_utc": "2026-12-05T09:31:47.897002+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -15,7 +15,9 @@
     "cuda": "13.0",
     "teacher_revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
     "compute_units": {
-      "before": 2478.73
+      "before": 2478.73,
+      "after": 2466.88,
+      "observed_account_delta": 11.85
     },
     "seed": 20261205,
     "branch": "runs/v20-20261205T075720Z",
@@ -75,7 +77,8 @@
       }
     },
     "teacher_elapsed_seconds": 3031.730839585,
-    "student_elapsed_seconds": 1100.6333469509996
+    "student_elapsed_seconds": 1100.6333469509996,
+    "released_utc": "2026-12-05T09:31:46.582707+00:00"
   },
   "files": {
     "checkpoints/latest.pt": {
@@ -415,8 +418,8 @@
       "sha256": "abe3914062b59621a0af456a337fb4c6fcc143a3bd6352570b32529fbfdc7346"
     },
     "training_logs/environment.json": {
-      "bytes": 2559,
-      "sha256": "54f6685646bffc2dc567cfda6bbacf99efa5fcaecb630b30898104117a5be927"
+      "bytes": 2672,
+      "sha256": "2477a02fec9c19b1d468c412d1cc8dae49f790fb2b6be406a94eca22160ba169"
     },
     "training_logs/epoch_progression/phaseA_001.jpg": {
       "bytes": 40306,
