@@ -42,9 +42,15 @@ def verify(root):
         item = json_file(path)
         if not (item.get("checkpoint_state") == "trained" and item.get("renderer") == mode
                 and item.get("resolution") == [1280, 720]
+                and item.get("student_sha256") is not None
+                and item.get("student_sha256") == acceptance.get("student_sha256")
+                and item.get("pretrained_feature_scales") == acceptance.get("pretrained_feature_scales")
                 and item.get("browser_display_fps", 0.) >= 28 and item.get("browser_e2e_fps", 0.) >= 24):
             return False
-        return item.get("fashn_optical_flow_fps", 0.) >= 24 if mode == "fashn_livemirror" else True
+        if mode == "fashn_livemirror":
+            return (item.get("fashn_optical_flow_fps", 0.) >= 24 and item.get("lora_sha256") is not None
+                    and item.get("lora_sha256") == acceptance.get("lora_sha256"))
+        return True
 
     def visual_pass(modes, items):
         return all(visuals.get(mode, {}).get(item, {}).get("approved") is True for mode in modes for item in items)

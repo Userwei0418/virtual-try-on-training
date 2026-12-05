@@ -93,9 +93,10 @@ class SynthesisEncoder(nn.Module):
 
 
 class SemanticSynthesis(nn.Module):
-    def __init__(self, backbone, pretrained):
+    def __init__(self, backbone, pretrained, scale=1.):
         super().__init__()
         self.encoder = SynthesisEncoder(backbone, pretrained)
+        self.scale = scale
         width = 64
         self.lateral = nn.ModuleList(lateral(c, width) for c in self.encoder.widths)
         self.smooth = nn.ModuleList(nn.Sequential(
@@ -114,6 +115,8 @@ class SemanticSynthesis(nn.Module):
     def forward(self, joined):
         dims = joined.shape[-2:]
         normalized = torch.cat(((joined[:, :3] - self.mean) / self.std, joined[:, 3:]), dim=1)
+        if self.scale != 1.:
+            normalized = resize(normalized, tuple(max(32, round(size * self.scale)) for size in dims))
         features = self.encoder(normalized)
         x = self.lateral[-1](features[-1])
         for i in reversed(range(len(features) - 1)):
@@ -233,10 +236,10 @@ def uv_to_image_displacement(grid, offset):
 
 
 class PFWarpTryOnV31(nn.Module):
-    def __init__(self, backbone="resnet34", pretrained=True, raft_scale=1.0):
+    def __init__(self, backbone="resnet34", pretrained=True, raft_scale=1.0, synthesis_scale=1.0):
         super().__init__()
         self.flow = PretrainedClothFlow(pretrained, raft_scale)
-        self.synthesis = SemanticSynthesis(backbone, pretrained)
+        self.synthesis = SemanticSynthesis(backbone, pretrained, synthesis_scale)
         self.register_buffer("uv_coefficients", torch.tensor(UV_PRIOR_V30))
 
     def forward(self, person, points, garment, anchors, semantic, conditions=None,

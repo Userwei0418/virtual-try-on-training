@@ -1,0 +1,88 @@
+{
+  "checkpoint_state": "pretrained_initialization_only",
+  "metal_matmul": true,
+  "runtime": {
+    "flow=1.0,synthesis=1.0,metal=False": {
+      "576x320": {
+        "sample_count": 36,
+        "model_p50": 47.02537495177239,
+        "model_p95": 57.91456258157268,
+        "source": "normal_indoor_shirt.jpg"
+      },
+      "384x576": {
+        "sample_count": 36,
+        "model_p50": 64.80779161211103,
+        "model_p95": 146.94668754236773,
+        "source": "front.png"
+      }
+    },
+    "flow=1.0,synthesis=0.5,metal=True": {
+      "576x320": {
+        "sample_count": 36,
+        "model_p50": 50.574458320625126,
+        "model_p95": 111.33987503126264,
+        "source": "normal_indoor_shirt.jpg"
+      },
+      "384x576": {
+        "sample_count": 36,
+        "model_p50": 44.96414586901665,
+        "model_p95": 84.91167688043788,
+        "source": "front.png"
+      }
+    },
+    "flow=0.5,synthesis=1.0,metal=True": {
+      "576x320": {
+        "sample_count": 36,
+        "model_p50": 36.212375038303435,
+        "model_p95": 59.69718762207776,
+        "source": "normal_indoor_shirt.jpg"
+      },
+      "384x576": {
+        "sample_count": 36,
+        "model_p50": 39.14266673382372,
+        "model_p95": 58.807656285353005,
+        "source": "front.png"
+      }
+    },
+    "flow=0.5,synthesis=0.5,metal=True": {
+      "576x320": {
+        "sample_count": 36,
+        "model_p50": 32.121249940246344,
+        "model_p95": 42.2702293144539,
+        "source": "normal_indoor_shirt.jpg"
+      },
+      "384x576": {
+        "sample_count": 36,
+        "model_p50": 30.729354126378894,
+        "model_p95": 38.44890627078712,
+        "source": "front.png"
+      }
+    },
+    "flow=0.5,synthesis=0.5,metal=False": {
+      "576x320": {
+        "sample_count": 36,
+        "model_p50": 27.416583499871194,
+        "model_p95": 34.182468603830785,
+        "source": "normal_indoor_shirt.jpg"
+      },
+      "384x576": {
+        "sample_count": 36,
+        "model_p50": 29.893374885432422,
+        "model_p95": 44.27140613552183,
+        "source": "front.png"
+      }
+    }
+  },
+  "correlation_parity": {
+    "normal_indoor_shirt.jpg": {
+      "premultiplied_max": 0.10218203067779541,
+      "premultiplied_mean": 0.0002233112754765898,
+      "premultiplied_p99": 0.0028759241104125977
+    },
+    "front.png": {
+      "premultiplied_max": 0.21270811557769775,
+      "premultiplied_mean": 0.00025336461840197444,
+      "premultiplied_p99": 0.003796219825744629
+    }
+  }
+}

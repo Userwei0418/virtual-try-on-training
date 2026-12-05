@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from urllib.error import URLError
+from urllib.parse import urlsplit, urlunsplit
 from urllib.request import urlopen
 
 import numpy as np
@@ -38,6 +39,7 @@ window.WebSocket = class extends NativeWebSocket {
   constructor(target, protocols) {
     super(target, protocols);
     if (!String(target).endsWith("/ws")) return;
+    samples.engineSocket = String(target);
     for (const status of ["open", "error", "close"]) {
       this.addEventListener(status, event => samples.connections.push({status, code:event.code, protocol:this.protocol}));
     }
@@ -150,9 +152,10 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
               capture: pfwarpBench.capture
             })""")
             raise RuntimeError(f"Chrome did not receive continuous neural patches. {state}")
-        await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0; pfwarpBench.capture = {}")
+        await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0; "
+                       "pfwarpBench.capture = {}; pfwarpBench.started = performance.now()")
         await asyncio.sleep(seconds)
-        result = await evaluate("pfwarpBench")
+        result = await evaluate("({...pfwarpBench, observedMs: performance.now() - pfwarpBench.started})")
         display, neural = result["display"], result["neural"]
         if len(display) < 2 or len(neural) < 2:
             raise RuntimeError("Chrome did not record an active comparison window")
@@ -160,12 +163,15 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
         status = await evaluate("document.querySelector('#status').textContent")
         version = await command("Browser.getVersion")
 
+        observed_seconds = result["observedMs"] / 1000
+
         def fps(times):
-            return (len(times) - 1) * 1000 / (times[-1] - times[0])
+            return len(times) / observed_seconds
 
         output = {
             "input": "virtual_camera_replay", "renderer": mode, "browser": version["product"], "resolution": size,
-            "seconds": seconds, "display_frames": len(display), "neural_painted_frames": len(neural),
+            "seconds": seconds, "observed_seconds": observed_seconds,
+            "display_frames": len(display), "neural_painted_frames": len(neural),
             "browser_display_fps": fps(display), "browser_e2e_fps": fps([row["painted"] for row in neural]),
             "e2e_p50_ms": float(np.percentile([row["e2e"] for row in neural], 50)),
             "e2e_p95_ms": float(np.percentile([row["e2e"] for row in neural], 95)),
@@ -173,13 +179,25 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
             "server_p50_ms": float(np.percentile([row["server"] for row in neural], 50)),
             "server_p95_ms": float(np.percentile([row["server"] for row in neural], 95)),
             "active_ui": status, "socket": result["connections"], "last_outbound_packet": result["packet"], "capture": result["capture"],
+            "engine_socket": result.get("engineSocket"),
         }
         if mode == "fashn_livemirror":
             tracked = [row["painted"] for row in neural if row.get("method") == 1]
             output.update(fashn_optical_flow_frames=len(tracked),
-                          fashn_optical_flow_fps=fps(tracked) if len(tracked) > 1 else 0,
+                          fashn_optical_flow_fps=fps(tracked),
                           warm_start_frames=sum(row.get("method") == 2 for row in neural))
         return output
+
+
+def loaded_model(socket_url):
+    if not socket_url:
+        raise ValueError("The browser did not connect to an inference endpoint")
+    url = urlsplit(socket_url)
+    if url.scheme != "ws" or url.hostname not in ("127.0.0.1", "localhost", "::1") or url.username or url.password:
+        raise ValueError("Benchmark the loaded model through the local inference endpoint")
+    health = urlunsplit(("http", url.netloc, "/health", "", ""))
+    with urlopen(health, timeout=5) as response:
+        return json.load(response)
 
 
 async def run(args):
@@ -219,6 +237,14 @@ async def run(args):
             result = await run_probe(page["webSocketDebuggerUrl"], args.frontend, args.seconds, args.mode, args.require_keyframes)
             result["clip_sha256"] = sha256(args.clip)
             result["checkpoint_state"] = args.checkpoint_state
+            if args.checkpoint_state == "trained":
+                health = await asyncio.to_thread(loaded_model, result.pop("engine_socket"))
+                if health.get("model_version") != "v31" or health.get("student_sha256") != sha256(args.student):
+                    raise ValueError("Chrome did not use the expected V3.1 model")
+                if args.mode == "fashn_livemirror" and health.get("lora_sha256") != sha256(args.lora):
+                    raise ValueError("Chrome did not use the expected FASHN Fast-LoRA")
+                for key in ("student_sha256", "lora_sha256", "pretrained_feature_scales"):
+                    result[key] = health.get(key)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             write_json(args.output, result)
             print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -240,4 +266,6 @@ if __name__ == "__main__":
     parser.add_argument("--mode", choices=("neural", "fashn_livemirror"), default="neural")
     parser.add_argument("--require-keyframes", action="store_true")
     parser.add_argument("--checkpoint-state", choices=("untrained_preflight", "trained"), required=True)
+    parser.add_argument("--student", type=Path, default=Path("artifacts_archive/v30/checkpoints/student_v31_fused_fp16.safetensors"))
+    parser.add_argument("--lora", type=Path, default=Path("artifacts_archive/v30/checkpoints/fashn_v15_fast_lora.safetensors"))
     asyncio.run(run(parser.parse_args()))

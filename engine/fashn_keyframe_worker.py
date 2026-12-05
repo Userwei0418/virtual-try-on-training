@@ -60,7 +60,8 @@ def create_app(renderer, token):
         ok, encoded = cv2.imencode(".png", cv2.cvtColor(generated, cv2.COLOR_RGB2BGR))
         if not ok:
             raise HTTPException(status_code=500, detail="Could not encode keyframe")
-        return Response(encoded.tobytes(), media_type="image/png")
+        headers = {"X-VTON-LoRA-SHA256": renderer.loaded_lora_sha256} if renderer.loaded_lora_sha256 else None
+        return Response(encoded.tobytes(), media_type="image/png", headers=headers)
 
     return app
 

@@ -20,6 +20,7 @@ import torch
 import uvicorn
 
 from engine.realtime_server import GARMENT, ROOT, StreamState
+from training.archive import sha256
 from training.coordinates import POSE_FLOATS, canonical_garment, canonical_garment_anchors
 from training.pf_warp_tryon_model import fuse_student_for_inference
 from training.pf_warp_tryon_v30 import PFWarpTryOnV30
@@ -74,17 +75,26 @@ def patch_payload(patch, width, height):
 
 
 class RealtimeEngineV30:
-    def __init__(self, weights=WEIGHTS, compile_geometry=True):
+    def __init__(self, weights=WEIGHTS, compile_geometry=True, *, raft_scale=None, synthesis_scale=None):
         if not torch.backends.mps.is_available():
             raise RuntimeError("MPS unavailable")
         with safe_open(weights, framework="pt") as file:
             metadata = file.metadata() or {}
         self.architecture = metadata.get("architecture")
         self.semantic = self.architecture == "PFWarpTryOnV31"
+        self.scales = None
+        self.weights_sha256 = sha256(weights)
         if self.semantic:
             from training.pf_warp_tryon_v31 import PFWarpTryOnV31
-            net = PFWarpTryOnV31(**json.loads(metadata["config"]), pretrained=False)
+            config = json.loads(metadata["config"])
+            for name, override in (("raft_scale", raft_scale), ("synthesis_scale", synthesis_scale)):
+                if override is not None:
+                    config[name] = override
+            self.scales = {name: config.get(name, 1.) for name in ("raft_scale", "synthesis_scale")}
+            net = PFWarpTryOnV31(**config, pretrained=False)
         elif self.architecture == "PFWarpTryOnV30":
+            if raft_scale is not None or synthesis_scale is not None:
+                raise ValueError("Pretrained feature scales require a V3.1 checkpoint")
             net = PFWarpTryOnV30()
         else:
             raise ValueError("Checkpoint was not exported by a V3 trainer")
@@ -195,13 +205,14 @@ def decode_request(packet, protocol=PROTO):
     return w, h, frame_id, sent, pixels.copy(), coords.copy() if coords is not None else None, parse
 
 
-def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
+def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_scale=None, synthesis_scale=None):
     @asynccontextmanager
     async def lifespan(app):
         if keyframe_renderer:
             import cv2
             cv2.setNumThreads(2)
-        app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights)
+        app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights, raft_scale=raft_scale,
+                                                   synthesis_scale=synthesis_scale)
         if app.state.engine.semantic:
             from training.real_sources_v31 import SemanticParser
             app.state.native_parser = await asyncio.to_thread(SemanticParser)
@@ -217,6 +228,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
         return {"ready": True, "device": "mps", "dtype": "float16",
                 "model_version": "v31" if app.state.engine.semantic else "v30",
                 "shapes": sorted(SHAPES), "conditioning": app.state.engine.condition_mode,
+                "pretrained_feature_scales": app.state.engine.scales,
+                "student_sha256": app.state.engine.weights_sha256,
+                "lora_sha256": getattr(keyframe_renderer, "loaded_lora_sha256", None),
                 "live_mirror": keyframe_renderer.ready() if keyframe_renderer else False}
 
     @app.get("/metrics")
@@ -339,6 +353,8 @@ if __name__ == "__main__":
     p.add_argument("--fashn-src", type=Path, default=ROOT / ".cache/fashn-src/src/fashn_vton")
     p.add_argument("--lora", type=Path, default=ROOT / "artifacts_archive/v30/checkpoints/fashn_v15_fast_lora.safetensors")
     p.add_argument("--fast-canvas", action="store_true", help="Opt into the smaller FASHN canvas after a quality check")
+    p.add_argument("--raft-scale", type=float, choices=(.5, 1.))
+    p.add_argument("--synthesis-scale", type=float, choices=(.5, 1.))
     args = p.parse_args()
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
         raise RuntimeError("Disable MPS CPU fallback for this service")
@@ -347,5 +363,6 @@ if __name__ == "__main__":
         from engine.livemirror_engine import KeyframeRenderer
         renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src), GARMENT,
                                     remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None)
-    uvicorn.run(create_service(args.weights, keyframe_renderer=renderer), host="127.0.0.1", port=args.port,
+    uvicorn.run(create_service(args.weights, keyframe_renderer=renderer,
+                               raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale), host="127.0.0.1", port=args.port,
                 ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False)

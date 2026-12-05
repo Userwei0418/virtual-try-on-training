@@ -1,20 +1,24 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T11:30:34.974775+00:00",
+  "created_utc": "2026-12-05T13:20:35.402171+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
     "evaluations/acceptance_status.json": {
-      "bytes": 1117,
-      "sha256": "a8dba2435f3d05103ee93ce8b511cfbb40253c4499eff4dd12d194d4cc9cdd22"
+      "bytes": 1204,
+      "sha256": "2c051adea31215a1830d345f2e2717a3db0bc1d032bef372c3dc1c50409ed6e5"
     },
     "evaluations/live_closeup_gate/normal_indoor_shirt.jpg": {
       "bytes": 107758,
       "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e"
     },
+    "evaluations/live_closeup_gate/raise_forearms_720p.mp4": {
+      "bytes": 131,
+      "sha256": "15dd544528119294f80b83b8a561a213a4d5f1b17f378844db4bc9b8794083f4"
+    },
     "evaluations/live_closeup_gate/source_provenance.json": {
-      "bytes": 1744,
-      "sha256": "484373c6cc5c51c572192672c23ca1b3fe61832a7543ad4d7cb80aa8f50ccc41"
+      "bytes": 2768,
+      "sha256": "7eb03837acbb86bd8d678a86f3adae2c038d6de4651167d27f468574a09f3431"
     },
     "evaluations/live_closeup_gate/wide_outerwear.jpg": {
       "bytes": 132147,
@@ -32,6 +36,30 @@
       "bytes": 1284,
       "sha256": "97574dac00afa6988809fe1e19d3f785d6eb6c05d8a6f8da4a01045ee65a19bd"
     },
+    "evaluations/preflight/chrome_base_motion_before_parse_tracking.json": {
+      "bytes": 954,
+      "sha256": "75bdfe85863baf40ef116fa63ea6695b482c89045c32f33cb6168651f0829bd4"
+    },
+    "evaluations/preflight/chrome_base_motion_before_warm_start_tracking.json": {
+      "bytes": 988,
+      "sha256": "3eb1504a4fc00fe251c3d42ecd803e71f5294b308781c5e9786a811d9bf71305"
+    },
+    "evaluations/preflight/chrome_base_motion_cooperative_worker.json": {
+      "bytes": 1015,
+      "sha256": "79e4bc65535bed8d2fe4beb43ab9227557d2a33c7bec421cdac93c358e0e5ef1"
+    },
+    "evaluations/preflight/chrome_base_motion_fast_canvas.json": {
+      "bytes": 1015,
+      "sha256": "846f7e12f248b1f9b1aed3743bb255e9b01744585df2a75a3488a292fe5a053a"
+    },
+    "evaluations/preflight/chrome_base_motion_native_video.json": {
+      "bytes": 1016,
+      "sha256": "fb77ec19ffb3b3fa3a5d079326044cf1debd0af909fdcd5d4720a72ad99e6578"
+    },
+    "evaluations/preflight/chrome_base_motion_webcodecs.json": {
+      "bytes": 1014,
+      "sha256": "d62099b31eb41a284753cba140624c159a0c5899fc50238639b5492e4d7191e0"
+    },
     "evaluations/preflight/chrome_livemirror_cached_browser_parse.json": {
       "bytes": 1084,
       "sha256": "02ba7974f2c31814b1639eb7aa610bac905d6c7334de5abfa071dd9f7021f6c8"
@@ -39,6 +67,10 @@
     "evaluations/preflight/chrome_livemirror_cached_native_parse.json": {
       "bytes": 1087,
       "sha256": "e5371457410b1ee8008d36d3bc99f9c80f7c441b17fafbb6c36d20b360aee14d"
+    },
+    "evaluations/preflight/chrome_livemirror_smart_motion_replay.json": {
+      "bytes": 976,
+      "sha256": "d71ba334a08337a1512cb2dbd0e3ebc8ae0567f5dca9b422a4654b0ab6cd6f61"
     },
     "evaluations/preflight/chrome_v31_initial_transport.json": {
       "bytes": 880,
@@ -48,6 +80,14 @@
       "bytes": 1646,
       "sha256": "2688b67c3315c444c8fe35614c7dd93b14e8837d8eacecc1ab4cff290ca3f14f"
     },
+    "evaluations/preflight/m5_pretrained_isolated_correlation.json": {
+      "bytes": 1547,
+      "sha256": "7fcb53985b2d2e613e9ab63447603e7331e902ec86f11c44d2c43e04292684cf"
+    },
+    "evaluations/preflight/m5_pretrained_scale_sweep.json": {
+      "bytes": 2480,
+      "sha256": "a645e99ba38e15323af12abe61a53d4ab892bb0299fbaa3206ac2898c065ae5a"
+    },
     "evaluations/preflight/student_fp16_timing.json": {
       "bytes": 479,
       "sha256": "8c8d6728bbaebbf311c11b6b45c5ddda0a58b204102de9f7bdd80ab51b947bbd"
@@ -55,6 +95,22 @@
     "evaluations/preflight/student_fp16_timing_isolated.json": {
       "bytes": 509,
       "sha256": "667f355613f0268ceafc6f4e76d8c686909d14c63306e94cbc9e0c093f747143"
+    },
+    "evaluations/preflight/teacher_closeup_masking_pilot.jpg": {
+      "bytes": 130,
+      "sha256": "55ef9430d5e0649d8f39d19ec2ad471e98668fa2c1b5a111a4cdaf6c55da1e30"
+    },
+    "evaluations/preflight/teacher_framing_pilot.jpg": {
+      "bytes": 131,
+      "sha256": "75ee983a514b0018e4c14d1ad736cb8538a50feceb6dbbed95253cdf2c183f55"
+    },
+    "evaluations/preflight/teacher_framing_pilot.json": {
+      "bytes": 9545,
+      "sha256": "50ed0df6e7a084c53e1b466eae493c4a75ac3c9aa29a3805232694dc66ca74cc"
+    },
+    "evaluations/preflight/wire_replay_base_fast_canvas.json": {
+      "bytes": 461,
+      "sha256": "b3db6040ba6137a1cb5a8d2a18070b8ea4642fbfbba85ffdb84e29046ac0d9a7"
     },
     "intake_snapshot.json": {
       "bytes": 357,

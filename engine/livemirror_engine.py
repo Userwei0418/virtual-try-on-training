@@ -5,6 +5,7 @@ import asyncio
 from dataclasses import dataclass, field
 from functools import lru_cache
 import os
+import re
 from pathlib import Path
 import threading
 from time import perf_counter
@@ -204,6 +205,7 @@ class KeyframeRenderer:
             if url.username or url.password or (url.scheme != "https" and not (url.scheme == "http" and local)):
                 raise ValueError("Keyframe worker URL must use HTTPS or local HTTP")
         self.net = None
+        self.loaded_lora_sha256 = None
         self.semantic_parser = None
         self.lock = threading.Lock()
 
@@ -222,6 +224,8 @@ class KeyframeRenderer:
             request = Request(self.remote_url, data=image.tobytes(), headers=headers)
             with urlopen(request, timeout=30) as response:
                 packet = response.read(8 << 20)
+                digest = response.headers.get("X-VTON-LoRA-SHA256", "")
+                self.loaded_lora_sha256 = digest if re.fullmatch(r"[0-9a-f]{64}", digest) else None
             image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8), cv2.IMREAD_COLOR)
             if image is None or image.shape != rgb.shape:
                 raise ValueError("Remote worker returned an invalid RGB shape")
@@ -240,6 +244,7 @@ class KeyframeRenderer:
             net = FashnV15(self.base_weights, cloth, self.device, self.shape or NATIVE,
                           source=self.source, cooperative=True)
             self.settings = load_lora(net.core, self.lora, merge=True)
+            self.loaded_lora_sha256 = sha256(self.lora)
             self.net = net
         result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.)
         return np.asarray(result[0])

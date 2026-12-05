@@ -1,0 +1,65 @@
+{
+  "checkpoint_state": "pretrained_initialization_only",
+  "raft_and_synthesis_scale": {
+    "raft_scale": 0.5,
+    "synthesis_scale": 0.5
+  },
+  "output_parity": {
+    "normal_indoor_shirt.jpg": {
+      "edit_rgb": {
+        "max": 0.41412353515625,
+        "mean": 0.00028211649623699486
+      },
+      "edit_alpha": {
+        "max": 0.20947265625,
+        "mean": 8.128486661007628e-05
+      },
+      "sample_grid": {
+        "max": 0.0009569525718688965,
+        "mean": 7.679418922634795e-05
+      }
+    },
+    "front.png": {
+      "edit_rgb": {
+        "max": 0.499969482421875,
+        "mean": 0.0003736412909347564
+      },
+      "edit_alpha": {
+        "max": 0.210205078125,
+        "mean": 0.00020100352412555367
+      },
+      "sample_grid": {
+        "max": 0.002220064401626587,
+        "mean": 0.00017230391677003354
+      }
+    }
+  },
+  "torchvision": {
+    "576x320": {
+      "sample_count": 50,
+      "model_p50": 25.994416675530374,
+      "model_p95": 32.45797905838117,
+      "source": "normal_indoor_shirt.jpg"
+    },
+    "384x576": {
+      "sample_count": 50,
+      "model_p50": 33.19104167167097,
+      "model_p95": 44.12420622538775,
+      "source": "front.png"
+    }
+  },
+  "fused_metal": {
+    "576x320": {
+      "sample_count": 50,
+      "model_p50": 26.560812373645604,
+      "model_p95": 33.591349923517555,
+      "source": "normal_indoor_shirt.jpg"
+    },
+    "384x576": {
+      "sample_count": 50,
+      "model_p50": 26.681958348490298,
+      "model_p95": 31.647602131124582,
+      "source": "front.png"
+    }
+  }
+}
