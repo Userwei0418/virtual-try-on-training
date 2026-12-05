@@ -1,0 +1,27 @@
+{
+  "status": "untrained_architecture_only",
+  "rows": "p50,p95",
+  "columns": "model_ms,server_ms",
+  "metrics": {
+    "eager": [
+      [
+        19.601,
+        22.181
+      ],
+      [
+        23.169,
+        26.497
+      ]
+    ],
+    "traced": [
+      [
+        19.858,
+        22.346
+      ],
+      [
+        23.125,
+        26.138
+      ]
+    ]
+  }
+}

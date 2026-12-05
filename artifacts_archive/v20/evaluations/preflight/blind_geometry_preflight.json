@@ -1,0 +1,47 @@
+{
+  "status": "geometry_only_no_training",
+  "poses": {
+    "front": {
+      "hip_visibility_forced": 0.02,
+      "anatomical_down_y": 0.9996519088745117,
+      "head_core_pixels": 13992,
+      "prior_fold_penalty": 0.0,
+      "prior_orange_chest_pixels": 601
+    },
+    "side": {
+      "hip_visibility_forced": 0.02,
+      "anatomical_down_y": 0.9996364116668701,
+      "head_core_pixels": 9902,
+      "prior_fold_penalty": 0.0,
+      "prior_orange_chest_pixels": 336
+    },
+    "arm": {
+      "hip_visibility_forced": 0.02,
+      "anatomical_down_y": 0.997228741645813,
+      "head_core_pixels": 12515,
+      "prior_fold_penalty": 0.0,
+      "prior_orange_chest_pixels": 501
+    },
+    "contrast": {
+      "hip_visibility_forced": 0.02,
+      "anatomical_down_y": 0.9995169639587402,
+      "head_core_pixels": 30934,
+      "prior_fold_penalty": 0.0,
+      "prior_orange_chest_pixels": 1246
+    },
+    "turn40": {
+      "hip_visibility_forced": 0.02,
+      "anatomical_down_y": 0.9991096258163452,
+      "head_core_pixels": 22879,
+      "prior_fold_penalty": 0.0,
+      "prior_orange_chest_pixels": 754
+    },
+    "crossed": {
+      "hip_visibility_forced": 0.02,
+      "anatomical_down_y": 0.9998232126235962,
+      "head_core_pixels": 26614,
+      "prior_fold_penalty": 0.0,
+      "prior_orange_chest_pixels": 1061
+    }
+  }
+}
