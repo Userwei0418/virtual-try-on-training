@@ -34,6 +34,7 @@ VERSION = 3
 SHAPES = {(576, 320), (384, 576)}  # (width, height) on the wire
 REQUEST = struct.Struct("<4sBBHH2xId")
 RESPONSE = struct.Struct("<4sBBHH2xIdff")
+PATCH_BOUNDS = struct.Struct("<4H")
 PIXELS = REQUEST.size + 4 * POSE_FLOATS
 MAX_BYTES = PIXELS + max(w * h * 3 + 6 * int(np.prod(PARSE_SHAPES[w, h])) for w, h in SHAPES)
 WEIGHTS = ROOT / "artifacts_archive/v30/checkpoints/student_v30_fused_fp16.safetensors"
@@ -60,6 +61,16 @@ def dense_pose(points, geometry, height, width):
 
 def garment_grid(points, anchors, geometry, height, width, coefficients):
     return compute_uv_prior_v30(points, anchors, height, width, geometry, coefficients)
+
+
+def patch_payload(patch, width, height):
+    import cv2
+
+    pixels = np.frombuffer(patch, dtype=np.uint8).reshape(height, width, 4)
+    x, y, w, h = cv2.boundingRect(pixels[..., 3])
+    if w * h * 4 + PATCH_BOUNDS.size >= len(patch):
+        return patch
+    return PATCH_BOUNDS.pack(x, y, w, h) + pixels[y:y + h, x:x + w].tobytes()
 
 
 class RealtimeEngineV30:
@@ -295,6 +306,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None):
                     recorded_key = mirror.current.sequence
                     app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at))
                 version = 4 if engine.semantic else VERSION
+                if protocol == LIVEMIRROR_PROTO:
+                    patch = PATCH_BOUNDS.pack(0, 0, 0, 0) if method == 3 else patch_payload(patch, w, h)
                 await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
 
         tasks = [asyncio.create_task(coro()) for coro in (receive, reply)]

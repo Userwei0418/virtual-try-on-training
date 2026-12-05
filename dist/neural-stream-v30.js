@@ -1,5 +1,6 @@
 const MAGIC = 0x56544f4e;
 const HEADER = 32;
+const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
@@ -80,8 +81,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       if (!job) return;
       const width = meta.getUint16(6, true);
       const height = meta.getUint16(8, true);
-      if (meta.getUint32(0) !== MAGIC || meta.getUint8(4) !== version || data.byteLength !== HEADER + width * height * 4
-          || width !== job.width || height !== job.height) {
+      if (meta.getUint32(0) !== MAGIC || meta.getUint8(4) !== version || width !== job.width || height !== job.height) {
         pending.delete(frameId);
         return;
       }
@@ -92,8 +92,19 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
         status = "正在寻找上半身";
         return;
       }
+      let left = 0, top = 0, patchWidth = width, patchHeight = height, offset = HEADER;
+      if (photoreal && data.byteLength !== HEADER + width * height * 4) {
+        if (data.byteLength < HEADER + BOUNDS) return;
+        left = meta.getUint16(HEADER, true);
+        top = meta.getUint16(HEADER + 2, true);
+        patchWidth = meta.getUint16(HEADER + 4, true);
+        patchHeight = meta.getUint16(HEADER + 6, true);
+        offset += BOUNDS;
+      }
+      if (!patchWidth || !patchHeight || left + patchWidth > width || top + patchHeight > height
+          || data.byteLength !== offset + patchWidth * patchHeight * 4) return;
       try {
-        const bitmap = await createImageBitmap(new ImageData(new Uint8ClampedArray(data, HEADER), width, height));
+        const bitmap = await createImageBitmap(new ImageData(new Uint8ClampedArray(data, offset), patchWidth, patchHeight));
         if (stream !== socket || frameId <= (latest?.id || painted) || job.mirror !== mirror) {
           bitmap.close();
           return;
@@ -101,7 +112,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
         latest?.bitmap.close();
         latest = {id: frameId, bitmap, mirror: job.mirror, sent: meta.getFloat64(16, true),
           modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
-          method, received: performance.now()};
+          method, received: performance.now(), bounds: [left / width, top / height, patchWidth / width, patchHeight / height]};
         const hints = {
           0: "全画幅神经试衣运行中", 1: "高画质 · 光流追帧",
           2: "极速预览 · 等待高画质关键帧",
@@ -127,7 +138,8 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       view.restore();
     }
     if (latest && latest.mirror === mirrored && now - latest.received < 180) {
-      view.drawImage(latest.bitmap, 0, 0, width, height);
+      const [left, top, patchWidth, patchHeight] = latest.bounds;
+      view.drawImage(latest.bitmap, left * width, top * height, patchWidth * width, patchHeight * height);
       if (latest.id !== painted && latest.method !== 3) {
         painted = latest.id;
         onFrame(now - latest.sent, latest.modelMs, latest.serverMs, latest.method);
