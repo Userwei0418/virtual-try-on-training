@@ -4,12 +4,11 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-import shlex
 import shutil
 import subprocess
 import sys
 
-from training.archive import inventory, write_json
+from training.archive import inventory, verify, write_json
 from training.hardware import GPU_ALLOWLIST
 from training.source_pool import validate_candidates
 
@@ -54,7 +53,6 @@ def provision(colab, session, script):
             continue
         probe = remote_code(colab, session, script, """
 import torch
-from time import perf_counter
 import json
 cuda = torch.cuda.is_available()
 print('VTON_GPU=' + json.dumps({'name': torch.cuda.get_device_name() if cuda else 'CPU',
@@ -137,30 +135,55 @@ def launch():
     session = f"pfwarp-v11-{run_id}"
     work = Path(".cache") / session
     work.mkdir(parents=True)
-    log = work / f"{session}.log"
+    monitor_logs = Path(".cache/colab-monitor-logs")
+    monitor_logs.mkdir(exist_ok=True)
+    log = monitor_logs / f"{session}.log"
     script = work / "worker.py"
     before = balance(colab)
     print(f"Colab balance before allocation: {before:.2f} compute units", flush=True)
     provision(colab, session, script)
-    key_id = prepare_worker(colab, session, script, work / "deploy_key_record.json", branch)
+    key_record = work / "deploy_key_record.json"
+    try:
+        key_id = prepare_worker(colab, session, script, key_record, branch)
+    except (subprocess.CalledProcessError, StopIteration):
+        if key_record.is_file():
+            key_id = json.loads(key_record.read_text())["deploy_key_id"]
+            subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPOSITORY}/keys/{key_id}"], check=False)
+        subprocess.run([colab, "stop", "-s", session], check=False)
+        raise
     command = ["python", "-u", "-m", "training.colab_job", "--push-branch", branch,
                "--usage-before", str(before)]
+    print(f"Local monitor log: {log.resolve()}", flush=True)
     remote_code(colab, session, script, f"""
 import subprocess
-subprocess.run({command!r},cwd={REMOTE_WORKSPACE!r},check=True)
+import sys
+command = {command!r}
+command[0] = sys.executable
+with subprocess.Popen(command, cwd={REMOTE_WORKSPACE!r}, stdout=subprocess.PIPE,
+                      stderr=subprocess.STDOUT, text=True, bufsize=1) as program:
+    for line in program.stdout:
+        print(line, end='', flush=True)
+    if program.wait():
+        raise subprocess.CalledProcessError(program.returncode, command)
 """, log=log)
 
     after = balance(colab)
     subprocess.run(["git", "fetch", "origin", branch], check=True)
     subprocess.run(["git", "merge", "--ff-only", "FETCH_HEAD"], check=True)
     subprocess.run(["git", "lfs", "pull"], check=True)
+    subprocess.run(["git", "lfs", "fsck", "--objects", "HEAD"], check=True)
     subprocess.run([sys.executable, "-m", "training.repo_sync"], check=True)
     environment = archive / "training_logs/environment.json"
+    verification = archive / "training_logs/github_verification.json"
     receipt = json.loads(environment.read_text())
     receipt["colab_run"]["compute_units"]["after"] = after
     write_json(environment, receipt)
+    files = len(inventory(archive)["files"]) + int(not verification.exists())
+    write_json(verification, {"sha256_verified": True, "file_count": files, "branch": branch,
+                              "training_commit": output(["git", "rev-parse", "HEAD"]).strip()})
     write_json(archive / "MANIFEST.json", inventory(archive))
-    subprocess.run(["git", "add", str(environment), str(archive / "MANIFEST.json")], check=True)
+    verify(archive, archive / "MANIFEST.json")
+    subprocess.run(["git", "add", str(environment), str(verification), str(archive / "MANIFEST.json")], check=True)
     subprocess.run(["git", "commit", "-m", "Record post-training Colab usage"], check=True)
     subprocess.run(["git", "push", "origin", f"HEAD:refs/heads/{branch}"], check=True)
     subprocess.run([colab, "stop", "-s", session], check=True)

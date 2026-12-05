@@ -1,5 +1,6 @@
 """Publish resumable LFS snapshots to one run branch and restore Teacher records."""
 import argparse
+from hashlib import sha256 as sha256_bytes
 from pathlib import Path
 import subprocess
 import tarfile
@@ -35,6 +36,7 @@ def add_teacher_shard(archive):
         if not folder.is_dir():
             raise FileNotFoundError(folder)
         folders.append(folder)
+    members = {}
     with temporary.open("wb") as destination:
         with zstandard.ZstdCompressor(level=4, threads=2).stream_writer(
             destination, closefd=False
@@ -42,9 +44,30 @@ def add_teacher_shard(archive):
             for folder in folders:
                 for file in sorted(folder.iterdir()):
                     if file.is_file():
-                        packed.add(file, arcname=file.relative_to(datasets), recursive=False)
+                        name = file.relative_to(datasets).as_posix()
+                        members[name] = {"sha256": sha256(file), "bytes": file.stat().st_size}
+                        packed.add(file, arcname=name, recursive=False)
     temporary.replace(shard)
-    append_record(index, {"file": shard.name, "sha256": sha256(shard), "samples": sorted(pending)})
+    append_record(index, {"file": shard.name, "sha256": sha256(shard), "samples": sorted(pending),
+                          "members": members})
+
+
+def seal_teacher_pairs(archive):
+    import zstandard
+
+    datasets = archive / "datasets"
+    bundle = datasets / "teacher_pairs.tar.zst"
+    if bundle.is_file():
+        return
+    temporary = bundle.with_suffix(".zst.tmp")
+    with temporary.open("wb") as destination:
+        with zstandard.ZstdCompressor(level=5, threads=4).stream_writer(
+            destination, closefd=False
+        ) as compressed, tarfile.open(fileobj=compressed, mode="w|") as packed:
+            for folder in sorted((datasets / "teacher_pairs").iterdir()):
+                if folder.is_dir():
+                    packed.add(folder, arcname=folder.name)
+    temporary.replace(bundle)
 
 
 def restore_teacher_shards(archive):
@@ -59,6 +82,7 @@ def restore_teacher_shards(archive):
             raise ValueError(f"Teacher shard hash mismatch: {path.name}")
         expected = set(entry["samples"])
         actual = set()
+        actual_files = set()
         if expected & restored:
             raise ValueError(f"Duplicate Teacher samples in {path.name}")
         with path.open("rb") as source, zstandard.ZstdDecompressor().stream_reader(source) as reader:
@@ -71,6 +95,11 @@ def restore_teacher_shards(archive):
                         raise ValueError(f"Invalid Teacher archive entry: {member.name}")
                     actual.add(relative.parts[1])
                     data = packed.extractfile(member).read()
+                    metadata = entry["members"].get(member.name)
+                    if (metadata is None or member.name in actual_files or len(data) != metadata["bytes"]
+                            or sha256_bytes(data).hexdigest() != metadata["sha256"]):
+                        raise ValueError(f"Teacher file hash mismatch: {member.name}")
+                    actual_files.add(member.name)
                     target = datasets / relative
                     if not target.resolve().is_relative_to(datasets.resolve()):
                         raise ValueError(f"Teacher archive entry escapes dataset root: {member.name}")
@@ -82,7 +111,7 @@ def restore_teacher_shards(archive):
                         temporary = target.with_suffix(target.suffix + ".tmp")
                         temporary.write_bytes(data)
                         temporary.replace(target)
-        if actual != expected:
+        if actual != expected or actual_files != set(entry["members"]):
             raise ValueError(f"Missing Teacher samples in {path.name}: {sorted(expected - actual)}")
         restored.update(actual)
     return len(restored)

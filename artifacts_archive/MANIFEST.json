@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T05:03:26.284228+00:00",
+  "created_utc": "2026-12-05T05:18:22.388677+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -3161,6 +3161,10 @@
       "bytes": 6962,
       "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c"
     },
+    "datasets/sources/provenance/commons-cc0-originals.zip": {
+      "bytes": 32673281,
+      "sha256": "3a5b2855b05f832c651109af2effe45752eaa7bb7c7add48b7a7f353fbeb753f"
+    },
     "datasets/sources/provenance/imagegen-blind-prompt.txt": {
       "bytes": 1362,
       "sha256": "02fa0c0ef19486d9b5510bbe0b4b41177a02386187124a21345106ec23aca3c3"
@@ -3172,6 +3176,10 @@
     "datasets/sources/provenance/original-benchmark.md": {
       "bytes": 2478,
       "sha256": "32875b7c6783b4c3bafafc56de51f85234448c2513d18f2852a06248385f4b0e"
+    },
+    "datasets/sources/provenance/perspective-cg-candidate-pool.zip": {
+      "bytes": 12992955,
+      "sha256": "de8b0f88f577e124794bd27b9b2d6965b06476d97a12caf4f3da34d567ad39ac"
     },
     "datasets/sources/temporal-perspective-frames.zip": {
       "bytes": 4417488,
@@ -4621,6 +4629,10 @@
       "bytes": 974942,
       "sha256": "63be13640ae107f301adedd4411d42375cb37b93c2a23b2afc6c20a7c523c06f"
     },
+    "evaluations/temporal_90f_clip/source-perspective.mp4": {
+      "bytes": 211581,
+      "sha256": "b5ab76f39ef75b5cadf0f1a5f5246fb42a7bd133fcf6882576e55f8f192a5d26"
+    },
     "evaluations/temporal_90f_clip/source_90f.mp4": {
       "bytes": 261975,
       "sha256": "9f2e24a6b5ecea2b90a6efd683e872c0d15de8f313044b298be9e102deca5271"
@@ -4640,6 +4652,10 @@
     "notebooks/04_colab_v11_distill.ipynb": {
       "bytes": 1119,
       "sha256": "acafaadd24a3e8e493702b1d0c3348d07e692356418e264c9217f4ee1894ef6d"
+    },
+    "training_logs/colab_transport_preflight.json": {
+      "bytes": 224,
+      "sha256": "0444e9d367f2b93ad719469ad9d606b5877658558695351ef4dbc0f172863046"
     },
     "training_logs/environment.json": {
       "bytes": 2358,
@@ -4664,6 +4680,10 @@
     "training_logs/temporal_render.log": {
       "bytes": 16086,
       "sha256": "139a950ebd7a30cd615a7c007d7303d6ba121c6470676c142bcb85316e6433f2"
+    },
+    "training_logs/v11_local_preflight.json": {
+      "bytes": 734,
+      "sha256": "a08b5c1e4030d044a67549e3e44c923c4f5c3f1e7fbffe40a995dd30cdb58227"
     }
   }
 }

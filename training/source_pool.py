@@ -1,10 +1,11 @@
 """Assemble and validate V1.1 camera sources, before spending GPU time."""
 import argparse
 from collections import Counter
+import json
 from pathlib import Path
 import re
 import shutil
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 import numpy as np
 from PIL import Image, ImageOps
@@ -93,6 +94,26 @@ def pack_directory(folder, destination):
             if file.is_file():
                 bundle.write(file, file.name)
     temporary.replace(destination)
+
+
+def archive_contact_sheets(contacts, provenance):
+    catalog = read_lines(contacts / "contact_sheets.jsonl")
+    existing = sorted(provenance.glob("imagegen_contact_sheets_v11*.zip"))
+    known_files = set()
+    for package in existing:
+        with ZipFile(package) as bundle:
+            known_files.update(bundle.namelist())
+    additions = [row for row in catalog if row["file"] not in known_files]
+    for chunk_start in range(0, len(additions), 12):
+        chunk = additions[chunk_start:chunk_start + 12]
+        number = len(existing) + chunk_start // 12 + 1
+        target = provenance / f"imagegen_contact_sheets_v11_part{number:03}.zip"
+        temporary = target.with_suffix(".zip.tmp")
+        with ZipFile(temporary, "w", ZIP_STORED) as bundle:
+            for row in chunk:
+                bundle.write(asset_path(contacts, row["file"]), row["file"])
+            bundle.writestr("contact_sheets.jsonl", "".join(json.dumps(row) + "\n" for row in chunk))
+        temporary.replace(target)
 
 
 def prepare(archive, contacts, perspective, licensed=None):
@@ -196,7 +217,7 @@ def prepare(archive, contacts, perspective, licensed=None):
     write_json(archive / "training_logs/source_pool_v11_summary.json", report)
     if rows:
         pack_directory(output, sources / SOURCE_BUNDLE)
-    pack_directory(contacts, sources / "provenance/imagegen_contact_sheets_v11.zip")
+    archive_contact_sheets(contacts, sources / "provenance")
     return report
 
 

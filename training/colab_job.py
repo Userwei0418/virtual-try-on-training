@@ -1,6 +1,7 @@
 """Run V1.1 distillation on Colab, with Git LFS checkpoints and streamed logs."""
 import argparse
 from contextlib import redirect_stderr, redirect_stdout
+import gc
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,7 @@ import torch
 
 from training.archive import SEED, restore_sources, sha256, write_json
 from training.hardware import gpu_profile
-from training.repo_sync import ArchivePublisher, restore_teacher_shards
+from training.repo_sync import ArchivePublisher, restore_teacher_shards, seal_teacher_pairs
 from training.source_pool import validate_candidates
 
 TEACHER_REPO = "https://github.com/fashn-AI/fashn-vton-1.5.git"
@@ -127,6 +128,7 @@ def work(args):
                 print("Compiler failed; resuming completed Teacher batches in eager BF16", flush=True)
                 teacher.compile = False
                 stage1(teacher, on_batch=lambda: publisher.publish("Archive completed Teacher batch"))
+            seal_teacher_pairs(archive)
             publisher.publish("Seal Stage 1 dataset and QC")
 
             def epoch_snapshot(phase, epoch):
@@ -134,7 +136,18 @@ def work(args):
                     publisher.publish(f"Archive Phase {phase} epoch {epoch}")
 
             student = argparse.Namespace(archive=archive, batch_size=4 if device == "L4" else 6, workers=2)
-            train(student, on_epoch=epoch_snapshot)
+            while True:
+                try:
+                    train(student, on_epoch=epoch_snapshot)
+                    break
+                except torch.OutOfMemoryError:
+                    if student.batch_size == 1:
+                        raise
+                student.batch_size = max(1, student.batch_size // 2)
+                gc.collect()
+                torch.cuda.empty_cache()
+                print(f"CUDA memory pressure. Resuming Phase A/B from the last epoch with "
+                      f"batch_size={student.batch_size}", flush=True)
             colab_run["elapsed_seconds"] = perf_counter() - start
             write_json(snapshot, environment)
             notebook_receipt(archive, args, colab_run)

@@ -1,0 +1,8 @@
+{
+  "runtime": "CPU",
+  "lfs_readback_verified": true,
+  "git_push_dry_run": true,
+  "repository": "Userwei0418/virtual-try-on-training",
+  "tested_commit": "de98cb4",
+  "completed_utc": "2026-12-05T05:17:39.635835+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "local_platform": "macOS-26.5.1-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "mps_available": true,
+  "smoke_tests_passed": [
+    "gpu_profile_mapping",
+    "ema_jitter_gradient",
+    "batchnorm_counters",
+    "cosine_lr_endpoints",
+    "teacher_shard_hash_and_restore",
+    "pfwarp_mini_forward_backward"
+  ],
+  "temporal_source": {
+    "camera_projection": "PERSP",
+    "lens_mm": 32,
+    "width": 576,
+    "height": 864,
+    "fps": 30,
+    "frames": 90,
+    "usable_33_point_poses": 90,
+    "zip_sha256": "892d19a3c06cb89bc7580c7f5559a3ed4f7c78c8b60188b133a1b2352f5e0bb7"
+  },
+  "historical_orthographic_candidates": 748,
+  "licensed_photos_reviewed": 11,
+  "stage1_training_executed": false,
+  "stage2_training_executed": false
+}
