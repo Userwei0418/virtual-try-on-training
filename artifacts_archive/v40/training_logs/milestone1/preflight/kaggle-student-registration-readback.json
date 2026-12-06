@@ -1,0 +1,13 @@
+{
+  "id": "zhouwei04/pf-warptryon-m1-student-training",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "zhouwei04/pfwarp-m1-input-20261206"
+  ],
+  "kernel_sources": [],
+  "exact_submitted_source_sha256": "3a148815576e24adfe710cf8e7b20454a3973ee7df607c48f5225648ad10b512",
+  "source_matches_submit": true
+}

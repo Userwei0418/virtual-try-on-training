@@ -1338,8 +1338,8 @@
       "sha256": "675ff16763830cd196486047aeabf29a1a6324b7c98578df4f954ee3384a114c"
     },
     "evaluations/milestone1_preflight/MANIFEST.json": {
-      "bytes": 15375,
-      "sha256": "16430fe4124861893da2cc421bff14d1af2639cc3496a217ebf26a80dec7d087"
+      "bytes": 15692,
+      "sha256": "f706b272ddf361c7f994c2258fb0be13ae504fbe005074ec9f94efd4065b7a95"
     },
     "evaluations/milestone1_preflight/lora_step_0100_native/blind_overview.jpg": {
       "bytes": 92894,
@@ -2474,8 +2474,8 @@
       "sha256": "8b0e95844f2a576f10cf6fa702f0ebcbfbc7874c4e9daccc70d13b6cda4fb030"
     },
     "evaluations/milestone1_preflight/chrome720p_native_step500/review.json": {
-      "bytes": 1615,
-      "sha256": "f64ebdd8aa33e13aa20fdd39b7c93bf00352402fd132f30fe51054e8af894476"
+      "bytes": 1799,
+      "sha256": "34ce36f121d2e177e7aa48d5b6e9cfa6b6cb47464920370291fd8031ef8ced50"
     },
     "evaluations/milestone1_preflight/static-live-release-smoke.json": {
       "bytes": 814,
@@ -2564,6 +2564,18 @@
     "training_logs/milestone1/lora/snapshot-0015/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19128264,
       "sha256": "9c75c6ecb1470b34e28bad8f98543c3e25e7beb482e475db571909fa4a94db43"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/yuv-inline.json": {
+      "bytes": 1756,
+      "sha256": "a83818e054cf121288e4f34250dc5b1786f27ec75b82c78f12720fe84dbb9680"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/yuv.json": {
+      "bytes": 1769,
+      "sha256": "d1f1a1c2e1edb1ec7944c82f062888d942642e2f03c56aed4c3dfdaf2f55d30b"
+    },
+    "training_logs/milestone1/preflight/kaggle-student-registration-readback.json": {
+      "bytes": 389,
+      "sha256": "701eb9819fd45877029b3bbe55345116e481fe80f1fed95b64c667d1e67e77f8"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T19:51:42.830508+00:00",
+  "created_utc": "2026-12-06T20:04:20.955845+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -106,8 +106,16 @@
       "sha256": "8b0e95844f2a576f10cf6fa702f0ebcbfbc7874c4e9daccc70d13b6cda4fb030"
     },
     "chrome720p_native_step500/review.json": {
-      "bytes": 1615,
-      "sha256": "f64ebdd8aa33e13aa20fdd39b7c93bf00352402fd132f30fe51054e8af894476"
+      "bytes": 1799,
+      "sha256": "34ce36f121d2e177e7aa48d5b6e9cfa6b6cb47464920370291fd8031ef8ced50"
+    },
+    "chrome720p_native_step500/yuv-inline.json": {
+      "bytes": 1756,
+      "sha256": "a83818e054cf121288e4f34250dc5b1786f27ec75b82c78f12720fe84dbb9680"
+    },
+    "chrome720p_native_step500/yuv.json": {
+      "bytes": 1769,
+      "sha256": "d1f1a1c2e1edb1ec7944c82f062888d942642e2f03c56aed4c3dfdaf2f55d30b"
     },
     "colab-active-hardware-step450.json": {
       "bytes": 445,
