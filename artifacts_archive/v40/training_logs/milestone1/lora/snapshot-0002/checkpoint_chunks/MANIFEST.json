@@ -1,0 +1,67 @@
+{
+  "filename": "fashn_fast_lora_resume.pt",
+  "bytes": 263712811,
+  "sha256": "d3717d083ef4398449ad1882c72159b8fc90003ba7b2001168c1e74c3d2216a1",
+  "parts": [
+    {
+      "path": "part-0000.zst",
+      "sha256": "5a10f2da2104b5fbeff160b67a3e9df9c92d140f164af59b106a695d70fd100b",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0001.zst",
+      "sha256": "45b4c9e102090343f04b74cf97fda769637a3318c81b680a7148486577082fdd",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0002.zst",
+      "sha256": "9da292d8fbda27e05825ef3e4945f5168de25aff7cb9ae32b8bb3a2b937162fd",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0003.zst",
+      "sha256": "9d5074843db17a966b4653a241d05e869402b2c218fbb547021401d81a589dd5",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0004.zst",
+      "sha256": "b4b6beb965d1760841406a4e796916d3ddb406d01084ad45f72f0474f0baa8d2",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0005.zst",
+      "sha256": "0414ed24d03e6d39e89c9670c27166cdee4eab753a579e93a8c54bf685027a71",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0006.zst",
+      "sha256": "efb85a7573479bf694a2064ec76f065f16ae34cdc4cc6996708663e41392b211",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0007.zst",
+      "sha256": "bb1f306526c80341b5426efe9ce8856945ad0090eea3aaec564cfa28cd1bbf41",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0008.zst",
+      "sha256": "32fbe0cd69d9eb8b11a9b1868e6db6428f3d0b9b3734fefb8944f2198bcfa372",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0009.zst",
+      "sha256": "4dc2737ea93fc1b8136fb2f6ad73daeedde1c70e3113ad04a03de283e173461b",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0010.zst",
+      "sha256": "c041f5be2b062eead785e7e44d95e336c7488ea50e908c4259c5f8d267af6912",
+      "bytes": 23068672
+    },
+    {
+      "path": "part-0011.zst",
+      "sha256": "687245606b915b60af98068b0275e399dec42e733df2a92496a9836d0a702da0",
+      "bytes": 9957419
+    }
+  ]
+}

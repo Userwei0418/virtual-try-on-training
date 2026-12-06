@@ -1,0 +1,26 @@
+[
+  {
+    "shape": [
+      320,
+      576
+    ],
+    "objective": 5.975790977478027,
+    "grad_norm": 30.09490966796875,
+    "seconds": 2.4216194162145257,
+    "data": "frozen_approved_real_pair",
+    "device": "cpu",
+    "optimizer_updated": false
+  },
+  {
+    "shape": [
+      576,
+      384
+    ],
+    "objective": 5.070033073425293,
+    "grad_norm": 19.517234802246094,
+    "seconds": 2.298644708003849,
+    "data": "frozen_approved_real_pair",
+    "device": "cpu",
+    "optimizer_updated": false
+  }
+]

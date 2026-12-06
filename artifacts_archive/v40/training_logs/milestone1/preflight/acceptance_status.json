@@ -3,6 +3,7 @@
   "accepted_real_pairs": 998,
   "gates": {
     "distinct_qc_approved_real_training_pairs": true,
+    "required_training_steps_and_epochs": false,
     "trained_checkpoints_match_acceptance": false,
     "pretrained_backbone_provenance": false,
     "fast_lora_teacher_similarity": false,
@@ -17,6 +18,7 @@
     "chrome_fashn_720p": false
   },
   "outstanding": [
+    "required_training_steps_and_epochs",
     "trained_checkpoints_match_acceptance",
     "pretrained_backbone_provenance",
     "fast_lora_teacher_similarity",

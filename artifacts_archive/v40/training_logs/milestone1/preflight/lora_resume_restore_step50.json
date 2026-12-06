@@ -1,0 +1,8 @@
+{
+  "step": 50,
+  "verified_files": 3,
+  "sha256": "189046aade9f7d8894e916a44636662bd801e9c74984f41328c3fa53dbf46970",
+  "optimizer_updates": 50,
+  "rank32_tensors": 208,
+  "amp_scaler": 65536.0
+}
