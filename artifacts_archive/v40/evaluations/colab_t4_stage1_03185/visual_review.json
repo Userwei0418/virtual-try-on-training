@@ -1,10 +1,10 @@
 {
   "range": [
     3185,
-    3188
+    3192
   ],
-  "inspected": 4,
-  "automatic_qc_passes": 1,
+  "inspected": 8,
+  "automatic_qc_passes": 3,
   "visual_passes": 0,
   "exclusions": [
     {
@@ -16,6 +16,26 @@
       "attempt": 3186,
       "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03185–03188",
       "sheet": "../colab_t4_stage1_03185/first-batch-review.jpg"
+    },
+    {
+      "sample_id": "oi-d0cd9fa5e4de2be1",
+      "split": "train",
+      "rejected": true,
+      "reason": "retained_original_clothing",
+      "notes": "A wide gray section of the old collar remains visible above the replacement shirt.",
+      "attempt": 3191,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03189–03192",
+      "sheet": "../colab_t4_stage1_03185/second-batch-review.jpg"
+    },
+    {
+      "sample_id": "oi-7ee8eab464232ab6",
+      "split": "train",
+      "rejected": true,
+      "reason": "foreground_object_erased",
+      "notes": "The dangling identification badge disappears and the original black lanyard changes into a silver necklace.",
+      "attempt": 3192,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03189–03192",
+      "sheet": "../colab_t4_stage1_03185/second-batch-review.jpg"
     }
   ]
 }
