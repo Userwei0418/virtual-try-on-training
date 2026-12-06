@@ -1,0 +1,1007 @@
+{
+  "input_sha256": "c217041a86e231c628d4363102aad95f89c84606c8c42db355cbadbad21e69af",
+  "checkpoint_sha256": "f97639a766ad18f1fe4399e1acf96416a753c643330188048c53674f447c10a6",
+  "frames": [
+    {
+      "frame": 1,
+      "guided": {
+        "render_ms": 15.266624977812171,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 7.2116670198738575,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 2,
+      "baseline": {
+        "render_ms": 9.502792032435536,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 13.636207906529307,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 3,
+      "guided": {
+        "render_ms": 9.839207865297794,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.586208077147603,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 4,
+      "baseline": {
+        "render_ms": 6.084666820243001,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.173042071983218,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 5,
+      "guided": {
+        "render_ms": 10.116541991010308,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.858083022758365,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 6,
+      "baseline": {
+        "render_ms": 5.910082953050733,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.030916193500161,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 7,
+      "guided": {
+        "render_ms": 10.03216695971787,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.601499928161502,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 8,
+      "baseline": {
+        "render_ms": 5.967749981209636,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.233292123302817,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 9,
+      "guided": {
+        "render_ms": 10.189790977165103,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.612374981865287,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 10,
+      "baseline": {
+        "render_ms": 5.763957975432277,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.890874847769737,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 11,
+      "guided": {
+        "render_ms": 9.883582824841142,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.475833080708981,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 12,
+      "baseline": {
+        "render_ms": 5.71204093284905,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.661083808168769,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 13,
+      "guided": {
+        "render_ms": 10.799666866660118,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 6.286291871219873,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 14,
+      "baseline": {
+        "render_ms": 5.903167184442282,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.264958022162318,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 15,
+      "guided": {
+        "render_ms": 12.129999930039048,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.919542163610458,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 16,
+      "baseline": {
+        "render_ms": 5.886042024940252,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.013083927333355,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 17,
+      "guided": {
+        "render_ms": 9.809124981984496,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.404624855145812,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 18,
+      "baseline": {
+        "render_ms": 5.883499979972839,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 11.09304092824459,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 19,
+      "guided": {
+        "render_ms": 10.92775003053248,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 6.059708073735237,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 20,
+      "baseline": {
+        "render_ms": 7.3174170684069395,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 12.560207862406969,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 21,
+      "guided": {
+        "render_ms": 10.794041911140084,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.7795001193881035,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 22,
+      "baseline": {
+        "render_ms": 5.658207926899195,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.67291695997119,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 23,
+      "guided": {
+        "render_ms": 9.891582885757089,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.53170801140368,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 24,
+      "baseline": {
+        "render_ms": 5.787416128441691,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.716707980260253,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 25,
+      "guided": {
+        "render_ms": 9.875374846160412,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.55645814165473,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 26,
+      "baseline": {
+        "render_ms": 5.587124964222312,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.709457866847515,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 27,
+      "guided": {
+        "render_ms": 9.817000012844801,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.558416014537215,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 28,
+      "baseline": {
+        "render_ms": 5.793791031464934,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.116209043189883,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 29,
+      "guided": {
+        "render_ms": 10.029875207692385,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.63979079015553,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 30,
+      "baseline": {
+        "render_ms": 5.795124918222427,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.744415991008282,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 31,
+      "guided": {
+        "render_ms": 10.003209114074707,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.611625034362078,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 32,
+      "baseline": {
+        "render_ms": 5.688333185389638,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.782959008589387,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 33,
+      "guided": {
+        "render_ms": 10.152375092729926,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.617791088297963,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 34,
+      "baseline": {
+        "render_ms": 5.700290901586413,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.809291921555996,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 35,
+      "guided": {
+        "render_ms": 9.979374939575791,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.606791004538536,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 36,
+      "baseline": {
+        "render_ms": 5.693834042176604,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.74029186181724,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 37,
+      "guided": {
+        "render_ms": 9.906416991725564,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.529958987608552,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 38,
+      "baseline": {
+        "render_ms": 5.683374824002385,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.737750049680471,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 39,
+      "guided": {
+        "render_ms": 9.829249931499362,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.535000003874302,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 40,
+      "baseline": {
+        "render_ms": 5.591749912127852,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.742624824866652,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 41,
+      "guided": {
+        "render_ms": 9.795584017410874,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.469624884426594,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 42,
+      "baseline": {
+        "render_ms": 5.912541877478361,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.33841709047556,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 43,
+      "guided": {
+        "render_ms": 9.36562498100102,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 6.060542073100805,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 44,
+      "baseline": {
+        "render_ms": 6.308875046670437,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.125374887138605,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 45,
+      "guided": {
+        "render_ms": 10.40579192340374,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.999375134706497,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 46,
+      "baseline": {
+        "render_ms": 6.04804209433496,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.268541984260082,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 47,
+      "guided": {
+        "render_ms": 10.34975005313754,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 6.365041946992278,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 48,
+      "baseline": {
+        "render_ms": 6.097916979342699,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.147833032533526,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 49,
+      "guided": {
+        "render_ms": 10.201707947999239,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.907332990318537,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 50,
+      "baseline": {
+        "render_ms": 6.131834117695689,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.096083860844374,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 51,
+      "guided": {
+        "render_ms": 10.159041965380311,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.953083047643304,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 52,
+      "baseline": {
+        "render_ms": 5.721250083297491,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.816249832510948,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 53,
+      "guided": {
+        "render_ms": 10.19058283418417,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.764750065281987,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 54,
+      "baseline": {
+        "render_ms": 5.828124936670065,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.938416071236134,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 55,
+      "guided": {
+        "render_ms": 9.822667110711336,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.479500163346529,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 56,
+      "baseline": {
+        "render_ms": 5.5054170079529285,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.550875052809715,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 57,
+      "guided": {
+        "render_ms": 9.855041978880763,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.569250090047717,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 58,
+      "baseline": {
+        "render_ms": 5.741667002439499,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.990833001211286,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 59,
+      "guided": {
+        "render_ms": 9.71108302474022,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.471374839544296,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 60,
+      "baseline": {
+        "render_ms": 5.722624948248267,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.850124828517437,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 61,
+      "guided": {
+        "render_ms": 8.852832950651646,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.544499959796667,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 62,
+      "baseline": {
+        "render_ms": 5.62108401209116,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.8365000449121,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 63,
+      "guided": {
+        "render_ms": 9.522124892100692,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.501959007233381,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 64,
+      "baseline": {
+        "render_ms": 5.6435829028487206,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.76570788770914,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 65,
+      "guided": {
+        "render_ms": 9.872208116576076,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.426208022981882,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 66,
+      "baseline": {
+        "render_ms": 5.767790833488107,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.684290969744325,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 67,
+      "guided": {
+        "render_ms": 10.502666933462024,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.930166924372315,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 68,
+      "baseline": {
+        "render_ms": 6.0989579651504755,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.11449983343482,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 69,
+      "guided": {
+        "render_ms": 10.196957970038056,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.833708913996816,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 70,
+      "baseline": {
+        "render_ms": 5.95079199410975,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.966582991182804,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 71,
+      "guided": {
+        "render_ms": 10.532333049923182,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.963374860584736,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 72,
+      "baseline": {
+        "render_ms": 5.83599996753037,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.997542016208172,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 73,
+      "guided": {
+        "render_ms": 9.82691696844995,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.590625107288361,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 74,
+      "baseline": {
+        "render_ms": 5.775375058874488,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.976000059396029,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 75,
+      "guided": {
+        "render_ms": 9.353250032290816,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.57783292606473,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 76,
+      "baseline": {
+        "render_ms": 5.914041073992848,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.71966702491045,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 77,
+      "guided": {
+        "render_ms": 10.169332846999168,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.82762504927814,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 78,
+      "baseline": {
+        "render_ms": 6.024000002071261,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.113083058968186,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 79,
+      "guided": {
+        "render_ms": 10.251541854813695,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.801583873108029,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 80,
+      "baseline": {
+        "render_ms": 6.011541932821274,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.160499950870872,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 81,
+      "guided": {
+        "render_ms": 10.73712483048439,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 6.213041953742504,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 82,
+      "baseline": {
+        "render_ms": 6.173792062327266,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 9.882166981697083,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 83,
+      "guided": {
+        "render_ms": 9.959792019799352,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.808499874547124,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 84,
+      "baseline": {
+        "render_ms": 5.96045795828104,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.126459179446101,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 85,
+      "guided": {
+        "render_ms": 10.263083036988974,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.878000054508448,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 86,
+      "baseline": {
+        "render_ms": 6.034541176632047,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.168832959607244,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 87,
+      "guided": {
+        "render_ms": 10.226875077933073,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 5.886999890208244,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 88,
+      "baseline": {
+        "render_ms": 6.065207999199629,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.452583897858858,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 89,
+      "guided": {
+        "render_ms": 10.651875054463744,
+        "face_alpha_max": 0
+      },
+      "baseline": {
+        "render_ms": 6.215833825990558,
+        "face_alpha_max": 0
+      }
+    },
+    {
+      "frame": 90,
+      "baseline": {
+        "render_ms": 6.056208163499832,
+        "face_alpha_max": 0
+      },
+      "guided": {
+        "render_ms": 10.135124903172255,
+        "face_alpha_max": 0
+      }
+    }
+  ],
+  "adopted": false,
+  "summary": {
+    "baseline": {
+      "p95_ms": 6.298712617717683,
+      "max_face_alpha": 0
+    },
+    "guided": {
+      "p95_ms": 11.01866002427414,
+      "max_face_alpha": 0
+    }
+  }
+}

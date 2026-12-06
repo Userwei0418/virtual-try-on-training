@@ -1,0 +1,18 @@
+{
+  "scope": "Interim same native LoRA release-size canvas, fixed seed and 720p replay.",
+  "runs": {
+    "baseline": {
+      "average_fresh_fps": 22.540167851598888,
+      "min_5s_fps": 16.2,
+      "keyframes": 3
+    },
+    "reuse": {
+      "average_fresh_fps": 18.440597657076804,
+      "min_5s_fps": 12.8,
+      "keyframes": 2
+    }
+  },
+  "gate_passed": false,
+  "adopted": false,
+  "observations": "Packet recycling did not meet the five-second minimum. Snapshot processing overlapped the second run; these samples do not isolate the cause of the slower tail."
+}

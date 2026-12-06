@@ -1,0 +1,39 @@
+{
+  "state": "native_step750_lora_with_untrained_student_bootstrap",
+  "measurements": {
+    "frames": 90,
+    "frames_with_face": 90,
+    "face_alpha_max": 0
+  },
+  "lora_sha256": "f97639a766ad18f1fe4399e1acf96416a753c643330188048c53674f447c10a6",
+  "untrained_student_sha256": "85d2399eabd95dafea0edff70392757ebcc23d6e6a1e237d55e44cab12f96bdc",
+  "review_frames": [
+    1,
+    18,
+    36,
+    54,
+    71,
+    90
+  ],
+  "release_approval": false,
+  "visual_review": {
+    "primary_replay": "Face is unedited throughout. Frames 71 and 90 show an arm ghost and distort the print as the hands change position. The graphic at the right edge of frame 90 is present in the source clip.",
+    "experimental_motion_init": "Initializing DIS from the same 33-point pose changes the local flow but retains the arm ghost in both late frames. No acceptable visual gain.",
+    "reviewed": [
+      "motion/motion_contact_sheet.jpg",
+      "pose_seed/compared_frames.jpg"
+    ],
+    "video_gate_passed": false,
+    "pose_seed_adopted": false,
+    "pose_seed_timing": {
+      "baseline": {
+        "p95_ms": 6.298712617717683,
+        "max_face_alpha": 0
+      },
+      "guided": {
+        "p95_ms": 11.01866002427414,
+        "max_face_alpha": 0
+      }
+    }
+  }
+}

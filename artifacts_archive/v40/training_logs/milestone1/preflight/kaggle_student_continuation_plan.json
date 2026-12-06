@@ -1,0 +1,11 @@
+{
+  "status": "waiting_on_existing_job",
+  "queued_version": "zhouwei04/pf-warptryon-m1-student-training/1",
+  "maximum_epochs": 45,
+  "longest_verified_free_tranche": true,
+  "minimum_saved_resume_cadence_epochs": 1,
+  "provider_run_limit_seconds": 43200,
+  "prediction_maximum_output_bytes": 19000000000,
+  "billed_resources_authorized": false,
+  "kaggle_documentation": "https://www.kaggle.com/docs/notebooks"
+}

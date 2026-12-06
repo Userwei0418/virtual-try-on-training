@@ -2876,6 +2876,50 @@
     "training_logs/milestone1/lora/snapshot-0018/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19098756,
       "sha256": "96a9f920547e899dea1c1ef0dbbf106687197651db0680654ec2df8a1a4f82ac"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step750/packet-baseline.json": {
+      "bytes": 1768,
+      "sha256": "30d82986be45db6e2a3947970bbd89c93f82aa1c18551f46eaf3854097d69988"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step750/packet-reuse.json": {
+      "bytes": 1746,
+      "sha256": "b689a60f7d1de38a42184b798963772bfb7ccdaaca2f0a89f2c5988a2161e08d"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step750/review.json": {
+      "bytes": 568,
+      "sha256": "1d60a6bae3223ed57e993acfa3293529c0969ecb8f7087abfa4a2100d7de78aa"
+    },
+    "evaluations/milestone1_preflight/lora_step750_motion/diagnostic.json": {
+      "bytes": 1251,
+      "sha256": "83a2a0d3d413124c65b52044fd1b04cd14e4d628d661872548d05641f3ccaf8a"
+    },
+    "evaluations/milestone1_preflight/lora_step750_motion/motion/both_modes_90_frames.mp4": {
+      "bytes": 1042914,
+      "sha256": "46b62fb514287af8994899dfb690dee4ffd31df65d9d7914d19f8b938c3fa09a"
+    },
+    "evaluations/milestone1_preflight/lora_step750_motion/motion/metrics.json": {
+      "bytes": 26000,
+      "sha256": "cf5c6dd6250b1ad1ddb0717655540e3b35152b37b9671989ae499733a18a264b"
+    },
+    "evaluations/milestone1_preflight/lora_step750_motion/motion/motion_contact_sheet.jpg": {
+      "bytes": 151145,
+      "sha256": "cef0c069e209e8cbbf83fbe23bb8f95305449791f23a0a18ce3eed6588da7123"
+    },
+    "evaluations/milestone1_preflight/lora_step750_motion/pose_seed/compared_frames.jpg": {
+      "bytes": 226396,
+      "sha256": "0a075b346da5e1b73460c4bf2b8837e9ed4c7adb3916e7679fb28f2ebe813058"
+    },
+    "evaluations/milestone1_preflight/lora_step750_motion/pose_seed/metrics.json": {
+      "bytes": 20490,
+      "sha256": "4ffd95e3afe3f94d2bb59a2dce16d7246efa2282b37fa07485e23537e85fc207"
+    },
+    "training_logs/milestone1/preflight/kaggle_student_continuation.py": {
+      "bytes": 9168,
+      "sha256": "0221946b07f9afac29691593b563558e39cf7d5ecbd3684eb0a90ab631999227"
+    },
+    "training_logs/milestone1/preflight/kaggle_student_continuation_plan.json": {
+      "bytes": 415,
+      "sha256": "6134296aa349cbc2adc1121c132e50eb1c73c5c77c3ca52afbc8310e95632958"
     }
   }
 }

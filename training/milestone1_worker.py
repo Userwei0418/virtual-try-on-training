@@ -93,6 +93,7 @@ class Snapshots:
     def __init__(self, archive, output):
         self.archive, self.output = archive, output
         self.index = 0
+        self.periodic_checkpoints = set()
         output.mkdir(parents=True, exist_ok=True)
 
     def publish(self, message):
@@ -106,6 +107,9 @@ class Snapshots:
                 if not source.is_file() or source.suffix == ".tmp":
                     continue
                 relative = source.relative_to(self.archive)
+                periodic = name == "checkpoints" and source.name.startswith("v31_epoch_")
+                if periodic and relative in self.periodic_checkpoints:
+                    continue
                 target = destination / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if name == "checkpoints":
@@ -113,6 +117,8 @@ class Snapshots:
                 else:
                     shutil.copyfile(source, target)
                 files[relative.as_posix()] = {"bytes": target.stat().st_size, "sha256": sha256(target)}
+                if periodic:
+                    self.periodic_checkpoints.add(relative)
         write_json(destination / "MANIFEST.json", {"message": message, "files": files})
         write_json(self.output / "latest.json", {"snapshot": self.index, "message": message})
         print(message, flush=True)
