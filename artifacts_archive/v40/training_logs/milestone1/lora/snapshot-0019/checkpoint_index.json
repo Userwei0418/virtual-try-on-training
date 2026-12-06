@@ -1,0 +1,7 @@
+[
+  {
+    "original_path": "checkpoints/fashn_fast_lora_resume.pt",
+    "sha256": "94177dad3d2f0d8ab6961a1df792949019178daaae3dd5eb62fb52e423cabf6c",
+    "parts": "fashn_fast_lora_resume/checkpoint_chunks"
+  }
+]
