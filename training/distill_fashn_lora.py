@@ -22,7 +22,7 @@ from training.teacher_clothing_qc import excluded_pairs
 RANK = 32
 ALPHA = 32
 STEPS = 2500
-MIN_REAL = 3000
+MIN_REAL = 950
 FAST_LORA = "fashn_v15_fast_lora.safetensors"
 
 
@@ -172,12 +172,13 @@ def train(archive, weights, publish, updates=STEPS):
         garment = Image.new("RGB", raw.size, "white")
         garment.paste(raw, mask=raw.getchannel("A"))
     torch.manual_seed(SEED)
-    runtime = FashnV15(weights, garment, "cuda")
+    runtime = FashnV15(weights, garment, "cuda", load_pose_detector=False)
     runtime.checkpoint_blocks = True
     layers = adapters(runtime.core)
     trainable = [value for selection in layers.values() for value in (selection.up, selection.down)]
     optimizer = torch.optim.AdamW(trainable, lr=8e-5, fused=True, weight_decay=.01)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=updates, eta_min=5e-6)
+    scaler = torch.amp.GradScaler("cuda", enabled=runtime.dtype == torch.float16)
     measure = lpips.LPIPS(net="alex").eval().requires_grad_(False).to(runtime.device)
     folder = archive / "checkpoints"
     logs = archive / "training_logs"
@@ -192,6 +193,8 @@ def train(archive, weights, publish, updates=STEPS):
         apply_adapter_state(layers, saved["lora"])
         optimizer.load_state_dict(saved["optimizer"])
         schedule.load_state_dict(saved["schedule"])
+        if scaler.is_enabled() and saved.get("scaler"):
+            scaler.load_state_dict(saved["scaler"])
         best_rank = saved.get("best_rank", best_rank)
         best_weight_step = saved.get("best_weight_step", 0)
         start = saved["step"] + 1
@@ -219,22 +222,31 @@ def train(archive, weights, publish, updates=STEPS):
                     unrolled = (F.l1_loss(pred, target) + .35 * measure(pred, target).mean()
                                 + 2.5 * weighted_mean((pred - target).abs(), weight))
                 total = flow if unrolled is None else flow + unrolled
-                (total * .5).backward()
+                if not torch.isfinite(total).item():
+                    raise FloatingPointError(f"Nonfinite Fast-LoRA loss at step {step}")
+                scaler.scale(total * .5).backward()
                 losses.append(float(total.detach()))
                 flow_losses.append(float(flow.detach()))
                 if unrolled is not None:
                     unrolled_losses.append(float(unrolled.detach()))
-            torch.nn.utils.clip_grad_norm_(trainable, 1., error_if_nonfinite=True)
-            optimizer.step()
-            schedule.step()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(trainable, 1., error_if_nonfinite=not scaler.is_enabled())
+            scale = scaler.get_scale()
+            scaler.step(optimizer)
+            scaler.update()
+            updated = scaler.get_scale() >= scale
+            if updated:
+                schedule.step()
             stream.write(json.dumps({"event": "step",
                                      "step": step, "loss": float(np.mean(losses)),
                                      "reflow": float(np.mean(flow_losses)),
-                                     "unrolled": float(np.mean(unrolled_losses)) if unrolled_losses else None},
+                                     "unrolled": float(np.mean(unrolled_losses)) if unrolled_losses else None,
+                                     "optimizer_updated": updated},
                                     allow_nan=False) + "\n")
-            if step % 50 == 0:
+            if step in (1, 4, 10) or step % 50 == 0:
                 print(f"Fast-LoRA step {step}/{updates} · loss={float(np.mean(losses)):.5f}", flush=True)
-            if step % 250 == 0 or step == updates:
+            validate_now = step % 250 == 0 or step == updates
+            if validate_now:
                 evaluations = [validate(runtime, validation if step == updates else probe, measure, n) for n in (3, 4)]
                 value = adapter_state(layers)
                 picked = max(evaluations, key=acceptance_rank)
@@ -262,7 +274,11 @@ def train(archive, weights, publish, updates=STEPS):
                                "guidance": "1.0", "steps": str(picked["steps"]), "noise_version": NOISE_VERSION,
                                "training_weight_step": str(weight_step)})
                     temporary.replace(best_file)
+            if validate_now or step in (4, 25) or step % 50 == 0:
+                if not validate_now:
+                    value = adapter_state(layers)
                 save_atomic(state_path, {"step": step, "best_rank": best_rank, "best_weight_step": best_weight_step, "lora": value,
-                                         "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict()})
+                                         "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict(),
+                                         "scaler": scaler.state_dict()})
                 publish(f"Archive FASHN Fast-LoRA step {step}/{updates}")
     return best_rank

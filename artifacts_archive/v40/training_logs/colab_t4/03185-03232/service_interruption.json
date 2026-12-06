@@ -1,0 +1,15 @@
+{
+  "session": "pfwarp-stage1-t4-20261206T151030Z",
+  "remote_assignment_gone": true,
+  "range_assigned": [
+    3185,
+    3232
+  ],
+  "last_verified": 3212,
+  "unrecovered": [
+    3213,
+    3232
+  ],
+  "requeued": false,
+  "qualified_after_visual_review": 1
+}

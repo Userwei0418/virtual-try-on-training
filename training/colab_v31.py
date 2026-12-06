@@ -12,15 +12,14 @@ import torch
 from training.archive import SEED, read_lines, write_json
 from training.archive_v30 import V30Publisher, restore
 from training.colab_job import ConsoleLog, REVISION, install_teacher
+from training.hardware import cuda_amp_dtype, gpu_profile
 
 
 def run(branch, usage_before, mode="unified", archive=Path("artifacts_archive/v30"), reserve_source=()):
-    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported(including_emulation=False):
-        raise RuntimeError("The assigned GPU must support native BF16")
+    amp_dtype = cuda_amp_dtype()
+    native_bf16 = amp_dtype == torch.bfloat16
     name = torch.cuda.get_device_name()
-    gpu = next((model for model in ("H100", "A100") if model in name), None)
-    if not gpu:
-        raise RuntimeError(f"Expected an H100 or A100, received {name}")
+    teacher_gpu = gpu_profile(name, native_bf16) if mode in ("teacher", "unified") else None
     publisher = V30Publisher(archive, branch)
     restore(archive)
     logs = archive / "training_logs"
@@ -31,7 +30,8 @@ def run(branch, usage_before, mode="unified", archive=Path("artifacts_archive/v3
     status_path = logs / "v31_run_status.json"
     env_path = logs / "environment_v31.json"
     facts = {"branch": branch, "hardware": name, "vram_gib": torch.cuda.get_device_properties(0).total_memory / 2**30,
-             "bf16_native": True, "torch": str(torch.__version__), "cuda": torch.version.cuda,
+             "bf16_native": native_bf16, "amp_dtype": str(amp_dtype),
+             "torch": str(torch.__version__), "cuda": torch.version.cuda,
              "compute_units_before": usage_before, "seed": SEED, "teacher_revision": REVISION,
              "driver": subprocess.check_output(["nvidia-smi", "--query-gpu=driver_version",
                                                 "--format=csv,noheader"], text=True).strip()}
@@ -56,19 +56,20 @@ def run(branch, usage_before, mode="unified", archive=Path("artifacts_archive/v3
                         publisher.publish("Archive additional licensed real-person source pairs")
                 if mode in ("teacher", "unified"):
                     from training.teacher_v31 import label
-                    label(archive, weights, gpu, publisher)
-                if mode in ("lora", "unified"):
+                    label(archive, weights, teacher_gpu, publisher)
+                if mode in ("lora", "stage2", "unified"):
                     import gc
                     gc.collect()
                     torch.cuda.empty_cache()
                     from training.distill_fashn_lora import train as lora_train
                     lora_train(archive, weights, publisher.publish)
-                if mode in ("student", "unified"):
+                if mode in ("student", "stage2", "unified"):
                     import gc
                     gc.collect()
                     torch.cuda.empty_cache()
                     from training.train_student_v31 import train
-                    train(archive, publisher, batch_size=5 if facts["vram_gib"] >= 70 else 3)
+                    batch_size = 5 if facts["vram_gib"] >= 70 else 3 if facts["vram_gib"] >= 30 else 2
+                    train(archive, publisher, batch_size=batch_size)
                 write_json(status_path, {"status": "complete", "mode": mode})
     except Exception as error:
         write_json(status_path, {"status": "interrupted", "mode": mode, "type": type(error).__name__, "message": str(error)})
@@ -83,6 +84,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--branch", required=True)
     p.add_argument("--usage-before", required=True, type=float)
-    p.add_argument("--mode", choices=("teacher", "lora", "student", "unified"), default="unified")
+    p.add_argument("--mode", choices=("teacher", "lora", "student", "stage2", "unified"), default="unified")
     p.add_argument("--reserve-source", type=Path, action="append", default=[])
     run(**vars(p.parse_args()))

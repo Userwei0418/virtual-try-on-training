@@ -14,6 +14,8 @@ from safetensors.torch import load_file
 import torch
 from torch.utils.checkpoint import checkpoint
 
+from training.hardware import cuda_amp_dtype
+
 BASE_SHA256 = "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
 NOISE_VERSION = "torch_cpu_float32_nchw_per_sample_v1"
 NATIVE = (864, 576)
@@ -62,10 +64,11 @@ def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE):
 
 class FashnV15:
     def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False,
-                 *, dtype=None):
+                 *, dtype=None, load_pose_detector=True):
         self.modules, pose, self.utils = upstream(source)
         self.device = torch.device(device)
-        self.dtype = dtype if dtype is not None else (torch.bfloat16 if self.device.type == "cuda" else torch.float16)
+        self.dtype = (dtype if dtype is not None else
+                      cuda_amp_dtype(self.device) if self.device.type == "cuda" else torch.float16)
         self.shape = tuple(shape)
         self.cooperative = cooperative and self.device.type == "mps"
         if any(n % 12 for n in self.shape):
@@ -76,9 +79,10 @@ class FashnV15:
             core.load_state_dict(state, strict=True, assign=True)
             del state
         self.core = core.eval().requires_grad_(False).to(device=self.device, dtype=self.dtype)
-        self.detector = detector if detector is not None else pose.DWposeDetector(
-            checkpoints_dir=str(Path(weights) / "dwpose"),
-            device=f"cuda:{self.device.index or 0}" if self.device.type == "cuda" else "cpu")
+        self.detector = detector
+        if self.detector is None and load_pose_detector:
+            self.detector = pose.DWposeDetector(checkpoints_dir=str(Path(weights) / "dwpose"),
+                                               device=f"cuda:{self.device.index or 0}" if self.device.type == "cuda" else "cpu")
         self.draw_pose = pose.draw_pose
         self.checkpoint_blocks = False
         with torch.no_grad():
@@ -99,6 +103,8 @@ class FashnV15:
         return pixels.to(device=self.device, dtype=torch.float32).div_(127.5).sub_(1).to(self.dtype)
 
     def condition_pixels(self, images):
+        if self.detector is None:
+            raise RuntimeError("Precomputed FASHN poses are required when the pose detector is disabled")
         scene, pose, padding = [], [], []
         for image in images:
             canvas, box = fit_canvas(image, self.shape)

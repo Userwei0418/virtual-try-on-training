@@ -236,9 +236,15 @@ def uv_to_image_displacement(grid, offset):
 
 
 class PFWarpTryOnV31(nn.Module):
-    def __init__(self, backbone="resnet34", pretrained=True, raft_scale=1.0, synthesis_scale=1.0):
+    def __init__(self, backbone="resnet34", pretrained=True, raft_scale=1.0, synthesis_scale=1.0,
+                 pretrained_correspondence=True):
         super().__init__()
-        self.flow = PretrainedClothFlow(pretrained, raft_scale)
+        self.flow = PretrainedClothFlow(pretrained and pretrained_correspondence, raft_scale)
+        if pretrained and not pretrained_correspondence:
+            # Begin with the calibrated pose warp and learn the residual on our own pairs.
+            residual = self.flow.raft.update_block.flow_head.conv2
+            nn.init.zeros_(residual.weight)
+            nn.init.zeros_(residual.bias)
         self.synthesis = SemanticSynthesis(backbone, pretrained, synthesis_scale)
         self.register_buffer("uv_coefficients", torch.tensor(UV_PRIOR_V30))
 

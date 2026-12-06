@@ -27,9 +27,8 @@ def launch(before, mode, resume=False, reserve_source=()):
         subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", str(private)], check=True)
     cli = str(HOME_CLI)
     listing = output([cli, "sessions"])
-    if not any(line.startswith(f"[{session}]") and ("A100" in line or "H100" in line)
-               for line in listing.splitlines()):
-        raise ValueError(f"Colab has not assigned H100/A100 to {session}")
+    if not any(line.startswith(f"[{session}]") and "Variant: GPU" in line for line in listing.splitlines()):
+        raise ValueError(f"Colab has not assigned a GPU to {session}")
     run = ssh_transport(private)
     include = "artifacts_archive/v30/**"
     if not resume or not access.is_file():
@@ -66,7 +65,7 @@ sys.exit(follow(Path(".cache/v31-colab/detached") / {mode!r}, {remote_args!r}))
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--before", type=float, required=True)
-    p.add_argument("--mode", choices=("unified", "teacher", "lora", "student"), default="unified")
+    p.add_argument("--mode", choices=("unified", "teacher", "lora", "student", "stage2"), default="unified")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--reserve-source", action="append", default=[])
     launch(**vars(p.parse_args()))

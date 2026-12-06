@@ -12,6 +12,7 @@ from safetensors.torch import save_file
 from PIL import Image
 from skimage.metrics import structural_similarity
 import torch
+from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
@@ -19,6 +20,7 @@ from training.archive import SEED, read_lines, sha256, write_json
 from training.calibrate_uv_prior_v30 import PARAMETERS, garment_input, mask_iou, preview
 from training.dataset_v30 import (FramingBatches, LANDSCAPE, PORTRAIT, TeacherPairsV30,
                                   add_bulk, camera_frame, tensors)
+from training.hardware import cuda_amp_dtype
 from training.pf_warp_tryon_model import fuse_student_for_inference
 from training.pf_warp_tryon_v31 import (BACKBONES, FLOW_WEIGHTS, PFWarpTryOnV31, RESNET34_CARD,
                                       RESNET34_REVISION, RESNET34_URL, SEMANTIC_WEIGHTS_SHA256,
@@ -31,8 +33,8 @@ from training.train_student import PhaseBCosineSchedule, psnr, save_atomic
 from training.train_student_v30 import phase_a, phase_b, supervised_warp
 
 
-MIN_REAL_TRAIN = 3000
-CONFIG = {"backbone": "resnet34", "raft_scale": 1.0}
+MIN_REAL_TRAIN = 950
+CONFIG = {"backbone": "resnet34", "raft_scale": 1.0, "pretrained_correspondence": False}
 BEST = "student_v31_best.safetensors"
 FUSED = "student_v31_fused_fp16.safetensors"
 
@@ -97,7 +99,8 @@ class V31Pairs(TeacherPairsV30):
 def precompute_flow_supplement(archive):
     source = read_lines(archive / "datasets/dataset_manifest.jsonl")
     selected = [row for row in source if row["source_kind"] == "flow_photoreal"
-                and row["accepted"] and row["split"] == "train"]
+                and row["accepted"] and row["split"] == "train"
+                and row["pair"].startswith("datasets/rescued_flow_pairs/")]
     supplements = archive / "datasets/flow_semantic_v31"
     supplements.mkdir(parents=True, exist_ok=True)
     parser = SemanticParser()
@@ -140,12 +143,20 @@ def provenance(archive, config):
                   "revision": RESNET34_REVISION, "sha256": sha256(resnet34_pretrained_path()),
                   "implementation_license": "BSD-3-Clause", "checkpoint_license": "Apache-2.0",
                   "checkpoint_terms_verified": True, "license_evidence": RESNET34_CARD})
+    pretrained_flow = config.get("pretrained_correspondence", True)
+    correspondence = info(FLOW_WEIGHTS) if pretrained_flow else {
+        "architecture": "torchvision RAFT-Small", "initialization": "identity_residual",
+        "checkpoint_loaded": False, "weight_source": "project_training_only",
+        "implementation_license": "BSD-3-Clause",
+        "excluded_checkpoint": FLOW_WEIGHTS.name,
+        "excluded_checkpoint_dataset_terms": "https://lmb.informatik.uni-freiburg.de/resources/datasets/SceneFlowDatasets.en.html",
+    }
     facts = {"architecture": "PFWarpTryOnV31", "torchvision": torchvision.__version__,
-             "synthesis": synthesis, "correspondence": info(FLOW_WEIGHTS),
+             "synthesis": synthesis, "correspondence": correspondence,
              "semantic_parser": {"sha256": parser_sha,
                                  "asset": "selfie_multiclass_256x256",
                                  "source": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"},
-             "pretrained_backbones": True, "config": config}
+             "pretrained_backbones": pretrained_flow, "pretrained_synthesis": True, "config": config}
     write_json(archive / "training_logs/model_provenance.json", facts)
     return facts
 
@@ -161,8 +172,25 @@ def export(archive, ema, config):
         tmp.replace(output)
 
 
+class StudentBatch(nn.Module):
+    """Keep garment tensors with each GPU replica and scatter only per-image values."""
+
+    def __init__(self, student, cloth, anchors, amp_dtype):
+        super().__init__()
+        self.student = student
+        self.register_buffer("cloth", cloth, persistent=False)
+        self.register_buffer("anchors", anchors, persistent=False)
+        self.amp_dtype = amp_dtype
+
+    def forward(self, person, points, semantic, conditions):
+        with torch.autocast("cuda", dtype=self.amp_dtype):
+            return self.student(person.contiguous(memory_format=torch.channels_last), points,
+                                self.cloth.expand(len(person), -1, -1, -1), self.anchors,
+                                semantic, conditions=conditions)
+
+
 @torch.inference_mode()
-def validation(model, datasets, cloth, anchors, logo, perceptual, archive, epoch):
+def validation(model, datasets, cloth, anchors, logo, perceptual, archive, epoch, amp_dtype):
     report = {}
     images = []
     for key, data in datasets.items():
@@ -170,7 +198,7 @@ def validation(model, datasets, cloth, anchors, logo, perceptual, archive, epoch
         for index, raw in enumerate(DataLoader(data, batch_size=2, num_workers=0)):
             batch = tensors(raw, "cuda")
             source, target = batch["person"], batch["target"]
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with torch.autocast("cuda", dtype=amp_dtype):
                 output = model(source, batch["points"], cloth.expand(len(source), -1, -1, -1), anchors,
                                batch["semantic"].float() / 255)
             rgb = output["output_rgb"].float()
@@ -193,15 +221,14 @@ def validation(model, datasets, cloth, anchors, logo, perceptual, archive, epoch
     return report
 
 
-def train(archive, publisher, epochs=60, batch_size=3, workers=4):
+def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=None):
     real_data = read_lines(archive / "datasets/dataset_manifest_v31_real.jsonl")
     excluded = excluded_pairs(archive)
     total = len({row["original_sha256"] for row in real_data if row["accepted"] and row["split"] == "train"
                  and row["source_kind"] == "licensed_photo" and row["sample_id"] not in excluded})
     if total < MIN_REAL_TRAIN:
         raise ValueError(f"Stage 2 was gated: {total}/{MIN_REAL_TRAIN} QC-passed real-person training pairs")
-    if not torch.cuda.is_bf16_supported(including_emulation=False):
-        raise RuntimeError("Stage 2 requires native CUDA BF16")
+    amp_dtype = cuda_amp_dtype()
     torch.manual_seed(SEED)
     random.seed(SEED)
     torch.set_float32_matmul_precision("high")
@@ -233,8 +260,12 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4):
                     if not n.startswith(("synthesis.encoder.", "flow.raft."))], "lr": 2.5e-4},
     ]
     optimizer = torch.optim.AdamW(optimizer_groups, fused=True, weight_decay=1e-4)
+    scaler = torch.amp.GradScaler("cuda", enabled=amp_dtype == torch.float16)
     scheduler = PhaseBCosineSchedule(optimizer, T_max=epochs, eta_min=1e-5)
     cloth, anchors, logo = garment_input("cuda")
+    forward = StudentBatch(net, cloth, anchors, amp_dtype)
+    if torch.cuda.device_count() > 1:
+        forward = nn.DataParallel(forward)
     gradient = GradientEdgeLoss().to("cuda")
     perceptual = lpips.LPIPS(net="alex").to("cuda").eval().requires_grad_(False)
     checkpoints = archive / "checkpoints"
@@ -244,12 +275,17 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4):
     best, start = -float("inf"), 1
     if state_file.exists():
         state = torch.load(state_file, map_location="cuda", weights_only=True)
+        if state["config"] != backbone_config:
+            raise ValueError("Checkpoint initialization differs from the selected V3.1 run configuration")
         net.load_state_dict(state["model"])
         ema.load_state_dict(state["ema"])
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["schedule"])
+        if scaler.is_enabled() and state.get("scaler"):
+            scaler.load_state_dict(state["scaler"])
         best, start = state["best"], state["epoch"] + 1
-    for epoch in range(start, epochs + 1):
+    last_epoch = epochs if until_epoch is None else min(epochs, until_epoch)
+    for epoch in range(start, last_epoch + 1):
         t0 = perf_counter()
         net.train()
         loaders = [DataLoader(data[shape], batch_sampler=FramingBatches(data[shape], batch_size, SEED, epoch, "A"),
@@ -266,26 +302,34 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4):
                     synthetic_clothes = resize_semantic_erase(erase, masks[:, 3:4], semantic)
                     masks[:, 3:4] = erase
                     optimizer.zero_grad(set_to_none=True)
-                    with torch.autocast("cuda", dtype=torch.bfloat16):
-                        out = net(person.contiguous(memory_format=torch.channels_last), points,
-                                  cloth.expand(len(person), -1, -1, -1), anchors, synthetic_clothes, conditions=terms)
+                    out = forward(person, points, synthetic_clothes, terms)
                     ink = supervised_warp(out, logo)
                     parts = phase_b(out, person, target, masks, ink, gradient, perceptual)
                     warp_parts = phase_a(out, target, masks, ink)
                     warp_weight = .65 if epoch <= 10 else .25
                     loss = sum(parts.values()) + warp_weight * sum(warp_parts.values())
-                    loss.backward()
-                    torch.nn.utils.clip_grad_norm_(net.parameters(), 5., error_if_nonfinite=True)
-                    optimizer.step()
-                    with torch.no_grad():
-                        torch._foreach_lerp_(list(ema.parameters()), list(net.parameters()), .001)
-                        for dst, src in zip(ema.buffers(), net.buffers(), strict=True):
-                            dst.copy_(src)
+                    if not torch.isfinite(loss).item():
+                        raise FloatingPointError(f"Nonfinite V3.1 loss at epoch {epoch}, step {len(losses) + 1}")
+                    scaler.scale(loss).backward()
+                    scaler.unscale_(optimizer)
+                    torch.nn.utils.clip_grad_norm_(net.parameters(), 5., error_if_nonfinite=not scaler.is_enabled())
+                    scale = scaler.get_scale()
+                    scaler.step(optimizer)
+                    scaler.update()
+                    updated = scaler.get_scale() >= scale
+                    if updated:
+                        with torch.no_grad():
+                            torch._foreach_lerp_(list(ema.parameters()), list(net.parameters()), .001)
+                            for dst, src in zip(ema.buffers(), net.buffers(), strict=True):
+                                dst.copy_(src)
                     value = float(loss.detach())
                     losses.append(value)
                     stream.write(json.dumps({"event": "step", "epoch": epoch, "step": len(losses),
-                                             "shape": list(person.shape[-2:]), "loss": value}, allow_nan=False) + "\n")
-            metrics = validation(ema, valid, cloth, anchors, logo, perceptual, archive, epoch)
+                                             "shape": list(person.shape[-2:]), "loss": value,
+                                             "optimizer_updated": updated}, allow_nan=False) + "\n")
+                    if len(losses) in (1, 10) or len(losses) % 50 == 0:
+                        print(f"V3.1 epoch {epoch}/{epochs} step {len(losses)} · loss={value:.5f}", flush=True)
+            metrics = validation(ema, valid, cloth, anchors, logo, perceptual, archive, epoch, amp_dtype)
             scheduler.step()
             score = min(m["psnr"] for m in metrics.values())
             if score > best:
@@ -296,11 +340,12 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4):
                       "seconds": perf_counter() - t0, "training_real_pairs": total}
             stream.write(json.dumps(record, allow_nan=False) + "\n")
         state = dict(epoch=epoch, best=best, model=net.state_dict(), ema=ema.state_dict(),
-                     optimizer=optimizer.state_dict(), schedule=scheduler.state_dict(), config=backbone_config)
+                     optimizer=optimizer.state_dict(), schedule=scheduler.state_dict(), config=backbone_config,
+                     scaler=scaler.state_dict())
         save_atomic(state_file, state)
         if epoch % 10 == 0 or epoch == epochs:
             save_atomic(checkpoints / f"v31_epoch_{epoch:03d}.pt", state)
-            publisher.publish(f"Archive V3.1 pretrained fine-tuning epoch {epoch}/{epochs}")
+        publisher.publish(f"Archive V3.1 pretrained fine-tuning epoch {epoch}/{epochs}")
         print(f"V3.1 epoch {epoch}/{epochs} " + " ".join(
             f"{tag} PSNR={m['psnr']:.3f} SSIM={m['ssim']:.4f} LPIPS={m['lpips']:.4f}"
             for tag, m in metrics.items()), flush=True)

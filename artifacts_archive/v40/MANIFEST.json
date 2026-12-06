@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T15:25:07.762832+00:00",
+  "created_utc": "2026-12-06T16:06:32.523627+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -17,6 +17,18 @@
       "bytes": 81331,
       "sha256": "492bb7a9a01cb4e886a03668a4d445c3b69b3463633f770d8e4bfe1b5963e621"
     },
+    "evaluations/colab_t4_stage1_03185/automatic-passes-03200.jpg": {
+      "bytes": 72207,
+      "sha256": "7d77a5d8838cca9639ba8db058b5ae5b3c749bb3c2b9ba46aa2152ea76e2e473"
+    },
+    "evaluations/colab_t4_stage1_03185/automatic-passes-03204.jpg": {
+      "bytes": 47569,
+      "sha256": "ec2e229dd1d8f854a8324f315f4b21080a94a7e9ca9bc6d1975d4ea97b4c34a4"
+    },
+    "evaluations/colab_t4_stage1_03185/automatic-passes-03212.jpg": {
+      "bytes": 145285,
+      "sha256": "b48ce0c1f515f25ec6e3b05b94328e7b789789d6bbf7546848520114dde6bcd5"
+    },
     "evaluations/colab_t4_stage1_03185/first-batch-review.jpg": {
       "bytes": 269003,
       "sha256": "aa095c3cca20ee16851786d740f04e1f30f83ef7f90226cde903bd266f472894"
@@ -26,8 +38,8 @@
       "sha256": "aab917641d9c5ca1637d994b62157c53c0756cc4b052527041d3da9b9b3cd89c"
     },
     "evaluations/colab_t4_stage1_03185/visual_review.json": {
-      "bytes": 1905,
-      "sha256": "39a971697e703790e8ffff10f490f2af7c2f1120b4ebd20701103dbea3af1b2e"
+      "bytes": 3571,
+      "sha256": "ad380798210ab2d0494d34701705f9e131ea5c57365b817c1aa02c5959bbf27a"
     },
     "evaluations/kaggle_t4_batch4/comparison-1.jpg": {
       "bytes": 339246,
@@ -290,8 +302,8 @@
       "sha256": "707a4dfbe62b36362bc5cd88d491068b44b4ed6f5ce2c2562adf401f0b5c85c3"
     },
     "evaluations/label_review/visual_exclusions.jsonl": {
-      "bytes": 27805,
-      "sha256": "2ac1e631218d773e3732be93e81bf31db175dac26282188a5d7c1e079a824f53"
+      "bytes": 29168,
+      "sha256": "7df7b4edbc5356ddfc15116a979ce0404ce77e22cb5783b94d653a6406e79374"
     },
     "evaluations/label_review/zero-logo-0.jpg": {
       "bytes": 339283,
@@ -506,12 +518,20 @@
       "sha256": "c268610bef9cdb69a3988161193e772e098f6cf9338d4cc70d5f189af589350a"
     },
     "training_logs/colab_t4/03185-03232/MANIFEST.json": {
-      "bytes": 1464,
-      "sha256": "bc6aa984b035aa643a4bb2b2eb0da310ee799ff96a4a81af126706219eb65e90"
+      "bytes": 2944,
+      "sha256": "bb1e80aea08a2e6d9f4bea6635e35d4aa9037e1a47609839713380ca7cae9fef"
     },
     "training_logs/colab_t4/03185-03232/job.json": {
       "bytes": 73332,
       "sha256": "658a2c7cf7b7c14e0e37d8d5ab55d07fc7b6739831b6a93ffcc62450288c612e"
+    },
+    "training_logs/colab_t4/03185-03232/release.json": {
+      "bytes": 83,
+      "sha256": "47a67c615454a82a945787c484a4d266d1c948d4e865c0f3f394389afda5b96f"
+    },
+    "training_logs/colab_t4/03185-03232/service_interruption.json": {
+      "bytes": 260,
+      "sha256": "0e71453bc556e8e6bf684cb13d75ef13e9b4d76cf3c9708b50fe9121a76c68f9"
     },
     "training_logs/colab_t4/03185-03232/v31_real_labels_03188.json": {
       "bytes": 17022,
@@ -536,6 +556,310 @@
     "training_logs/colab_t4/03185-03232/v31_real_labels_03196.tar.zst": {
       "bytes": 5281421,
       "sha256": "3c8732490d1d147b5099219f2d49e8ddf1a3a46dbbcad453687e8bc2bed8b22e"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03200.json": {
+      "bytes": 16972,
+      "sha256": "818b4ab6d663e8b1e66f89da520dac5940053fe2971a9127c2ff3df36e2a1c9d"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03200.tar.zst": {
+      "bytes": 4749682,
+      "sha256": "e3449cfcbcead46024a57cabd9321ab9d777d0a51492fa7fad3226b713c13ca8"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03204.json": {
+      "bytes": 17023,
+      "sha256": "668731d346cba5399588f48b884f7922b1a3b6b907ce35226bd639ae6244c7c9"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03204.tar.zst": {
+      "bytes": 6054490,
+      "sha256": "a0f7b22ea4715dd4cba670e2e8335e16fe8b2eb12f36cd452bf3be952ca263e1"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03208.json": {
+      "bytes": 16930,
+      "sha256": "767f09746a4e7a6dd0f630806091fb7673f3ad5b87e27ee4f9b26e5651b2bed9"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03208.tar.zst": {
+      "bytes": 5504535,
+      "sha256": "1ca6a910e0f9354a2a45b93cda4b62d16df61b09e4509e722294a4365aa641e6"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03212.json": {
+      "bytes": 16956,
+      "sha256": "7900503c75f7f8ec9f48e6f2c1cfb282e2cfdba24c8bfd15a442c97818a987a5"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03212.tar.zst": {
+      "bytes": 4582978,
+      "sha256": "3236ffda1a54f26bdaac44a337e6fcd8403734bda60cac3855be698f9e2abecb"
+    },
+    "training_logs/milestone1/input/inputs-000.tar.zst": {
+      "bytes": 8525717,
+      "sha256": "547524565edee412d21e4889be3d1a05af5fe1229158bff2423a563c5a5a2274"
+    },
+    "training_logs/milestone1/input/inputs-001.tar.zst": {
+      "bytes": 21567691,
+      "sha256": "b816a3aedbfcf26e2883e74251c7c3353351c5393eb4c490b33a8f1579603a98"
+    },
+    "training_logs/milestone1/input/inputs-002.tar.zst": {
+      "bytes": 22804780,
+      "sha256": "36c353db7d4f32cde83173e3e43186ed70819aa0aeea769ae95601b967c416d2"
+    },
+    "training_logs/milestone1/input/inputs-003.tar.zst": {
+      "bytes": 22511973,
+      "sha256": "a9e51c64bfc0f0af931f1df2ae4ce700e7655e3ea59d71b7a8742af49c56b052"
+    },
+    "training_logs/milestone1/input/inputs-004.tar.zst": {
+      "bytes": 22842452,
+      "sha256": "03099792e3307dec993dc49e30ce3f545510cd0b0a03f712a9f47fbe56edd451"
+    },
+    "training_logs/milestone1/input/inputs-005.tar.zst": {
+      "bytes": 22952426,
+      "sha256": "39b25b1a793c1e13dc81ea488b1fec86f2bad5e37e2d13aa323ed23b4fa4d80f"
+    },
+    "training_logs/milestone1/input/inputs-006.tar.zst": {
+      "bytes": 22776177,
+      "sha256": "7be8036a62500623ecf6708c89effec94654d9f3aa3da92014b85dc140fb83c1"
+    },
+    "training_logs/milestone1/input/inputs-007.tar.zst": {
+      "bytes": 23038320,
+      "sha256": "f9b39a1897216d91514b1a5b9a79ea3ed62333d2db4788c723e257b3336758c5"
+    },
+    "training_logs/milestone1/input/inputs-008.tar.zst": {
+      "bytes": 22448065,
+      "sha256": "7a5cd79747a9afdad97053d4fefdc1c723f4944515a89bb086dd9181864fc678"
+    },
+    "training_logs/milestone1/input/inputs-009.tar.zst": {
+      "bytes": 22945588,
+      "sha256": "868e5411b1a6ed7fe53a3a63ff195ee44ca551bd10d026fcdf73f49cb2333609"
+    },
+    "training_logs/milestone1/input/inputs-010.tar.zst": {
+      "bytes": 22817421,
+      "sha256": "875dd606389549917d1d9b44977a62d7df0798ba13429d60ba8348a33d30167b"
+    },
+    "training_logs/milestone1/input/inputs-011.tar.zst": {
+      "bytes": 23032080,
+      "sha256": "051fe016e82fe180f0278160ca76e4b873f51393f5edd7c5243c62c3ae041db5"
+    },
+    "training_logs/milestone1/input/inputs-012.tar.zst": {
+      "bytes": 22996139,
+      "sha256": "1550a317f1f51634954c930a2e51cb8d0e9de14a6dd1bfe8539c053bc4d8b939"
+    },
+    "training_logs/milestone1/input/inputs-013.tar.zst": {
+      "bytes": 22978122,
+      "sha256": "c308b570f662375347d491744b1eab90388589e2cc35b31858f0cc917f7a72ec"
+    },
+    "training_logs/milestone1/input/inputs-014.tar.zst": {
+      "bytes": 22487179,
+      "sha256": "79c5ad31178cd3436be77835a81ea7fb69b7ccec7fa4e68f2f3c6423da2e55d4"
+    },
+    "training_logs/milestone1/input/inputs-015.tar.zst": {
+      "bytes": 22968560,
+      "sha256": "481607afd2c4d54cac390d56f16fac2e9827cae69346705f34a3b9f333fc7443"
+    },
+    "training_logs/milestone1/input/inputs-016.tar.zst": {
+      "bytes": 22977367,
+      "sha256": "f942fb09bef4c74c6d3a8204edf9ecd517e14da13bded1057fa6093badf90357"
+    },
+    "training_logs/milestone1/input/inputs-017.tar.zst": {
+      "bytes": 23038899,
+      "sha256": "246af59696e08dd8b63c6712c2f1a8edc81118ded639f6bb2e4ee8025ff768e4"
+    },
+    "training_logs/milestone1/input/inputs-018.tar.zst": {
+      "bytes": 22851642,
+      "sha256": "d06d427950dd7025f756757abc8e3d10abe3a0544ff4da18db89122347091a6b"
+    },
+    "training_logs/milestone1/input/inputs-019.tar.zst": {
+      "bytes": 22872471,
+      "sha256": "170737fb4e4103b88f67f511c6ab46b50f581c48c302bcc15f25bae1f8dac633"
+    },
+    "training_logs/milestone1/input/inputs-020.tar.zst": {
+      "bytes": 22847507,
+      "sha256": "608ced9335585f99a69772146b3870bd0260104b2582b52675b8333c79107833"
+    },
+    "training_logs/milestone1/input/inputs-021.tar.zst": {
+      "bytes": 22798476,
+      "sha256": "7ef895ed457eaedf5bdcde0d37d171532aa79eaf1f9be56ef3c042e92ee39db0"
+    },
+    "training_logs/milestone1/input/inputs-022.tar.zst": {
+      "bytes": 22840683,
+      "sha256": "fd612a8eb3ea6b808c1da18358ef4ec42f3747d20b4913fdda0bab2c92339aaa"
+    },
+    "training_logs/milestone1/input/inputs-023.tar.zst": {
+      "bytes": 22552025,
+      "sha256": "b642eecb851b636b7c247b8156991e326b9868d2c751f82e85aa86a236a261b4"
+    },
+    "training_logs/milestone1/input/inputs-024.tar.zst": {
+      "bytes": 22612521,
+      "sha256": "5d2c353c44f5f78e89c6073ba5d6425a279d71aa1e17288c7ff3cd79cc7b51f9"
+    },
+    "training_logs/milestone1/input/inputs-025.tar.zst": {
+      "bytes": 22506660,
+      "sha256": "ac5892882d6df7c368e5a9860fc1e1fa7d50350208f70bffde344400318c5148"
+    },
+    "training_logs/milestone1/input/inputs-026.tar.zst": {
+      "bytes": 22527475,
+      "sha256": "b8f9c7db124f7f289aa4c2fdad7e4f7e5a28e75596eb55c90940412bde905b5f"
+    },
+    "training_logs/milestone1/input/inputs-027.tar.zst": {
+      "bytes": 22637732,
+      "sha256": "7487d841123e442cfe35733bd6945c2e3e4e6c56a95737b2643a310337687c48"
+    },
+    "training_logs/milestone1/input/inputs-028.tar.zst": {
+      "bytes": 22560840,
+      "sha256": "332d0a2c81061b809820f65faf2ad2e9fac338c97560ad2c224b3617dc43c867"
+    },
+    "training_logs/milestone1/input/inputs-029.tar.zst": {
+      "bytes": 22519997,
+      "sha256": "0d43d7dea667b6a1ab24e77117904ca3188413780f7c08a7139f6b651c4953dc"
+    },
+    "training_logs/milestone1/input/inputs-030.tar.zst": {
+      "bytes": 22473474,
+      "sha256": "7f1d1c4b2fa577c0478ba53f8909a56beac080db7c66595d916ef6480e9bd83e"
+    },
+    "training_logs/milestone1/input/inputs-031.tar.zst": {
+      "bytes": 23036152,
+      "sha256": "168fc298b40128f82b93c595815a619a7bb4d244ccde01f195b2e175eaae22bc"
+    },
+    "training_logs/milestone1/input/inputs-032.tar.zst": {
+      "bytes": 22936641,
+      "sha256": "efb243811362db5657017d5ad1d3f1611aa3f2c7c18cc2784458b73ccb8a124c"
+    },
+    "training_logs/milestone1/input/inputs-033.tar.zst": {
+      "bytes": 22526087,
+      "sha256": "90ec339731a7e23a6b1cd2416a30ce90733b83d01a120536409650ef3eadeec7"
+    },
+    "training_logs/milestone1/input/inputs-034.tar.zst": {
+      "bytes": 23009846,
+      "sha256": "33e462116c9b5f52781843b37ff5755c528dad94bbdb917d7deb0574c87d6c0e"
+    },
+    "training_logs/milestone1/input/inputs-035.tar.zst": {
+      "bytes": 22664886,
+      "sha256": "2204b0416c27ba3c5e20588966009ae0f5669b3a6a2adc05e3fca85dd184d51b"
+    },
+    "training_logs/milestone1/input/inputs-036.tar.zst": {
+      "bytes": 22451698,
+      "sha256": "77cf88bd48ae426859f0aa7fa4e7aa33c0be59c6a054fbba295db9d27fd37ec9"
+    },
+    "training_logs/milestone1/input/inputs-037.tar.zst": {
+      "bytes": 22764386,
+      "sha256": "f362d47818dacb39755bdf528d474aa21e544a6d35fdea592c4164667e47e258"
+    },
+    "training_logs/milestone1/input/inputs-038.tar.zst": {
+      "bytes": 22821163,
+      "sha256": "e25d1c5592dcd26ce8653290dca558be5a4e6581b4864f1a05c9c3db8bf9007e"
+    },
+    "training_logs/milestone1/input/inputs-039.tar.zst": {
+      "bytes": 22973074,
+      "sha256": "d3dbd00b3cd423c23e3023101f2063e3fc5c30e5dfa95434b35f07e75d48c849"
+    },
+    "training_logs/milestone1/input/inputs-040.tar.zst": {
+      "bytes": 22843039,
+      "sha256": "2c02c18c0a5ca304a6afe232f4471ea0fda96f192ea7f7b21c331c0ae22d10d5"
+    },
+    "training_logs/milestone1/input/inputs-041.tar.zst": {
+      "bytes": 22985398,
+      "sha256": "6e8cd3160671904c016416f32a5a264f83258ead5e61e472fe05d3741efc4cf6"
+    },
+    "training_logs/milestone1/input/inputs-042.tar.zst": {
+      "bytes": 22880208,
+      "sha256": "26b02855584f7363c74468c50fb88e276fd8ae926b8a5f3e81a3b7e25844f04d"
+    },
+    "training_logs/milestone1/input/inputs-043.tar.zst": {
+      "bytes": 23032210,
+      "sha256": "dfb7668dedea444156de8c45b183160bed3d4ebb62f1da875c59158081b59989"
+    },
+    "training_logs/milestone1/input/inputs-044.tar.zst": {
+      "bytes": 23018022,
+      "sha256": "5c71c00b15b774bdd4bd43b6b5f699e21d785dabfbfba71c29208b67119eb975"
+    },
+    "training_logs/milestone1/input/inputs-045.tar.zst": {
+      "bytes": 22846487,
+      "sha256": "73a6fb36d937b2896d0608809f7d614737257390367c30525c0dd33f5fe1fb17"
+    },
+    "training_logs/milestone1/input/inputs-046.tar.zst": {
+      "bytes": 22687904,
+      "sha256": "82ebca9f809d1a18de1ae6a28ddcb2b173449f32c59bfbaf1448d9dbf6ea9429"
+    },
+    "training_logs/milestone1/input/inputs-047.tar.zst": {
+      "bytes": 22662038,
+      "sha256": "a695a343c97331d83275579b3abcac23410a2e97ca01de46a91cb65735cca718"
+    },
+    "training_logs/milestone1/input/inputs-048.tar.zst": {
+      "bytes": 23006092,
+      "sha256": "8aa7a229c7852bc61691acc41e2fb418aeb6db6b3d5970f9e92a49b6a56385a0"
+    },
+    "training_logs/milestone1/input/inputs-049.tar.zst": {
+      "bytes": 22871527,
+      "sha256": "029618dfaaa9046c9139422444f611c8eac59f45b0a756f16bfde0b699552ded"
+    },
+    "training_logs/milestone1/input/inputs-050.tar.zst": {
+      "bytes": 22690655,
+      "sha256": "75dfa48b959f625fd0e2a35f2c8feff3a255cbc6d9cb4912cacec130115fd911"
+    },
+    "training_logs/milestone1/input/inputs-051.tar.zst": {
+      "bytes": 22410287,
+      "sha256": "c75cf08bab1d5a00a131ed11274bb51fcc1e2b158c77e885d3e7b5ce9486ba4a"
+    },
+    "training_logs/milestone1/input/inputs-052.tar.zst": {
+      "bytes": 23020531,
+      "sha256": "d1c7c51c32b24123f39d1694f50a7c182527bafd6bbc1e34df30e86500ed4952"
+    },
+    "training_logs/milestone1/input/inputs-053.tar.zst": {
+      "bytes": 22715275,
+      "sha256": "87916149ffe8b1fd5563940094cbd71a5c1034b2ba2b109c1e480babd05b347f"
+    },
+    "training_logs/milestone1/input/inputs-054.tar.zst": {
+      "bytes": 22936574,
+      "sha256": "5548a0b8e44b3ed8698af1d39bdbe8ad742bd0104e026ead2a482498b91d16aa"
+    },
+    "training_logs/milestone1/input/inputs-055.tar.zst": {
+      "bytes": 22490720,
+      "sha256": "d0d8fe380e86ad6412c03d1ea2ac8cad692e923cbc3a95f8ac9bce41d7fb91ea"
+    },
+    "training_logs/milestone1/input/inputs-056.tar.zst": {
+      "bytes": 23007389,
+      "sha256": "be6561822f7c3cb01d685ae7ee232f43ae5380c66bb0c8626f57c7ad4e540de9"
+    },
+    "training_logs/milestone1/input/inputs-057.tar.zst": {
+      "bytes": 22590585,
+      "sha256": "0c54da7574069796d279196e1a7aab49a863fd5c81c08426da6daf9e83a4e7f2"
+    },
+    "training_logs/milestone1/input/inputs-058.tar.zst": {
+      "bytes": 22953007,
+      "sha256": "1214462bfbcf8c107921ab51fa84d1e00acf45f51d44b5c1bca2b513031be7af"
+    },
+    "training_logs/milestone1/input/inputs-059.tar.zst": {
+      "bytes": 22856187,
+      "sha256": "95f01846667a5c4fa48386577b1b262dcdc95d81aa750d68771a790409dec61b"
+    },
+    "training_logs/milestone1/input/inputs-060.tar.zst": {
+      "bytes": 22953454,
+      "sha256": "ffa648b2a6a6c08930be9bf4f39865c146f2b21969bf6f2add7901f1cc584177"
+    },
+    "training_logs/milestone1/input/inputs-061.tar.zst": {
+      "bytes": 22962994,
+      "sha256": "fe903225dcb25dd321009e2f72565c6d4721e070fee7868504cbf99cb038ae6a"
+    },
+    "training_logs/milestone1/input/inputs-062.tar.zst": {
+      "bytes": 23000216,
+      "sha256": "11362ca7a65cb2588bfebc8913112be60b805c71db570354c92e6c12c2b79f1e"
+    },
+    "training_logs/milestone1/input/inputs-063.tar.zst": {
+      "bytes": 22853952,
+      "sha256": "f5a3dbbf414f5c05ea59168db402eba6e84530fcc153baa92577590a8725a6bb"
+    },
+    "training_logs/milestone1/input/inputs-064.tar.zst": {
+      "bytes": 22992758,
+      "sha256": "f5d47f3fea093597091752e1262e7a93d8c64bcf94192001a4ca289916072cf5"
+    },
+    "training_logs/milestone1/input/inputs-065.tar.zst": {
+      "bytes": 22781241,
+      "sha256": "a7dba05f4973df4b1bdc755f7e7e4030036eb3ef0ee66a4497fba7c89bf3b4ec"
+    },
+    "training_logs/milestone1/input/inputs-066.tar.zst": {
+      "bytes": 17202406,
+      "sha256": "15263676fe22bef82be68af983615d432b746912e65ded7ea453e3a7807a9a1e"
+    },
+    "training_logs/milestone1/input/inputs.json": {
+      "bytes": 1877686,
+      "sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c"
     }
   }
 }

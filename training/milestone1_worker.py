@@ -1,0 +1,149 @@
+"""Run either Milestone 1 trainer on one immutable, checksum-verified input snapshot."""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import sys
+import tarfile
+from time import monotonic, sleep
+
+from training.archive import sha256, write_json
+
+
+def install():
+    packages = {"lpips": "lpips", "skimage": "scikit-image", "safetensors": "safetensors",
+                "zstandard": "zstandard", "mediapipe": "mediapipe", "onnxruntime": "onnxruntime",
+                "einops": "einops", "huggingface_hub": "huggingface-hub"}
+    missing = [package for module, package in packages.items() if importlib.util.find_spec(module) is None]
+    if missing:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", *missing], check=True)
+
+
+def wait_for(path, deadline, size=None):
+    while not path.is_file() or (size is not None and path.stat().st_size != size):
+        if monotonic() >= deadline:
+            raise TimeoutError(f"Missing input: {path.name}")
+        sleep(5)
+
+
+def extract(inputs, workspace, expected_index):
+    import zstandard
+
+    deadline = monotonic() + 45 * 60
+    manifest = inputs / "inputs.json"
+    wait_for(manifest, deadline)
+    if sha256(manifest) != expected_index:
+        raise ValueError("Milestone 1 input index digest mismatch")
+    run = json.loads(manifest.read_text())
+    received = set()
+    for name, expected in run["files"].items():
+        source = inputs / name
+        wait_for(source, deadline, expected["bytes"])
+        if sha256(source) != expected["sha256"]:
+            raise ValueError(f"Dataset package differs from its SHA-256: {name}")
+        with source.open("rb") as stream, zstandard.ZstdDecompressor().stream_reader(stream) as payload:
+            with tarfile.open(fileobj=payload, mode="r|") as bundle:
+                for entry in bundle:
+                    relative = PurePosixPath(entry.name)
+                    if (not entry.isfile() or relative.is_absolute() or ".." in relative.parts
+                            or entry.name not in run["members"] or entry.name in received):
+                        raise ValueError(f"Unexpected file in dataset package: {entry.name}")
+                    destination = workspace / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    with destination.open("wb") as target:
+                        shutil.copyfileobj(bundle.extractfile(entry), target)
+                    if sha256(destination) != run["members"][entry.name]:
+                        raise ValueError(f"Input file checksum mismatch: {entry.name}")
+                    received.add(entry.name)
+    if received != run["members"].keys():
+        raise ValueError("Snapshot is missing expected inputs")
+    return {name: run[name] for name in ("train_real", "val_real", "train_rescued_flow", "canonical_manifest_sha256")}
+
+
+class Snapshots:
+    def __init__(self, archive, output):
+        self.archive, self.output = archive, output
+        self.index = 0
+        output.mkdir(parents=True, exist_ok=True)
+
+    def publish(self, message):
+        self.index += 1
+        destination = self.output / f"snapshot-{self.index:04d}"
+        destination.mkdir()
+        files = {}
+        for name in ("checkpoints", "training_logs", "evaluations/convergence_v31"):
+            for source in (self.archive / name).glob("*"):
+                if not source.is_file() or source.suffix == ".tmp":
+                    continue
+                relative = source.relative_to(self.archive)
+                target = destination / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if name == "checkpoints":
+                    target.hardlink_to(source)
+                else:
+                    shutil.copyfile(source, target)
+                files[relative.as_posix()] = {"bytes": target.stat().st_size, "sha256": sha256(target)}
+        write_json(destination / "MANIFEST.json", {"message": message, "files": files})
+        write_json(self.output / "latest.json", {"snapshot": self.index, "message": message})
+        print(message, flush=True)
+
+
+def run(mode, inputs, workspace, output, input_sha256, updates, epochs, until_epoch):
+    os.environ.update(HF_HUB_DISABLE_XET="1", HF_HUB_DISABLE_TELEMETRY="1", OMP_NUM_THREADS="1")
+    install()
+    import torch
+    from training.hardware import cuda_amp_dtype
+
+    precision = cuda_amp_dtype()
+    print("Stage 2", mode, torch.cuda.device_count(), torch.cuda.get_device_name(), precision, flush=True)
+    workspace.mkdir(parents=True, exist_ok=True)
+    os.chdir(workspace)
+    archive = workspace / "artifacts_archive/v30"
+    logs = archive / "training_logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    publisher = Snapshots(archive, output)
+    try:
+        weights = None
+        if mode == "lora":
+            from training.kaggle_teacher_v31 import setup_assets
+
+            weights, source = setup_assets(workspace)
+            sys.path.insert(0, str(source.parent))
+        dataset = extract(inputs, workspace, input_sha256)
+        write_json(logs / "m1_training_environment.json", {"mode": mode, "gpus": [torch.cuda.get_device_name(i)
+                   for i in range(torch.cuda.device_count())], "amp_dtype": str(precision), "torch": str(torch.__version__),
+                   "cuda": torch.version.cuda, "inputs_sha256": input_sha256, "dataset": dataset})
+        if mode == "lora":
+            from training.distill_fashn_lora import train
+
+            train(archive, weights, publisher.publish, updates=updates)
+        else:
+            from training.train_student_v31 import train
+
+            train(archive, publisher, epochs=epochs, batch_size=2 * torch.cuda.device_count(),
+                  workers=2, until_epoch=until_epoch)
+        write_json(logs / "m1_worker_result.json", {"status": "complete", "mode": mode,
+                   "updates": updates if mode == "lora" else None,
+                   "epochs_completed": (until_epoch or epochs) if mode == "student" else None})
+    except BaseException as error:
+        write_json(logs / "m1_worker_result.json", {"status": "interrupted", "mode": mode,
+                   "error": type(error).__name__})
+        publisher.publish("Archive interrupted Milestone 1 run")
+        raise
+    publisher.publish("Archive completed Milestone 1 worker run")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("lora", "student"))
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--workspace", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--input-sha256", required=True)
+    parser.add_argument("--updates", type=int, default=1500)
+    parser.add_argument("--epochs", type=int, default=45)
+    parser.add_argument("--until-epoch", type=int)
+    run(**vars(parser.parse_args()))

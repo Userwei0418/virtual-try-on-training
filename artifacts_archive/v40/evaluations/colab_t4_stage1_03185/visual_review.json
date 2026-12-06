@@ -1,11 +1,15 @@
 {
   "range": [
     3185,
-    3196
+    3212
   ],
-  "inspected_auto_passes": 4,
-  "automatic_qc_passes": 4,
-  "visual_passes": 0,
+  "attempted": 28,
+  "inspected_auto_passes": 9,
+  "automatic_qc_passes": 9,
+  "visual_passes": 1,
+  "visually_retained_attempts": [
+    3209
+  ],
   "exclusions": [
     {
       "sample_id": "oi-08daf8ea74acec92",
@@ -46,6 +50,46 @@
       "attempt": 3196,
       "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03193–03196",
       "sheet": "../colab_t4_stage1_03185/automatic-passes-03196.jpg"
+    },
+    {
+      "sample_id": "oi-a8c601875e73996a",
+      "split": "train",
+      "rejected": true,
+      "reason": "fabric_geometry",
+      "notes": "The shirt develops sleeve spikes and a skirt-like hem over the thigh.",
+      "attempt": 3199,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03197–03200",
+      "sheet": "../colab_t4_stage1_03185/automatic-passes-03200.jpg"
+    },
+    {
+      "sample_id": "oi-11ccf218c4c50f04",
+      "split": "train",
+      "rejected": true,
+      "reason": "foreground_object_erased",
+      "notes": "The lectern and the microphone disappear.",
+      "attempt": 3202,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03201–03204",
+      "sheet": "../colab_t4_stage1_03185/automatic-passes-03204.jpg"
+    },
+    {
+      "sample_id": "oi-4f63fc5dfa556e8f",
+      "split": "train",
+      "rejected": true,
+      "reason": "incorrect_sleeves_and_object_erasure",
+      "notes": "The short-sleeved reference becomes a long-sleeved shirt and the necklace disappears.",
+      "attempt": 3211,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03209–03212",
+      "sheet": "../colab_t4_stage1_03185/automatic-passes-03212.jpg"
+    },
+    {
+      "sample_id": "oi-aafe9ce017321cac",
+      "split": "train",
+      "rejected": true,
+      "reason": "collar_geometry",
+      "notes": "A folded collar with an extra orange triangle appears at the neck.",
+      "attempt": 3212,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03209–03212",
+      "sheet": "../colab_t4_stage1_03185/automatic-passes-03212.jpg"
     }
   ]
 }
