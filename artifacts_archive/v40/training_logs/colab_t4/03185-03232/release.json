@@ -1,4 +1,14 @@
 {
   "session": "pfwarp-stage1-t4-20261206T151030Z",
-  "request_succeeded": false
+  "request_succeeded": false,
+  "assignment_absent_in_provider_listing": true,
+  "absence_checked_utc": "2026-12-06T19:45:59.953836+00:00",
+  "saved_range": [
+    3185,
+    3212
+  ],
+  "unverified_range": [
+    3213,
+    3232
+  ]
 }

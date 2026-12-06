@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-06T19:45:59.953224+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "auto-pass-1.jpg": {
+      "bytes": 169850,
+      "sha256": "c022dd0d5b9af3782a894ea6676fde6d15e93e3cfcbfb71d6d15cf2b9efafb34"
+    },
+    "auto-pass-2.jpg": {
+      "bytes": 163887,
+      "sha256": "302e3e9bf305460da5783eb7276f08fe0fe10e2cdc3f4ffa7d2633057aab5869"
+    },
+    "auto-pass-3.jpg": {
+      "bytes": 83261,
+      "sha256": "c5775b5a81b98eefd61e3d23526633515e6b550de13f8327ab405c81742afafd"
+    },
+    "intake.json": {
+      "bytes": 668,
+      "sha256": "6efb38e6ed9b628aa647f0dbf35c09879f62abd2f9386dae182e58d9ec563f69"
+    },
+    "visual_review.json": {
+      "bytes": 2580,
+      "sha256": "f8072a6bf9eb34f6da145f73cd3ae1f8b1ee634fd17fbb6283df4fa79dfa4a6e"
+    }
+  }
+}

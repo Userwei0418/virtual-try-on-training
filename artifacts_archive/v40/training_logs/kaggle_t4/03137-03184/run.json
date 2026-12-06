@@ -1,0 +1,20 @@
+{
+  "job_sha256": "eab87a33730ff338d1ed0eb88d69a08fb7ee880bb546498c902724717ff3e377",
+  "shards": [
+    "v31_real_labels_03144",
+    "v31_real_labels_03152",
+    "v31_real_labels_03160",
+    "v31_real_labels_03168",
+    "v31_real_labels_03176",
+    "v31_real_labels_03184"
+  ],
+  "precision": "fp16",
+  "hardware": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "elapsed_seconds": 1203.854933207,
+  "complete": true
+}

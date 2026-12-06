@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-06T19:51:42.755986+00:00",
+  "kaggle_gpu_free_remaining_hours": 28.72,
+  "kaggle_gpu_free_total_hours": 30,
+  "colab_compute_unit_balance": 2424.27,
+  "colab_cu_per_hour": 1.32,
+  "colab_active_assignments": 1,
+  "only_colab_active_assignment": "Stage 2 Fast-LoRA T4"
+}

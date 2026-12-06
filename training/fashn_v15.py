@@ -22,8 +22,22 @@ NATIVE = (864, 576)
 FAST = (576, 384)
 
 
-@lru_cache(maxsize=2)
-def upstream(source=None):
+def mps_attention_with_yield(queries, keys, values):
+    attention = torch.nn.functional.scaled_dot_product_attention
+    query_chunk = 1728
+    if queries.device.type != "mps" or queries.size(-2) <= query_chunk:
+        return attention(queries, keys, values)
+    output = []
+    for chunk in queries.split(query_chunk, dim=-2):
+        # Bound each GPU dispatch while keeping the full key and value tensors.
+        output.append(attention(chunk.contiguous(), keys, values))
+        torch.mps.synchronize()
+        sleep(.0015)
+    return torch.cat(output, dim=-2)
+
+
+@lru_cache(maxsize=4)
+def upstream(source=None, *, cooperative=False):
     """Import the pinned base model without initializing its optional human parser."""
     if source is None:
         spec = util.find_spec("fashn_vton")
@@ -34,12 +48,14 @@ def upstream(source=None):
         code = Path(source).resolve()
     if not (code / "tryon_mmdit.py").is_file():
         raise FileNotFoundError(code)
-    namespace = "_pfwarp_pinned_fashn_v15"
+    namespace = "_pfwarp_live_fashn_v15" if cooperative else "_pfwarp_pinned_fashn_v15"
     package = ModuleType(namespace)
     package.__path__ = [str(code)]
     package.__spec__ = machinery.ModuleSpec(namespace, loader=None, is_package=True)
     sys.modules.setdefault(namespace, package)
     core = import_module(f"{namespace}.tryon_mmdit")
+    if cooperative:
+        core._attn_processor = mps_attention_with_yield
     pose = import_module(f"{namespace}.dwpose")
     utils = import_module(f"{namespace}.utils")
     return core, pose, utils
@@ -65,12 +81,12 @@ def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE):
 class FashnV15:
     def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False,
                  *, dtype=None, load_pose_detector=True):
-        self.modules, pose, self.utils = upstream(source)
         self.device = torch.device(device)
+        self.cooperative = cooperative and self.device.type == "mps"
+        self.modules, pose, self.utils = upstream(source, cooperative=self.cooperative)
         self.dtype = (dtype if dtype is not None else
                       cuda_amp_dtype(self.device) if self.device.type == "cuda" else torch.float16)
         self.shape = tuple(shape)
-        self.cooperative = cooperative and self.device.type == "mps"
         if any(n % 12 for n in self.shape):
             raise ValueError("FASHN image dimensions must be divisible by patch size 12")
         if core is None:

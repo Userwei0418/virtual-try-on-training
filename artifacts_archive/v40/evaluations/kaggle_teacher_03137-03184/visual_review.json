@@ -1,0 +1,83 @@
+{
+  "candidate_count": 48,
+  "automatically_accepted": 15,
+  "manually_approved": 5,
+  "records": [
+    {
+      "id": "oi-1679f325a3ed3666",
+      "approved": true,
+      "observation": "Low-angle garment fit, visible print and intact raised hand."
+    },
+    {
+      "id": "oi-2580286ab176db5c",
+      "approved": false,
+      "observation": "A source copyright watermark crosses the neck and hair."
+    },
+    {
+      "id": "oi-8129f7fcf206d3c4",
+      "approved": false,
+      "observation": "Rear pose has the front print rendered on the back."
+    },
+    {
+      "id": "oi-b26c56104145ac1f",
+      "approved": false,
+      "observation": "Teacher removes a foreground paper sign and changes the hand interaction."
+    },
+    {
+      "id": "oi-1dcca233e801754c",
+      "approved": false,
+      "observation": "Source contains a large SAMPLE watermark across the riding scene."
+    },
+    {
+      "id": "oi-6066b5211242ac40",
+      "approved": false,
+      "observation": "Near-silhouette exposure prevents reliable inspection of print and sleeve detail."
+    },
+    {
+      "id": "oi-4235c3a1183cda9d",
+      "approved": false,
+      "observation": "A large foreground lanyard and credential disappear."
+    },
+    {
+      "id": "oi-4eccef823ba6090e",
+      "approved": false,
+      "observation": "Foreground forearms change posture at the microphone."
+    },
+    {
+      "id": "oi-71fe26461bdc49ef",
+      "approved": false,
+      "observation": "Teacher removes a foreground animal and changes the hand interaction."
+    },
+    {
+      "id": "oi-2e5ec44f4e874ef0",
+      "approved": true,
+      "observation": "Strong foreground pose preservation, clean polo-shirt replacement and readable print."
+    },
+    {
+      "id": "oi-4758e884ff8abbf9",
+      "approved": false,
+      "observation": "Twin-mountain print loses its orange color under stage lighting."
+    },
+    {
+      "id": "oi-ba0341a067357bd0",
+      "approved": false,
+      "observation": "Rear pose has the front chest print placed on the back."
+    },
+    {
+      "id": "oi-45dae20fd1164129",
+      "approved": true,
+      "observation": "Visible print and natural occlusion under the clasped hands."
+    },
+    {
+      "id": "oi-78925168d29d0ace",
+      "approved": true,
+      "observation": "Printed shirt matches seated torso perspective and preserves the foreground hands."
+    },
+    {
+      "id": "oi-b5a4a4578be945e9",
+      "approved": true,
+      "observation": "Old contrast collar is removed with natural occlusion under the raised hand."
+    }
+  ],
+  "include_in_active_stage2_freeze": false
+}

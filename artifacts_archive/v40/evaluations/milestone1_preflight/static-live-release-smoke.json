@@ -1,0 +1,32 @@
+{
+  "checkpoint_state": "untrained_student_and_step500_lora",
+  "path": "same_live_mirror_alpha_as_chrome",
+  "measured": {
+    "native_input": [
+      576,
+      864
+    ],
+    "model_shape": [
+      384,
+      576
+    ],
+    "v31_model_ms": 32.339791767299175,
+    "v31_total_ms": 32.89600019343197,
+    "fashn_keyframe_ms": 23056.88716704026,
+    "input_sha256": "6b079f3ef477eb05b47ff70eaf164128ada8c26d1ceebd9bdfc2f942bc931fc7",
+    "face_core_pixels": 37002,
+    "v31_face_core_max_alpha": 0.0,
+    "fashn_face_core_max_alpha": 0.0,
+    "v31": {
+      "psnr": 15.62343692779541,
+      "ssim": 0.7859785556793213,
+      "lpips": 0.3130985200405121
+    },
+    "fashn": {
+      "psnr": 18.42856216430664,
+      "ssim": 0.8391969799995422,
+      "lpips": 0.23900088667869568
+    }
+  },
+  "release_gate": false
+}

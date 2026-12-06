@@ -1,0 +1,133 @@
+[{"stream_name":"stderr","time":9.19568335,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":9.195740309,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":9.195744688,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":27.77662766,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":27.776663982,"data":"I0000 00:00:1796584969.179097       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":33.678653073,"data":"From https://github.com/fashn-AI/fashn-vton-1.5\n"}
+,{"stream_name":"stderr","time":33.678681397,"data":" * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stderr","time":34.00223279,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":86.507961515,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":86.507998028,"data":"E0000 00:00:1796585027.910447      63 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":86.508004328,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":86.508008929,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":86.533571903,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":86.533617635,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d6990003b50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":86.533624495,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":86.534193622,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":86.534209947,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d6998003b50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":86.534214977,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":86.534219853,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534224498,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534229845,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534235172,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534240463,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534245555,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534250485,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534255715,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534261022,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534282878,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534285938,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53428828,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534290572,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534292857,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534309335,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534313282,"data":"WARNING: WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53431685,"data":"[model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534320432,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534323763,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.5343277,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534331664,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534335072,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534339377,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534343079,"data":"\n"}
+,{"stream_name":"stderr","time":86.534359084,"data":"WARNING: WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534363243,"data":"[model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534366853,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534370302,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534373825,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534377316,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534380644,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534384903,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534388628,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.5343925,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534396363,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534400151,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534404802,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534421735,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53443508,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534438856,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534442759,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534446601,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534449985,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53445363,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534457557,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534462053,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53451399,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53452043,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534523814,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534527163,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534530493,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53453388,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534537248,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534771876,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534820303,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534825706,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534829625,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534833514,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53483772,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534841193,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534845501,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534853419,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534858117,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534861855,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534874314,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534922831,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534927009,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534930874,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534934979,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534948382,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.534992238,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.53502784,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.535032416,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.535036782,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.535040877,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.535044588,"data":"WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.\n"}
+,{"stream_name":"stderr","time":86.535114107,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":86.53550514,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":86.539078017,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":86.612106283,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":86.612175258,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d69a0003860, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":86.612182682,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":86.613229047,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":86.616239011,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":86.616302213,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d69a4004d50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":86.616308004,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":86.617142383,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":86.628716424,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":86.628781717,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d6984003b60, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":86.628789476,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":86.629601863,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":86.631352682,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":86.631558978,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d6974003b60, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":86.631572235,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":86.632320857,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":274.662825418,"data":"W0000 00:00:1796585216.065308     106 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.\n"}
+,{"stream_name":"stdout","time":280.182226201,"data":"Stage 1 step 3144/9991 · 4/8 QC pass\n"}
+,{"stream_name":"stdout","time":476.653005906,"data":"Stage 1 step 3152/9991 · 2/8 QC pass\n"}
+,{"stream_name":"stdout","time":673.380396906,"data":"Stage 1 step 3160/9991 · 2/8 QC pass\n"}
+,{"stream_name":"stdout","time":869.669084071,"data":"Stage 1 step 3168/9991 · 1/8 QC pass\n"}
+,{"stream_name":"stdout","time":1066.033662721,"data":"Stage 1 step 3176/9991 · 3/8 QC pass\n"}
+,{"stream_name":"stdout","time":1262.651334658,"data":"Stage 1 step 3184/9991 · 3/8 QC pass\n"}
+,{"stream_name":"stderr","time":1262.667222006,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7d6998003b50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":1262.667852954,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7d69a0003860, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":1262.698115981,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7d6984003b60, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":1262.771954774,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7d6990003b50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":1262.772575884,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7d69a4004d50, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":1262.798828681,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7d6974003b60, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":1270.445197083,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1270.445254495,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1270.643937197,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1270.643980734,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1271.430102375,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1272.068754414,"data":"[NbConvertApp] Writing 1005922 bytes to __results__.html\n"}
+]

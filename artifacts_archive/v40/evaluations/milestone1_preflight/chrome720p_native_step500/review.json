@@ -1,0 +1,45 @@
+{
+  "scope": "Same native 500-update Fast-LoRA, same 720p motion replay and same fixed session seed.",
+  "checkpoint_state": "intermediate_trained_lora_with_untrained_student_bootstrap",
+  "runtime_change": "Full FASHN context for every query slice, with MPS scheduling yields.",
+  "released": false,
+  "green_fps_gate": false,
+  "variants": {
+    "controlled-baseline": {
+      "average_fresh_fps": 24.17678412519903,
+      "minimum_5s_fps": 16.0,
+      "worst_window_start_seconds": 24.332300000190735,
+      "generated_keyframes_during_probe": 3
+    },
+    "controlled-chunk": {
+      "average_fresh_fps": 25.571961353167097,
+      "minimum_5s_fps": 19.6,
+      "worst_window_start_seconds": 49.63389999985695,
+      "generated_keyframes_during_probe": 3
+    },
+    "deferred-crossfade": {
+      "average_fresh_fps": 23.919748879009706,
+      "minimum_5s_fps": 18.6,
+      "worst_window_start_seconds": 10.098200000047683,
+      "generated_keyframes_during_probe": 3
+    },
+    "four-ms-pause": {
+      "average_fresh_fps": 24.015998545586765,
+      "minimum_5s_fps": 17.2,
+      "worst_window_start_seconds": 44.201900000095364,
+      "generated_keyframes_during_probe": 3
+    },
+    "keyframe-cpu-qos": {
+      "average_fresh_fps": 25.556494019562436,
+      "minimum_5s_fps": 17.4,
+      "worst_window_start_seconds": 10.810299999952317,
+      "generated_keyframes_during_probe": 3
+    },
+    "integrated-live-worker": {
+      "average_fresh_fps": 26.013357522764135,
+      "minimum_5s_fps": 16.8,
+      "worst_window_start_seconds": 0.8961000001430511,
+      "generated_keyframes_during_probe": 3
+    }
+  }
+}

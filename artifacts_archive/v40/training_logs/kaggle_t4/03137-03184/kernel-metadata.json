@@ -1,0 +1,15 @@
+{
+  "id": "zhouwei04/pfwarp-t4-teacher-03137-03184",
+  "title": "pfwarp t4 teacher 03137 03184",
+  "code_file": "teacher.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

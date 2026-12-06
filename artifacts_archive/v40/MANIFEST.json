@@ -518,16 +518,16 @@
       "sha256": "c268610bef9cdb69a3988161193e772e098f6cf9338d4cc70d5f189af589350a"
     },
     "training_logs/colab_t4/03185-03232/MANIFEST.json": {
-      "bytes": 2944,
-      "sha256": "bb1e80aea08a2e6d9f4bea6635e35d4aa9037e1a47609839713380ca7cae9fef"
+      "bytes": 2945,
+      "sha256": "99ec26b70d7cf23f8e2cf434fe915278649104db39877094333d69c5837479db"
     },
     "training_logs/colab_t4/03185-03232/job.json": {
       "bytes": 73332,
       "sha256": "658a2c7cf7b7c14e0e37d8d5ab55d07fc7b6739831b6a93ffcc62450288c612e"
     },
     "training_logs/colab_t4/03185-03232/release.json": {
-      "bytes": 83,
-      "sha256": "47a67c615454a82a945787c484a4d266d1c948d4e865c0f3f394389afda5b96f"
+      "bytes": 284,
+      "sha256": "8edae81f12c1af4800ab6e3c67cf5d0ec0f9e1f6b427f668db1b9ba225827ec6"
     },
     "training_logs/colab_t4/03185-03232/service_interruption.json": {
       "bytes": 260,
@@ -1338,8 +1338,8 @@
       "sha256": "675ff16763830cd196486047aeabf29a1a6324b7c98578df4f954ee3384a114c"
     },
     "evaluations/milestone1_preflight/MANIFEST.json": {
-      "bytes": 14051,
-      "sha256": "96b7cc158739c6051d2d10a8be30f3cc56dea3e163bec6ca519d560911ee0a6d"
+      "bytes": 15375,
+      "sha256": "16430fe4124861893da2cc421bff14d1af2639cc3496a217ebf26a80dec7d087"
     },
     "evaluations/milestone1_preflight/lora_step_0100_native/blind_overview.jpg": {
       "bytes": 92894,
@@ -2324,6 +2324,166 @@
     "training_logs/milestone1/lora/snapshot-0014/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19139162,
       "sha256": "7eb405144685cfc3f4f809c9f1e926407f8d978ef1d85bd21436dc026cc34de2"
+    },
+    "training_logs/milestone1/stage1_closeout/MANIFEST.json": {
+      "bytes": 851,
+      "sha256": "124f7468f45a95f169927b34c216a90e0f2417f9aa26e1aacb421fea4dfb0194"
+    },
+    "training_logs/milestone1/stage1_closeout/closeout.json": {
+      "bytes": 559,
+      "sha256": "1ae8aca04a9d32476afce7d214564326976d457c5b6769e92f72cfcab304cbf6"
+    },
+    "training_logs/milestone1/stage1_closeout/dataset_manifest.tar.zst": {
+      "bytes": 1465791,
+      "sha256": "8b86d88b876796544fc078c21c78f1fcd8f0702eb0befe4f6d2d440102841e1f"
+    },
+    "training_logs/milestone1/stage1_closeout/provider_usage.json": {
+      "bytes": 299,
+      "sha256": "6bc6dd50a02afb0f0d3f1291d6cea035ba34275ab63062caa834d30b26acbef5"
+    },
+    "training_logs/kaggle_t4/03137-03184/03137-03184.json": {
+      "bytes": 4320,
+      "sha256": "ce5eba17abdb97334779d232ad51220d2e54c29d0bbd0ad53efa7548dd6ceb08"
+    },
+    "training_logs/kaggle_t4/03137-03184/MANIFEST.json": {
+      "bytes": 3353,
+      "sha256": "f9e083cd13252c6878f2e93d176e39a6ba42f94f88a9aec89179765cd821e408"
+    },
+    "training_logs/kaggle_t4/03137-03184/frozen-request.json": {
+      "bytes": 76935,
+      "sha256": "8f260e1914d85914c272502a3c95db22cba5a46f19a6874e83f6ce041646d25b"
+    },
+    "training_logs/kaggle_t4/03137-03184/kernel-metadata.json": {
+      "bytes": 386,
+      "sha256": "323e4a371aee456105a8b9d36d7628f75b7cc2a30f60e5b2c1d377a8eb46c069"
+    },
+    "training_logs/kaggle_t4/03137-03184/pfwarp-t4-teacher-03137-03184.log": {
+      "bytes": 18064,
+      "sha256": "51a1bdec83b8dbb76b01e78c77c40cc9d4fdee231e22f34c8e7bfb9bc2e02b33"
+    },
+    "training_logs/kaggle_t4/03137-03184/provider_closeout.json": {
+      "bytes": 153,
+      "sha256": "eb94053cb4745891ea966ec19b96af193a374f391d35c0819028a4948ab5168a"
+    },
+    "training_logs/kaggle_t4/03137-03184/run.json": {
+      "bytes": 456,
+      "sha256": "aaa4c3d0da036c728d9a3653b06671ab71e5c7b80ff72a01224e431956809fd1"
+    },
+    "training_logs/kaggle_t4/03137-03184/submission.json": {
+      "bytes": 133,
+      "sha256": "282b93d1aa944ed3ea6066262f85809bb15008f5c271e94d33035a9c2f243dbe"
+    },
+    "training_logs/kaggle_t4/03137-03184/teacher.py": {
+      "bytes": 598615,
+      "sha256": "99ea8230ee59b062b9d2ad0ffbf46c190227f39b855c6bb4b78a0003c365290d"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03144.json": {
+      "bytes": 33575,
+      "sha256": "a88c2ea68514a8e0ac51cba753c9b85558c3f25b76e02c54ec4c4b87203a0b12"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03144.tar.zst": {
+      "bytes": 10316634,
+      "sha256": "9980643d1040a4a405446b68b29c087dcbbfa1dbc0edb26f75522a247a65b0a8"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03152.json": {
+      "bytes": 33652,
+      "sha256": "525f0734ab2d32647cca50d0134171d1c0d7dbf1b076973afa9aa753380f43f4"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03152.tar.zst": {
+      "bytes": 10532039,
+      "sha256": "c57406673a8da88bde190b30fcb8140f3e8e88a40955c60ddd9a9cedb136b598"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03160.json": {
+      "bytes": 32628,
+      "sha256": "f99bac70119e408a6d38028fbaea57fdce4ab7520243fce0bcde04e58bbc6fd5"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03160.tar.zst": {
+      "bytes": 9389606,
+      "sha256": "8efeb86618f4246f892e7fc2a51642f40ac6bcf5ed02bf724490e47c133d9341"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03168.json": {
+      "bytes": 32500,
+      "sha256": "3c943330735b33c3ef09a41b815285df9d276b323ce12be3f92a2750cac89aa0"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03168.tar.zst": {
+      "bytes": 10515158,
+      "sha256": "d397498598b3877f510e80056ce4a41f72f3e2ae2e1d6bd21ce47f4a5e08c147"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03176.json": {
+      "bytes": 33645,
+      "sha256": "d8bf5b228e6ea043c492f1d819a3c4cfdec500e8031c1f1ff9ea6f9e06ed2fbd"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03176.tar.zst": {
+      "bytes": 11061266,
+      "sha256": "08345af8290c6e3f6ba42db26fc63a27ebcaa0b74a893c34cdb52d0bbde9dea0"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03184.json": {
+      "bytes": 33737,
+      "sha256": "d7860ca43f5cdad8c1f3fe63eedd15ab4aa9a593685f30d58a8e173dc06d94ef"
+    },
+    "training_logs/kaggle_t4/03137-03184/v31_real_labels_03184.tar.zst": {
+      "bytes": 10503112,
+      "sha256": "0bf8a7e723b306d4887a255753e08ae46406083f8bb25481b7df06b64f8ce901"
+    },
+    "evaluations/kaggle_teacher_03137-03184/MANIFEST.json": {
+      "bytes": 1114,
+      "sha256": "244398e14316a920185a9879a5803c6b57c9c05e4895b544dd490f1b17d6819f"
+    },
+    "evaluations/kaggle_teacher_03137-03184/auto-pass-1.jpg": {
+      "bytes": 169850,
+      "sha256": "c022dd0d5b9af3782a894ea6676fde6d15e93e3cfcbfb71d6d15cf2b9efafb34"
+    },
+    "evaluations/kaggle_teacher_03137-03184/auto-pass-2.jpg": {
+      "bytes": 163887,
+      "sha256": "302e3e9bf305460da5783eb7276f08fe0fe10e2cdc3f4ffa7d2633057aab5869"
+    },
+    "evaluations/kaggle_teacher_03137-03184/auto-pass-3.jpg": {
+      "bytes": 83261,
+      "sha256": "c5775b5a81b98eefd61e3d23526633515e6b550de13f8327ab405c81742afafd"
+    },
+    "evaluations/kaggle_teacher_03137-03184/intake.json": {
+      "bytes": 668,
+      "sha256": "6efb38e6ed9b628aa647f0dbf35c09879f62abd2f9386dae182e58d9ec563f69"
+    },
+    "evaluations/kaggle_teacher_03137-03184/visual_review.json": {
+      "bytes": 2580,
+      "sha256": "f8072a6bf9eb34f6da145f73cd3ae1f8b1ee634fd17fbb6283df4fa79dfa4a6e"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/controlled-baseline.json": {
+      "bytes": 1756,
+      "sha256": "898c16a974567a30f7357f2a12f0243e50c73f568cc8930814a2bd7116ff9d94"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/controlled-chunk.json": {
+      "bytes": 1768,
+      "sha256": "d277c5c36eb4134084da6f0b261ad77f1ca38433716a5f9a301585b75c337779"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/deferred-crossfade.json": {
+      "bytes": 1757,
+      "sha256": "daa31bccc07ee06ca59feaac50893f4531d5a93f4a04afb797599315414ed377"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/four-ms-pause.json": {
+      "bytes": 1730,
+      "sha256": "5058064f48842d47cfbf5fbd6ea7a5a7d1c24e0bbf62fc403bcdf88071c4bf97"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/integrated-live-worker.json": {
+      "bytes": 1754,
+      "sha256": "a7a7cab25889147309be0ae6080b562962d35cc8ddbb33948d45d0fbd5075547"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/keyframe-cpu-qos.json": {
+      "bytes": 1759,
+      "sha256": "8b0e95844f2a576f10cf6fa702f0ebcbfbc7874c4e9daccc70d13b6cda4fb030"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step500/review.json": {
+      "bytes": 1615,
+      "sha256": "f64ebdd8aa33e13aa20fdd39b7c93bf00352402fd132f30fe51054e8af894476"
+    },
+    "evaluations/milestone1_preflight/static-live-release-smoke.json": {
+      "bytes": 814,
+      "sha256": "fa5469178523ede766c80fedea67e3a9360265d3021a58192eeec3f28105126e"
+    },
+    "training_logs/milestone1/preflight/local_input_archive.json": {
+      "bytes": 256,
+      "sha256": "61dfc5098b6053ebe11a1903d480d75cff5a9a3facb9c4d69cf628461b8ce6b3"
     }
   }
 }

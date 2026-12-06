@@ -1,0 +1,27 @@
+{
+  "canonical_attempts": 3212,
+  "canonical_dataset_manifest_sha256": "61b2c86ff484cba36b03c05593d9283bc40feb74a0af8e3afdab8143e48f7271",
+  "kaggle": {
+    "range": [
+      3137,
+      3184
+    ],
+    "attempts": 48,
+    "automatic_qc_pass": 15,
+    "manual_review_pass": 5
+  },
+  "colab": {
+    "saved_range": [
+      3185,
+      3212
+    ],
+    "attempts": 28,
+    "unverified_range": [
+      3213,
+      3232
+    ]
+  },
+  "new_stage1_jobs_submitted": false,
+  "original_stage1_assignments_still_active": false,
+  "snapshot_used_in_active_stage2": false
+}

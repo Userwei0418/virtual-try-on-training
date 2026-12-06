@@ -1,0 +1,8 @@
+{
+  "path": "artifacts_archive/v40/training_logs/milestone1/input",
+  "checked_source_shards": 67,
+  "inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "real_train": 998,
+  "real_validation": 55,
+  "rescued_flow": 178
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T19:27:01.531953+00:00",
+  "created_utc": "2026-12-06T19:51:42.830508+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -80,6 +80,34 @@
     "chrome720p_native_step250/single-preparation-buffer.json": {
       "bytes": 1605,
       "sha256": "93b4669764fcce4307a5b73bc5eee73d86c318015fc70e15924f36700ab62973"
+    },
+    "chrome720p_native_step500/controlled-baseline.json": {
+      "bytes": 1756,
+      "sha256": "898c16a974567a30f7357f2a12f0243e50c73f568cc8930814a2bd7116ff9d94"
+    },
+    "chrome720p_native_step500/controlled-chunk.json": {
+      "bytes": 1768,
+      "sha256": "d277c5c36eb4134084da6f0b261ad77f1ca38433716a5f9a301585b75c337779"
+    },
+    "chrome720p_native_step500/deferred-crossfade.json": {
+      "bytes": 1757,
+      "sha256": "daa31bccc07ee06ca59feaac50893f4531d5a93f4a04afb797599315414ed377"
+    },
+    "chrome720p_native_step500/four-ms-pause.json": {
+      "bytes": 1730,
+      "sha256": "5058064f48842d47cfbf5fbd6ea7a5a7d1c24e0bbf62fc403bcdf88071c4bf97"
+    },
+    "chrome720p_native_step500/integrated-live-worker.json": {
+      "bytes": 1754,
+      "sha256": "a7a7cab25889147309be0ae6080b562962d35cc8ddbb33948d45d0fbd5075547"
+    },
+    "chrome720p_native_step500/keyframe-cpu-qos.json": {
+      "bytes": 1759,
+      "sha256": "8b0e95844f2a576f10cf6fa702f0ebcbfbc7874c4e9daccc70d13b6cda4fb030"
+    },
+    "chrome720p_native_step500/review.json": {
+      "bytes": 1615,
+      "sha256": "f64ebdd8aa33e13aa20fdd39b7c93bf00352402fd132f30fe51054e8af894476"
     },
     "colab-active-hardware-step450.json": {
       "bytes": 445,
@@ -340,6 +368,10 @@
     "solver_validation_step500.json": {
       "bytes": 5813,
       "sha256": "4e4716306c535f2cbe7895113586555e3f169c289e23b7382efcbf9a29798ebd"
+    },
+    "static-live-release-smoke.json": {
+      "bytes": 814,
+      "sha256": "fa5469178523ede766c80fedea67e3a9360265d3021a58192eeec3f28105126e"
     }
   }
 }

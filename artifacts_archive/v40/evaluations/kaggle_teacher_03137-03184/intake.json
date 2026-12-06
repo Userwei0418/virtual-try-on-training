@@ -1,0 +1,24 @@
+{
+  "candidate_count": 48,
+  "automatically_accepted": 15,
+  "ordered_accepted_ids": [
+    "oi-1679f325a3ed3666",
+    "oi-2580286ab176db5c",
+    "oi-8129f7fcf206d3c4",
+    "oi-b26c56104145ac1f",
+    "oi-1dcca233e801754c",
+    "oi-6066b5211242ac40",
+    "oi-4235c3a1183cda9d",
+    "oi-4eccef823ba6090e",
+    "oi-71fe26461bdc49ef",
+    "oi-2e5ec44f4e874ef0",
+    "oi-4758e884ff8abbf9",
+    "oi-ba0341a067357bd0",
+    "oi-45dae20fd1164129",
+    "oi-78925168d29d0ace",
+    "oi-b5a4a4578be945e9"
+  ],
+  "model_input_freeze_includes_this_batch": false,
+  "archives_sha256": "f9e083cd13252c6878f2e93d176e39a6ba42f94f88a9aec89179765cd821e408",
+  "manual_review": "complete"
+}
