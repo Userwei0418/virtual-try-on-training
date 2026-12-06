@@ -48,5 +48,14 @@
     "minimum_5s_fps_naive": 13.4,
     "minimum_5s_fps_inlined": 5.6,
     "adopted": false
+  },
+  "coreml_neural_engine_parser": {
+    "comparison": "Same native checkpoint and replay. The browser session seed was not fixed.",
+    "average_fresh_fps": 24.503477385117133,
+    "minimum_5s_fps": 19.4,
+    "longest_gap_ms": 211.90000009536743,
+    "generated_keyframes_during_probe": 3,
+    "gate_passed": false,
+    "adopted": false
   }
 }

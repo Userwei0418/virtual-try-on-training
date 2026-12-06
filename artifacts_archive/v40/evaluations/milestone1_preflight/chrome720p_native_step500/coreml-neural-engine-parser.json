@@ -1,0 +1,62 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "fashn_livemirror",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "seconds": 55,
+  "observed_seconds": 55.01260000014305,
+  "display_frames": 1608,
+  "neural_painted_frames": 1348,
+  "browser_display_fps": 29.229667385213908,
+  "browser_e2e_fps": 24.503477385117133,
+  "e2e_p50_ms": 100.69999995231774,
+  "e2e_p95_ms": 151.59999999761203,
+  "browser_model_p95_ms": 27.637520503997777,
+  "server_p50_ms": 27.961249351501465,
+  "server_p95_ms": 66.66282577514646,
+  "active_ui": "光流合成 13.5 ms · 本机往返 116.6 ms",
+  "socket": [
+    {
+      "status": "open",
+      "protocol": "fashn-livemirror-v4"
+    }
+  ],
+  "last_outbound_packet": {
+    "bytes": 553512,
+    "nonfinite": 0,
+    "max": 2.347564935684204
+  },
+  "capture": {
+    "sent": 1348,
+    "webcodecs": 1348
+  },
+  "engine_socket": "ws://127.0.0.1:8772/ws",
+  "display_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 26.6,
+    "min_window_start_seconds": 36.27679999995232,
+    "longest_gap_ms": 151.70000004768372
+  },
+  "update_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 19.4,
+    "min_window_start_seconds": 35.96129999995232,
+    "longest_gap_ms": 211.90000009536743
+  },
+  "fashn_optical_flow_frames": 1348,
+  "fashn_optical_flow_fps": 24.503477385117133,
+  "fashn_optical_flow_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 19.4,
+    "min_window_start_seconds": 35.96129999995232,
+    "longest_gap_ms": 211.90000009536743
+  },
+  "warm_start_frames": 0,
+  "fashn_keyframes_during_sample": 3,
+  "latest_keyframe_ms": 17914.724624948576,
+  "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+  "checkpoint_state": "untrained_preflight"
+}
