@@ -1,0 +1,17 @@
+{
+  "id": "zhouwei04/pf-warptryon-m1-student-training",
+  "title": "PF-WarpTryOn M1 Student Training",
+  "code_file": "student.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "zhouwei04/pfwarp-m1-input-20261206"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

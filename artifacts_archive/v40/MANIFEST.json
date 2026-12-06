@@ -3680,6 +3680,42 @@
     "training_logs/milestone1/student/snapshots/snapshot-0001/training_logs/m1_worker_result.json": {
       "bytes": 84,
       "sha256": "8ecedd972ba1435334f3f1212016abb5e43dfc3f478a614e0e7b574f16cab750"
+    },
+    "notebooks/v40_milestone1_kaggle_student_retry_v2.ipynb": {
+      "bytes": 215576,
+      "sha256": "264c702ca1d70c24a49a850c716f474d4b9e6c9bdb21408bf6b491554bb438ab"
+    },
+    "training_logs/milestone1/student/version-01-failure.json": {
+      "bytes": 441,
+      "sha256": "94be04b52a07aa497a1876a8fc3fc9934b2df72447a798ded569ad795fe3d39a"
+    },
+    "training_logs/milestone1/student/version-01-kaggle_receipt.json": {
+      "bytes": 403,
+      "sha256": "a8f76ffa58e40f25ae003f72640d5078b18d2532407a2fb5f36f6beba36bd964"
+    },
+    "training_logs/milestone1/student/version-01-runtime.log": {
+      "bytes": 3885,
+      "sha256": "9f1766cace0b728739205baa144a9ffb0b614774d34bad9efa775df001096818"
+    },
+    "training_logs/milestone1/student/version-02-submission.json": {
+      "bytes": 512,
+      "sha256": "c6311ddd955dbe29b739816f47051cc86e7facf8d9077831a8515049647f4b64"
+    },
+    "training_logs/milestone1/student/version-02-kernel-metadata.json": {
+      "bytes": 436,
+      "sha256": "960aa929ad85653f6f5262273abdf33178baeee8233199843bc54785dae5c774"
+    },
+    "training_logs/milestone1/student/version-02-push.log": {
+      "bytes": 135,
+      "sha256": "8c0483ce137e605c3063289819d52970dfa2882f0d0e8cd683ef430f926e4556"
+    },
+    "training_logs/milestone1/student/watch_kaggle_student_retry.py": {
+      "bytes": 2858,
+      "sha256": "a60a91c7bb5e457486246f70251172163c54f722c1b74a759d4843cef6de2c4a"
+    },
+    "training_logs/milestone1/student/continue_student.py": {
+      "bytes": 9209,
+      "sha256": "d3d0e2c972c1d6d15eb63e98770ef82079389888e50c054a3bb9bf2fd04798a8"
     }
   }
 }

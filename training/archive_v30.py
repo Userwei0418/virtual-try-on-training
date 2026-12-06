@@ -1,7 +1,10 @@
 """Publish only V3 artifacts and verify expanded source/label packs before use."""
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tarfile
+from tempfile import NamedTemporaryFile
 
 from training.archive import verify, write_json
 from training.repo_sync import ArchivePublisher
@@ -17,10 +20,22 @@ def pack(archive, name, members):
     existing = [str(Path("datasets") / member) for member in members if (archive / "datasets" / member).exists()]
     if not existing:
         raise ValueError(f"No materialized data to package for {name}")
-    staging = destination.with_suffix(".tmp")
-    subprocess.run(["tar", "--zstd", "--no-xattrs", "--no-acls", "-cf", str(staging.resolve()),
-                    "-C", str(archive), *existing], check=True)
-    staging.replace(destination)
+    with NamedTemporaryFile(dir=destination.parent, suffix=".tmp", delete=False) as handle:
+        staging = Path(handle.name)
+    try:
+        if shutil.which("zstd"):
+            subprocess.run(["tar", "--zstd", "--no-xattrs", "--no-acls", "-cf", str(staging.resolve()),
+                            "-C", str(archive), *existing], check=True)
+        else:
+            import zstandard
+
+            with staging.open("wb") as output, zstandard.ZstdCompressor(level=3).stream_writer(output) as compressed:
+                with tarfile.open(fileobj=compressed, mode="w|") as bundle:
+                    for member in existing:
+                        bundle.add(archive / member, arcname=member)
+        staging.replace(destination)
+    finally:
+        staging.unlink(missing_ok=True)
     return destination
 
 
@@ -30,8 +45,15 @@ def restore(archive):
         verify(archive, manifest)
     warnings = ["--warning=no-unknown-keyword"] if sys.platform == "linux" else []
     for bundle in sorted((archive / "datasets").glob("*.tar.zst")):
-        subprocess.run(["tar", "--zstd", *warnings, "-xf", str(bundle.resolve()),
-                        "-C", str(archive)], check=True)
+        if shutil.which("zstd"):
+            subprocess.run(["tar", "--zstd", *warnings, "-xf", str(bundle.resolve()),
+                            "-C", str(archive)], check=True)
+        else:
+            import zstandard
+
+            with bundle.open("rb") as source, zstandard.ZstdDecompressor().stream_reader(source) as compressed:
+                with tarfile.open(fileobj=compressed, mode="r|") as unpacked:
+                    unpacked.extractall(archive, filter="data")
 
 
 class V30Publisher(ArchivePublisher):

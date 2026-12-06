@@ -1,0 +1,48 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+dopamine-rl 4.1.2 requires gym<=0.25.2, but you have gym 0.26.2 which is incompatible.
+ydf 0.15.0 requires protobuf<7.0.0,>=5.29.1, but you have protobuf 7.36.2 which is incompatible.
+Stage 2 student 2 Tesla T4 torch.float16
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796598448.163650       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796598453.567090       7 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: ===
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ace60004580, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7ace60004580, name=CpuAccelerator
+/bin/sh: 1: zstd: not found
+tar: /tmp/pfwarp-m1-student/artifacts_archive/v30/datasets/v31_flow_semantic.tar.tmp: Wrote only 4096 of 10240 bytes
+tar: Child returned status 127
+tar: Error is not recoverable: exiting now
+Archive interrupted Milestone 1 run
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 14, in <module>
+    run('student',source,Path('/tmp/pfwarp-m1-student'),root/'snapshots','d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c',1500,45,3)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/program/training/milestone1_worker.py", line 172, in run
+    train(archive, publisher, epochs=epochs, batch_size=2 * torch.cuda.device_count(),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          workers=2, until_epoch=until_epoch)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/program/training/train_student_v31.py", line 239, in train
+    pack(archive, "v31_flow_semantic", ("flow_semantic_v31",))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/program/training/archive_v30.py", line 21, in pack
+    subprocess.run(["tar", "--zstd", "--no-xattrs", "--no-acls", "-cf", str(staging.resolve()),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "-C", str(archive), *existing], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['tar', '--zstd', '--no-xattrs', '--no-acls', '-cf', '/tmp/pfwarp-m1-student/artifacts_archive/v30/datasets/v31_flow_semantic.tar.tmp', '-C', '/tmp/pfwarp-m1-student/artifacts_archive/v30', 'datasets/flow_semantic_v31']' returned non-zero exit status 2.
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 485889 bytes to __results__.html

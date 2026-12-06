@@ -1,0 +1,14 @@
+{
+  "kernel": "zhouwei04/pf-warptryon-m1-student-training",
+  "version": 1,
+  "status": "zhouwei04/pf-warptryon-m1-student-training/1 has status \"KernelWorkerStatus.ERROR\"",
+  "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "precision": "torch.float16",
+  "updates_completed": 0,
+  "failure": "zstd executable unavailable",
+  "archived_log_sha256": "9f1766cace0b728739205baa144a9ffb0b614774d34bad9efa775df001096818",
+  "retry_version": 2
+}

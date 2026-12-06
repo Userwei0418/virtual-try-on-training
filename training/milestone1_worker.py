@@ -1,5 +1,6 @@
 """Run either Milestone 1 trainer on one immutable, checksum-verified input snapshot."""
 import argparse
+from errno import EXDEV
 import importlib.util
 import json
 import os
@@ -113,12 +114,23 @@ class Snapshots:
                 target = destination / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if name == "checkpoints":
-                    target.hardlink_to(source)
+                    try:
+                        target.hardlink_to(source)
+                    except OSError as error:
+                        if error.errno != EXDEV:
+                            raise
+                        shutil.copyfile(source, target)
                 else:
                     shutil.copyfile(source, target)
                 files[relative.as_posix()] = {"bytes": target.stat().st_size, "sha256": sha256(target)}
                 if periodic:
                     self.periodic_checkpoints.add(relative)
+        semantic_bundle = Path("datasets/v31_flow_semantic.tar.zst")
+        if self.index == 1 and (self.archive / semantic_bundle).is_file():
+            target = destination / semantic_bundle
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.archive / semantic_bundle, target)
+            files[semantic_bundle.as_posix()] = {"bytes": target.stat().st_size, "sha256": sha256(target)}
         write_json(destination / "MANIFEST.json", {"message": message, "files": files})
         write_json(self.output / "latest.json", {"snapshot": self.index, "message": message})
         print(message, flush=True)
