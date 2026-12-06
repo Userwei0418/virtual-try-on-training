@@ -1,0 +1,25 @@
+{
+  "attempts": [
+    3089,
+    3136
+  ],
+  "auto_qc_pass": 16,
+  "additional_visual_exclusions": [
+    3090,
+    3095,
+    3096,
+    3098,
+    3109,
+    3113,
+    3114,
+    3117,
+    3120,
+    3121,
+    3123,
+    3133,
+    3134,
+    3136
+  ],
+  "retained_new_pairs": 2,
+  "qualified_train_total": 998
+}

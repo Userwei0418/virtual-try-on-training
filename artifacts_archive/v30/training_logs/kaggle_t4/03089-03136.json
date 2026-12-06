@@ -1,0 +1,171 @@
+{
+  "kaggle_job": "zhouwei04/pfwarp-t4-teacher-03089-03136/1",
+  "platform": {
+    "job_sha256": "dd83fb285420fba4141024b5c221ebbc61426507dfbe339be184a60df18ec64b",
+    "shards": [
+      "v31_real_labels_03096",
+      "v31_real_labels_03104",
+      "v31_real_labels_03112",
+      "v31_real_labels_03120",
+      "v31_real_labels_03128",
+      "v31_real_labels_03136"
+    ],
+    "precision": "fp16",
+    "hardware": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "elapsed_seconds": 1238.78418583,
+    "complete": true
+  },
+  "shards": [
+    {
+      "start": 3089,
+      "end": 3096,
+      "bundle": "v31_real_labels_03096.tar.zst",
+      "sha256": "b258d60dec923215507932c9fc9086cb624228e3199624d2843d9126b809dfa4",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 193.711171804,
+          "allocated_mib": 5340.49853515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 174.445968761,
+          "allocated_mib": 5340.49853515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    },
+    {
+      "start": 3097,
+      "end": 3104,
+      "bundle": "v31_real_labels_03104.tar.zst",
+      "sha256": "c0ffd19c1431c7a5f8b46d94b038e4b3c3e46a0d399c71a1c4a346223a6787a6",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 197.52272814400004,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 175.26963733199995,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    },
+    {
+      "start": 3105,
+      "end": 3112,
+      "bundle": "v31_real_labels_03112.tar.zst",
+      "sha256": "cb56faf3fe138f0b133f50b802b648660736ebb80241c95684b3c314f95ca776",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 198.18047475900005,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 174.99164013900008,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    },
+    {
+      "start": 3113,
+      "end": 3120,
+      "bundle": "v31_real_labels_03120.tar.zst",
+      "sha256": "9bd9f3496ce25799acaf81cb6e543929a586991b01f7949c8b51bf063e5fbb4a",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 198.15641620600002,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 174.83162712399997,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    },
+    {
+      "start": 3121,
+      "end": 3128,
+      "bundle": "v31_real_labels_03128.tar.zst",
+      "sha256": "27f67ce48cfb5e6d0e540375be24e853d6bc767e88b72c909389639738013adb",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 198.260648671,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 174.883411765,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    },
+    {
+      "start": 3129,
+      "end": 3136,
+      "bundle": "v31_real_labels_03136.tar.zst",
+      "sha256": "36e9403d5917be8789ac645627ef89c2d77a0ea2bc7443361cfbca34338ed38b",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 197.71062305700002,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 174.91382237099992,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    }
+  ],
+  "candidate_count": 48,
+  "qc_pass": 16
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T02:52:29.967192+00:00",
+  "created_utc": "2026-12-06T06:55:07.063389+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -33,8 +33,8 @@
       "sha256": "f40ac7fa15e3be8852f7f0017fedd18a00d450103fb9a32ab2930922ee55cd4e"
     },
     "datasets/dataset_manifest_v31_real.jsonl": {
-      "bytes": 6890979,
-      "sha256": "732084f5e3e43bfc51ec55c73b3e33fce0365f56bfdcd0db164cd3c581b83e39"
+      "bytes": 7005876,
+      "sha256": "e96f62e049c79306d2cea4a40aca86315d7050bb5b843bea95eb387a005d95c3"
     },
     "datasets/historical_teacher_pairs.tar.zst": {
       "bytes": 271972435,
@@ -568,6 +568,30 @@
       "bytes": 10780950,
       "sha256": "f1c6695dda58f341ceda82e19e2db2f5614ec862dfa48c5d1c4bf429259342e5"
     },
+    "datasets/v31_real_labels_03096.tar.zst": {
+      "bytes": 9720575,
+      "sha256": "b258d60dec923215507932c9fc9086cb624228e3199624d2843d9126b809dfa4"
+    },
+    "datasets/v31_real_labels_03104.tar.zst": {
+      "bytes": 11128912,
+      "sha256": "c0ffd19c1431c7a5f8b46d94b038e4b3c3e46a0d399c71a1c4a346223a6787a6"
+    },
+    "datasets/v31_real_labels_03112.tar.zst": {
+      "bytes": 9747045,
+      "sha256": "cb56faf3fe138f0b133f50b802b648660736ebb80241c95684b3c314f95ca776"
+    },
+    "datasets/v31_real_labels_03120.tar.zst": {
+      "bytes": 11266684,
+      "sha256": "9bd9f3496ce25799acaf81cb6e543929a586991b01f7949c8b51bf063e5fbb4a"
+    },
+    "datasets/v31_real_labels_03128.tar.zst": {
+      "bytes": 11513905,
+      "sha256": "27f67ce48cfb5e6d0e540375be24e853d6bc767e88b72c909389639738013adb"
+    },
+    "datasets/v31_real_labels_03136.tar.zst": {
+      "bytes": 10440854,
+      "sha256": "36e9403d5917be8789ac645627ef89c2d77a0ea2bc7443361cfbca34338ed38b"
+    },
     "datasets/v40_heldout_groups.json": {
       "bytes": 232,
       "sha256": "5ada67c7db5b095ebf487f3217d8f5afbdbf2325043d71815178510ce6513b58"
@@ -599,6 +623,10 @@
     "training_logs/kaggle_t4/03073-03088.json": {
       "bytes": 1689,
       "sha256": "9c18a8ae4f1f6705323bbbc0b0bcd8c86fc7d411dbdd6146ee08c4ad487fa3aa"
+    },
+    "training_logs/kaggle_t4/03089-03136.json": {
+      "bytes": 4314,
+      "sha256": "a964753dc254f6e53717f9ffcb7df5225c7ccf167ee2860e3d1d2b035e159202"
     },
     "training_logs/v31_colab_console.log": {
       "bytes": 20212,

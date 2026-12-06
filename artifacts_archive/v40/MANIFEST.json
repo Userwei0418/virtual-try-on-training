@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T02:54:20.653618+00:00",
+  "created_utc": "2026-12-06T14:39:52.109885+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
@@ -99,6 +99,26 @@
     "evaluations/kaggle_t4_stage1_03088/visual_review.json": {
       "bytes": 193,
       "sha256": "d8eec5f08c1fe1fc98bc60eb4187c2ac1dbc8d50830bd48cb9f3770bc6c7cd26"
+    },
+    "evaluations/kaggle_t4_stage1_03136/auto-pass-1.jpg": {
+      "bytes": 361287,
+      "sha256": "ac2907af0b34595cd46ffd1e9010db6092152a855a2175b36bd57c1a6e3608dc"
+    },
+    "evaluations/kaggle_t4_stage1_03136/auto-pass-2.jpg": {
+      "bytes": 316035,
+      "sha256": "da2f2ac23a57fe748ab908e07a3b0efeb941d03c2711ebdaa69a3bc251d24b75"
+    },
+    "evaluations/kaggle_t4_stage1_03136/focused-QC-1.jpg": {
+      "bytes": 482365,
+      "sha256": "be1eaff522bfb7f3224452c4963fc6c60758dacaa8e26fe661d6304ece3f0a32"
+    },
+    "evaluations/kaggle_t4_stage1_03136/focused-QC-2.jpg": {
+      "bytes": 396495,
+      "sha256": "70abbd33fd21a67d0b792bada96758d7cc78e2ec3a68ddd0fcf7f57a6687214a"
+    },
+    "evaluations/kaggle_t4_stage1_03136/visual_review.json": {
+      "bytes": 304,
+      "sha256": "b93dadd3998b41f880e35862c18ca60bbe6e7b2150280c73f37102e381f6e462"
     },
     "evaluations/kaggle_t4_teacher_parity/baseline.json": {
       "bytes": 21281,
@@ -249,8 +269,8 @@
       "sha256": "707a4dfbe62b36362bc5cd88d491068b44b4ed6f5ce2c2562adf401f0b5c85c3"
     },
     "evaluations/label_review/visual_exclusions.jsonl": {
-      "bytes": 21617,
-      "sha256": "a9dbeb4a7eaf0d8072a278a3647529198d469a861ffe8f74af1761cf4d269486"
+      "bytes": 26278,
+      "sha256": "41ea865ded1f7843557af91eb723baf0efe13c4d423ea4944d2d67fe075e2fc3"
     },
     "evaluations/label_review/zero-logo-0.jpg": {
       "bytes": 339283,
