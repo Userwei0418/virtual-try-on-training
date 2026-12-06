@@ -1,0 +1,6 @@
+{"event": "step", "step": 1, "loss": 0.0018144421628676355, "reflow": 0.0018144421628676355, "unrolled": null, "optimizer_updated": true}
+{"event": "step", "step": 2, "loss": 0.001751840056385845, "reflow": 0.001751840056385845, "unrolled": null, "optimizer_updated": true}
+{"event": "step", "step": 3, "loss": 0.002778999274596572, "reflow": 0.002778999274596572, "unrolled": null, "optimizer_updated": true}
+{"event": "step", "step": 4, "loss": 0.48492516577243805, "reflow": 0.0014090633194427937, "unrolled": 0.4835161119699478, "optimizer_updated": true}
+{"event": "step", "step": 5, "loss": 0.0013456839951686561, "reflow": 0.0013456839951686561, "unrolled": null, "optimizer_updated": true}
+{"event": "step", "step": 6, "loss": 0.0030079084681347013, "reflow": 0.0030079084681347013, "unrolled": null, "optimizer_updated": true}

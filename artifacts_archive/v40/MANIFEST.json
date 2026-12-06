@@ -888,6 +888,18 @@
     "training_logs/milestone1/preflight/kaggle_submission.json": {
       "bytes": 276,
       "sha256": "c6373f6f22e312c36fd2794b228218f1cd9b219f2b90ba1eee3d62eb17249dc6"
+    },
+    "training_logs/milestone1/preflight/colab_lora_initial_metrics.jsonl": {
+      "bytes": 836,
+      "sha256": "b127846fa1708d81c365008f5b6d084fa9bbe5c96b638694156375738274551c"
+    },
+    "training_logs/milestone1/preflight/colab_lora_environment.json": {
+      "bytes": 411,
+      "sha256": "18d9ba9c75af4c65933b4b79ff436c16b175ceecacac1ebb6e2d28bd279026ee"
+    },
+    "training_logs/milestone1/preflight/colab_input_readback.json": {
+      "bytes": 139,
+      "sha256": "75c7be05489b6fd4494dab72e716aa62aca8380c238ed405de9c527ccbb66b04"
     }
   }
 }
