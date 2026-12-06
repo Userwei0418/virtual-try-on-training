@@ -1,0 +1,11 @@
+{
+  "scope": "Native 75-second replay at Step 1000 with pretrained initialization-only student bootstrap.",
+  "lora_sha256": "23371d805aee25b2b4d9779d71390b392cd124e80efe9be7e18356f0048f9dfa",
+  "average_fresh_fps": 21.503742157719543,
+  "minimum_5s_fps": 15.8,
+  "frames_with_keyframe_flow": 1613,
+  "warm_start_frames": 0,
+  "native_keyframes": 4,
+  "gate_passed": false,
+  "production_promoted": false
+}

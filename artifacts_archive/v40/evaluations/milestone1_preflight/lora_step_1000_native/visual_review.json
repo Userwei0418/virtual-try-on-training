@@ -1,0 +1,21 @@
+{
+  "scope": "Native 576x864 FASHN Fast-LoRA at 1000 optimizer updates, prior to Student completion.",
+  "reviewed": [
+    "blind_overview.jpg",
+    "closeup_overview.jpg"
+  ],
+  "max_face_core_alpha_all_8": 0,
+  "rectangular_crop_boundary_observed": false,
+  "cases": {
+    "front": "Neckline is clean. The twin peak mark still has a visible central dark hole and a distorted base.",
+    "side": "Shoulder contour follows the turn. Chest print remains smaller than the Teacher and has less clean perspective.",
+    "arm": "Horizontal forearm is visible and free of a dark ghost in this still. Near sleeve and collar contact are softer than the Teacher.",
+    "contrast": "High-contrast Polo color is removed. A faint V-shaped neckline persists and slight logo scale error is visible.",
+    "turn40": "Sleeve fit is close in shape, but false tattoo-like dark marks remain on exposed arms.",
+    "crossed": "Forearms remain in front. A blue source-shirt trace remains near the hair and the print scale is too large.",
+    "normal_indoor_shirt": "No rectangular edge. The chest mark remains oversized and its lower dark band differs.",
+    "wide_outerwear": "No rectangular edge. The thick jacket is replaced; the rendered forearms have obscured detail and an unnatural dark edge."
+  },
+  "strict_visual_gate_passed": false,
+  "validation_metrics_sha256": "0acc6139580c3bbe6a1bae3bbceed4581bb582bab2f101ab76c457c92fae6d78"
+}
