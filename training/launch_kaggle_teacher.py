@@ -132,7 +132,7 @@ def make_kernel(job, directory, slug):
     })
 
 
-def verify_shard(directory, record, expected, start):
+def verify_shard(directory, record, expected, start, *, label_backend="kaggle_t4_fp16"):
     rows = record["rows"]
     end = start + len(expected) - 1
     if not expected or record["start"] != start or record["end"] != end or len(rows) != len(expected):
@@ -146,7 +146,7 @@ def verify_shard(directory, record, expected, start):
         for key in ("sample_id", "original_sha256", "split", "source_url", "license", "job_id"):
             if row[key] != source[key]:
                 raise ValueError(f"Changed source provenance for {source['sample_id']}")
-        if row.get("label_backend") != "kaggle_t4_fp16":
+        if row.get("label_backend") != label_backend:
             raise ValueError("Wrong Teacher backend")
         if row.get("stage") == "source_rehydration":
             if row["accepted"] or not row.get("qc_reasons"):

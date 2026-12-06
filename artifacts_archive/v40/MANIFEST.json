@@ -1,12 +1,25 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T14:39:52.109885+00:00",
+  "created_utc": "2026-12-06T15:18:16.422443+00:00",
   "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
   "environment": null,
   "files": {
     "evaluations/acceptance_status.json": {
       "bytes": 1206,
       "sha256": "c00fa105870c7bdf12e64677254e820bbd92feb86b707de39b1e7b7e9aed6060"
+    },
+    "evaluations/colab_t4_stage1_03185/first-batch-review.jpg": {
+      "bytes": 269003,
+      "sha256": "aa095c3cca20ee16851786d740f04e1f30f83ef7f90226cde903bd266f472894"
+    },
+    "evaluations/colab_t4_stage1_03185/visual_review.json": {
+      "bytes": 586,
+      "sha256": "2fc70ae8b4a66936e8614f3e2fc5ff768d7248d65a92df433bb0da7951f139df"
     },
     "evaluations/kaggle_t4_batch4/comparison-1.jpg": {
       "bytes": 339246,
@@ -269,8 +282,8 @@
       "sha256": "707a4dfbe62b36362bc5cd88d491068b44b4ed6f5ce2c2562adf401f0b5c85c3"
     },
     "evaluations/label_review/visual_exclusions.jsonl": {
-      "bytes": 26278,
-      "sha256": "41ea865ded1f7843557af91eb723baf0efe13c4d423ea4944d2d67fe075e2fc3"
+      "bytes": 26675,
+      "sha256": "478dda25b5b2e583d814981b22ba6081440892e47ee08cbc95287f42c78230cd"
     },
     "evaluations/label_review/zero-logo-0.jpg": {
       "bytes": 339283,
@@ -483,6 +496,22 @@
     "notebooks/v40_unified_colab.ipynb": {
       "bytes": 3443,
       "sha256": "c268610bef9cdb69a3988161193e772e098f6cf9338d4cc70d5f189af589350a"
+    },
+    "training_logs/colab_t4/03185-03232/MANIFEST.json": {
+      "bytes": 862,
+      "sha256": "a960b2d926cd8c787b747760ca841e0d8d52ba52ff5377229d815cd89b45be3b"
+    },
+    "training_logs/colab_t4/03185-03232/job.json": {
+      "bytes": 73332,
+      "sha256": "658a2c7cf7b7c14e0e37d8d5ab55d07fc7b6739831b6a93ffcc62450288c612e"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03188.json": {
+      "bytes": 17022,
+      "sha256": "64dc0ae1de590d0ab6c1f15209be5acbea4917fb97068451b36b9e8279b8b5d7"
+    },
+    "training_logs/colab_t4/03185-03232/v31_real_labels_03188.tar.zst": {
+      "bytes": 5518782,
+      "sha256": "ae938812da22301bc2dfd92bf6db4c52f6ac2814d1173a63c74f911960a20ea2"
     }
   }
 }

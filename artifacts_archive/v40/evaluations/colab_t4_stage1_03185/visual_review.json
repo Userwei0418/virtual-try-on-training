@@ -1,0 +1,21 @@
+{
+  "range": [
+    3185,
+    3188
+  ],
+  "inspected": 4,
+  "automatic_qc_passes": 1,
+  "visual_passes": 0,
+  "exclusions": [
+    {
+      "sample_id": "oi-08daf8ea74acec92",
+      "split": "train",
+      "rejected": true,
+      "reason": "arm_and_print_geometry",
+      "notes": "The Teacher produces a sleeveless shoulder, dark coverage over the forearm and a broken chest print while handling the camera.",
+      "attempt": 3186,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03185–03188",
+      "sheet": "../colab_t4_stage1_03185/first-batch-review.jpg"
+    }
+  ]
+}

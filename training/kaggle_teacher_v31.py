@@ -70,9 +70,10 @@ def setup_assets(work):
 
 
 class T4Labeler:
-    def __init__(self, index, weights, source, garment):
+    def __init__(self, index, weights, source, garment, *, label_backend="kaggle_t4_fp16"):
         torch.cuda.set_device(index)
         self.index = index
+        self.label_backend = label_backend
         _, poses, _ = upstream(str(source))
         detector = poses.DWposeDetector(checkpoints_dir=str(weights / "dwpose"), device="cpu")
         self.model = FashnV15(weights, garment, f"cuda:{index}", source=str(source), detector=detector,
@@ -85,7 +86,7 @@ class T4Labeler:
         torch.cuda.set_device(self.index)
         real = [(row, person) for row, (person, _) in zip(rows, decoded, strict=True) if person is not None]
         records = {row["sample_id"]: dict(row, accepted=False, stage="source_rehydration", qc_reasons=[reason],
-                                           label_backend="kaggle_t4_fp16")
+                                           label_backend=self.label_backend)
                    for row, (person, reason) in zip(rows, decoded, strict=True) if person is None}
         if not real:
             return [records[row["sample_id"]] for row in rows], None
@@ -105,16 +106,16 @@ class T4Labeler:
                    "reserved_mib": torch.cuda.max_memory_reserved(self.index) / 2**20}
         for i, (row, person) in enumerate(real):
             record = record_teacher_pair(archive, row, person, images[i], condition[i], self.poses, self.parser, seeds[i], STEPS)
-            records[row["sample_id"]] = dict(record, teacher_precision="fp16", label_backend="kaggle_t4_fp16",
+            records[row["sample_id"]] = dict(record, teacher_precision="fp16", label_backend=self.label_backend,
                                                teacher_pose_provider="CPUExecutionProvider")
         return [records[row["sample_id"]] for row in rows], metrics
 
 
-def seal(output, scratch, entries, first, last, timing):
+def seal(output, scratch, entries, first, last, timing, *, allow_empty=False):
     import zstandard
 
     files = sorted(path for path in scratch.rglob("*") if path.is_file())
-    if not files:
+    if not files and not allow_empty:
         raise RuntimeError("No source could be rehydrated for this group")
     stem = f"v31_real_labels_{last:05d}"
     bundle = output / f"{stem}.tar.zst"
@@ -127,7 +128,8 @@ def seal(output, scratch, entries, first, last, timing):
     write_json(output / f"{stem}.json", {"start": first, "end": last, "bundle": bundle.name,
                "sha256": sha256(bundle), "members": {path.relative_to(scratch).as_posix(): sha256(path) for path in files},
                "rows": entries, "timing": timing})
-    shutil.rmtree(scratch)
+    if scratch.is_dir():
+        shutil.rmtree(scratch)
     return stem
 
 
