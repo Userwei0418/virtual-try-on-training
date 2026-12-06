@@ -1,0 +1,16 @@
+{
+  "verified_optimizer_updates": 800,
+  "colab": {
+    "gpu": "T4",
+    "compute_units": 2422.73,
+    "usage_rate_units_per_hour": 1.32,
+    "active_assignments": 1
+  },
+  "kaggle": {
+    "gpu_hours_used": 1.28,
+    "gpu_hours_remaining": 28.72,
+    "gpu_hours_total": 30,
+    "student_status": "QUEUED"
+  },
+  "extra_paid_resources_started": false
+}

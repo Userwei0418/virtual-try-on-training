@@ -2886,8 +2886,8 @@
       "sha256": "b689a60f7d1de38a42184b798963772bfb7ccdaaca2f0a89f2c5988a2161e08d"
     },
     "evaluations/milestone1_preflight/chrome720p_native_step750/review.json": {
-      "bytes": 568,
-      "sha256": "1d60a6bae3223ed57e993acfa3293529c0969ecb8f7087abfa4a2100d7de78aa"
+      "bytes": 1042,
+      "sha256": "3f721acf421e5b2878f62da819a0361fd090191967461ec5ca391a91f82cb7e0"
     },
     "evaluations/milestone1_preflight/lora_step750_motion/diagnostic.json": {
       "bytes": 1251,
@@ -3000,6 +3000,22 @@
     "training_logs/milestone1/lora/snapshot-0019/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19100178,
       "sha256": "cc4d4386448a6d3fade059602188c1f680f4d2a7fb6b656c8f34f11900c5bf92"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step750/loop-uvloop.json": {
+      "bytes": 1727,
+      "sha256": "e1985dc70786ba372e6f8e4363981c041bd22291dc7eac32f2d534ae2a4878cb"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step750/loop-asyncio.json": {
+      "bytes": 1745,
+      "sha256": "4d017bf5e77984cd51fcdd4badd2a5495fdb0f6a79a6e4953468d2013cfab29f"
+    },
+    "training_logs/milestone1/preflight/colab_800_usage.json": {
+      "bytes": 352,
+      "sha256": "f2b8d4d89507b90861e3aceb49ddee896dc64ca602492b525cee77ac6f89d9ef"
+    },
+    "training_logs/milestone1/preflight/student_flow_coreml_untrained.json": {
+      "bytes": 243,
+      "sha256": "43913023ff066e97d7709e7b2a2d8286546bb8be7267393d3ecdc168d3b0880f"
     }
   }
 }

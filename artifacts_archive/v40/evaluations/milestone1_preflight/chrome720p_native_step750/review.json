@@ -14,5 +14,24 @@
   },
   "gate_passed": false,
   "adopted": false,
-  "observations": "Packet recycling did not meet the five-second minimum. Snapshot processing overlapped the second run; these samples do not isolate the cause of the slower tail."
+  "observations": "Packet recycling did not meet the five-second minimum. Snapshot processing overlapped the second run; these samples do not isolate the cause of the slower tail.",
+  "event_loop_comparison": {
+    "runs": {
+      "uvloop": {
+        "average_fresh_fps": 22.00789812767848,
+        "min_5s_fps": 16.0,
+        "server_p95_ms": 87.4585189819336,
+        "keyframes": 2
+      },
+      "asyncio": {
+        "average_fresh_fps": 19.81828104973228,
+        "min_5s_fps": 14.2,
+        "server_p95_ms": 109.92623443603514,
+        "keyframes": 2
+      }
+    },
+    "uvloop_version": "0.23.0",
+    "adopted": false,
+    "gate_passed": false
+  }
 }

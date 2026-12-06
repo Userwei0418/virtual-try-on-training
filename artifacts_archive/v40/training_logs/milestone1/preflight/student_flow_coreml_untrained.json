@@ -1,0 +1,8 @@
+{
+  "component": "full native correspondence",
+  "export_status": "unsupported compiler operation",
+  "converter": "coremltools 9.0",
+  "unsupported_pytorch_operator": "upsample_bicubic2d",
+  "throughput_measured": false,
+  "adopted": false
+}
