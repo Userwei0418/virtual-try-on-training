@@ -34,6 +34,8 @@ def verify(root):
     acceptance = json_file(ev / "acceptance_measurements.json")
     timing = acceptance.get("timing", {}).get("576x320", {})
     loom = json_file(logs / "fashn_fast_lora_validation.json")
+    lora_updates = {row["step"] for row in read_lines(logs / "fashn_fast_lora_metrics.jsonl")
+                    if row.get("event") == "step" and row.get("optimizer_updated") is True}
     fine_tune = json_file(logs / "v31_best_validation.json").get("metrics", {})
     student_epochs = [item["epoch"] for item in read_lines(logs / "v31_metrics_history.jsonl")
                       if item.get("event") == "epoch"]
@@ -76,7 +78,8 @@ def verify(root):
 
     gates = {
         "distinct_qc_approved_real_training_pairs": real >= 950,
-        "required_training_steps_and_epochs": (loom.get("step", 0) >= 1500 and len(student_epochs) >= 45
+        "required_training_steps_and_epochs": (loom.get("step", 0) >= 1500 and len(lora_updates) >= 1500
+                                               and len(student_epochs) >= 45
                                                and student_epochs == list(range(1, len(student_epochs) + 1))),
         "trained_checkpoints_match_acceptance": (lora.is_file() and student.is_file()
                                                  and acceptance.get("student_sha256") == sha256(student)
