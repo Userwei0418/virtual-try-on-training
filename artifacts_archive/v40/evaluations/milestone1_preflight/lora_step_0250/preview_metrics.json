@@ -1,0 +1,67 @@
+{
+  "stage": "early_step_250",
+  "initial_checkpoint_sha256": "46dd2c51664ad82dfe7e990239037cb8b9027f588cf077f60fa7367fa2ca587e",
+  "rendered": {
+    "front": {
+      "input_sha256": "8856ddc38dda5329971c4f86ea181032bbe0f2aebb51168db2b28dc8846cc4a8",
+      "keyframe_ms": 24826.64183410816,
+      "face_core_pixels": 9715,
+      "max_face_alpha": 0,
+      "output_sha256": "e7e20ea1303d75da58765b8e2841ef4ced95229f5fdda352b5a989f7323fa204"
+    },
+    "side": {
+      "input_sha256": "16aafe2ddeadc8c644e2da13e0cb3fccedf88917a638628c5278eff09ee52a82",
+      "keyframe_ms": 9724.44258397445,
+      "face_core_pixels": 10082,
+      "max_face_alpha": 0,
+      "output_sha256": "8464b630263043ce3bd25800f5ed12854e17e2960228552e2cebcda701b76d5b"
+    },
+    "arm": {
+      "input_sha256": "6c460a5e007423b7dc7a2ceba70e1e1a89332367193300a96a738c2b1b1a50ce",
+      "keyframe_ms": 11922.051124973223,
+      "face_core_pixels": 9760,
+      "max_face_alpha": 0,
+      "output_sha256": "77c929d829eb54cdf7accdec38e9c25d1170aae942eb7a54baee27ce2e3f5b37"
+    },
+    "contrast": {
+      "input_sha256": "680345173e4912ce4b53cb31fa57cfa150ea0b425ce3ff98a5b8bb18a8f3d28a",
+      "keyframe_ms": 12965.40804184042,
+      "face_core_pixels": 22199,
+      "max_face_alpha": 0,
+      "output_sha256": "fbac1ff41e0998ed48f38b0501b748fcf5d7808deb5c65f0c2a983fd321ff103"
+    },
+    "turn40": {
+      "input_sha256": "2334e27d96ad8a7008a7fe82263924c98940d20ab7dc879899619f64fde9e73d",
+      "keyframe_ms": 10202.007125131786,
+      "face_core_pixels": 25755,
+      "max_face_alpha": 0,
+      "output_sha256": "5d50c60df0a3d98165a50bfd23848f83838fa5444ed9f26217a8748e4425ee90"
+    },
+    "crossed": {
+      "input_sha256": "6b079f3ef477eb05b47ff70eaf164128ada8c26d1ceebd9bdfc2f942bc931fc7",
+      "keyframe_ms": 8131.960291881114,
+      "face_core_pixels": 37002,
+      "max_face_alpha": 0,
+      "output_sha256": "d0001036e102b1c0b09192871ceb05466c52fb1709953403c802b826050bdb6a"
+    },
+    "normal_indoor_shirt": {
+      "input_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "keyframe_ms": 8070.556000107899,
+      "face_core_pixels": 19398,
+      "max_face_alpha": 0,
+      "output_sha256": "a690d3c2a7d9450f97a0bcf667e354e5d71260b921419df3df48c4f52222d442"
+    },
+    "wide_outerwear": {
+      "input_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "keyframe_ms": 8846.753540914506,
+      "face_core_pixels": 8137,
+      "max_face_alpha": 0,
+      "output_sha256": "685e87bfe32ed650e89f37d0a2ccaa1daab3dc892f342874acb7294b101de4c4"
+    }
+  },
+  "release_candidate": false,
+  "fashn_canvas": [
+    384,
+    576
+  ]
+}

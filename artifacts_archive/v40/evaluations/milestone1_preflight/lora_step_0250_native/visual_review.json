@@ -1,0 +1,9 @@
+{
+  "status": "preflight_only",
+  "checkpoint_step": 250,
+  "observations": {
+    "side": "Native inference follows the full side torso and removes the midriff band seen in the fast canvas.",
+    "crossed": "The orange print remains visible with a slightly mottled edge, blue shoulder trace and fine neckline remnant.",
+    "wide_outerwear": "Native inference removes the distinct orange marks on the forearms. A darker arm transition remains."
+  }
+}

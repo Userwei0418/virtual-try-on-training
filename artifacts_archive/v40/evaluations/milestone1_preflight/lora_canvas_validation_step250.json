@@ -1,0 +1,120 @@
+{
+  "step": 250,
+  "adapter_sha256": "46dd2c51664ad82dfe7e990239037cb8b9027f588cf077f60fa7367fa2ca587e",
+  "same_seeds": true,
+  "stage": "preflight_only",
+  "canvases": {
+    "fast": {
+      "shape": [
+        576,
+        384
+      ],
+      "samples": [
+        {
+          "psnr": 20.67999839782715,
+          "ssim": 0.8678996562957764,
+          "lpips": 0.18157050013542175,
+          "keyframe_model_ms": 6439.639375079423,
+          "sample_sha256": "00da47a0d6a83a07a0dd5fe2b367acf8ec8afc7858ebab8d8f818d7d7f5d80ee"
+        },
+        {
+          "psnr": 21.690433502197266,
+          "ssim": 0.849169909954071,
+          "lpips": 0.19263043999671936,
+          "keyframe_model_ms": 6734.6725419629365,
+          "sample_sha256": "02fe22fd8bd0b1055132d75369d8f93177f60cd921a44e8199473520d88c95d8"
+        },
+        {
+          "psnr": 16.41454315185547,
+          "ssim": 0.7991268038749695,
+          "lpips": 0.27891895174980164,
+          "keyframe_model_ms": 6316.486250143498,
+          "sample_sha256": "05de226734659ea971ccbbe45e6d9b620f072cd6edaca23c37d28aebe5fe8824"
+        },
+        {
+          "psnr": 24.01724624633789,
+          "ssim": 0.8920126557350159,
+          "lpips": 0.19329971075057983,
+          "keyframe_model_ms": 6078.509208979085,
+          "sample_sha256": "07d7f122a2e93b810c001b541a2251078d1b14adb69b78647556ab20ff25a801"
+        },
+        {
+          "psnr": 18.477224349975586,
+          "ssim": 0.7718121409416199,
+          "lpips": 0.2186666578054428,
+          "keyframe_model_ms": 6138.596707955003,
+          "sample_sha256": "0afb21ebe0d848746ebc6c66640fb58531fad7ba75f22a407b72d473d7e9df21"
+        },
+        {
+          "psnr": 17.112314224243164,
+          "ssim": 0.7566449046134949,
+          "lpips": 0.3217443823814392,
+          "keyframe_model_ms": 6501.030500046909,
+          "sample_sha256": "0b74bbf307f25cf135ebee182b84c7e41dd0f0323f93bf2b95d345d1f53b44fa"
+        }
+      ],
+      "metrics": {
+        "psnr": 19.73195997873942,
+        "ssim": 0.822777678569158,
+        "lpips": 0.23113844046990076
+      },
+      "median_model_ms": 6316.486250143498
+    },
+    "native": {
+      "shape": [
+        864,
+        576
+      ],
+      "samples": [
+        {
+          "psnr": 29.000019073486328,
+          "ssim": 0.95925372838974,
+          "lpips": 0.04679522663354874,
+          "keyframe_model_ms": 17380.441833054647,
+          "sample_sha256": "00da47a0d6a83a07a0dd5fe2b367acf8ec8afc7858ebab8d8f818d7d7f5d80ee"
+        },
+        {
+          "psnr": 29.266511917114258,
+          "ssim": 0.9626378417015076,
+          "lpips": 0.0650847926735878,
+          "keyframe_model_ms": 18770.144457928836,
+          "sample_sha256": "02fe22fd8bd0b1055132d75369d8f93177f60cd921a44e8199473520d88c95d8"
+        },
+        {
+          "psnr": 27.818756103515625,
+          "ssim": 0.9641469120979309,
+          "lpips": 0.0558190681040287,
+          "keyframe_model_ms": 17868.628332857043,
+          "sample_sha256": "05de226734659ea971ccbbe45e6d9b620f072cd6edaca23c37d28aebe5fe8824"
+        },
+        {
+          "psnr": 33.440032958984375,
+          "ssim": 0.9740772247314453,
+          "lpips": 0.028795789927244186,
+          "keyframe_model_ms": 17237.88525001146,
+          "sample_sha256": "07d7f122a2e93b810c001b541a2251078d1b14adb69b78647556ab20ff25a801"
+        },
+        {
+          "psnr": 27.032238006591797,
+          "ssim": 0.9653559327125549,
+          "lpips": 0.04148013889789581,
+          "keyframe_model_ms": 17132.527417037636,
+          "sample_sha256": "0afb21ebe0d848746ebc6c66640fb58531fad7ba75f22a407b72d473d7e9df21"
+        },
+        {
+          "psnr": 24.61334991455078,
+          "ssim": 0.9143561720848083,
+          "lpips": 0.1175960898399353,
+          "keyframe_model_ms": 17930.399083998054,
+          "sample_sha256": "0b74bbf307f25cf135ebee182b84c7e41dd0f0323f93bf2b95d345d1f53b44fa"
+        }
+      ],
+      "metrics": {
+        "psnr": 28.52848466237386,
+        "ssim": 0.9566379686196645,
+        "lpips": 0.05926185101270676
+      },
+      "median_model_ms": 17868.628332857043
+    }
+  }
+}

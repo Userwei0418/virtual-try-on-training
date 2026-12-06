@@ -1,0 +1,32 @@
+{
+  "stage": "early_step_250",
+  "initial_checkpoint_sha256": "46dd2c51664ad82dfe7e990239037cb8b9027f588cf077f60fa7367fa2ca587e",
+  "rendered": {
+    "side": {
+      "input_sha256": "16aafe2ddeadc8c644e2da13e0cb3fccedf88917a638628c5278eff09ee52a82",
+      "keyframe_ms": 41184.2932079453,
+      "face_core_pixels": 10082,
+      "max_face_alpha": 0,
+      "output_sha256": "3a00b932734e0862c28aaeca3a28338cabc16424fbc5384c358bd6c15cfa7455"
+    },
+    "crossed": {
+      "input_sha256": "6b079f3ef477eb05b47ff70eaf164128ada8c26d1ceebd9bdfc2f942bc931fc7",
+      "keyframe_ms": 17867.365499958396,
+      "face_core_pixels": 37002,
+      "max_face_alpha": 0,
+      "output_sha256": "a8e9dbd66f5e5f58a35f83d877aa4dac8aeb96e8a1bf09945c364ae9c6caa7cf"
+    },
+    "wide_outerwear": {
+      "input_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "keyframe_ms": 21697.92279182002,
+      "face_core_pixels": 8137,
+      "max_face_alpha": 0,
+      "output_sha256": "6dcdd6e94a7e6bd5bf8d2b9c14655360215bd674e6e5efe703a0fb8d9b7b9645"
+    }
+  },
+  "release_candidate": false,
+  "fashn_canvas": [
+    576,
+    864
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "diagnostic_failed_release_gate",
+  "checkpoint": "actual Fast-LoRA 250 optimizer updates; assembled, untrained V3.1 warm start",
+  "clip": "same 1280x720 real motion replay and digest for all three successful probe runs",
+  "opencv_mps": {
+    "result": "fresh-frame minimum below 24",
+    "new_generated_keyframes": 3
+  },
+  "coreml_cpu_and_ne": {
+    "result": "native keyframe prediction failed after successful model load; no FPS pass"
+  },
+  "coreml_cpu_and_gpu": {
+    "result": "native first keyframe generated; zero subsequent keyframes"
+  },
+  "mps_block_yield": {
+    "result": "zero subsequent keyframes and large camera display stall; variant rejected"
+  }
+}

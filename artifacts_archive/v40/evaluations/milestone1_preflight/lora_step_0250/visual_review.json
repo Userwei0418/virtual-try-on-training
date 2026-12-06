@@ -1,0 +1,14 @@
+{
+  "status": "preflight_only",
+  "checkpoint_step": 250,
+  "observations": {
+    "front": "The garment has a bright horizontal band near the waist.",
+    "side": "A band of visible midriff and the former sleeve edge remain.",
+    "arm": "The lifted arm is in front of the replacement, and only part of the print is visible.",
+    "contrast": "The print is brighter than at step 100, with weaker cloth folds than the Teacher.",
+    "turn40": "The orange logo lies on the chest with perspective compression and soft edges.",
+    "crossed": "A blue highlight near the upper shoulder and a dark, low-contrast logo remain.",
+    "normal_indoor_shirt": "The replacement covers the body and the print is clearer than at step 100.",
+    "wide_outerwear": "Orange print-like fragments spill onto the forearms."
+  }
+}
