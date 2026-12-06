@@ -1336,6 +1336,98 @@
     "training_logs/milestone1/lora/snapshot-0006/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 21292307,
       "sha256": "675ff16763830cd196486047aeabf29a1a6324b7c98578df4f954ee3384a114c"
+    },
+    "evaluations/milestone1_preflight/MANIFEST.json": {
+      "bytes": 3530,
+      "sha256": "025bf64ebef505fa978f10e70a9905bbbd59202b0d21645e77b294fb55ca5df4"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100_native/blind_overview.jpg": {
+      "bytes": 92894,
+      "sha256": "cb822837dacd64b8bf038e994a50d91dfd5d39f2a4a477abfac23004c84a9191"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100_native/preview_metrics.json": {
+      "bytes": 1447,
+      "sha256": "3ee37bf98ae282d2fa7ac5aa8ed9b177df029737a33675cf80b24791167249ad"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100_native/fashn-step100-side.png": {
+      "bytes": 528656,
+      "sha256": "acc921cc15f61fe7537157324b86d001ec8738f2d4e6e032411518b20350883a"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100_native/closeup_overview.jpg": {
+      "bytes": 21911,
+      "sha256": "6842412b2786889bc1da528812e194594abda6aa9c52e60ab4c804e3a20d8d81"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100_native/fashn-step100-wide_outerwear.png": {
+      "bytes": 508143,
+      "sha256": "7573b01eb9a8d0a8e0b71bf2ae40ea9bea8f373d7f2865c1bc6f9835c94e19d8"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100_native/visual_review.json": {
+      "bytes": 490,
+      "sha256": "2af41c3a318998dd42a445f1038413731a21fa4d7ae907fb71451ff1ecf4470a"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100_native/fashn-step100-crossed.png": {
+      "bytes": 599318,
+      "sha256": "23f7d4997b1e601e6fca7b9ef52af73fb4b82dad737ecd1efcd637fe3564470c"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-arm.png": {
+      "bytes": 519923,
+      "sha256": "e8859a9405b71f22165099e3a16472e965a5acc624212dd6796011cebf49b6be"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-front.png": {
+      "bytes": 517152,
+      "sha256": "f93e9a4291602c8ec3a8f7514b1fa7aafa53774ef73d576b496098ab160de397"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/blind_overview.jpg": {
+      "bytes": 262891,
+      "sha256": "b6add2b767ec07439092ec74757aa0c074cb9f1ce1e8bc6cdfef7f7f37fce228"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/preview_metrics.json": {
+      "bytes": 3582,
+      "sha256": "3e6d3085a1a5fb6ddcde7f2eb30327fd7ee13c2753f20aef0fc496292bad915e"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-side.png": {
+      "bytes": 540186,
+      "sha256": "f9711c3efe56cdc456e2e135de08980f4e347b0fafc12b1323ad5920e2872a30"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/closeup_overview.jpg": {
+      "bytes": 40090,
+      "sha256": "f6fe55ce673475b5ae9f27a195aaec70394b469cae015b0ec1831efe6c8a17f7"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-wide_outerwear.png": {
+      "bytes": 487522,
+      "sha256": "ae8d4a481652e933c03ab54aff93395058bf8756c756fe5bb2c8d992ddd83928"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-normal_indoor_shirt.png": {
+      "bytes": 385068,
+      "sha256": "1756a8fec0b4a7025435e62fb71ef0534ac3f3a37ff02352bc6dd73d06b6b5ea"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-contrast.png": {
+      "bytes": 495309,
+      "sha256": "c6af83cc102c89a66c0d3a5cd94d34dac9bc239372d63d1f59932e1f97245ffc"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-turn40.png": {
+      "bytes": 512467,
+      "sha256": "9b973b875fe6f06a117c7fc2fed6629a65acf428b8c16ac7b0c312d83a4f0d2d"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/visual_review.json": {
+      "bytes": 872,
+      "sha256": "8012cbc8b5b79661ae67298c3787262b1cec527deb8a1e33819256d40ce13018"
+    },
+    "evaluations/milestone1_preflight/lora_step_0100/fashn-step100-crossed.png": {
+      "bytes": 608822,
+      "sha256": "361eadc46732b100e95d609c32274fc60cd0125d7adb073cfc5ce0c7af42ff65"
+    },
+    "training_logs/milestone1/preflight/github_input_readback.json": {
+      "bytes": 166,
+      "sha256": "15254b070875bda84efd8651d823a439f505ed16059905d94bd61231fd5e8427"
+    },
+    "training_logs/milestone1/preflight/github_step150_readback.json": {
+      "bytes": 164,
+      "sha256": "7a0a75ef41b96d9634e9e6656289879d4c1fff01923c0f6274bf73843e59fc58"
+    },
+    "training_logs/milestone1/preflight/student_mps_backward.json": {
+      "bytes": 652,
+      "sha256": "040060faa7aa51d6ba016f270ea93911d5382ca9b809b5528c45c52f0d2b6475"
     }
   }
 }

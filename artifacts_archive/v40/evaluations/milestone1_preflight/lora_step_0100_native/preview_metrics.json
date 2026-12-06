@@ -1,0 +1,42 @@
+{
+  "stage": "early_step_100",
+  "initial_checkpoint_sha256": "bd99a39e6fbdcd4026590291e5659900cf57541cdc500cd54058310891a14fc8",
+  "rendered": {
+    "side": {
+      "input_sha256": "16aafe2ddeadc8c644e2da13e0cb3fccedf88917a638628c5278eff09ee52a82",
+      "keyframe_ms": 28536.037874873728,
+      "face_core_pixels": 10082,
+      "max_face_alpha": 0,
+      "output_sha256": "acc921cc15f61fe7537157324b86d001ec8738f2d4e6e032411518b20350883a",
+      "against_archived_teacher": {
+        "psnr": 23.89360809326172,
+        "ssim": 0.9186358451843262,
+        "lpips": 0.13915398716926575
+      }
+    },
+    "crossed": {
+      "input_sha256": "6b079f3ef477eb05b47ff70eaf164128ada8c26d1ceebd9bdfc2f942bc931fc7",
+      "keyframe_ms": 16252.30074999854,
+      "face_core_pixels": 37002,
+      "max_face_alpha": 0,
+      "output_sha256": "23f7d4997b1e601e6fca7b9ef52af73fb4b82dad737ecd1efcd637fe3564470c",
+      "against_archived_teacher": {
+        "psnr": 18.625591278076172,
+        "ssim": 0.8395533561706543,
+        "lpips": 0.24682846665382385
+      }
+    },
+    "wide_outerwear": {
+      "input_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "keyframe_ms": 16964.757792185992,
+      "face_core_pixels": 8137,
+      "max_face_alpha": 0,
+      "output_sha256": "7573b01eb9a8d0a8e0b71bf2ae40ea9bea8f373d7f2865c1bc6f9835c94e19d8"
+    }
+  },
+  "release_candidate": false,
+  "fashn_canvas": [
+    576,
+    864
+  ]
+}

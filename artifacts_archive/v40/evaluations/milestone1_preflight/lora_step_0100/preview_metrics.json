@@ -1,0 +1,97 @@
+{
+  "stage": "early_step_100",
+  "initial_checkpoint_sha256": "bd99a39e6fbdcd4026590291e5659900cf57541cdc500cd54058310891a14fc8",
+  "rendered": {
+    "front": {
+      "input_sha256": "8856ddc38dda5329971c4f86ea181032bbe0f2aebb51168db2b28dc8846cc4a8",
+      "keyframe_ms": 18157.998958136886,
+      "face_core_pixels": 9715,
+      "max_face_alpha": 0,
+      "output_sha256": "f93e9a4291602c8ec3a8f7514b1fa7aafa53774ef73d576b496098ab160de397",
+      "against_archived_teacher": {
+        "psnr": 23.154415130615234,
+        "ssim": 0.9103617668151855,
+        "lpips": 0.15414920449256897
+      }
+    },
+    "side": {
+      "input_sha256": "16aafe2ddeadc8c644e2da13e0cb3fccedf88917a638628c5278eff09ee52a82",
+      "keyframe_ms": 7112.0100419502705,
+      "face_core_pixels": 10082,
+      "max_face_alpha": 0,
+      "output_sha256": "f9711c3efe56cdc456e2e135de08980f4e347b0fafc12b1323ad5920e2872a30",
+      "against_archived_teacher": {
+        "psnr": 24.875276565551758,
+        "ssim": 0.9091690182685852,
+        "lpips": 0.15554183721542358
+      }
+    },
+    "arm": {
+      "input_sha256": "6c460a5e007423b7dc7a2ceba70e1e1a89332367193300a96a738c2b1b1a50ce",
+      "keyframe_ms": 5709.40004196018,
+      "face_core_pixels": 9760,
+      "max_face_alpha": 0,
+      "output_sha256": "e8859a9405b71f22165099e3a16472e965a5acc624212dd6796011cebf49b6be",
+      "against_archived_teacher": {
+        "psnr": 23.053955078125,
+        "ssim": 0.892293393611908,
+        "lpips": 0.17899155616760254
+      }
+    },
+    "contrast": {
+      "input_sha256": "680345173e4912ce4b53cb31fa57cfa150ea0b425ce3ff98a5b8bb18a8f3d28a",
+      "keyframe_ms": 6031.3620830420405,
+      "face_core_pixels": 22199,
+      "max_face_alpha": 0,
+      "output_sha256": "c6af83cc102c89a66c0d3a5cd94d34dac9bc239372d63d1f59932e1f97245ffc",
+      "against_archived_teacher": {
+        "psnr": 16.553359985351562,
+        "ssim": 0.684495747089386,
+        "lpips": 0.32424986362457275
+      }
+    },
+    "turn40": {
+      "input_sha256": "2334e27d96ad8a7008a7fe82263924c98940d20ab7dc879899619f64fde9e73d",
+      "keyframe_ms": 6675.185624975711,
+      "face_core_pixels": 25755,
+      "max_face_alpha": 0,
+      "output_sha256": "9b973b875fe6f06a117c7fc2fed6629a65acf428b8c16ac7b0c312d83a4f0d2d",
+      "against_archived_teacher": {
+        "psnr": 20.98357391357422,
+        "ssim": 0.8199570775032043,
+        "lpips": 0.22366800904273987
+      }
+    },
+    "crossed": {
+      "input_sha256": "6b079f3ef477eb05b47ff70eaf164128ada8c26d1ceebd9bdfc2f942bc931fc7",
+      "keyframe_ms": 7553.2545410096645,
+      "face_core_pixels": 37002,
+      "max_face_alpha": 0,
+      "output_sha256": "361eadc46732b100e95d609c32274fc60cd0125d7adb073cfc5ce0c7af42ff65",
+      "against_archived_teacher": {
+        "psnr": 19.230072021484375,
+        "ssim": 0.784750759601593,
+        "lpips": 0.23842209577560425
+      }
+    },
+    "normal_indoor_shirt": {
+      "input_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "keyframe_ms": 6290.562125155702,
+      "face_core_pixels": 19398,
+      "max_face_alpha": 0,
+      "output_sha256": "1756a8fec0b4a7025435e62fb71ef0534ac3f3a37ff02352bc6dd73d06b6b5ea"
+    },
+    "wide_outerwear": {
+      "input_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "keyframe_ms": 6164.268624968827,
+      "face_core_pixels": 8137,
+      "max_face_alpha": 0,
+      "output_sha256": "ae8d4a481652e933c03ab54aff93395058bf8756c756fe5bb2c8d992ddd83928"
+    }
+  },
+  "release_candidate": false,
+  "fashn_canvas": [
+    384,
+    576
+  ]
+}

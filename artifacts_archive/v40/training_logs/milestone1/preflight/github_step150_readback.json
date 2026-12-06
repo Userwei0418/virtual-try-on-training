@@ -1,0 +1,6 @@
+{
+  "step": 150,
+  "verified": true,
+  "checkpoint_sha256": "213c1f92ff0f32410965e371e24a50ab2e841777c2d7e0300230372c183a1fc6",
+  "format": "lossless_zstd_parts"
+}

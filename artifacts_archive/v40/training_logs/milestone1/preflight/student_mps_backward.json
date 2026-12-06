@@ -1,0 +1,30 @@
+{
+  "role": "preflight_only",
+  "cpu_area_resize_for_augmentation": true,
+  "observations": [
+    {
+      "shape": [
+        320,
+        576
+      ],
+      "objective": 6.032566070556641,
+      "grad_norm": 30.149921417236328,
+      "seconds": 31.331752666970715,
+      "data": "frozen_approved_real_pair",
+      "device": "mps",
+      "optimizer_updated": false
+    },
+    {
+      "shape": [
+        576,
+        384
+      ],
+      "objective": 5.070460319519043,
+      "grad_norm": 19.371191024780273,
+      "seconds": 6.506147040985525,
+      "data": "frozen_approved_real_pair",
+      "device": "mps",
+      "optimizer_updated": false
+    }
+  ]
+}

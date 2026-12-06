@@ -1,0 +1,13 @@
+{
+  "status": "preflight_only",
+  "checkpoint_step": 100,
+  "observations": {
+    "side": "The lower-torso stripe is absent in this native-canvas render, with a soft reddish logo.",
+    "crossed": "The full twin-mountain print is visible, with a blue trace near the shoulder and a thin neckline remnant.",
+    "wide_outerwear": "The lower logo is visible, with a soft dark veil across the forearms."
+  },
+  "warm_keyframes_ms": {
+    "crossed": 16252.3,
+    "wide_outerwear": 16964.8
+  }
+}

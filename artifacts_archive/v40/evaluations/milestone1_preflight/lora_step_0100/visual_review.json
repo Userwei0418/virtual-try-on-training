@@ -1,0 +1,15 @@
+{
+  "status": "preflight_only",
+  "checkpoint_step": 100,
+  "face_keepout_max_alpha": 0,
+  "observations": {
+    "front": "Garment boundary follows the shoulders, but the twin-mountain logo loses saturation.",
+    "side": "A horizontal stripe crosses the lower torso in the keyframe.",
+    "arm": "Raised arm is preserved, with some of the Teacher print disappearing.",
+    "contrast": "Red polo erasure is visible, while the chest print and cloth shading are weaker than Teacher.",
+    "turn40": "Side perspective is established. Sleeve contours and logo texture remain soft.",
+    "crossed": "Blue traces by the shoulder and a darkened chest print remain.",
+    "normal_indoor_shirt": "Full-frame replacement covers the chest with softer print and folds.",
+    "wide_outerwear": "Bulky sleeves are replaced, with an unnatural dark transition around the forearms."
+  }
+}
