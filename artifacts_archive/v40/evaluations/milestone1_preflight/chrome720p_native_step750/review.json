@@ -33,5 +33,26 @@
     "uvloop_version": "0.23.0",
     "adopted": false,
     "gate_passed": false
+  },
+  "dedicated_camera_render_thread": {
+    "runs": {
+      "standard": {
+        "average_fresh_fps": 22.39816742266542,
+        "min_5s_fps": 15.4,
+        "model_p95_ms": 31.38381710052491,
+        "server_p95_ms": 81.13636779785156,
+        "keyframes": 3
+      },
+      "priority": {
+        "average_fresh_fps": 22.14219360425304,
+        "min_5s_fps": 16.0,
+        "model_p95_ms": 32.4131628036499,
+        "server_p95_ms": 85.23427162170408,
+        "keyframes": 3
+      }
+    },
+    "tested_change": "Dedicated macOS user-interactive render executor and camera WebSocket event loop.",
+    "gate_passed": false,
+    "adopted": false
   }
 }

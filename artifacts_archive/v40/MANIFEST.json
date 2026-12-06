@@ -2886,8 +2886,8 @@
       "sha256": "b689a60f7d1de38a42184b798963772bfb7ccdaaca2f0a89f2c5988a2161e08d"
     },
     "evaluations/milestone1_preflight/chrome720p_native_step750/review.json": {
-      "bytes": 1042,
-      "sha256": "3f721acf421e5b2878f62da819a0361fd090191967461ec5ca391a91f82cb7e0"
+      "bytes": 1687,
+      "sha256": "bcde696edf6bcb7acdd43cd38dd9fc6cce3f752146b59160c6778824a5e214fa"
     },
     "evaluations/milestone1_preflight/lora_step750_motion/diagnostic.json": {
       "bytes": 1251,
@@ -3096,6 +3096,14 @@
     "training_logs/milestone1/lora/snapshot-0020/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19095032,
       "sha256": "be5ed39791fb7000c2de99a2b80323ed36d57b2062414120801f3c6be807fdec"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step750/render-standard.json": {
+      "bytes": 1745,
+      "sha256": "c7547db88df379ee191b27bb15f2554cc4e1bd11435e00a861123bd21d840464"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step750/render-priority.json": {
+      "bytes": 1762,
+      "sha256": "263717ec7f5f065dc08ce8c5fe9c72a14bfb2acd72ea61dc6eaae3e674e967d7"
     }
   }
 }
