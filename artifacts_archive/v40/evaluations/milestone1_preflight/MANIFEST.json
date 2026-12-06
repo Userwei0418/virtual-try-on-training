@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T18:49:26.842199+00:00",
+  "created_utc": "2026-12-06T19:05:51.718012+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -12,6 +12,14 @@
     "checkpoint-storage.json": {
       "bytes": 237,
       "sha256": "3c1215c33d2d6b980ba2b9ed905aab17cc59c850f367d5d0ea281a9dfba69b95"
+    },
+    "chrome720p_native_step250/apple-semantic-model-parity.json": {
+      "bytes": 3438,
+      "sha256": "eae217cdc46d8cd54509043bf2117ddf6366aeca57f14d359ba0b0758fbd915c"
+    },
+    "chrome720p_native_step250/apple-semantic-runtime.json": {
+      "bytes": 601,
+      "sha256": "52127f629a4b27cfddf112c9b971fc2657718a4172f48c4739074e4b9c4dd777"
     },
     "chrome720p_native_step250/block-yield.json": {
       "bytes": 1577,
@@ -25,6 +33,10 @@
       "bytes": 1601,
       "sha256": "869ca548d011c4f3554ac78fe95b23349581a3587b1f776de926809eb8cbc52c"
     },
+    "chrome720p_native_step250/double-preparation-buffer.json": {
+      "bytes": 1610,
+      "sha256": "0637b4b0a0704f378a38e4be3129f30d5d90175b954c1536c82fea4d649609b8"
+    },
     "chrome720p_native_step250/mps.json": {
       "bytes": 1614,
       "sha256": "9f54f98d08505494c93f6c9c0974dac039a7276b378f7e91ac2f1a64cd72ab91"
@@ -34,12 +46,16 @@
       "sha256": "52820e41d444caa3a27a961c38d902282b297650cad9370480c0e0aa50f2743c"
     },
     "chrome720p_native_step250/review.json": {
-      "bytes": 1034,
-      "sha256": "89bd848e34a1807d0ed6f3e04e1b4cb49e6a00592af5bc52b5daf0b55a17dc94"
+      "bytes": 1542,
+      "sha256": "90ac6ac708d603669f132ac58b24fa2db26ab49eded379b4a7e6f57175fd44f3"
     },
     "chrome720p_native_step250/server-profile.json": {
       "bytes": 1894,
       "sha256": "9b9a1a40e1ea1547ad2b2fbc70ea65274a0a5f744210573e8706f83c9a883a8b"
+    },
+    "chrome720p_native_step250/single-preparation-buffer.json": {
+      "bytes": 1605,
+      "sha256": "93b4669764fcce4307a5b73bc5eee73d86c318015fc70e15924f36700ab62973"
     },
     "lora_canvas_shared_seed_step250.json": {
       "bytes": 4121,
@@ -48,6 +64,42 @@
     "lora_canvas_validation_step250.json": {
       "bytes": 4102,
       "sha256": "d370af7c735876dc4dd8ccecc1ce036b580012d36311fd9e4c93181f3b07d1af"
+    },
+    "lora_loss_through_0450.json": {
+      "bytes": 381,
+      "sha256": "498ec8a0a609ca2ea25fa1f82bf4742e9b3ceb73752bf48dd2cbeb2935d47d71"
+    },
+    "lora_loss_through_0450.png": {
+      "bytes": 114496,
+      "sha256": "17a95fcf73e96dee77f80a68c268d162def13e3e02cec58465be2f881cd554a3"
+    },
+    "lora_step250_motion/diagnostic.json": {
+      "bytes": 790,
+      "sha256": "c3b7fc3b0c0585dbe6b9fb3285e11baa268fa5f78392d90a3d9f99809440b709"
+    },
+    "lora_step250_motion/motion/both_modes_90_frames.mp4": {
+      "bytes": 1043822,
+      "sha256": "036c3b76c444621ad2a600bd031bca96420c15d8f17b7c0c01a78c5c392c70f2"
+    },
+    "lora_step250_motion/motion/contact-sheet.jpg": {
+      "bytes": 143507,
+      "sha256": "598961af10acc1b41cb35b53ae53f0007e311e05dd4f0f47859b3d109012fcb3"
+    },
+    "lora_step250_motion/motion/metrics.json": {
+      "bytes": 26002,
+      "sha256": "b86e618a555cedb5d7ff283803b07e7a7ddfa818b599151f56a8df7ce2686943"
+    },
+    "lora_step250_motion/skin_guard/compared-frames.jpg": {
+      "bytes": 256460,
+      "sha256": "0fba350bb360f33f95ddc8963c31043f9efa4d1d891ce2b0e1fbedcbd5dee9bb"
+    },
+    "lora_step250_motion/skin_guard/metrics.json": {
+      "bytes": 16845,
+      "sha256": "cc182cc63053083610201a1f7eae1f2f687542486cd53034b70a411683b4df13"
+    },
+    "lora_step250_motion/skin_guard/visual_review.json": {
+      "bytes": 409,
+      "sha256": "1bbd3925734a281162fdbb598e4bbfc7ae13089ff3ef3dbf222f298a7f3ec8a0"
     },
     "lora_step_0100/blind_overview.jpg": {
       "bytes": 262891,

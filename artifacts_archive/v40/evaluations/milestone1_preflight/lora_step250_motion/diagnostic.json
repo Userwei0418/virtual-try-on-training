@@ -1,0 +1,25 @@
+{
+  "state": "step250_lora_with_untrained_student_bootstrap",
+  "actual_lora_weight_step": 250,
+  "lora_sha256": "46dd2c51664ad82dfe7e990239037cb8b9027f588cf077f60fa7367fa2ca587e",
+  "untrained_student_sha256": "85d2399eabd95dafea0edff70392757ebcc23d6e6a1e237d55e44cab12f96bdc",
+  "measurements": {
+    "frames": 90,
+    "frames_with_face": 90,
+    "face_alpha_max": 0
+  },
+  "release_approval": false,
+  "manual_key_moment_review": {
+    "one_based_frame_ids": [
+      1,
+      18,
+      36,
+      54,
+      71,
+      90
+    ],
+    "fashn": "Face stays clear. At frames 71 and 90 cloth movement leaves dark sleeve remnants and distorts the chest print.",
+    "student": "Untrained assembly leaves original light sleeves and the brownish shoulder edges visible.",
+    "passed": false
+  }
+}

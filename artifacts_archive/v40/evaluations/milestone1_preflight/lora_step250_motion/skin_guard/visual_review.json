@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "adopted": false,
+  "audited_frames": [
+    1,
+    18,
+    36,
+    54,
+    71,
+    90
+  ],
+  "finding": "The added skin matte preserves similar hands at moderate poses. It does not remove the old generated sleeve and arm geometry at rapid poses in frames 71 and 90.",
+  "next_model_dependency": "Test trained student inpainting for newly revealed pixels under the tracked garment."
+}

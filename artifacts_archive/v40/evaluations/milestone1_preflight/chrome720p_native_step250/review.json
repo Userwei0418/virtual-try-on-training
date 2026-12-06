@@ -23,5 +23,17 @@
     "result": "native video extraction with CPU bilinear resize; no FPS pass",
     "new_generated_keyframes": 3,
     "window_coverage": "all continuous 5-second windows"
+  },
+  "single_preparation_buffer": {
+    "result": "rejected, packet expiration reduced fresh renders"
+  },
+  "double_preparation_buffer": {
+    "result": "rejected, true five-second minimum 11.8 FPS",
+    "average_fresh_fps": 22.35044628265297
+  },
+  "apple_semantic_parser": {
+    "result": "tested the same MediaPipe model weights through Core ML; the Chrome readiness gate did not observe continuous generated patches",
+    "native_worker_successful_keyframe_responses": 1,
+    "runtime_adopted": false
   }
 }

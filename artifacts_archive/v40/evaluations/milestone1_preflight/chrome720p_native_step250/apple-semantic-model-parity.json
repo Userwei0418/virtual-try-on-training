@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "sample": "normal_indoor_shirt",
+      "abs_mean": 0.00014506469597108662,
+      "abs_max": 0.038552552461624146,
+      "classes_agree": 0.9996148767605634,
+      "identity_pixels_missed": 4,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "wide_outerwear",
+      "abs_mean": 0.00011908220767509192,
+      "abs_max": 0.03667396306991577,
+      "classes_agree": 0.9999174735915493,
+      "identity_pixels_missed": 0,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "arm",
+      "abs_mean": 9.357804083265364e-05,
+      "abs_max": 0.028829872608184814,
+      "classes_agree": 0.9998779296875,
+      "identity_pixels_missed": 2,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "contrast",
+      "abs_mean": 8.643464389024302e-05,
+      "abs_max": 0.02647632360458374,
+      "classes_agree": 0.9998372395833334,
+      "identity_pixels_missed": 11,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "crossed",
+      "abs_mean": 0.00012146709923399612,
+      "abs_max": 0.036056697368621826,
+      "classes_agree": 0.9997456868489584,
+      "identity_pixels_missed": 6,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "fashn-arm",
+      "abs_mean": 0.00013784228940494359,
+      "abs_max": 0.018175870180130005,
+      "classes_agree": 0.9998881022135416,
+      "identity_pixels_missed": 1,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "fashn-contrast",
+      "abs_mean": 0.00010450654372107238,
+      "abs_max": 0.03492116928100586,
+      "classes_agree": 0.9997456868489584,
+      "identity_pixels_missed": 3,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "fashn-crossed",
+      "abs_mean": 0.0001850009139161557,
+      "abs_max": 0.035266220569610596,
+      "classes_agree": 0.9997660319010416,
+      "identity_pixels_missed": 18,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "fashn-front",
+      "abs_mean": 0.0001682357833487913,
+      "abs_max": 0.019292891025543213,
+      "classes_agree": 0.9998982747395834,
+      "identity_pixels_missed": 7,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "fashn-side",
+      "abs_mean": 0.00035549269523471594,
+      "abs_max": 0.05314284563064575,
+      "classes_agree": 0.9989725748697916,
+      "identity_pixels_missed": 0,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "fashn-turn40",
+      "abs_mean": 0.00014062893751543015,
+      "abs_max": 0.027237772941589355,
+      "classes_agree": 0.9998881022135416,
+      "identity_pixels_missed": 5,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "front",
+      "abs_mean": 0.0003006420738529414,
+      "abs_max": 0.04012656211853027,
+      "classes_agree": 0.9999491373697916,
+      "identity_pixels_missed": 1,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "side",
+      "abs_mean": 0.000705692102201283,
+      "abs_max": 0.09778904914855957,
+      "classes_agree": 0.9973856608072916,
+      "identity_pixels_missed": 2,
+      "identity_core_pixels_missed": 0
+    },
+    {
+      "sample": "turn40",
+      "abs_mean": 0.00014415796613320708,
+      "abs_max": 0.021798253059387207,
+      "classes_agree": 0.9998677571614584,
+      "identity_pixels_missed": 6,
+      "identity_core_pixels_missed": 0
+    }
+  ],
+  "p50_ms": 18.45575007610023,
+  "p95_ms": 21.739572286605835
+}
