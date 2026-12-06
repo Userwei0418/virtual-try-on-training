@@ -3318,8 +3318,8 @@
       "sha256": "34885cbb61172f5706caff30e04c3624ed44fcf798fa92628abd9072a14e5283"
     },
     "evaluations/milestone1_preflight/chrome720p_native_step1000/review.json": {
-      "bytes": 407,
-      "sha256": "2d059554a7f368aaa1cb09df557286d81803420cec902ea44c83bfecd3835c35"
+      "bytes": 1469,
+      "sha256": "968c47b80fffbc4aabccd682a4916abbd616bd11285e511e6e12c7e6f00e72a7"
     },
     "training_logs/milestone1/preflight/lora_progress_1000.png": {
       "bytes": 161344,
@@ -3408,6 +3408,26 @@
     "training_logs/milestone1/lora/snapshot-0023/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19100333,
       "sha256": "a120adaf01ea9346353bd3efdd66d4edb65496546583c935e8e7c1e03d373fe5"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step1000/linear-768.json": {
+      "bytes": 1729,
+      "sha256": "5b68b8847a74969bbab843dcdb86bada5b03ffa680bfc40677e52f9fb0d338e9"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step1000/linear-576.json": {
+      "bytes": 1766,
+      "sha256": "7c397fb8f36f2f1f023c73698add18503a26817086837866cb2362e7996b00a0"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step1000/linear-1024.json": {
+      "bytes": 1713,
+      "sha256": "bfccb8b75e55879b7e70201ad710113afcf19a13b4836246f6d8ad5f6f098c2c"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step1000/native-linear-parity.json": {
+      "bytes": 411,
+      "sha256": "ef197737d5432c7d156807b5e735407606461079453376a4d684766bc6a71078"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step1000/mps_chunked_linears_worker.py": {
+      "bytes": 1336,
+      "sha256": "cd1a21115764308eefde2a37c15590519cd71346f47550ceeed21a53fd21ab23"
     }
   }
 }

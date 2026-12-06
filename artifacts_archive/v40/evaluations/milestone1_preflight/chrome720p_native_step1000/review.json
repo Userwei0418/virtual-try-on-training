@@ -7,5 +7,34 @@
   "warm_start_frames": 0,
   "native_keyframes": 4,
   "gate_passed": false,
-  "production_promoted": false
+  "production_promoted": false,
+  "mps_projection_scheduling": {
+    "schedules": {
+      "768": {
+        "pause_seconds": 0.001,
+        "fresh_update_fps": 25.317907053000855,
+        "minimum_5s_fps": 22.4,
+        "generated_keyframes": 2,
+        "latest_keyframe_ms": 26959.704749984667
+      },
+      "576": {
+        "pause_seconds": 0.0006,
+        "fresh_update_fps": 24.904740700068363,
+        "minimum_5s_fps": 18.0,
+        "generated_keyframes": 2,
+        "latest_keyframe_ms": 29924.34841603972
+      },
+      "1024": {
+        "pause_seconds": 0.0006,
+        "fresh_update_fps": 23.313192547746414,
+        "minimum_5s_fps": 18.8,
+        "generated_keyframes": 2,
+        "latest_keyframe_ms": 25070.772541919723
+      }
+    },
+    "adopted": false,
+    "gate_passed": false,
+    "quality_scope": "In a fixed-seed full native close-up test, the 768-token run matched the baseline RGB and alpha byte-for-byte.",
+    "camera_scope": "The highest minimum was 22.4 FPS over five seconds. Generating keyframes was slower, and all measured configurations fell short of 24."
+  }
 }

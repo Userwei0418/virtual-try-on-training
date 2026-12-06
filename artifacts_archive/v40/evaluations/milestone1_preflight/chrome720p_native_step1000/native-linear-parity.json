@@ -1,0 +1,13 @@
+{
+  "input_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+  "checkpoint_sha256": "23371d805aee25b2b4d9779d71390b392cd124e80efe9be7e18356f0048f9dfa",
+  "fixed_seed": 1168786483,
+  "patch_rgb_alpha_max_diff": 0.0,
+  "patch_mean_abs_diff": 0.0,
+  "patch_psnr": null,
+  "pixel_identical": true,
+  "time_ms": {
+    "baseline": 15705.775832990184,
+    "chunked": 19245.07270916365
+  }
+}
