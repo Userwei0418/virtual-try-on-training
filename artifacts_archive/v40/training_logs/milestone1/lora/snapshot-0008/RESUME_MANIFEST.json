@@ -1,0 +1,25 @@
+{
+  "message": "Archive FASHN Fast-LoRA step 300/1500",
+  "files": {
+    "checkpoints/fashn_fast_lora_resume.pt": {
+      "bytes": 263712811,
+      "sha256": "41c051d32b35b77ff7adeec92fe67acce81195f32c1f33c26384bed8c7f69d4b"
+    },
+    "checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "46dd2c51664ad82dfe7e990239037cb8b9027f588cf077f60fa7367fa2ca587e"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 411,
+      "sha256": "18d9ba9c75af4c65933b4b79ff436c16b175ceecacac1ebb6e2d28bd279026ee"
+    },
+    "training_logs/fashn_fast_lora_validation.json": {
+      "bytes": 614,
+      "sha256": "f38265ff503bf950a85e1c24736c79687eb5de2463aeec46d0b39e8be1b8ef4e"
+    },
+    "training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 42482,
+      "sha256": "435dd08f1721aa1b150422827ae3af502762de580f2784c9761c3c124e8f3801"
+    }
+  }
+}
