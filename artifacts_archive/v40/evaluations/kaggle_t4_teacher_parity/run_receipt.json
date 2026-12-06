@@ -1,0 +1,37 @@
+{
+  "kaggle_url": "https://www.kaggle.com/code/zhouwei04/pfwarp-t4-teacher-parity-20261206",
+  "kernel_version": 1,
+  "batch_status": "COMPLETE",
+  "privacy_verified_by_metadata_readback": true,
+  "accelerator": "NvidiaTeslaT4",
+  "used_free_notebook_quota": true,
+  "paid_resources_provisioned": false,
+  "last_console_seconds": 1055.984339153,
+  "images_per_mode": 8,
+  "historical_label_checkpoint_attempt": 3072,
+  "historical_manifest_fully_verified_files": 148,
+  "a100_peak_usage_recorded": false,
+  "visual_review": {
+    "pairs": 8,
+    "notes": [
+      "Both T4 modes retained comparable orange logo shape, dark fabric shading and visible hand occlusion relative to the paired BF16 labels.",
+      "The lifted-arm brick-wall example shows comparable sleeve shape across all three runs. The raised-hand close-up retains the same hand overlap over the logo.",
+      "Residual pale collar in the final image and the lost instrument in the first image are present in the archived BF16 output as well.",
+      "The two inputs with missing pose failed QC on all three paths."
+    ]
+  },
+  "estimate": {
+    "target_train_pairs": 3000,
+    "qualified_train_at_checkpoint": 994,
+    "prior_train_attempts": 2952,
+    "prior_acceptance": 0.3367208672086721,
+    "assuming_observed_fp16_inference_throughput_hours": 41.54709840650075,
+    "excludes_extra_work": [
+      "source retrieval",
+      "new pose conditioning",
+      "QC",
+      "publishing",
+      "queues"
+    ]
+  }
+}

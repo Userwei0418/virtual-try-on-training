@@ -1,0 +1,69 @@
+{
+  "kaggle_job": "zhouwei04/pfwarp-t4-teacher-03073-03088/1",
+  "platform": {
+    "job_sha256": "b667d155588d5cdb1efe2c1b059786e57e8b413e9b0f0c4e3f2449c49ffcc12b",
+    "shards": [
+      "v31_real_labels_03080",
+      "v31_real_labels_03088"
+    ],
+    "precision": "fp16",
+    "hardware": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "elapsed_seconds": 405.044275353
+  },
+  "shards": [
+    {
+      "start": 3073,
+      "end": 3080,
+      "bundle": "v31_real_labels_03080.tar.zst",
+      "sha256": "5abc0d172a2fc69b34ab914365871bff2edf82b3e99628987f4c79a84fa9d6f8",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 181.21484007400005,
+          "allocated_mib": 5340.49853515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 173.83042961899997,
+          "allocated_mib": 5340.49853515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    },
+    {
+      "start": 3081,
+      "end": 3088,
+      "bundle": "v31_real_labels_03088.tar.zst",
+      "sha256": "f1c6695dda58f341ceda82e19e2db2f5614ec862dfa48c5d1c4bf429259342e5",
+      "timing": [
+        {
+          "gpu": 0,
+          "batch": 4,
+          "real": 4,
+          "seconds": 183.34307280000002,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        },
+        {
+          "gpu": 1,
+          "batch": 4,
+          "real": 4,
+          "seconds": 177.560974301,
+          "allocated_mib": 5349.62353515625,
+          "reserved_mib": 8316.0
+        }
+      ]
+    }
+  ],
+  "qc_pass": 5
+}

@@ -1,0 +1,23 @@
+[{"stream_name":"stderr","time":16.286583712,"data":"From https://github.com/fashn-AI/fashn-vton-1.5\n"}
+,{"stream_name":"stderr","time":16.286641339,"data":" * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stderr","time":16.703960531,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":34.966422598,"data":"Verified exact input and pose: oi-61548972c30987a8\n"}
+,{"stream_name":"stdout","time":35.018971153,"data":"Verified exact input and pose: oi-d815b9a2ad0bd136\n"}
+,{"stream_name":"stdout","time":35.043028159,"data":"Verified exact input and pose: oi-501f99a86adec15f\n"}
+,{"stream_name":"stdout","time":35.058713411,"data":"Verified exact input and pose: oi-d879eec0469d9c16\n"}
+,{"stream_name":"stdout","time":35.251070861,"data":"Verified exact input and pose: oi-82579bc216841233\n"}
+,{"stream_name":"stdout","time":35.292320837,"data":"Verified exact input and pose: oi-c9ea43941b1f00ad\n"}
+,{"stream_name":"stdout","time":35.353447436,"data":"Verified exact input and pose: oi-0c6ea8ac56d2cf65\n"}
+,{"stream_name":"stdout","time":35.484820338,"data":"Verified exact input and pose: oi-18f05d4fff64b41c\n"}
+,{"stream_name":"stdout","time":248.878345523,"data":"fp16 cuda:1 4/8 {'seconds': 171.25040040800002, 'size': 4, 'peak_allocated_mib': 5340.5, 'peak_reserved_mib': 8316.0, 'free_after_mib': 6460.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":261.786715712,"data":"fp16 cuda:0 4/8 {'seconds': 183.498701211, 'size': 4, 'peak_allocated_mib': 5340.5, 'peak_reserved_mib': 8316.0, 'free_after_mib': 6460.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":423.825625409,"data":"fp16 cuda:1 8/8 {'seconds': 174.16567102599998, 'size': 4, 'peak_allocated_mib': 5340.5, 'peak_reserved_mib': 8316.0, 'free_after_mib': 6460.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":447.717028775,"data":"fp16 cuda:0 8/8 {'seconds': 185.152642641, 'size': 4, 'peak_allocated_mib': 5340.5, 'peak_reserved_mib': 8316.0, 'free_after_mib': 7628.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":447.93604861,"data":"T4 comparison complete {'fp16': 16}\n"}
+,{"stream_name":"stderr","time":455.061401508,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":455.061434188,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":455.335268224,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":455.335295997,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":456.16681857,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":457.247296161,"data":"[NbConvertApp] Writing 897747 bytes to __results__.html\n"}
+]

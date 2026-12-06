@@ -61,10 +61,11 @@ def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE):
 
 
 class FashnV15:
-    def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False):
+    def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False,
+                 *, dtype=None):
         self.modules, pose, self.utils = upstream(source)
         self.device = torch.device(device)
-        self.dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float16
+        self.dtype = dtype if dtype is not None else (torch.bfloat16 if self.device.type == "cuda" else torch.float16)
         self.shape = tuple(shape)
         self.cooperative = cooperative and self.device.type == "mps"
         if any(n % 12 for n in self.shape):

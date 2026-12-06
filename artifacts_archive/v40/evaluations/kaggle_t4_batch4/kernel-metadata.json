@@ -1,0 +1,15 @@
+{
+  "id": "zhouwei04/pfwarp-t4-batch4-20261206",
+  "title": "PFWarp T4 batch4 Teacher verification 20261206",
+  "code_file": "t4_batch4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

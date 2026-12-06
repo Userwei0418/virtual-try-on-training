@@ -1,0 +1,297 @@
+{
+  "checkpoint_sha256_unchanged": true,
+  "scope": "Eight paired photos. VGG LPIPS uses 288x432 pixels. SSIM and PSNR use the actual 576x864 images.",
+  "a100": {
+    "a100_step": 2024,
+    "a100_elapsed_batch_seconds": 28.9,
+    "a100_batch_size": 8,
+    "a100_log_scope": "Downloads, DWPose, BF16 diffusion, sample QC, and local image writes; no Git LFS sync."
+  },
+  "kaggle": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "devices": [
+      {
+        "name": "Tesla T4",
+        "vram_mib": 14911.6875,
+        "capability": [
+          7,
+          5
+        ]
+      },
+      {
+        "name": "Tesla T4",
+        "vram_mib": 14911.6875,
+        "capability": [
+          7,
+          5
+        ]
+      }
+    ],
+    "native_bf16": false,
+    "scope": "Warm synchronized Euler and RGB materialization with cached DWPose and public images verified byte-for-byte. No curation or upload.",
+    "revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
+    "weight_sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
+  },
+  "summary": {
+    "fp16": {
+      "matched_pairs": 8,
+      "mean_all": {
+        "global_psnr_db": 51.90125204713443,
+        "cloth_psnr_db": 50.20191596843961,
+        "ssim": 0.9974912228757304,
+        "lpips_vgg_288x432": 0.004109708657779265,
+        "a100_mask_logo_iou": 0.9830326786016442
+      },
+      "mean_a100_qc_pass_subset": {
+        "global_psnr_db": 51.024099126264254,
+        "cloth_psnr_db": 50.20191596843961,
+        "ssim": 0.9973714759001528,
+        "lpips_vgg_288x432": 0.0046031222930954145,
+        "a100_mask_logo_iou": 0.9830326786016442
+      },
+      "accepted_current_qc": 6,
+      "accepted_in_a100_qc_pass_subset": 6,
+      "rejections": {
+        "missing_pose": 2
+      },
+      "warm_dual_seconds": 370.85512635300006,
+      "warm_dual_images_per_minute": 2.588611918192065,
+      "per_gpu_peak_allocated_mib_max": 5340.5,
+      "per_gpu_peak_reserved_mib_max": 8316.0,
+      "real_batch_sizes": [
+        4
+      ],
+      "seconds_per_batch_by_gpu": [
+        [
+          183.498701211,
+          185.152642641
+        ],
+        [
+          171.25040040800002,
+          174.16567102599998
+        ]
+      ]
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "oi-d815b9a2ad0bd136",
+      "seed": 3563717216590645506,
+      "a100_bf16_accepted": true,
+      "a100_reasons": [],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 48.20064539683759,
+          "cloth_psnr_db": 47.31238614504796,
+          "ssim": 0.9962945987803997,
+          "lpips_vgg_288x432": 0.008371618576347828,
+          "a100_mask_logo_iou": 0.9793222286042504,
+          "accepted_by_current_qc": true,
+          "qc_reasons": [],
+          "qc_metrics": {
+            "shoulder_span": 0.38081346747630185,
+            "visible_face_points": 11,
+            "face_psnr": 45.5299278986454,
+            "outer_background_psnr": 23.628750057113894,
+            "graphite_mean_luma": 0.14282352040832502,
+            "fabric_fraction": 0.18516911008230452,
+            "logo_pixels": 1731,
+            "semantic_background_psnr": 22.98796621568892,
+            "teacher_parse_clothes_fraction": 0.4029646508487654,
+            "retained_original_clothes_ratio": 0.0
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oi-d879eec0469d9c16",
+      "seed": 4616420194873894435,
+      "a100_bf16_accepted": true,
+      "a100_reasons": [],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 50.36203713780062,
+          "cloth_psnr_db": 45.407189857253016,
+          "ssim": 0.9975363051855259,
+          "lpips_vgg_288x432": 0.0026423060335218906,
+          "a100_mask_logo_iou": 0.9629200463499421,
+          "accepted_by_current_qc": true,
+          "qc_reasons": [],
+          "qc_metrics": {
+            "shoulder_span": 0.3377365386705555,
+            "visible_face_points": 11,
+            "face_psnr": 47.46165817528022,
+            "outer_background_psnr": 49.58019105239735,
+            "graphite_mean_luma": 0.1268783133229137,
+            "fabric_fraction": 0.10927453060699588,
+            "logo_pixels": 1687,
+            "semantic_background_psnr": 47.39443993400481,
+            "teacher_parse_clothes_fraction": 0.22525840727880658,
+            "retained_original_clothes_ratio": 0.018200570284535582
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oi-501f99a86adec15f",
+      "seed": 6987142338708801203,
+      "a100_bf16_accepted": false,
+      "a100_reasons": [
+        "missing_pose"
+      ],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 56.866901386804614,
+          "cloth_psnr_db": null,
+          "ssim": 0.9987956678509877,
+          "lpips_vgg_288x432": 0.001989933429285884,
+          "a100_mask_logo_iou": null,
+          "accepted_by_current_qc": false,
+          "qc_reasons": [
+            "missing_pose"
+          ],
+          "qc_metrics": {}
+        }
+      }
+    },
+    {
+      "sample_id": "oi-61548972c30987a8",
+      "seed": 5499684169863325332,
+      "a100_bf16_accepted": true,
+      "a100_reasons": [],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 51.27493448875697,
+          "cloth_psnr_db": 53.61016342820096,
+          "ssim": 0.9984239190771108,
+          "lpips_vgg_288x432": 0.0009064945043064654,
+          "a100_mask_logo_iou": 0.9915314043754411,
+          "accepted_by_current_qc": true,
+          "qc_reasons": [],
+          "qc_metrics": {
+            "shoulder_span": 0.29054931156491826,
+            "visible_face_points": 11,
+            "face_psnr": 48.583134419124605,
+            "outer_background_psnr": 28.575565624942175,
+            "graphite_mean_luma": 0.10820816468957646,
+            "fabric_fraction": 0.14160960005144033,
+            "logo_pixels": 1410,
+            "semantic_background_psnr": 23.7986136556234,
+            "teacher_parse_clothes_fraction": 0.20309686856995884,
+            "retained_original_clothes_ratio": 0.0008123476848090983
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oi-82579bc216841233",
+      "seed": 1246074651952446378,
+      "a100_bf16_accepted": false,
+      "a100_reasons": [
+        "missing_pose"
+      ],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 52.19852023268523,
+          "cloth_psnr_db": null,
+          "ssim": 0.996905259753938,
+          "lpips_vgg_288x432": 0.0032690020743757486,
+          "a100_mask_logo_iou": null,
+          "accepted_by_current_qc": false,
+          "qc_reasons": [
+            "missing_pose"
+          ],
+          "qc_metrics": {}
+        }
+      }
+    },
+    {
+      "sample_id": "oi-c9ea43941b1f00ad",
+      "seed": 8652673737162256466,
+      "a100_bf16_accepted": true,
+      "a100_reasons": [],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 54.055226004231216,
+          "cloth_psnr_db": 53.40028370149454,
+          "ssim": 0.9974531778159265,
+          "lpips_vgg_288x432": 0.004847245290875435,
+          "a100_mask_logo_iou": 0.9714285714285714,
+          "accepted_by_current_qc": true,
+          "qc_reasons": [],
+          "qc_metrics": {
+            "shoulder_span": 0.7090889296870737,
+            "visible_face_points": 11,
+            "face_psnr": 42.49039187137231,
+            "outer_background_psnr": 40.376554078876545,
+            "graphite_mean_luma": 0.102857115125821,
+            "fabric_fraction": 0.39542542759773663,
+            "logo_pixels": 103,
+            "semantic_background_psnr": 31.129191021813213,
+            "teacher_parse_clothes_fraction": 0.3935888470936214,
+            "retained_original_clothes_ratio": 4.478521013220594e-05
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oi-18f05d4fff64b41c",
+      "seed": 2590190623555409482,
+      "a100_bf16_accepted": true,
+      "a100_reasons": [],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 48.96664940724737,
+          "cloth_psnr_db": 48.656298309100485,
+          "ssim": 0.9972620642482934,
+          "lpips_vgg_288x432": 0.006215971894562244,
+          "a100_mask_logo_iou": 0.9953023488255872,
+          "accepted_by_current_qc": true,
+          "qc_reasons": [],
+          "qc_metrics": {
+            "shoulder_span": 0.8396364233669372,
+            "visible_face_points": 11,
+            "face_psnr": 46.05021589739982,
+            "outer_background_psnr": 46.86392658817213,
+            "graphite_mean_luma": 0.17771465395523198,
+            "fabric_fraction": 0.3362328800154321,
+            "logo_pixels": 9998,
+            "semantic_background_psnr": 32.74807492909028,
+            "teacher_parse_clothes_fraction": 0.33837287808641975,
+            "retained_original_clothes_ratio": 0.0
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "oi-0c6ea8ac56d2cf65",
+      "seed": 4445111800620857512,
+      "a100_bf16_accepted": true,
+      "a100_reasons": [],
+      "modes": {
+        "fp16": {
+          "global_psnr_db": 53.28510232271182,
+          "cloth_psnr_db": 52.82517436954067,
+          "ssim": 0.9972587902936612,
+          "lpips_vgg_288x432": 0.004635097458958626,
+          "a100_mask_logo_iou": 0.9976914720260728,
+          "accepted_by_current_qc": true,
+          "qc_reasons": [],
+          "qc_metrics": {
+            "shoulder_span": 0.6543108754898722,
+            "visible_face_points": 11,
+            "face_psnr": 38.44630737182826,
+            "outer_background_psnr": 37.82672649287803,
+            "graphite_mean_luma": 0.09310112366633368,
+            "fabric_fraction": 0.3969163933899177,
+            "logo_pixels": 7360,
+            "semantic_background_psnr": 29.24675390101619,
+            "teacher_parse_clothes_fraction": 0.43298088670267487,
+            "retained_original_clothes_ratio": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

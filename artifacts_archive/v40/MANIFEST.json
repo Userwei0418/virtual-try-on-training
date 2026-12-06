@@ -1,12 +1,208 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-05T18:16:14.442028+00:00",
+  "created_utc": "2026-12-06T02:54:20.653618+00:00",
   "seed": 20261205,
   "environment": null,
   "files": {
     "evaluations/acceptance_status.json": {
       "bytes": 1206,
       "sha256": "c00fa105870c7bdf12e64677254e820bbd92feb86b707de39b1e7b7e9aed6060"
+    },
+    "evaluations/kaggle_t4_batch4/comparison-1.jpg": {
+      "bytes": 339246,
+      "sha256": "348a5d08f14cad07fee299371dd93544b9c6db40276377883bb1e4339bd6a50c"
+    },
+    "evaluations/kaggle_t4_batch4/comparison-2.jpg": {
+      "bytes": 296436,
+      "sha256": "095eda89379454685f467cc3b6ab77e2b16b6e956ebbaf9b497f732f49603825"
+    },
+    "evaluations/kaggle_t4_batch4/gate.json": {
+      "bytes": 663,
+      "sha256": "df43acbef396eeb0ffbbdf718ccfe9c6b2f638383abae4ebcfe9e718d810796a"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-0c6ea8ac56d2cf65.png": {
+      "bytes": 421549,
+      "sha256": "d8560bdee00f0b55e7f4fe49a23cea9223da0d80e6202672d57ce8655a1f3ad5"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-18f05d4fff64b41c.png": {
+      "bytes": 463936,
+      "sha256": "88f02f811572c3eef96ed8e6d661b26ce02ba2cb88a5aa7fbd3b0fe96afb4205"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-501f99a86adec15f.png": {
+      "bytes": 615832,
+      "sha256": "f6f59259df30791761f37d6bc4969a0b5ade50edee31700e215a356de7a2b466"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-61548972c30987a8.png": {
+      "bytes": 651925,
+      "sha256": "94f7848e93d42e1d5e1405668e495736b839a6d0902ea43069dd7d27da38f821"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-82579bc216841233.png": {
+      "bytes": 485075,
+      "sha256": "b2e73b95edaeef13127edc33ae7a6b30e0fb076b08f7dbfd70c67ab01e3f0808"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-c9ea43941b1f00ad.png": {
+      "bytes": 419582,
+      "sha256": "789020b8b8ee3ba1daa666ffa38f9bbe4ee804b669e49a16f134dea7434e6558"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-d815b9a2ad0bd136.png": {
+      "bytes": 459450,
+      "sha256": "bfe4cbf7a2b3f849ada23aaba6241782f61c2d1c0547de39b3bd47c84d5a9b7b"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/fp16/oi-d879eec0469d9c16.png": {
+      "bytes": 472452,
+      "sha256": "c0c7c77b1821bb96c6cb5cd9b8de5fca8410f9c9d8613608f10364cc7191fc57"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/metrics.json": {
+      "bytes": 8865,
+      "sha256": "52fd386dc0f260803ca609d27a866d181d5c47d31efb398d26544b755ef64147"
+    },
+    "evaluations/kaggle_t4_batch4/kaggle_output/pfwarp-t4-batch4-teacher-verification-20261206.log": {
+      "bytes": 3098,
+      "sha256": "1c599830f261311bb6a3709050ebdeb3e217fad8b9046299cc087a72759c04ad"
+    },
+    "evaluations/kaggle_t4_batch4/kernel-metadata.json": {
+      "bytes": 401,
+      "sha256": "58594e74e110747bc6e6c3ffa99c40dd2c3e8cabf83da237faab48d3facc5482"
+    },
+    "evaluations/kaggle_t4_batch4/pose_condition_cpu_replay.json": {
+      "bytes": 1388,
+      "sha256": "b7de9b4341da5263054bc3017f9b9f3632ea59a194007ab32f08b328b7432c50"
+    },
+    "evaluations/kaggle_t4_batch4/quality_comparison.json": {
+      "bytes": 9763,
+      "sha256": "8fc56b00235ed0cb5b4152a3198f14ab8f02b5c52f77ca194fe0eebb8b3f1ed8"
+    },
+    "evaluations/kaggle_t4_batch4/t4_batch4.py": {
+      "bytes": 564207,
+      "sha256": "21a0389363a76bd76e3619065048da8ae7080eb625b72741eebf70ce8617f116"
+    },
+    "evaluations/kaggle_t4_stage1_03088/focus-3079.jpg": {
+      "bytes": 310119,
+      "sha256": "6370fa65213d54453a070ba6f89af25817c1fa5f682749acb23956f4b8b510ba"
+    },
+    "evaluations/kaggle_t4_stage1_03088/focus-3081.jpg": {
+      "bytes": 140487,
+      "sha256": "6637752d5058a8adae6e936bd321c96e49feb231b10e353f04a618b4667eeed7"
+    },
+    "evaluations/kaggle_t4_stage1_03088/focus-3083.jpg": {
+      "bytes": 183975,
+      "sha256": "2873dbd3c753f613aefe2f3c46c9544cc3198c95c626392ad51a90ce90a95568"
+    },
+    "evaluations/kaggle_t4_stage1_03088/fresh-pairs-1.jpg": {
+      "bytes": 273914,
+      "sha256": "fdbf3aaea57774604ab14959c709b106eeb09fb09780e13114331e6d4d7b5310"
+    },
+    "evaluations/kaggle_t4_stage1_03088/fresh-pairs-2.jpg": {
+      "bytes": 258048,
+      "sha256": "17b70b31ce3281f52ce0ca8a97317dd59fdd2fedef3673a663b10f3689de748e"
+    },
+    "evaluations/kaggle_t4_stage1_03088/visual_review.json": {
+      "bytes": 193,
+      "sha256": "d8eec5f08c1fe1fc98bc60eb4187c2ac1dbc8d50830bd48cb9f3770bc6c7cd26"
+    },
+    "evaluations/kaggle_t4_teacher_parity/baseline.json": {
+      "bytes": 21281,
+      "sha256": "577864c2931a7d1e95176822be52ed6a316de4c2aee5b86cae36440fe644bcd4"
+    },
+    "evaluations/kaggle_t4_teacher_parity/comparison-1.jpg": {
+      "bytes": 441771,
+      "sha256": "7f59904af1eed42f1042c088e068364d9cb78eeab41f435289a4ed6d6023ff6b"
+    },
+    "evaluations/kaggle_t4_teacher_parity/comparison-2.jpg": {
+      "bytes": 375929,
+      "sha256": "c89a647205a04d64b20ef21a9bc51644400e7c0229185ce8e6c7e8a7ad390f5d"
+    },
+    "evaluations/kaggle_t4_teacher_parity/evaluate.py": {
+      "bytes": 7419,
+      "sha256": "7209039d1880121bfe5384263b7a83e016781670b4cb2c76224c64a46f1125b6"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-0c6ea8ac56d2cf65.png": {
+      "bytes": 421511,
+      "sha256": "e8e1ae73176c39f8c4c20151ca95eb5ee21a85cd8602cef94efbf8a439e1060c"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-18f05d4fff64b41c.png": {
+      "bytes": 463898,
+      "sha256": "481627339832d2c777121341a5fcebb964ec06f3dc63527a54308da15adbe59a"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-501f99a86adec15f.png": {
+      "bytes": 615863,
+      "sha256": "b62d5558407a8f2f8df3d9ad92bafd42a278bbce12f0c896af76e6dd3fc8f687"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-61548972c30987a8.png": {
+      "bytes": 651790,
+      "sha256": "0d3face7da4b88255fb3979fd40b2d051578037effe8e622c6f6dc2b4efec2c7"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-82579bc216841233.png": {
+      "bytes": 485242,
+      "sha256": "3ea7da71435ae1343c209f12d47fb387fc4c07abccb49768038f668fb0f0faa3"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-c9ea43941b1f00ad.png": {
+      "bytes": 419684,
+      "sha256": "d41684090ec1085c153dd597277e856259a00767e68b8e4fd6f9fdf7b7d71189"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-d815b9a2ad0bd136.png": {
+      "bytes": 459691,
+      "sha256": "23269a6a450dd6d4dde6bcaa45eab8484aa27bb9d1f5388a813537f8d71320e1"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp16/oi-d879eec0469d9c16.png": {
+      "bytes": 472354,
+      "sha256": "e0d4133c252f2bef93bb54dd2c4d9d37c1512ed9cf47f0f171f19e454acb4b05"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-0c6ea8ac56d2cf65.png": {
+      "bytes": 422511,
+      "sha256": "cc85dad84b502896ceee74acc8b1d9f96b871bdfe9954102e53abcf87d45b7ae"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-18f05d4fff64b41c.png": {
+      "bytes": 465939,
+      "sha256": "a106fa423d927f06c56ba2d9f2bda3733874891c81d01bf140b2be2a56e2349f"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-501f99a86adec15f.png": {
+      "bytes": 617320,
+      "sha256": "f6e68321effac2a4443107232db8a62b94524d19849f627d3cab6fe441f48282"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-61548972c30987a8.png": {
+      "bytes": 652328,
+      "sha256": "04dd02a84303d0e3f2ba08a3a34befd15bc414c9398ce2d7df7f7007d17d7875"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-82579bc216841233.png": {
+      "bytes": 485983,
+      "sha256": "33079608a7d7bfba602578d49a44fe442f67c963ca684e0684583c11d8d9ce60"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-c9ea43941b1f00ad.png": {
+      "bytes": 420583,
+      "sha256": "f74ad59afa27368dfc3ab736fb3e02661c04592aa20ffd9c163bf5f7c6fa7898"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-d815b9a2ad0bd136.png": {
+      "bytes": 459365,
+      "sha256": "486b83483dd229e708a21b00fa9339fc1ebdcc4293ad66fa804de0d0d535d9e4"
+    },
+    "evaluations/kaggle_t4_teacher_parity/fp32/oi-d879eec0469d9c16.png": {
+      "bytes": 473499,
+      "sha256": "f115f0769b7ce2a151c1b4e413397a799eccaffe3245351cd265fcf43691fbcd"
+    },
+    "evaluations/kaggle_t4_teacher_parity/kernel-metadata.json": {
+      "bytes": 396,
+      "sha256": "c9bb91bef080ba63c086c2d6bac668061fe96ac5360479b3f372e04d858e42b8"
+    },
+    "evaluations/kaggle_t4_teacher_parity/metrics.json": {
+      "bytes": 11164,
+      "sha256": "638e33867eafdf56dbcb7f867da768363571e5c7bcc78c43d20a546c46897b41"
+    },
+    "evaluations/kaggle_t4_teacher_parity/pfwarp-t4-teacher-parity-20261206.log": {
+      "bytes": 4020,
+      "sha256": "badc92b069089baa24aa5635caf18410f62d98040156a150e8b6f94ba0692949"
+    },
+    "evaluations/kaggle_t4_teacher_parity/quality_comparison.json": {
+      "bytes": 16973,
+      "sha256": "ecfc16a346bc3c9eba5265894403655d9212d790f1ca66bcc8c549c13ed54b1c"
+    },
+    "evaluations/kaggle_t4_teacher_parity/run_receipt.json": {
+      "bytes": 1480,
+      "sha256": "04e97a1c685a2eb5c1ac7be1f2e5928f6002af4b13b1dd505ab453e7f715298a"
+    },
+    "evaluations/kaggle_t4_teacher_parity/t4_parity.py": {
+      "bytes": 564210,
+      "sha256": "497388dd8b0eb610e981a29ce3e08a230d308d731d51554fab4fde4e4cf8ed4f"
     },
     "evaluations/label_review/audit.json": {
       "bytes": 16233,
@@ -53,8 +249,8 @@
       "sha256": "707a4dfbe62b36362bc5cd88d491068b44b4ed6f5ce2c2562adf401f0b5c85c3"
     },
     "evaluations/label_review/visual_exclusions.jsonl": {
-      "bytes": 20540,
-      "sha256": "0bd2d9c8b800eb4e220440915eb2b724906ea3fad0f6eaeb6f2fc7b9498bfcba"
+      "bytes": 21617,
+      "sha256": "a9dbeb4a7eaf0d8072a278a3647529198d469a861ffe8f74af1761cf4d269486"
     },
     "evaluations/label_review/zero-logo-0.jpg": {
       "bytes": 339283,

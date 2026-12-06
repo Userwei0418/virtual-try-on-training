@@ -1,0 +1,58 @@
+[
+  {
+    "id": "oi-d815b9a2ad0bd136",
+    "older_qc": true,
+    "identical_pose_pixels": false,
+    "support_iou": 0.8176968453449602,
+    "mae_255": 1.0417028356481481
+  },
+  {
+    "id": "oi-d879eec0469d9c16",
+    "older_qc": true,
+    "identical_pose_pixels": false,
+    "support_iou": 0.9378145219266715,
+    "mae_255": 0.26828944830246915
+  },
+  {
+    "id": "oi-501f99a86adec15f",
+    "older_qc": false,
+    "identical_pose_pixels": false,
+    "support_iou": 0.7430167597765364,
+    "mae_255": 0.374413258744856
+  },
+  {
+    "id": "oi-61548972c30987a8",
+    "older_qc": true,
+    "identical_pose_pixels": false,
+    "support_iou": 0.833635913517082,
+    "mae_255": 0.6950171199845679
+  },
+  {
+    "id": "oi-82579bc216841233",
+    "older_qc": false,
+    "identical_pose_pixels": false,
+    "support_iou": 0.881527188584651,
+    "mae_255": 0.284497170781893
+  },
+  {
+    "id": "oi-c9ea43941b1f00ad",
+    "older_qc": true,
+    "identical_pose_pixels": false,
+    "support_iou": 0.9681169951857571,
+    "mae_255": 0.28830897955246915
+  },
+  {
+    "id": "oi-18f05d4fff64b41c",
+    "older_qc": true,
+    "identical_pose_pixels": false,
+    "support_iou": 0.8613515777715722,
+    "mae_255": 0.27247701260288065
+  },
+  {
+    "id": "oi-0c6ea8ac56d2cf65",
+    "older_qc": true,
+    "identical_pose_pixels": false,
+    "support_iou": 0.8760205624433021,
+    "mae_255": 0.3542992862654321
+  }
+]

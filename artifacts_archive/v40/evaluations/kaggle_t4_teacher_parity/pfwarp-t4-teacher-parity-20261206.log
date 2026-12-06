@@ -1,0 +1,27 @@
+[{"stream_name":"stderr","time":13.384725574,"data":"From https://github.com/fashn-AI/fashn-vton-1.5\n"}
+,{"stream_name":"stderr","time":13.3847577,"data":" * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stderr","time":13.697629776,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":30.686555658,"data":"Verified exact input and pose: oi-501f99a86adec15f\n"}
+,{"stream_name":"stdout","time":30.702616613,"data":"Verified exact input and pose: oi-d879eec0469d9c16\n"}
+,{"stream_name":"stdout","time":30.709585955,"data":"Verified exact input and pose: oi-d815b9a2ad0bd136\n"}
+,{"stream_name":"stdout","time":30.715140856,"data":"Verified exact input and pose: oi-61548972c30987a8\n"}
+,{"stream_name":"stdout","time":30.831058453,"data":"Verified exact input and pose: oi-82579bc216841233\n"}
+,{"stream_name":"stdout","time":30.845281986,"data":"Verified exact input and pose: oi-c9ea43941b1f00ad\n"}
+,{"stream_name":"stdout","time":30.851253156,"data":"Verified exact input and pose: oi-0c6ea8ac56d2cf65\n"}
+,{"stream_name":"stdout","time":30.896331155,"data":"Verified exact input and pose: oi-18f05d4fff64b41c\n"}
+,{"stream_name":"stdout","time":149.44879488,"data":"fp16 cuda:1 2/4 {'seconds': 86.69113991699999, 'size': 2, 'peak_allocated_mib': 3625.72, 'peak_reserved_mib': 5190.0, 'free_after_mib': 9586.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":161.896218785,"data":"fp16 cuda:0 2/4 {'seconds': 99.12009022999999, 'size': 2, 'peak_allocated_mib': 3625.72, 'peak_reserved_mib': 5190.0, 'free_after_mib': 9586.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":238.614810015,"data":"fp16 cuda:1 4/4 {'seconds': 88.80261241099998, 'size': 2, 'peak_allocated_mib': 3625.72, 'peak_reserved_mib': 5190.0, 'free_after_mib': 9586.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":263.214162399,"data":"fp16 cuda:0 4/4 {'seconds': 100.94137007800003, 'size': 2, 'peak_allocated_mib': 3626.22, 'peak_reserved_mib': 5190.0, 'free_after_mib': 9760.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":643.48555434,"data":"fp32 cuda:1 2/4 {'seconds': 351.05441941, 'size': 2, 'peak_allocated_mib': 6988.52, 'peak_reserved_mib': 9390.0, 'free_after_mib': 5386.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":672.162869291,"data":"fp32 cuda:0 2/4 {'seconds': 377.38532340399996, 'size': 2, 'peak_allocated_mib': 6988.52, 'peak_reserved_mib': 9390.0, 'free_after_mib': 5386.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":999.311378683,"data":"fp32 cuda:1 4/4 {'seconds': 355.46538818400006, 'size': 2, 'peak_allocated_mib': 6988.52, 'peak_reserved_mib': 9390.0, 'free_after_mib': 5386.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":1047.263970754,"data":"fp32 cuda:0 4/4 {'seconds': 374.7254265, 'size': 2, 'peak_allocated_mib': 6990.52, 'peak_reserved_mib': 9390.0, 'free_after_mib': 7046.81, 'total_mib': 14911.69}\n"}
+,{"stream_name":"stdout","time":1047.540380561,"data":"T4 comparison complete {'fp16': 8, 'fp32': 8}\n"}
+,{"stream_name":"stderr","time":1054.068869911,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1054.068919652,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1054.279961743,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1054.280011717,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1055.045509559,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1055.984339153,"data":"[NbConvertApp] Writing 897727 bytes to __results__.html\n"}
+]

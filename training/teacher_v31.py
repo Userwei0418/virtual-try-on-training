@@ -107,7 +107,7 @@ def fetch_candidate(row):
     return None, reason
 
 
-def label(archive, weights, gpu, publisher, limit=None):
+def teacher_candidates(archive):
     data = archive / "datasets"
     held = data / "v40_heldout_groups.json"
     held_groups = set(json.loads(held.read_text())["groups"]) if held.is_file() else set()
@@ -117,9 +117,36 @@ def label(archive, weights, gpu, publisher, limit=None):
     merged = val + train
     depictions = re.compile(r"\b(statue|statuette|sculpture|figurine|mannequin|puppet|painted portrait|waxwork)\b", re.I)
     removed = [row["sample_id"] for row in merged if depictions.search(row["title"])]
+    excluded = set(removed)
+    return [row for row in merged if row["sample_id"] not in excluded], removed
+
+
+def record_teacher_pair(archive, row, person, image, condition_pose, poses, parser, seed, steps):
+    teacher = np.asarray(image)
+    points = restore_pose(person, poses)
+    source_parse = parser(person)
+    target_parse = parser(teacher)
+    rejected, metrics, masks = teacher_masks(person, teacher, points, source_parse, target_parse)
+    directory = archive / "datasets/labeled_real_v31" / row["sample_id"]
+    directory.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(person).save(directory / "person.png")
+    image.save(directory / "teacher.png")
+    Image.fromarray(condition_pose[..., 0]).save(directory / "fashn_pose.png")
+    np.savez_compressed(directory / "parse6.npz", probability=np.uint8(np.rint(source_parse * 255)))
+    if masks is not None:
+        save_masks(directory, points, masks)
+    return dict(row, pair=str(directory.relative_to(archive)), person_name="person.png", accepted=not rejected,
+                qc_reasons=rejected, qc_metrics=metrics, teacher_revision=REVISION,
+                original_candidate_sha256=row["input_sha256"], input_sha256=sha256(directory / "person.png"),
+                teacher_sha256=sha256(directory / "teacher.png"), diffusion_steps=steps, seed=seed,
+                noise_version=NOISE_VERSION, guidance=1.5, pose_condition_sha256=sha256(directory / "fashn_pose.png"),
+                teacher_input_transform="2:3 in-bounds Lanczos crop; no repeated source edges")
+
+
+def label(archive, weights, gpu, publisher, limit=None):
+    data = archive / "datasets"
+    merged, removed = teacher_candidates(archive)
     if removed:
-        excluded = set(removed)
-        merged = [row for row in merged if row["sample_id"] not in excluded]
         write_json(data / "v31_depiction_title_exclusions.json", {"excluded_ids": removed})
     output = data / "dataset_manifest_v31_real.jsonl"
     prior = read_lines(output)
@@ -193,26 +220,9 @@ def label(archive, weights, gpu, publisher, limit=None):
             for record in retrieval_failures:
                 append_record(output, record)
             for row_index, (row, person, image) in enumerate(zip(group, people, predictions[:len(group)], strict=True)):
-                teacher = np.asarray(image)
-                points = restore_pose(person, poses)
-                source_parse = parser(person)
-                target_parse = parser(teacher)
-                rejected, metrics, masks = teacher_masks(person, teacher, points, source_parse, target_parse)
                 name = row["sample_id"]
-                directory = data / "labeled_real_v31" / name
-                directory.mkdir(parents=True, exist_ok=True)
-                Image.fromarray(person).save(directory / "person.png")
-                image.save(directory / "teacher.png")
-                Image.fromarray(condition_poses[row_index, ..., 0]).save(directory / "fashn_pose.png")
-                np.savez_compressed(directory / "parse6.npz", probability=np.uint8(np.rint(source_parse * 255)))
-                if masks is not None:
-                    save_masks(directory, points, masks)
-                row.update(pair=str(directory.relative_to(archive)), person_name="person.png", accepted=not rejected,
-                           qc_reasons=rejected, qc_metrics=metrics, teacher_revision=REVISION,
-                           original_candidate_sha256=row["input_sha256"], input_sha256=sha256(directory / "person.png"),
-                           teacher_sha256=sha256(directory / "teacher.png"), diffusion_steps=steps, seed=seeds[row_index], noise_version=NOISE_VERSION, guidance=1.5,
-                           pose_condition_sha256=sha256(directory / "fashn_pose.png"),
-                           teacher_input_transform="2:3 in-bounds Lanczos crop; no repeated source edges")
+                row = record_teacher_pair(archive, row, person, image, condition_poses[row_index], poses, parser,
+                                          seeds[row_index], steps)
                 if row["accepted"] and row["split"] == "train":
                     accepted_train.add(row["original_sha256"])
                 shard.append((f"labeled_real_v31/{name}", row))

@@ -1,0 +1,14 @@
+{
+  "approved_batch_size_per_gpu": 4,
+  "trial": "zhouwei04/pfwarp-t4-batch4-teacher-verification-20261206/1",
+  "precision": "fp16",
+  "pairs": 8,
+  "timed_repeats_per_pair": 2,
+  "repeat_pngs_byte_identical": true,
+  "two_batches_per_gpu": true,
+  "exact_archived_pose": true,
+  "b2_baseline": "artifacts_archive/v40/evaluations/kaggle_t4_teacher_parity/quality_comparison.json",
+  "warm_seconds_for_16_outputs": 370.85512635300006,
+  "quality_receipt_sha256": "8fc56b00235ed0cb5b4152a3198f14ab8f02b5c52f77ca194fe0eebb8b3f1ed8",
+  "governance": "Stage 1 uses the same model and 20-step CFG 1.5 with separately recorded CPU DWPose for newly retrieved photos."
+}
