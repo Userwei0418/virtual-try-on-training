@@ -1,0 +1,26 @@
+{
+  "scope": "pretrained student assembly, not a trained release candidate",
+  "weights_sha256": "85d2399eabd95dafea0edff70392757ebcc23d6e6a1e237d55e44cab12f96bdc",
+  "source_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+  "resolution": [
+    576,
+    320
+  ],
+  "baseline": {
+    "mps_event_p50_ms": 49.09824999049306,
+    "mps_event_p95_ms": 77.31944997794926,
+    "wall_p50_ms": 49.952249974012375,
+    "wall_p95_ms": 78.2349995803088
+  },
+  "hybrid": {
+    "mps_event_p50_ms": 42.83916670829058,
+    "mps_event_p95_ms": 52.83464170061052,
+    "wall_p50_ms": 43.451332952827215,
+    "wall_p95_ms": 53.589383931830525
+  },
+  "rgba_diff_mae": 0.04154052734375,
+  "rgba_diff_max": 3,
+  "alpha_diff_p99": 0.0,
+  "adopted": false,
+  "meets_model_latency_gate": false
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Interim Fast-LoRA checkpoint at 750 updates; native 576x864 denoising. No production promotion.",
+  "reviewed": [
+    "blind_overview.jpg",
+    "closeup_overview.jpg"
+  ],
+  "max_face_core_alpha_all_8": 0,
+  "landscape_input_resolution": [
+    1280,
+    720
+  ],
+  "rectangular_crop_boundary_observed": false,
+  "cases": {
+    "front": "Neckline and sleeves follow the person. The small twin-peak mark contains hollow dark areas and distorted lower edges relative to the Teacher.",
+    "side": "Shirt follows the shoulder and upper arm. The chest print is small and the shoulder shading is flatter than the Teacher.",
+    "arm": "The raised forearm remains clean in this still. The visible orange print is only partially exposed and the near sleeve lacks the reference seam definition.",
+    "contrast": "The red-and-white Polo is mostly removed. A V-shaped dark neckline remains and the artwork is larger than the Teacher.",
+    "turn40": "An invented tattoo-like dark edge remains on the exposed upper arm, with an irregular dark far sleeve edge.",
+    "crossed": "Both forearms stay visible. Blue source-shirt color survives under the hair and the logo geometry differs.",
+    "normal_indoor_shirt": "The original collar is erased with no crop box. The enlarged print has a visible extra dark slash in its lower band.",
+    "wide_outerwear": "No crop box. The sleeve-to-forearm transition has shadowed residual outerwear texture and unnatural exposed skin."
+  },
+  "strict_visual_gate_passed": false,
+  "validation_metrics_sha256": "470eaacbba3eb24dd31b487592fe3822fccf600dc80665780f923e74b4659106"
+}

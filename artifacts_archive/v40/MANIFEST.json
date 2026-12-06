@@ -2740,6 +2740,62 @@
     "training_logs/milestone1/lora/snapshot-0017/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19099600,
       "sha256": "2ad50503d37a3dc9e8da31406a92a61b512cef385d45da396f3c8ec38f00ba86"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/blind_overview.jpg": {
+      "bytes": 267776,
+      "sha256": "8e2430aacaab1586aede6cc5960de28ba71d81d701c48340496352cc34b39f4c"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/closeup_overview.jpg": {
+      "bytes": 43592,
+      "sha256": "ce1386e75b7f4b7d96b71ffbb6eb26801503b3cfa177ed7949435e75b95cd50b"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-arm.png": {
+      "bytes": 529049,
+      "sha256": "9acfcb3883d8112ff1862cc23d2e564473fd319b6dd64fc38cdba970e1f74ddf"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-contrast.png": {
+      "bytes": 503747,
+      "sha256": "40916c9f8f490560e8e0b70a689e592c63953a4ff6237e35aeca55226093d64a"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-crossed.png": {
+      "bytes": 599521,
+      "sha256": "052fa8793a63228a19457ae7abe1244079b435c46dca7d3c4eab42edb7d1373e"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-front.png": {
+      "bytes": 513482,
+      "sha256": "58b5dc5d94f8e33b5cdf355cdff4327693c77f0876896f221ebaf7cbfe0105c3"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-normal_indoor_shirt.png": {
+      "bytes": 488027,
+      "sha256": "9aa53c0d45ccb83d4df0d2b4461872a416bb13b2f0499da1a2b2bdeea7f7e540"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-side.png": {
+      "bytes": 531983,
+      "sha256": "f4c8f5aabf402b05c5f93fafbde948d5bebeb3c22d4d8aa6f49813076c4a7a07"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-turn40.png": {
+      "bytes": 516745,
+      "sha256": "035d705f65f6e16ce62b9a73ed223875c876304ff5b3bb0b08e0eb32acd9f1e0"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/fashn-step750-wide_outerwear.png": {
+      "bytes": 531530,
+      "sha256": "e5f6872f2c1ccb81bcb535db303c151d4f93ee459d11659ef894fcf07924ad8b"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/preview_metrics.json": {
+      "bytes": 2881,
+      "sha256": "0988f8f191cb618f8227aa0360ff49410acc015606991e8944aae6b91b790be1"
+    },
+    "evaluations/milestone1_preflight/lora_step_0750_native/visual_review.json": {
+      "bytes": 1618,
+      "sha256": "f40b4b8362e518cbe540fa68c67ccd86eae39f621a46252c4bb7fb9c912e88ab"
+    },
+    "training_logs/milestone1/preflight/lora_progress_0750.png": {
+      "bytes": 146993,
+      "sha256": "f36751f28e23e5f60c5baca5a62d5d559998d2a09c8664c1438bd010e34bb99e"
+    },
+    "training_logs/milestone1/preflight/student_synthesis_hybrid_untrained.json": {
+      "bytes": 798,
+      "sha256": "3ac8038e2079d8655ecb48189ff81682f8e2f09cb62066793fc1680b48870815"
     }
   }
 }
