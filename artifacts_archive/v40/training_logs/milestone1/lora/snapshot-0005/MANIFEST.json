@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-06T17:29:35.209904+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "RESUME_MANIFEST.json": {
+      "bytes": 564,
+      "sha256": "9869007bf5075b9fbbe0c7db1220054b39f08c207b8d8da6778957c5fa63a843"
+    },
+    "checkpoint_index.json": {
+      "bytes": 212,
+      "sha256": "3ca25e2e6c67abaf01e7641ab70dd7adba6ee27ac20221a2346780a94b943d9b"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/MANIFEST.json": {
+      "bytes": 1988,
+      "sha256": "fc5f6cb088a3d8154149f1024d91db9389453afadaf6eaeab36b4682d2aa0293"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0000.zst": {
+      "bytes": 21232012,
+      "sha256": "69390862440f18912e83677ace360b76cc5295093b91d150b5d28648e1d93321"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0001.zst": {
+      "bytes": 21275968,
+      "sha256": "136bf5e0a486a83d8ac1a7b00eba7cd8556e70574fc7b194bf633564c2d907e5"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0002.zst": {
+      "bytes": 21300419,
+      "sha256": "1ef69c83107c27e316bf85183996d1b7be2ee83de0e07878245a99c8ff789f9c"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0003.zst": {
+      "bytes": 21333409,
+      "sha256": "d74151ab3e159855f1391f7112f8639ac6d7969cac49068f5b624e27db6499b6"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0004.zst": {
+      "bytes": 21361327,
+      "sha256": "d0011ef8b2361c7b63705336537ee79a3eae36edce324b0c84393a923b108ad9"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
+      "bytes": 21297630,
+      "sha256": "07f1b5be9974d8d423145af82da695d604f5bf8285aa9d49b1f5d0d5da563787"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0006.zst": {
+      "bytes": 21232668,
+      "sha256": "face5a7d68fe4430577874d6c12545b91dbbb59aa55ac6fef383b3d60687cc1d"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0007.zst": {
+      "bytes": 21236799,
+      "sha256": "9deb81631a2721ea6984cfa12d68c487d44a6788437897b6822b9aaa399ef02a"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0008.zst": {
+      "bytes": 21298439,
+      "sha256": "9744248185ce8c6e8927da21da9851c86ff51c395b3508b196b611f7ddc27284"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0009.zst": {
+      "bytes": 21264143,
+      "sha256": "031a8777b2d5cbb37bd93dc70337213e80e5ee8a454fa37b0f16f25be208d4b8"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0010.zst": {
+      "bytes": 21357708,
+      "sha256": "3ec589a5ca6ed183a5bb8d53cc78b1e45e1d11e3e871fca4255747af557909c4"
+    },
+    "fashn_fast_lora_resume/checkpoint_chunks/part-0011.zst": {
+      "bytes": 9157513,
+      "sha256": "397cc6e8ea382d4423a6fdee3d50cb1ab5ac7eec1305ff63320f5ca0194c80c9"
+    },
+    "training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 21181,
+      "sha256": "d66c44d5c898db0c0f353b43b2e310cdc4bc93955cc24ccdfc47adcd8b46afef"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 411,
+      "sha256": "18d9ba9c75af4c65933b4b79ff436c16b175ceecacac1ebb6e2d28bd279026ee"
+    }
+  }
+}
