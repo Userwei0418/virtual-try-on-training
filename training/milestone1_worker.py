@@ -10,7 +10,7 @@ import sys
 import tarfile
 from time import monotonic, sleep
 
-from training.archive import sha256, write_json
+from training.archive import read_lines, sha256, verify, write_json
 
 
 def install():
@@ -60,7 +60,33 @@ def extract(inputs, workspace, expected_index):
                     received.add(entry.name)
     if received != run["members"].keys():
         raise ValueError("Snapshot is missing expected inputs")
+    enforce_approved_roster(workspace, received, run)
     return {name: run[name] for name in ("train_real", "val_real", "train_rescued_flow", "canonical_manifest_sha256")}
+
+
+def enforce_approved_roster(workspace, members, expected):
+    relative_archive = Path("artifacts_archive/v30")
+    archive = workspace / relative_archive
+    roster = read_lines(archive / "datasets/dataset_manifest_v31_real.jsonl")
+    excluded = []
+    included = {"train": set(), "val": set()}
+    for row in roster:
+        if not row["accepted"] or row["source_kind"] != "licensed_photo":
+            continue
+        pair = relative_archive / row["pair"]
+        required = {(pair / name).as_posix() for name in
+                    (row["person_name"], "teacher.png", "fashn_pose.png", "pose33.npy", "parse6.npz",
+                     "fabric.png", "hull.png", "fg.png", "erase.png", "logo.png")}
+        if required <= members:
+            included[row["split"]].add(row["original_sha256"])
+        elif required & members:
+            raise ValueError(f"Incomplete verified pair: {row['sample_id']}")
+        else:
+            excluded.append({"sample_id": row["sample_id"], "rejected": True, "source": "frozen_snapshot"})
+    if any(len(included[split]) != expected[f"{split}_real"] for split in included):
+        raise ValueError("Frozen training and validation counts do not match the input receipt")
+    (archive / "datasets/v40_teacher_clothing_review.jsonl").write_text(
+        "".join(json.dumps(row) + "\n" for row in excluded))
 
 
 class Snapshots:
@@ -74,7 +100,8 @@ class Snapshots:
         destination = self.output / f"snapshot-{self.index:04d}"
         destination.mkdir()
         files = {}
-        for name in ("checkpoints", "training_logs", "evaluations/convergence_v31"):
+        for name in ("checkpoints", "training_logs", "evaluations/convergence_v31",
+                     "evaluations/preflight"):
             for source in (self.archive / name).glob("*"):
                 if not source.is_file() or source.suffix == ".tmp":
                     continue
@@ -91,7 +118,24 @@ class Snapshots:
         print(message, flush=True)
 
 
-def run(mode, inputs, workspace, output, input_sha256, updates, epochs, until_epoch):
+def restore_checkpoint(snapshot, archive, input_sha256, mode, expected_manifest_sha256):
+    manifest = snapshot / "MANIFEST.json"
+    if sha256(manifest) != expected_manifest_sha256:
+        raise ValueError("Previous training checkpoint manifest changed")
+    verify(snapshot, manifest)
+    environment = json.loads((snapshot / "training_logs/m1_training_environment.json").read_text())
+    if environment["mode"] != mode or environment["inputs_sha256"] != input_sha256:
+        raise ValueError("Previous checkpoint belongs to a different trainer or dataset")
+    for name in ("checkpoints", "training_logs", "evaluations/preflight"):
+        for source in (snapshot / name).glob("*"):
+            if source.is_file():
+                destination = archive / source.relative_to(snapshot)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, destination)
+
+
+def run(mode, inputs, workspace, output, input_sha256, updates, epochs, until_epoch,
+        resume_snapshot=None, resume_sha256=None):
     os.environ.update(HF_HUB_DISABLE_XET="1", HF_HUB_DISABLE_TELEMETRY="1", OMP_NUM_THREADS="1")
     install()
     import torch
@@ -113,6 +157,8 @@ def run(mode, inputs, workspace, output, input_sha256, updates, epochs, until_ep
             weights, source = setup_assets(workspace)
             sys.path.insert(0, str(source.parent))
         dataset = extract(inputs, workspace, input_sha256)
+        if resume_snapshot is not None:
+            restore_checkpoint(resume_snapshot, archive, input_sha256, mode, resume_sha256)
         write_json(logs / "m1_training_environment.json", {"mode": mode, "gpus": [torch.cuda.get_device_name(i)
                    for i in range(torch.cuda.device_count())], "amp_dtype": str(precision), "torch": str(torch.__version__),
                    "cuda": torch.version.cuda, "inputs_sha256": input_sha256, "dataset": dataset})
@@ -146,4 +192,6 @@ if __name__ == "__main__":
     parser.add_argument("--updates", type=int, default=1500)
     parser.add_argument("--epochs", type=int, default=45)
     parser.add_argument("--until-epoch", type=int)
+    parser.add_argument("--resume-snapshot", type=Path)
+    parser.add_argument("--resume-sha256")
     run(**vars(parser.parse_args()))

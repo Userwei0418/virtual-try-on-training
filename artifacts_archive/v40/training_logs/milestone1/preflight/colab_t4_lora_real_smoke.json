@@ -1,0 +1,9 @@
+{
+  "type": "single_pair_fp16_smoke",
+  "optimizer_updated": true,
+  "loss": 0.0011824655812233686,
+  "grad_norm": 0.0014091659104451537,
+  "gpu": "Tesla T4",
+  "peak_allocated_gib": 2.9138998985290527,
+  "peak_reserved_gib": 3.642578125
+}

@@ -860,6 +860,34 @@
     "training_logs/milestone1/input/inputs.json": {
       "bytes": 1877686,
       "sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c"
+    },
+    "notebooks/v40_milestone1_colab_lora.ipynb": {
+      "bytes": 1291,
+      "sha256": "764c4b0ce744525737e65fb241be0a0ef113d7d907d4c285923aca12b1906a31"
+    },
+    "notebooks/v40_milestone1_kaggle_student.ipynb": {
+      "bytes": 210479,
+      "sha256": "86764d41e818897784a0ad4df181bbd8be0fe95567801b2dd6d5521d95663c1c"
+    },
+    "training_logs/milestone1/preflight/acceptance_status.json": {
+      "bytes": 1157,
+      "sha256": "401fbe166e51775ccc053bdd5056aa1f4d21bc7bdf1244fa3a7ef3e623d9ebc6"
+    },
+    "training_logs/milestone1/preflight/chrome_overlay_bounds.json": {
+      "bytes": 1572,
+      "sha256": "054a090df88c3c6006fe21ebe53f19bf731fe0fd2af41e9f15c53fab478291c0"
+    },
+    "training_logs/milestone1/preflight/chrome_separate_pose.json": {
+      "bytes": 1541,
+      "sha256": "7877517f68371b550069d9492019fb3b71bad5701a007efc30bddf3240b1a766"
+    },
+    "training_logs/milestone1/preflight/colab_t4_lora_real_smoke.json": {
+      "bytes": 240,
+      "sha256": "8b700168395c09578366ab139a401b011af5f5406ff7ba796fd6154c6eb75158"
+    },
+    "training_logs/milestone1/preflight/kaggle_submission.json": {
+      "bytes": 276,
+      "sha256": "c6373f6f22e312c36fd2794b228218f1cd9b219f2b90ba1eee3d62eb17249dc6"
     }
   }
 }
