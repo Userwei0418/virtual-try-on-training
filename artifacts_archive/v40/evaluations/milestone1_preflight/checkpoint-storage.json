@@ -1,0 +1,8 @@
+{
+  "snapshot": 9,
+  "step": 350,
+  "sha256_equal_legacy_and_shuffled": true,
+  "legacy_bytes": 243365400,
+  "lossless_shuffled_bytes": 220749742,
+  "manual_replay": "Restored both complete archives and compared to raw local SHA-256."
+}

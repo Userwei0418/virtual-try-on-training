@@ -14,5 +14,14 @@
   },
   "mps_block_yield": {
     "result": "zero subsequent keyframes and large camera display stall; variant rejected"
+  },
+  "profiled_baseline_2": {
+    "result": "fresh-frame minimum below 24, timing aggregates include bootstrap",
+    "new_generated_keyframes": 3
+  },
+  "direct_videoframe": {
+    "result": "native video extraction with CPU bilinear resize; no FPS pass",
+    "new_generated_keyframes": 3,
+    "window_coverage": "all continuous 5-second windows"
   }
 }

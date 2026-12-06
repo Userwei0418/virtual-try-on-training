@@ -1338,8 +1338,8 @@
       "sha256": "675ff16763830cd196486047aeabf29a1a6324b7c98578df4f954ee3384a114c"
     },
     "evaluations/milestone1_preflight/MANIFEST.json": {
-      "bytes": 7579,
-      "sha256": "7ded165c8a18a40dc85a7ca151136ab8f299babe95fa1a60178f9e699d1717b3"
+      "bytes": 8229,
+      "sha256": "b134c7ac787d7a6fa43d14d1438020a7e4bb2dabe36f78974acfe33b0f9686d4"
     },
     "evaluations/milestone1_preflight/lora_step_0100_native/blind_overview.jpg": {
       "bytes": 92894,
@@ -1682,8 +1682,8 @@
       "sha256": "9f54f98d08505494c93f6c9c0974dac039a7276b378f7e91ac2f1a64cd72ab91"
     },
     "evaluations/milestone1_preflight/chrome720p_native_step250/review.json": {
-      "bytes": 686,
-      "sha256": "fe2617ff7194676f1dc09a3ab81547da20292d8a15311c83cd1a830b0dcda26e"
+      "bytes": 1034,
+      "sha256": "89bd848e34a1807d0ed6f3e04e1b4cb49e6a00592af5bc52b5daf0b55a17dc94"
     },
     "evaluations/milestone1_preflight/lora_canvas_shared_seed_step250.json": {
       "bytes": 4121,
@@ -1848,6 +1848,22 @@
     "training_logs/milestone1/lora/snapshot-0010/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 21270215,
       "sha256": "1952f9a7c1528a0658d09666b82f8ef12813e255951112e76c4d635893a18403"
+    },
+    "evaluations/milestone1_preflight/checkpoint-storage.json": {
+      "bytes": 237,
+      "sha256": "3c1215c33d2d6b980ba2b9ed905aab17cc59c850f367d5d0ea281a9dfba69b95"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step250/direct-videoframe.json": {
+      "bytes": 1601,
+      "sha256": "869ca548d011c4f3554ac78fe95b23349581a3587b1f776de926809eb8cbc52c"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step250/profiled-baseline-2.json": {
+      "bytes": 1562,
+      "sha256": "52820e41d444caa3a27a961c38d902282b297650cad9370480c0e0aa50f2743c"
+    },
+    "evaluations/milestone1_preflight/chrome720p_native_step250/server-profile.json": {
+      "bytes": 1894,
+      "sha256": "9b9a1a40e1ea1547ad2b2fbc70ea65274a0a5f744210573e8706f83c9a883a8b"
     }
   }
 }

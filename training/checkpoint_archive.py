@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+import numpy as np
 import zstandard
 
 from training.archive import sha256, write_json
@@ -12,17 +13,31 @@ from training.archive import sha256, write_json
 PART_BYTES = 22 * 2**20
 
 
+def shuffle_words(data, *, reverse=False):
+    """Group matching byte positions in 32-bit values for lossless compression."""
+    aligned = len(data) - len(data) % 4
+    words = np.frombuffer(data, dtype=np.uint8, count=aligned)
+    lanes = words.reshape(4, -1) if reverse else words.reshape(-1, 4)
+    return lanes.T.tobytes() + data[aligned:]
+
+
 def pack(source, destination):
     digest = hashlib.sha256()
     compressor = zstandard.ZstdCompressor(level=3)
+    shuffle_compressor = zstandard.ZstdCompressor(level=7)
     parts = []
     with source.open("rb") as stream:
         destination.mkdir(parents=True)
         while data := stream.read(PART_BYTES):
             digest.update(data)
             part = destination / f"part-{len(parts):04d}.zst"
-            part.write_bytes(compressor.compress(data))
-            parts.append({"path": part.name, "sha256": sha256(part), "bytes": len(data)})
+            encoded = compressor.compress(data)
+            shuffled = shuffle_compressor.compress(shuffle_words(data))
+            encoding = "raw"
+            if len(shuffled) < len(encoded):
+                encoded, encoding = shuffled, "word_shuffle"
+            part.write_bytes(encoded)
+            parts.append({"path": part.name, "sha256": sha256(part), "bytes": len(data), "encoding": encoding})
     write_json(destination / "MANIFEST.json", {
         "filename": source.name, "bytes": sum(part["bytes"] for part in parts),
         "sha256": digest.hexdigest(), "parts": parts,
@@ -53,6 +68,11 @@ def restore(source, destination):
                 data = decoder.decompress(encoded, max_output_size=PART_BYTES)
                 if len(data) != entry["bytes"]:
                     raise ValueError(f"Unexpected decompressed size: {name}")
+                encoding = entry.get("encoding", "raw")
+                if encoding == "word_shuffle":
+                    data = shuffle_words(data, reverse=True)
+                elif encoding != "raw":
+                    raise ValueError(f"Unexpected checkpoint encoding: {encoding}")
                 digest.update(data)
                 written += output.write(data)
             if written != manifest["bytes"] or digest.hexdigest() != manifest["sha256"]:

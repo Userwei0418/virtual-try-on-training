@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T18:34:44.419647+00:00",
+  "created_utc": "2026-12-06T18:49:26.842199+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -9,6 +9,10 @@
   },
   "environment": null,
   "files": {
+    "checkpoint-storage.json": {
+      "bytes": 237,
+      "sha256": "3c1215c33d2d6b980ba2b9ed905aab17cc59c850f367d5d0ea281a9dfba69b95"
+    },
     "chrome720p_native_step250/block-yield.json": {
       "bytes": 1577,
       "sha256": "00ae8389f25e78a2ba00e70a05373bd591e98cb4c9aef266dbfa4a96eb4e574b"
@@ -17,13 +21,25 @@
       "bytes": 1553,
       "sha256": "6c160f523c55ed4b7f88905704faf1ee7d1992b302f43d4d1c49c9928420624c"
     },
+    "chrome720p_native_step250/direct-videoframe.json": {
+      "bytes": 1601,
+      "sha256": "869ca548d011c4f3554ac78fe95b23349581a3587b1f776de926809eb8cbc52c"
+    },
     "chrome720p_native_step250/mps.json": {
       "bytes": 1614,
       "sha256": "9f54f98d08505494c93f6c9c0974dac039a7276b378f7e91ac2f1a64cd72ab91"
     },
+    "chrome720p_native_step250/profiled-baseline-2.json": {
+      "bytes": 1562,
+      "sha256": "52820e41d444caa3a27a961c38d902282b297650cad9370480c0e0aa50f2743c"
+    },
     "chrome720p_native_step250/review.json": {
-      "bytes": 686,
-      "sha256": "fe2617ff7194676f1dc09a3ab81547da20292d8a15311c83cd1a830b0dcda26e"
+      "bytes": 1034,
+      "sha256": "89bd848e34a1807d0ed6f3e04e1b4cb49e6a00592af5bc52b5daf0b55a17dc94"
+    },
+    "chrome720p_native_step250/server-profile.json": {
+      "bytes": 1894,
+      "sha256": "9b9a1a40e1ea1547ad2b2fbc70ea65274a0a5f744210573e8706f83c9a883a8b"
     },
     "lora_canvas_shared_seed_step250.json": {
       "bytes": 4121,

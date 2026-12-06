@@ -174,10 +174,12 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
 
         def cadence(times):
             stamps = np.asarray(times) - started
-            starts = np.arange(0, observed_seconds - 5 + 1e-6, 1) * 1000
-            # Five-second windows stepped every second expose sustained dips.
-            left = np.searchsorted(stamps, starts)
-            right = np.searchsorted(stamps, starts + 5000)
+            window_ms = 5000
+            last_start = result["observedMs"] - window_ms
+            # A window can lose frames when its left edge passes a recorded paint.
+            starts = np.concatenate(([0.], stamps[stamps <= last_start])) if last_start >= 0 else []
+            left = np.searchsorted(stamps, starts, side="right")
+            right = np.searchsorted(stamps, starts + window_ms, side="right") if len(starts) else []
             gaps = np.diff(np.concatenate(([0.], stamps, [result["observedMs"]])))
             return {"window_seconds": 5,
                     "min_window_fps": float((right - left).min() / 5) if len(starts) else None,
