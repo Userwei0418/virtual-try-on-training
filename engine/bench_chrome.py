@@ -177,12 +177,18 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
             window_ms = 5000
             last_start = result["observedMs"] - window_ms
             # A window can lose frames when its left edge passes a recorded paint.
-            starts = np.concatenate(([0.], stamps[stamps <= last_start])) if last_start >= 0 else []
-            left = np.searchsorted(stamps, starts, side="right")
-            right = np.searchsorted(stamps, starts + window_ms, side="right") if len(starts) else []
+            worst_fps = worst_start = None
+            if last_start >= 0:
+                starts = np.concatenate(([0.], stamps[stamps <= last_start]))
+                left = np.searchsorted(stamps, starts, side="right")
+                right = np.searchsorted(stamps, starts + window_ms, side="right")
+                counts = right - left
+                worst = int(counts.argmin())
+                worst_fps = float(counts[worst] / 5)
+                worst_start = float(starts[worst] / 1000)
             gaps = np.diff(np.concatenate(([0.], stamps, [result["observedMs"]])))
             return {"window_seconds": 5,
-                    "min_window_fps": float((right - left).min() / 5) if len(starts) else None,
+                    "min_window_fps": worst_fps, "min_window_start_seconds": worst_start,
                     "longest_gap_ms": float(gaps.max())}
 
         output = {

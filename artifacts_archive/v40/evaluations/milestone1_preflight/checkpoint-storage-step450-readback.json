@@ -1,0 +1,7 @@
+{
+  "step": 450,
+  "verified_files": 19,
+  "original_checkpoint_sha256": "f6598e51ba69797d311d211288d4e002772950e19608cc938514a4a4d5902816",
+  "git_lfs_roundtrip_verified": true,
+  "encoding": "word_shuffle with raw fallback"
+}

@@ -35,5 +35,14 @@
     "result": "tested the same MediaPipe model weights through Core ML; the Chrome readiness gate did not observe continuous generated patches",
     "native_worker_successful_keyframe_responses": 1,
     "runtime_adopted": false
+  },
+  "mps_full_context_chunking": {
+    "same_seed_native_render_pixel_equal": true,
+    "standard_buffer_average_fps": 26.89691394266682,
+    "standard_buffer_min_5s_fps": 20.8,
+    "smaller_chunk_min_5s_fps": 20.4,
+    "double_preparation_buffer_min_5s_fps": 18.2,
+    "bounded_detector_min_5s_fps": 18.8,
+    "release_threshold_passed": false
   }
 }

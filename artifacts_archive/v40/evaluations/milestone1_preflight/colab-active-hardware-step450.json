@@ -1,0 +1,14 @@
+{
+  "last_verified_step": 450,
+  "hardware": "Tesla T4",
+  "memory_used_mib_sample": 5717,
+  "memory_total_mib": 15360,
+  "gpu_utilization_pct_sample": 100,
+  "native_amp_dtype": "float16",
+  "balance_compute_units": 2425.26,
+  "compute_units_per_hour": 1.32,
+  "cloud_gpu_assignments": 1,
+  "billing_source": "existing Colab compute units",
+  "recorded_utc": "2026-12-06T19:12:38.069723+00:00",
+  "sampled_utc_approx": "2026-12-06T19:09:08Z"
+}

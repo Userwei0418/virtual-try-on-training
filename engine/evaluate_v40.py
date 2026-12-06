@@ -76,8 +76,13 @@ def run_case(path, expected, name, output, student, renderer, pose, parser, lp):
     student_patch = np.frombuffer(rgba, dtype=np.uint8).reshape(h, w, 4)
     with torch.inference_mode():
         layers = student.predict(source, points, StreamState(), 1., semantics)
-    key = renderer.make(source, semantics, points, 0x45AA4433, 1)
-    fashn_patch = patch_from_key(key)
+    mirror = LiveMirror(renderer, 0x45AA4433)
+    key = renderer.make(source, semantics, points, mirror.seed, 1)
+    mirror.current = key
+    tracked = mirror.render(source, semantics, points, gray=key.gray)
+    if tracked is None:
+        raise RuntimeError(f"LiveMirror did not render the keyframe for {name}")
+    fashn_patch = np.frombuffer(tracked[0], dtype=np.uint8).reshape(h, w, 4)
     output.mkdir(exist_ok=True, parents=True)
     student_rgb = composite(original, student_patch)
     fashn_rgb = composite(original, fashn_patch)

@@ -1,0 +1,9 @@
+{
+  "baseline_ms": 12875.230875099078,
+  "sliced_ms": 13278.901166981086,
+  "pixel_max_abs": 0,
+  "pixel_psnr": null,
+  "pixel_exact": true,
+  "weight_step": 250,
+  "seed": 1168786483
+}

@@ -1,0 +1,18 @@
+{
+  "weight_step": 500,
+  "review_status": "interim_not_approved",
+  "zero_face_alpha_all_eight": true,
+  "static": {
+    "front": "Clean removal of the old blue neckline and sleeves. Chest logo is slightly narrower and less regular than Teacher.",
+    "side": "No prior horizontal hem stripe. Twin peak has a small asymmetry under side perspective.",
+    "arm": "Forearm occludes the chest naturally. Short sleeve has a small dark edge under the raised arm.",
+    "contrast": "The bright Polo and collar are substantially removed. The twin print is clear. A tiny warm source mark remains at the sleeve edge.",
+    "turn40": "Comfortable wide shirt fit under perspective. Pattern resembling a tattoo has appeared on exposed forearm skin.",
+    "crossed": "Foreground arm edges are clean. Blue spill remains where original shirt meets the lower curls."
+  },
+  "closeups": {
+    "normal_indoor_shirt": "Full frame overlay is seamless and retains face and background sharpness. Print has strong contrast.",
+    "wide_outerwear": "No rectangle and original body width is covered. Chest print overlaps itself; rendering of forearm texture remains soft."
+  },
+  "strict_visual_release_pass": false
+}
