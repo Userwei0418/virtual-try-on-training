@@ -1,10 +1,10 @@
 {
   "range": [
     3185,
-    3192
+    3196
   ],
-  "inspected": 8,
-  "automatic_qc_passes": 3,
+  "inspected_auto_passes": 4,
+  "automatic_qc_passes": 4,
   "visual_passes": 0,
   "exclusions": [
     {
@@ -36,6 +36,16 @@
       "attempt": 3192,
       "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03189–03192",
       "sheet": "../colab_t4_stage1_03185/second-batch-review.jpg"
+    },
+    {
+      "sample_id": "oi-9a54ec19df0d937f",
+      "split": "train",
+      "rejected": true,
+      "reason": "foreground_object_erased",
+      "notes": "The water bottle being held against the torso disappears and the original shoulder straps become unrelated shapes.",
+      "attempt": 3196,
+      "archive_ref": "colab:pfwarp-stage1-t4-20261206T151030Z:03193–03196",
+      "sheet": "../colab_t4_stage1_03185/automatic-passes-03196.jpg"
     }
   ]
 }
