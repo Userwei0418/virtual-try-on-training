@@ -1,0 +1,30 @@
+{
+  "step": 1000,
+  "candidate_weight_step": 1000,
+  "candidate": {
+    "samples": 24,
+    "psnr": 28.23216478029887,
+    "ssim": 0.9456365704536438,
+    "lpips": 0.058604215582211815,
+    "steps": 4
+  },
+  "evaluations": [
+    {
+      "samples": 24,
+      "psnr": 27.503170410792034,
+      "ssim": 0.9386116862297058,
+      "lpips": 0.0680411687741677,
+      "steps": 3
+    },
+    {
+      "samples": 24,
+      "psnr": 28.23216478029887,
+      "ssim": 0.9456365704536438,
+      "lpips": 0.058604215582211815,
+      "steps": 4
+    }
+  ],
+  "elapsed_seconds": 18975.351605722,
+  "real_pairs": 998,
+  "gate_passed": false
+}
