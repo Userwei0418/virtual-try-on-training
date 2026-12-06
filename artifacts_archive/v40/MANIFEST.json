@@ -3668,6 +3668,18 @@
     "training_logs/milestone1/lora/snapshot-0026/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
       "bytes": 19092291,
       "sha256": "3b96696ae0231d39faa4e6fc6a3953123183eff9ac65ad38cedcc75e042e35bd"
+    },
+    "training_logs/milestone1/student/snapshots/snapshot-0001/MANIFEST.json": {
+      "bytes": 747,
+      "sha256": "213ef8e8da401eeb9091fb52c9c3e7b64895ee9f7977313dc9718a0274693488"
+    },
+    "training_logs/milestone1/student/snapshots/snapshot-0001/training_logs/m1_training_environment.json": {
+      "bytes": 430,
+      "sha256": "733bf829ee8286015ad044c881f825601443898b671acb43bf7e19e18aa14b2e"
+    },
+    "training_logs/milestone1/student/snapshots/snapshot-0001/training_logs/m1_worker_result.json": {
+      "bytes": 84,
+      "sha256": "8ecedd972ba1435334f3f1212016abb5e43dfc3f478a614e0e7b574f16cab750"
     }
   }
 }
