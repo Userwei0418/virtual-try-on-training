@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T04:46:13.240399+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "GITHUB_READBACK.json": {
+      "bytes": 469,
+      "sha256": "82a642fe6e93d7b4e8776c9575f4c14309a71f51ce4c888047654bc458f8cdda"
+    },
+    "PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 899,
+      "sha256": "6f18bd748cc0d2b6fc6696e264fb47a628376c642773fbf3fb429c8d55d489b9"
+    },
+    "checkpoints/fashn_fast_lora_resume.pt": {
+      "bytes": 263713451,
+      "sha256": "e87e850ed7d46a9aacfb0fdfd46c8d16a36c4e7cd114cabb2fb4fd14d1fa87c6"
+    },
+    "checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643"
+    },
+    "training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 242122,
+      "sha256": "931d6c38f56fcdad785a58b08106eb8476625f2a6975e3ad51e902494ebf2021"
+    },
+    "training_logs/fashn_fast_lora_validation.json": {
+      "bytes": 986,
+      "sha256": "1f6326e3efd25a06c621cfcec5cfd67b5359ce7c0d111b80407997a0f43814cc"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 448,
+      "sha256": "c23c6bfb215560b6ec976a1198b42066b676232e448d2560f13ca5ac5ce70753"
+    }
+  }
+}
