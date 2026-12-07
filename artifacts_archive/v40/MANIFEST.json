@@ -1338,8 +1338,8 @@
       "sha256": "675ff16763830cd196486047aeabf29a1a6324b7c98578df4f954ee3384a114c"
     },
     "evaluations/milestone1_preflight/MANIFEST.json": {
-      "bytes": 29379,
-      "sha256": "3848b5f064d2b5aa18333fe01639d45ac65201653db84f4da0c11afc0bd46e98"
+      "bytes": 30396,
+      "sha256": "bb9ebbdf79df08fd360d819b1253b95a433d7ac662113371d91cc0ae7cd07d9a"
     },
     "evaluations/milestone1_preflight/lora_step_0100_native/blind_overview.jpg": {
       "bytes": 92894,
@@ -4052,6 +4052,30 @@
     "evaluations/milestone1_preflight/chrome720p_native_attention_step1000/linear768-pause35-parameters.json": {
       "bytes": 145,
       "sha256": "d39fce69884423cc2bccbcbbc7cb027121621a90e813d98edf4ea09887e96a9f"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_landscape_canvas/wide_outerwear.png": {
+      "bytes": 571706,
+      "sha256": "04e7c6e5e719ab05269ffe689e8a5a68f303121c58fbf4657ab5cc0b583d96d2"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_landscape_canvas/comparison.jpg": {
+      "bytes": 62080,
+      "sha256": "36abb69859004dfc67419a80c54406d7c3f27ac540152ad39db317819a99ee3e"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_landscape_canvas/probe.json": {
+      "bytes": 881,
+      "sha256": "59a7ac50d4cde76c0d4949e366d5bdb3f1500de559818b65d7ee1671a5f9bb02"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_landscape_canvas/MANIFEST.json": {
+      "bytes": 1122,
+      "sha256": "f27659c1b0d7ca8dcff002883938783412de39f4be87e2fff595cc4a891ab300"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_landscape_canvas/visual_review.json": {
+      "bytes": 480,
+      "sha256": "e44b94efeba577ddf0db1f0c3c873506977ec2c67d2d20c79b4e42fb2c2933bb"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_landscape_canvas/normal_indoor_shirt.png": {
+      "bytes": 509122,
+      "sha256": "98034d9cf8907e3cd9b3ed18f2ddf2c32d513483c9eac4af75871d8284123589"
     }
   }
 }

@@ -1,0 +1,40 @@
+{
+  "display_shape": [
+    1280,
+    720
+  ],
+  "native_canvas": [
+    576,
+    864
+  ],
+  "experimental_canvas": [
+    768,
+    432
+  ],
+  "adapter_sha256": "f795d9f7a9d4ea3b6e1b54acf2c072e77fcfb48341bb155ccb31a6e72f76b6e9",
+  "step": 1250,
+  "seed": 1168786483,
+  "records": {
+    "normal_indoor_shirt": {
+      "face_core_pixels": 19398,
+      "face_core_alpha_max": 0,
+      "keyframe_ms": 9191.219333093613,
+      "input_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "input_size": [
+        1280,
+        720
+      ]
+    },
+    "wide_outerwear": {
+      "face_core_pixels": 8137,
+      "face_core_alpha_max": 0,
+      "keyframe_ms": 8878.91749991104,
+      "input_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "input_size": [
+        1280,
+        720
+      ]
+    }
+  },
+  "release_candidate": false
+}

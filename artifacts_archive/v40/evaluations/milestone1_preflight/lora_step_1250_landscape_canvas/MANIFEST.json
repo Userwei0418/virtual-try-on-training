@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T00:30:44.637990+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "comparison.jpg": {
+      "bytes": 62080,
+      "sha256": "36abb69859004dfc67419a80c54406d7c3f27ac540152ad39db317819a99ee3e"
+    },
+    "normal_indoor_shirt.png": {
+      "bytes": 509122,
+      "sha256": "98034d9cf8907e3cd9b3ed18f2ddf2c32d513483c9eac4af75871d8284123589"
+    },
+    "probe.json": {
+      "bytes": 881,
+      "sha256": "59a7ac50d4cde76c0d4949e366d5bdb3f1500de559818b65d7ee1671a5f9bb02"
+    },
+    "visual_review.json": {
+      "bytes": 480,
+      "sha256": "e44b94efeba577ddf0db1f0c3c873506977ec2c67d2d20c79b4e42fb2c2933bb"
+    },
+    "wide_outerwear.png": {
+      "bytes": 571706,
+      "sha256": "04e7c6e5e719ab05269ffe689e8a5a68f303121c58fbf4657ab5cc0b583d96d2"
+    }
+  }
+}
