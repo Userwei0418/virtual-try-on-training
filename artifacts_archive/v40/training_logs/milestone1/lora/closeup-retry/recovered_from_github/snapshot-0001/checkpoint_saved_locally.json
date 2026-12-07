@@ -1,0 +1,11 @@
+{
+  "source_manifest_sha256": "af454e078fdb168455123172f60c120688505910c7bdb51784ec8715e74c7a65",
+  "local_verified": true,
+  "offloaded_to_github": false,
+  "retained_checkpoint_files": [
+    {
+      "original_path": "checkpoints/fashn_fast_lora_resume.pt",
+      "sha256": "ae9ffff6a525e8f18b693b5a50dced5a9e1d5c54ec5e47d0266f632359b677d2"
+    }
+  ]
+}
