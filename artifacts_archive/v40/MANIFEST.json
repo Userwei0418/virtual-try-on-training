@@ -5352,6 +5352,46 @@
     "training_logs/milestone1/lora/closeup-retry/provider_readback/snapshot-0007/checkpoints/fashn_v15_fast_lora.safetensors": {
       "bytes": 87839552,
       "sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/checkpoint_saved_locally.json": {
+      "bytes": 354,
+      "sha256": "5673493ed05e6f5d31aa6f45c1564e12f38dc4b903ccd2860673764acedc057d"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 1055,
+      "sha256": "c72b5ea762beb3b5ce1ae6fafbbaebc87dae7d9adb629a929bd4a91f09923eb0"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/GITHUB_READBACK.json": {
+      "bytes": 469,
+      "sha256": "2270d7032fba9413902e3827e61e4aba7ac67b24c369addd11756f18ebd531e6"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/MANIFEST.json": {
+      "bytes": 1828,
+      "sha256": "3f848cd01acefaf3dce2b0539aa6e97be77dc9a2447f6c64c492a8d7b4355116"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/RESUME_MANIFEST.json": {
+      "bytes": 1701,
+      "sha256": "70ad6597e5a5c9005d868f4ff2f043ae4da3827c037fa3cd325143a06a6bc5ed"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/training_logs/fashn_fast_lora_validation.json": {
+      "bytes": 988,
+      "sha256": "3ed9022a92e0a033900d9d7e596d4b7c3bad082c4498f576efaa8ff780213643"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 256396,
+      "sha256": "ba3f0c52b8bc86371c1bf595e7ca2369a498707281dd5b295c3c0fb3953ce3aa"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/training_logs/m1_training_environment.json": {
+      "bytes": 448,
+      "sha256": "c23c6bfb215560b6ec976a1198b42066b676232e448d2560f13ca5ac5ce70753"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/training_logs/m1_worker_result.json": {
+      "bytes": 92,
+      "sha256": "1e3160bd194c698b929b705b3f5f6959847688c9cf3559b4c4b37c587116deab"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0007/checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816"
     }
   }
 }
