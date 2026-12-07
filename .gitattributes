@@ -7,6 +7,5 @@ artifacts_archive/datasets/flow_v12_assets/extracted_frames_576x864/*.jpg filter
 artifacts_archive/datasets/flow_v12_assets/raw_quads/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v40/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v40/**/*.png filter=lfs diff=lfs merge=lfs -text
-artifacts_archive/v40/**/checkpoint_chunks/*.zst filter=lfs diff=lfs merge=lfs -text
-artifacts_archive/v40/**/checkpoint_serialization_variants/**/*.zst filter=lfs diff=lfs merge=lfs -text
-dist/benchmark/v41/*.jpg filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v50/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v50/**/*.png filter=lfs diff=lfs merge=lfs -text

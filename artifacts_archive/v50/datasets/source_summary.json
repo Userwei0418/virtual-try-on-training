@@ -7,8 +7,10 @@
     "train/flow": 326,
     "val/flow": 48
   },
+  "archived_candidates": 1766,
+  "excluded_from_labeling": 2,
   "rejected": {
-    "native_crop": 53,
+    "native_crop": 36,
     "shoulders": 4
   },
   "held_out_flow_frames": 96

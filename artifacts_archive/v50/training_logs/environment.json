@@ -1,0 +1,11 @@
+{
+  "provider": "Colab",
+  "training_gpu": "Tesla T4, separate from LiveMirror",
+  "assignment_terminated": true,
+  "live_inference_runtime_unchanged": true,
+  "compute_unit_balance_before": 2404.3,
+  "compute_unit_balance_after": 2403.84,
+  "preflight_device_precision": "CUDA FP16",
+  "preflight_pose_provider": "CPUExecutionProvider",
+  "v43_worker_pose_provider": "CUDAExecutionProvider"
+}

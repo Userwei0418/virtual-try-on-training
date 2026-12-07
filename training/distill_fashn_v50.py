@@ -18,6 +18,7 @@ from engine.livemirror_engine import torso_transform
 from training.archive import SEED, append_record, read_lines, sha256, write_json
 from training.distill_fashn_lora import ALPHA, RANK, adapter_state, adapters, apply_adapter_state, open_image, validate
 from training.fashn_v15 import BASE_SHA256, GARMENT_SHAPE, NOISE_VERSION, WEBCAM_NATIVE, FashnV15, pack_noise
+from training.prepare_webcam_v50 import eligible_sources
 from training.teacher_factory import GARMENT
 from training.teacher_v50 import GUIDANCE, MANIFEST, MIN_PSNR, PREFLIGHT, TEACHER_STEPS
 from training.train_student import save_atomic, weighted_mean
@@ -32,6 +33,7 @@ def read_paired_splits(archive):
     bins = defaultdict(list)
     jobs, seen, parent_hashes = {}, set(), {}
     garment_sha256 = sha256(GARMENT)
+    allowed_sources = {r["sample_id"] for r in eligible_sources(archive)}
     for row in read_lines(archive / MANIFEST):
         split = row["split"]
         label = row["category_v50"]
@@ -41,7 +43,7 @@ def read_paired_splits(archive):
         seen.add(sample)
         if jobs.setdefault(row["job_id"], split) != split or parent_hashes.setdefault(row["parent_sha256"], split) != split:
             raise ValueError(f"Train/validation leakage for {sample}")
-        if not row["accepted"]:
+        if not row["accepted"] or sample not in allowed_sources:
             continue
         if (row["native_shape"] != list(WEBCAM_NATIVE) or row["garment_shape"] != list(GARMENT_SHAPE)
                 or row["diffusion_steps"] != TEACHER_STEPS or row["guidance"] != GUIDANCE

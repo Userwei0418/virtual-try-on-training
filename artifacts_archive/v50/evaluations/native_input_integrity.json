@@ -1,0 +1,21 @@
+{
+  "native_shape": [
+    432,
+    768
+  ],
+  "eligible_candidates": 1764,
+  "counts": {
+    "val/bulk": 45,
+    "val/desk": 45,
+    "train/bulk": 620,
+    "train/desk": 680,
+    "train/flow": 326,
+    "val/flow": 48
+  },
+  "input_sha256_and_pose_verified": 1764,
+  "held_out_flow_excluded": 96,
+  "group_leakage": 0,
+  "desk_nose_offscreen": 645,
+  "excluded_candidates": 2,
+  "approved_teacher_count": 0
+}

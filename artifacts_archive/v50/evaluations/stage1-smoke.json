@@ -1,0 +1,17 @@
+{
+  "attempted": 3,
+  "accepted": 0,
+  "qc_reasons": {
+    "oi-dce106169dbeeff2": [
+      "face_identity",
+      "outer_background"
+    ],
+    "oi-ea2ae6d58fcae323": [
+      "outer_background"
+    ],
+    "v12_vid_07_dramatic_sidelight_folds_f001": [
+      "outer_background",
+      "missing_graphite_fabric"
+    ]
+  }
+}

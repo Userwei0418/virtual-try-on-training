@@ -1,0 +1,53 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638093.491841     591 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638096.664667     591 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+From https://github.com/fashn-AI/fashn-vton-1.5
+ * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -> FETCH_HEAD
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638140.821464     826 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638144.002470     826 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/v50-run/training/teacher_v50.py", line 174, in <module>
+    raise SystemExit(run(args))
+                     ~~~^^^^^^
+  File "/content/v50-run/training/teacher_v50.py", line 130, in run
+    runtime = FashnV15(args.weights, garment, args.device, WEBCAM_NATIVE, source=str(args.source), garment_shape=GARMENT_SHAPE)
+  File "/content/v50-run/training/fashn_v15.py", line 120, in __init__
+    self.modules, pose, self.utils = upstream(source, cooperative=self.cooperative)
+                                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/v50-run/training/fashn_v15.py", line 80, in upstream
+    pose = import_module(f"{namespace}.dwpose")
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1340, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/content/v50-run/source/src/fashn_vton/dwpose/__init__.py", line 16, in <module>
+    from .dwpose import DWposeDetector, draw_pose
+  File "/content/v50-run/source/src/fashn_vton/dwpose/dwpose.py", line 12, in <module>
+    from .wholebody import Wholebody
+  File "/content/v50-run/source/src/fashn_vton/dwpose/wholebody.py", line 9, in <module>
+    import onnxruntime as ort
+ModuleNotFoundError: No module named 'onnxruntime'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638240.562962    1291 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638243.850423    1291 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+2026-12-07 10:11:04.583012803 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-07 10:11:04.955177410 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+Zero-LoRA halo=3, active=726, PSNR=[18.803, 15.546, 17.284]
+Zero-LoRA halo=5, active=846, PSNR=[26.332, 20.039, 20.859]

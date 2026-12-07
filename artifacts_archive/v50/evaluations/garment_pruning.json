@@ -1,0 +1,60 @@
+{
+  "checkpoint": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a",
+  "native_shape": [
+    432,
+    768
+  ],
+  "garment_shape": [
+    576,
+    384
+  ],
+  "baseline_tokens": 1536,
+  "minimum_psnr_db": 34.0,
+  "garment_sha256": "ce53f9eb0d2a40375eb400d221c227905186e713b90b71b7af1c35c747a95b75",
+  "precision": "torch.float16",
+  "variants": [
+    {
+      "dilation": 3,
+      "active_tokens": 726,
+      "samples": [
+        {
+          "sample_id": "oi-dce106169dbeeff2",
+          "category": "bulk",
+          "psnr_db": 18.802809221378688
+        },
+        {
+          "sample_id": "oi-ea2ae6d58fcae323",
+          "category": "desk",
+          "psnr_db": 15.546339167812835
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f001",
+          "category": "flow",
+          "psnr_db": 17.284262060784247
+        }
+      ]
+    },
+    {
+      "dilation": 5,
+      "active_tokens": 846,
+      "samples": [
+        {
+          "sample_id": "oi-dce106169dbeeff2",
+          "category": "bulk",
+          "psnr_db": 26.331678077918625
+        },
+        {
+          "sample_id": "oi-ea2ae6d58fcae323",
+          "category": "desk",
+          "psnr_db": 20.038992243709252
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f001",
+          "category": "flow",
+          "psnr_db": 20.85855002399038
+        }
+      ]
+    }
+  ],
+  "passed": false
+}

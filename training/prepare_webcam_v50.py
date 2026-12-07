@@ -19,9 +19,10 @@ from training.teacher_factory import PoseReader
 
 
 RECORDS = Path("datasets/source_manifest.jsonl")
+SOURCE_EXCLUSIONS = Path("datasets/source_review_exclusions.jsonl")
 FLOW_VALIDATION_JOB = "v12_vid_07_dramatic_sidelight_folds"
 PHOTOGRAPH_LICENSES = {"CC-BY-2.0", "CC-BY-4.0", "CC0-1.0"}
-DEPICTIONS = re.compile(r"\b(statue|statuette|sculpture|figurine|mannequin|puppet|painting|waxwork)\b", re.I)
+DEPICTIONS = re.compile(r"\b(statue|statuette|sculpture|figurine|mannequin|puppet|painting|waxwork|wax museum|buddha)\b", re.I)
 OUTERWEAR = re.compile(r"\b(jacket|sweater|hoodie|sweatshirt|coat|fleece|jumper|knitwear|crewneck)\b", re.I)
 
 
@@ -98,13 +99,20 @@ def source_crops(root):
             yield dict(row, split=split), path, None
 
 
+def eligible_sources(archive):
+    rejected = {record["sample_id"] for record in read_lines(archive / SOURCE_EXCLUSIONS)}
+    return [record for record in read_lines(archive / RECORDS)
+            if record["sample_id"] not in rejected and not DEPICTIONS.search(record.get("title", ""))]
+
+
 def prepare(root, archive):
     cv2.setNumThreads(1)
     torch.set_num_threads(1)
     recorder = archive / RECORDS
-    existing = read_lines(recorder)
-    done = {row["sample_id"] for row in existing}
-    used = {row["parent_sha256"] for row in existing}
+    archived = read_lines(recorder)
+    existing = eligible_sources(archive)
+    done = {row["sample_id"] for row in archived}
+    used = {row["parent_sha256"] for row in archived}
     groups = {row["job_id"]: row["split"] for row in existing}
     counts = Counter((row["split"], row["category_v50"]) for row in existing)
     limits = {"train": {"desk": 680, "bulk": 620, "flow": 355},
@@ -189,7 +197,8 @@ def prepare(root, archive):
         if len(done) % 100 == 0:
             print(f"Native webcam inputs {len(done)} {dict(counts)}", flush=True)
     write_json(archive / "datasets/source_summary.json", {"counts": {f"{a}/{b}": n for (a, b), n in counts.items()},
-                                                        "rejected": dict(rejected), "held_out_flow_frames": 96})
+               "archived_candidates": len(done), "excluded_from_labeling": len(done) - sum(counts.values()),
+               "rejected": dict(rejected), "held_out_flow_frames": 96})
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ import torch
 
 from training.archive import append_record, read_lines, sha256, write_json
 from training.fashn_v15 import BASE_SHA256, GARMENT_SHAPE, NOISE_VERSION, WEBCAM_NATIVE, FashnV15, pack_noise
-from training.prepare_webcam_v50 import RECORDS
+from training.prepare_webcam_v50 import eligible_sources
 from training.real_sources_v31 import SemanticParser
 from training.teacher_factory import GARMENT, REVISION
 from training.teacher_v30 import save_masks
@@ -122,7 +122,7 @@ def run(args):
     torch.set_num_threads(2)
     if sha256(args.weights / "model.safetensors") != BASE_SHA256:
         raise ValueError("Unexpected FASHN base weights")
-    rows = read_lines(args.archive / RECORDS)
+    rows = eligible_sources(args.archive)
     if not rows:
         raise ValueError("No staged native webcam inputs")
     with Image.open(GARMENT) as file:

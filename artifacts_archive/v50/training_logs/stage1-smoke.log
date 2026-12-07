@@ -1,0 +1,21 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638487.770754    2351 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796638491.153154    2351 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+2026-12-07 10:15:11.684271802 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-07 10:15:12.115102378 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796638513.186983    2351 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: ===
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ecc2c002b40, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Stage 1 step 2/3 39.08s · {('val', 'bulk', False): 1, ('val', 'desk', False): 1}
+Stage 1 step 3/3 21.12s · {('val', 'bulk', False): 1, ('val', 'desk', False): 1, ('val', 'flow', False): 1}
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7ecc2c002b40, name=CpuAccelerator
