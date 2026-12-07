@@ -1,0 +1,11 @@
+{
+  "source_manifest_sha256": "0046f8d77bc28bf43761ebb9ff1b905ce9be44265602bd89c3fd97083b3e7ba8",
+  "local_verified": true,
+  "offloaded_to_github": false,
+  "retained_checkpoint_files": [
+    {
+      "original_path": "checkpoints/v31_resume.pt",
+      "sha256": "10e3376411b9f44f0ebc6b014c0a04dc91d1496301b729a1a4d5df7cf6d23d6d"
+    }
+  ]
+}
