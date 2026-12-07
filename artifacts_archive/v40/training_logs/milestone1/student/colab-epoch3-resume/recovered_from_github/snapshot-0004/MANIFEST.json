@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T04:48:51.839843+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "GITHUB_READBACK.json": {
+      "bytes": 476,
+      "sha256": "235e70167bf99ff22d1447907aa0c5cf2fb4b93e4b102ddf67c53a0742129bd0"
+    },
+    "PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 1724,
+      "sha256": "b93549ed93b6d96076055fa82894ba29c52e58e687bf50b43ad86efa2652484f"
+    },
+    "RESUME_MANIFEST.json": {
+      "bytes": 2013,
+      "sha256": "566a78166626ac6293b615c0b89d792e77fb6e9b1979fae76cab1853c1e6117a"
+    },
+    "checkpoint_saved_locally.json": {
+      "bytes": 674,
+      "sha256": "58af0965782208bcdbebab90d9df5753032ee24cf5c39c4e4fa553266075d1ce"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1677,
+      "sha256": "32bf3ce818c2d5d7baac8b4a6ad108451581175444507f9cbb47d94938096e42"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 410,
+      "sha256": "dadafe3dfe847ed09922e319bb909f2cbadbc3e980fb90c24419282123302ed1"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 1189457,
+      "sha256": "0478025d3502e79f83ced9e8491523bc8d9365330fb03b8067871910468ed043"
+    }
+  }
+}

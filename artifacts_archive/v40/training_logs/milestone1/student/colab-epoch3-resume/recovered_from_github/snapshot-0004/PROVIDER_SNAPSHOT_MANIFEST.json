@@ -1,0 +1,45 @@
+{
+  "message": "Archive V3.1 pretrained fine-tuning epoch 7/45",
+  "files": {
+    "checkpoints/student_v31_fused_fp16.safetensors": {
+      "bytes": 45008174,
+      "sha256": "c66e482e20e060a553299066f3d4a5ca9edbc1c182ff50fc454bf264688779be"
+    },
+    "checkpoints/v31_resume.pt": {
+      "bytes": 360709856,
+      "sha256": "c7dde8ad0f1f0a88fd812628ae0f0eda5a5e9c8b3f6d5329123bd87c4588fab4"
+    },
+    "checkpoints/student_v31_best.safetensors": {
+      "bytes": 90121264,
+      "sha256": "ef4d240645f875af423aa84b8d8cf0a17c2a09d0ad99489431da0b3d23a7c94a"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 1189457,
+      "sha256": "0478025d3502e79f83ced9e8491523bc8d9365330fb03b8067871910468ed043"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 410,
+      "sha256": "dadafe3dfe847ed09922e319bb909f2cbadbc3e980fb90c24419282123302ed1"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1677,
+      "sha256": "32bf3ce818c2d5d7baac8b4a6ad108451581175444507f9cbb47d94938096e42"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
+      "bytes": 291627,
+      "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "evaluations/preflight/uv_prior_calibration_v31.json": {
+      "bytes": 1475,
+      "sha256": "f817b28a3bf223a5616d074266123fd57b0ebf537225665a46a7cdf479d63bbf"
+    }
+  }
+}

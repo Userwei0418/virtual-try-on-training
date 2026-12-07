@@ -1,0 +1,19 @@
+{
+  "source_manifest_sha256": "566a78166626ac6293b615c0b89d792e77fb6e9b1979fae76cab1853c1e6117a",
+  "local_verified": true,
+  "offloaded_to_github": false,
+  "retained_checkpoint_files": [
+    {
+      "original_path": "checkpoints/v31_resume.pt",
+      "sha256": "c7dde8ad0f1f0a88fd812628ae0f0eda5a5e9c8b3f6d5329123bd87c4588fab4"
+    },
+    {
+      "original_path": "checkpoints/student_v31_best.safetensors",
+      "sha256": "ef4d240645f875af423aa84b8d8cf0a17c2a09d0ad99489431da0b3d23a7c94a"
+    },
+    {
+      "original_path": "checkpoints/student_v31_fused_fp16.safetensors",
+      "sha256": "c66e482e20e060a553299066f3d4a5ca9edbc1c182ff50fc454bf264688779be"
+    }
+  ]
+}
