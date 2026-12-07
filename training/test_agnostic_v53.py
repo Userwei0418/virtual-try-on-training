@@ -1,8 +1,10 @@
 import unittest
+from unittest.mock import patch
 
+import cv2
 import numpy as np
 
-from training.agnostic_v53 import agnostic_edit_matte, strict_identity_keepout, visible_roi_v53
+from training.agnostic_v53 import agnostic_edit_matte, apache2_clothing_agnostic_v53, strict_identity_keepout, visible_roi_v53
 
 
 class AgnosticV53Test(unittest.TestCase):
@@ -34,8 +36,8 @@ class AgnosticV53Test(unittest.TestCase):
         new = np.full_like(old, (40, 44, 42))
         old_parse = np.zeros((6, 24, 24), dtype=np.float32)
         new_parse = old_parse.copy()
-        old_parse[4, 12, 10] = .23
-        new_parse[4, 18, 16] = .23
+        old_parse[4, 12, 10] = .26
+        new_parse[4, 18, 16] = .26
         erased = np.zeros((24, 24), dtype=bool)
         erased[7:20, 5:19] = True
         excluded = np.zeros_like(erased)
@@ -47,6 +49,53 @@ class AgnosticV53Test(unittest.TestCase):
         self.assertGreater(float(alpha[12, 17]), 0.)
         self.assertLess(float(alpha[12, 17]), 1.)
         self.assertFalse(alpha[~erased].any())
+
+    def test_color_matching_is_clamped_and_leaves_clothes_and_skin_unchanged(self):
+        old_rgb = np.full((80, 80, 3), 130, np.uint8)
+        new_rgb = np.full_like(old_rgb, 60)
+        old_parse = np.zeros((6, 80, 80), dtype=np.float32)
+        old_parse[0] = 1.
+        new_parse = old_parse.copy()
+        new_parse[4, 40, 40] = .9
+        new_parse[2, 40, 41] = .9
+        erased = np.zeros((80, 80), bool)
+        erased[18:62, 18:62] = True
+        alpha, rgb = agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased,
+                                        np.zeros_like(erased), return_rgb=True)
+        self.assertTrue(np.allclose(rgb[38, 40], 88.))
+        self.assertTrue(np.all(rgb[40, 40:42] == 60))
+        self.assertTrue(np.all(alpha[40, 40:42] == 1))
+        self.assertTrue(np.all(rgb[~erased] == 60))
+
+    @patch("training.agnostic_v52.load_mask_ops")
+    def test_clipped_hip_does_not_shorten_erase_and_top_background_survives(self, load_ops):
+        ops = load_ops.return_value
+        ops.dilate_mask.side_effect = lambda mask, **_: mask
+        ops.create_contour_following_mask.side_effect = lambda mask, **_: mask
+        ops.asymmetric_dilate_mask.side_effect = lambda mask, **_: mask
+
+        def bounded(mask):
+            result = np.zeros_like(mask)
+            x, y, w, h = cv2.boundingRect(mask.astype(np.uint8))
+            result[y:y + h, x:x + w] = True
+            return result
+
+        ops.create_bounded_mask.side_effect = bounded
+        rgb = np.full((100, 100, 3), 200, np.uint8)
+        parse = np.zeros((6, 100, 100), dtype=np.float32)
+        parse[0, :20] = 1
+        parse[4, 20:, 24:76] = .9
+        parse[0, :35, 51:72] = 1
+        parse[4, :35, 51:72] = 0
+        pose = np.zeros((33, 4), dtype=np.float32)
+        pose[11] = (.25, .32, 0, .95)
+        pose[12] = (.75, .32, 0, .95)
+        pose[23] = (.28, .60, 0, .95)
+        pose[24] = (.72, .60, 0, .95)
+        _, mask, _, exclusion = apache2_clothing_agnostic_v53(rgb, parse, {}, pose, source="unused")
+        self.assertTrue(exclusion[24, 61])
+        self.assertFalse(mask[24, 61])
+        self.assertTrue(mask[99, 45])
 
     def test_roi_tightens_in_bounds_and_contains_visible_wrist(self):
         parse = np.zeros((6, 720, 1280), dtype=np.float32)

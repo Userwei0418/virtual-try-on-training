@@ -8,7 +8,8 @@ from training.agnostic_v52 import apache2_clothing_agnostic, hull_mask, in_frame
 
 
 _IDENTITY_KERNEL = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
-_CLOTH_KERNEL = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
+_CLOTH_KERNEL = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+_BACKGROUND_BAND = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (33, 33))
 
 
 def strict_identity_keepout(hair, skin, face, clothes, dwpose_dict, shoulder_y, span):
@@ -25,22 +26,46 @@ def strict_identity_keepout(hair, skin, face, clothes, dwpose_dict, shoulder_y, 
 
 def apache2_clothing_agnostic_v53(rgb, parse, dwpose_dict, points33, *, source):
     return apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33,
-                                     source=source, identity_keepout=strict_identity_keepout)
+                                     source=source, identity_keepout=strict_identity_keepout, protect_clipped_frame=True)
 
 
-def agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased_mask, exclusion_mask):
-    """Composite rendered RGB; exclusion carries the same strict identity mask as erasure."""
+def agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased_mask, exclusion_mask, *, return_rgb=False):
+    """Build the alpha matte and optionally return the background-matched RGB for compositing."""
     height, width = old_rgb.shape[:2]
     if new_rgb.shape != old_rgb.shape or erased_mask.shape != (height, width) or exclusion_mask.shape != (height, width):
         raise ValueError("V5.3 matte inputs must share a common pixel grid")
-    old_clothes = sized_maps(old_parse, (width, height))[..., 4]
-    new_clothes = sized_maps(new_parse, (width, height))[..., 4]
-    old_dilated = cv2.dilate((old_clothes >= .22).astype(np.uint8), _CLOTH_KERNEL) != 0
+    old = sized_maps(old_parse, (width, height))
+    new = sized_maps(new_parse, (width, height))
+    old_dilated = cv2.dilate((old[..., 4] >= .25).astype(np.uint8), _CLOTH_KERNEL) != 0
     erased = erased_mask.astype(bool)
-    editable = erased & ~exclusion_mask.astype(bool)
-    mandatory = ((old_dilated | (new_clothes >= .22)) & erased).astype(np.float32)
-    outward = cv2.GaussianBlur(mandatory, (7, 7), 1.4)
-    return np.where(editable, np.maximum(mandatory, outward), 0)
+    exclusion = exclusion_mask.astype(bool)
+    editable = erased & ~exclusion
+    new_person = (new[..., 1:].sum(axis=-1) >= .35) | (new[..., 4] >= .25)
+    core = (old_dilated | (new[..., 4] >= .25) | (new[..., 2] >= .35)) & editable
+    alpha = np.zeros((height, width), dtype=np.float32)
+    if core.any():
+        d_core = cv2.distanceTransform((~core).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+        d_out = cv2.distanceTransform(editable.astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+        t = np.clip(np.divide(d_out, np.maximum(d_core + d_out, 1e-4)), 0, 1)
+        alpha = np.where(editable, .5 - .5 * np.cos(np.pi * t), 0).astype(np.float32)
+        alpha[core] = 1.
+        if exclusion.any():
+            d_keep = cv2.distanceTransform((~exclusion).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+            fringe = editable & ~core & new_person & (d_keep < 3)
+            alpha[fringe] = np.minimum(alpha[fringe], .5 - .5 * np.cos(np.pi * d_keep[fringe] / 3))
+    if not return_rgb:
+        return alpha
+
+    outside = (cv2.dilate(erased.astype(np.uint8), _BACKGROUND_BAND) != 0) & ~erased
+    reference = (outside & (old[..., 0] >= .60) & (new[..., 0] >= .60)).astype(np.float32)
+    background = editable & ~new_person
+    colors = new_rgb.astype(np.float32)
+    if reference.any() and background.any():
+        support = cv2.GaussianBlur(reference, (0, 0), 22)
+        differences = (old_rgb.astype(np.float32) - colors) * reference[..., None]
+        offset = cv2.GaussianBlur(differences, (0, 0), 22) / np.maximum(support[..., None], 1e-4)
+        colors[background] = np.clip(colors[background] + np.clip(offset[background], -28, 28), 0, 255)
+    return alpha, colors
 
 
 def visible_roi_v53(parse, points, width, height):

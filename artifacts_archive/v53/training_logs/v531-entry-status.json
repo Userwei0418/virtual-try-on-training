@@ -1,0 +1,24 @@
+{
+  "revision": "v531",
+  "requested_gpu": "separate Colab L4",
+  "allocation_attempts": [
+    {
+      "file": "v531-request-L4-fresh.log",
+      "http_status": 503
+    },
+    {
+      "file": "v531-request-L4-retry.log",
+      "http_status": 503
+    },
+    {
+      "file": "v531-request-L4.log",
+      "http_status": 503
+    }
+  ],
+  "teacher_entry_gate": "not_run_no_allocation",
+  "phase2": "not_started",
+  "phase3": "not_started",
+  "phase4": "not_started",
+  "condition_check": "evaluations/v531-conditioning-preflight.json",
+  "production_health": "training_logs/v531-live-status.json"
+}

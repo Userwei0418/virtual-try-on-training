@@ -1,8 +1,8 @@
-# ALGORITHM SPEC V5.3 — Phase 1 visual validation
+# ALGORITHM SPEC V5.3.1 — Gated Teacher, distillation, and release
 
-## Execution boundary
+## Historical V5.3 Phase 1
 
-Run only Phase 1 and stop for visual sign-off before Phase 2 or Phase 3. Use a separate GPU, preferably a Colab L4. Keep V4.3.1 on `:8768`, `:8769`, and `:8781` online and untouched. Its prior Chrome 720p acceptance was 29.94 FPS displayed and 25.2 FPS minimum over five seconds.
+The initial V5.3 run ended after Phase 1 for visual sign-off. The approved V5.3.1 continuation below defines the current execution order. V4.3.1 on `:8768`, `:8769`, and `:8781` previously measured 29.94 FPS displayed and 25.2 FPS minimum over five seconds at Chrome 720p.
 
 ## Phase 1 implementation
 
@@ -18,10 +18,41 @@ Run only Phase 1 and stop for visual sign-off before Phase 2 or Phase 3. Use a s
    - Save `artifacts_archive/v53/evaluations/agnostic-ab-overview.jpg` and `agnostic-ab-metrics.json`. Include synchronized single-image batch-1 three-step latency, chin white rim, outer shoulder ghost, and face-alpha checks. Inspect the chest-visible high-collar print and collarbone-only shoulder for misplaced logos.
    - Release the separate GPU. Verify the three live listeners remain healthy and archive the Phase 1 code and outputs under `artifacts_archive/v53/` to private GitHub LFS branch `runs/v53-<UTC-timestamp>`. Verify SHA-256 on readback. Exclude private WeChat video and frames.
 
-## Phase 2 plan pending sign-off
+## Original Phase 2 plan
 
 Use an L4 with the 20-step 864×576 Base Teacher. Within the desk label pool, allocate 85% to `desk_chest` via `choose_window` without `chin_only_window` slicing. Require `shoulder_y <= 0.45` and `1.0 - shoulder_y >= 0.72 * span_y`. The remaining 15% are extreme collarbone close-ups (`desk_collar`), with a smooth 2 px border transition and no hallucinated shoulder logo.
 
-## Phase 3 plan pending sign-off
+## Original Phase 3 plan
 
 Distill the Agnostic Fast-LoRA for 2,000 optimizer steps with a three-step target. Use 75% native 864×576 and 25% 576×384 training. Keep the same agnostic preprocessing at training and inference.
+
+## V5.3.1 approved continuation
+
+The V5.3 Phase 1 outputs are historical. Run the sequential gates below on a separate Colab L4. Keep the existing V4.3.1 listeners and inference worker on `:8768`, `:8769`, and `:8781` until a verified Phase 4 cutover.
+
+### Step 1 — Six-image native entry gate
+
+- **Top-edge protection.** Above `floor(shoulder_y - 0.05 * span)`, use the contour-following erase mask alone, without axis-aligned rectangular expansion. Exclude `(background >= 0.60) & (clothes < 0.18) & ((y < shoulder_y) | (y < max(8, round(0.03 * height))))` from gray erasure. In the first 24 rows, count erased, non-target-clothing pixels whose source mean RGB was at least 45 and whose output maximum RGB is at most 18. The count must be zero on all six Teacher outputs.
+- **Disoccluded background.** Within editable pixels, keep the union of source clothing (probability at least 0.25, dilated with a 5×5 ellipse), target clothing (at least 0.25), and target skin (at least 0.35) at alpha one. Use a short three-pixel transition beside strict identity or hand protection and keep face alpha zero. Use the 16-pixel exterior unmasked background band to estimate a Gaussian-smoothed RGB offset, clamped to ±28 and applied only to editable target-background pixels. In the rest of the erased ring, set `t = d_out / max(d_core + d_out, 1e-4)` from distance transforms and blend with `0.5 - 0.5*cos(pi*t)`.
+- **Clipped hips.** Hips can limit the erasure only when both confidences are at least 0.65, both positions sit inside the frame, and their mean Y is at least `1.05 * span` below the shoulders. Otherwise set `hip_y = height`.
+- Run the same six pinned cases on the independent L4 and save `artifacts_archive/v53/evaluations/v531-ab-overview.jpg` and `v531-ab-metrics.json`. Require all five pose-valid cases to have zero face alpha, zero black wedge pixels, raw background PSNR ≥38 dB, and retained old clothing <3.5%. Review the chef's lower torso and the wide outerwear background transition visually. If all checks pass, proceed automatically on the same L4.
+
+### Phase 2 — Full native Teacher labeling
+
+Implement `training/prepare_webcam_v53.py` and `training/teacher_v53.py`. Curate ≥1,250 training and ≥90 validation licensed photo and authorized Flow frames with YCbCr skin/color checks, no synthetic overlays, and SHA-256/pHash isolation from all six blind static poses, the close-up gate, and the 96 held-out Flow frames.
+
+Require desk crops with `1.0 - shoulder_y >= 0.58 * span_y`. For 85% `desk_chest`, use `choose_window` without forced `chin_only_window`, with `shoulder_y <= 0.45` and `1.0 - shoulder_y >= 0.75 * span_y`. The remaining 15% are `desk_tight`, from `0.58 * span_y` up to but excluding `0.75 * span_y`.
+
+Use `visible_roi_v53`, CUDA DWpose on the unmasked ROI, the gray agnostic input, zero padding, and the native 864×576 Base Teacher with 20 steps and guidance 1.5. Require raw background PSNR ≥35 dB, retained original clothing <3%, zero face alpha, and zero top-edge black wedge pixels. Archive all accepted and rejected renders with reasons. Require ≥1,050 accepted training and ≥60 accepted validation pairs before training.
+
+### Phase 3 — Multi-scale Fast-LoRA
+
+Implement `training/distill_fashn_v53.py`. Train Rank-16 `fashn_v15_fast_lora_v53.safetensors` for 2,000 optimizer updates with 3-step unrolled Euler, guidance 1.0, and the same zero-padded agnostic RGB and unmasked DWpose inputs. Allocate 75% native 864×576 updates at RoPE 1.0 and 25% fast 576×384 updates at RoPE 1.5 with projected noise. Use adjacent Flow frames for 20% warm-refresh updates. Use velocity MSE + L1 + 0.35 LPIPS + 3.0 (logo + fabric) + 1.5 Sobel edge + 2.0 old-sleeve erase. Save checkpoints every 250 optimizer updates, validation PSNR/SSIM/LPIPS, and six-image Student progress sheets.
+
+### Phase 4 — Holdout, archive, and gated live cutover
+
+Wire `agnostic_mode="v53"` through FashnV15 and the keyframe worker. Run CUDA DWpose and semantic parsing on the unmasked ROI before agnostic conditioning. Use compact ROI and the V5.3.1 matte in LiveMirror. If `height - shoulder_y_px < 0.45 * span_px`, keep warping the most recent valid keyframe and skip pose-blind refresh. Require existing motion and new agnostic unit tests to pass.
+
+Evaluate the six-case V5.3.1 gate (wide outerwear Student retention <5%), six static blind poses, two 1280×720 close-up holdouts, and 96 held-out Flow frames. Replay `9cbd03bc5ac88deb30e4c41596b83d4d.mp4` from local cache only. Exclude the private video and its frames from all external uploads and artifact archives.
+
+Archive code, manifests, paired and rejected shards, logs, checkpoints, and permitted evaluations under `artifacts_archive/v53/` to a private `runs/v53-<UTC-timestamp>` GitHub LFS branch. Verify every archived file by SHA-256 readback. Require visible quality and identity, L4 keyframe latency ≤1.5 s target with ≤2.5 s ceiling, and Chrome 1280×720 minimum five-second cadence ≥24 FPS with display near 30 FPS. On full clearance, hot-swap `:8781`, `:8769`, and `:8768` to three-step native V5.3 on L4 and verify live Chrome. On a gate miss, preserve V4.3.1 and archive the measured evidence.

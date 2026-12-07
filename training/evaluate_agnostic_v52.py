@@ -124,7 +124,7 @@ def generate(runtime, cases, rows, archive, parser, *, mode, steps, guidance, ba
             print(f"V5.2 {mode} {row['id']} {json.dumps(report)}", flush=True)
 
 
-def make_sheet(archive, cases, rows, *, lora_steps=4):
+def make_sheet(archive, cases, rows, *, lora_steps=4, samples="samples", name="agnostic-ab-overview.jpg"):
     width, height, header = 350, 197, 30
     sheet = Image.new("RGB", (width * 4, (height + header) * len(rows)), "#121722")
     draw = ImageDraw.Draw(sheet)
@@ -139,7 +139,7 @@ def make_sheet(archive, cases, rows, *, lora_steps=4):
             if retained is not None:
                 subtitles += f" | {retained:.1%} old cloth"
             titles.append(f"{title} | {subtitles}")
-            path = archive / "evaluations" / "samples" / row["id"] / f"{mode}.png"
+            path = archive / "evaluations" / samples / row["id"] / f"{mode}.png"
             with Image.open(path) as image:
                 images.append(image.copy())
         for col, (title, image) in enumerate(zip(titles, images, strict=True)):
@@ -147,7 +147,7 @@ def make_sheet(archive, cases, rows, *, lora_steps=4):
             draw.text((x + 6, y + 6), title, fill="white")
             letterboxed = ImageOps.pad(image, (width, height), method=Image.Resampling.LANCZOS, color="#121722")
             sheet.paste(letterboxed, (x, y + header))
-    sheet.save(archive / "evaluations" / "agnostic-ab-overview.jpg", quality=92)
+    sheet.save(archive / "evaluations" / name, quality=92)
 
 
 def run(args):

@@ -181,9 +181,21 @@
       "bytes": 615662,
       "sha256": "2120019ca5c5fc02697cf7c43b88b46d1bb0789137347052f5bba4db99647acf"
     },
+    "evaluations/v531-conditioning-preflight.json": {
+      "bytes": 1872,
+      "sha256": "fe14cb48353bbab78f8af85f1a95762fa6701c7c83944a6cfed8105fd0f71ddd"
+    },
     "notebooks/colab-phase1.sh": {
       "bytes": 890,
       "sha256": "426d1073694e82275d0e078c1381b489766e874cf79e10908a683d446e4ef144"
+    },
+    "notebooks/colab-v531-after-entry.sh": {
+      "bytes": 455,
+      "sha256": "8e62a0de85ca649c6326c41647889b0bb20cb9d6955821349f13c658ff5c3c1e"
+    },
+    "notebooks/colab-v531-entry.sh": {
+      "bytes": 894,
+      "sha256": "8e9dfc72a629e8d20016bfbbfef3511a78599ef5ab6447b8159dd4c1b552393a"
     },
     "notebooks/phase1-inputs.tar.gz": {
       "bytes": 1491907,
@@ -192,6 +204,14 @@
     "notebooks/phase1-program.tar.gz": {
       "bytes": 1944130,
       "sha256": "c931100e913569792e146cb51342b6c11ea5ce6010259535c7b46388b94e6ae8"
+    },
+    "notebooks/v531-cpu-conditioning.py": {
+      "bytes": 2530,
+      "sha256": "6fa6963d16c1aacfb021f46a4bc3de13b82f4401b776197afe8c5297b8979a0b"
+    },
+    "notebooks/v531-program.tar.gz": {
+      "bytes": 1959501,
+      "sha256": "3b5afd626aa0c3bd52b06eb50c0075ccba3dafdb9f7ca8ebf7f1909046f081de"
     },
     "training_logs/agnostic-ab-metrics-raw.json": {
       "bytes": 24273,
@@ -240,6 +260,42 @@
     "training_logs/usage-before.txt": {
       "bytes": 81,
       "sha256": "3095c3d6da09bb0fed20ef70dabcf88d617e1b20f8695dadf85716bcf4293074"
+    },
+    "training_logs/v531-colab-sessions.txt": {
+      "bytes": 108,
+      "sha256": "7efe5519b139f5b4d34572ce8a1ec65427acdfacd34335d2c3499462b2b9d528"
+    },
+    "training_logs/v531-conditioning-cpu.log": {
+      "bytes": 5869,
+      "sha256": "575c31eca953984a86c8d011ef224b3746e67dec005b111d2b5d458193bfe16d"
+    },
+    "training_logs/v531-entry-status.json": {
+      "bytes": 594,
+      "sha256": "2b8d9bb7b0a2f5bf6e45ed3792f991b81875b2574642393d39fd4a243965c08c"
+    },
+    "training_logs/v531-live-status.json": {
+      "bytes": 947,
+      "sha256": "5c57e4708902ec669e7c05a9d53711a6aa779ee0a4c9d110022e82c4c4175346"
+    },
+    "training_logs/v531-request-L4-fresh.log": {
+      "bytes": 395,
+      "sha256": "9543ff4b622e01f095bc91909169d27ed10fb671a505d628152a31c8dd298ffe"
+    },
+    "training_logs/v531-request-L4-retry.log": {
+      "bytes": 390,
+      "sha256": "6bf015bd269d3edec843137c4d1aa05e7abb3f0a021f1ffb088f2474231c2984"
+    },
+    "training_logs/v531-request-L4.log": {
+      "bytes": 390,
+      "sha256": "6bf015bd269d3edec843137c4d1aa05e7abb3f0a021f1ffb088f2474231c2984"
+    },
+    "training_logs/v531-unit-tests.log": {
+      "bytes": 112,
+      "sha256": "a6d4341660c15c0b95b926a8bfeb47cb6a6bc3ae8dfd3328315ed09a60d6c505"
+    },
+    "training_logs/v531-usage-before.txt": {
+      "bytes": 81,
+      "sha256": "742a08a6ed1105d454382f4adb1cd56dbe654535acbe5ff70f0de0d3b52cad49"
     }
   }
 }

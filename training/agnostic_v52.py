@@ -61,7 +61,8 @@ def identity_keepout_v52(hair, skin, face, clothes, dwpose_dict, shoulder_y, spa
     return identity
 
 
-def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, identity_keepout=identity_keepout_v52):
+def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, identity_keepout=identity_keepout_v52,
+                               protect_clipped_frame=False):
     """Return gray RGB, the exact erased mask, and the identity/lower-body keepout."""
     height, width = rgb.shape[:2]
     background, hair, skin, face, clothes, _ = sized_maps(parse, (width, height)).transpose(2, 0, 1)
@@ -72,6 +73,8 @@ def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, iden
     shoulders = bool(valid[11:13].all())
     span = float(np.linalg.norm(coords[11] - coords[12])) if shoulders else .35 * width
     shoulder_y = coords[11:13, 1].mean() if shoulders else .28 * height
+    if protect_clipped_frame and hips:
+        hips = bool(points[23:25, 3].min() >= .65 and coords[23:25, 1].mean() - shoulder_y >= 1.05 * span)
     hip_y = coords[23:25, 1].mean() if hips else height
     y = np.arange(height)[:, None]
 
@@ -99,6 +102,9 @@ def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, iden
             hand = points[indices[valid[indices]], :2]
         hand_keepout |= hull_mask(hand, height, width, max(4, round(.055 * span)))
     exclusion = identity | (hand_keepout & ((skin >= .30) | (clothes < .35))) | (y > hip_y + .12 * span)
+    if protect_clipped_frame:
+        top = (y < shoulder_y) | (y < max(8, round(.03 * height)))
+        exclusion |= (background >= .60) & (clothes < .18) & top
 
     if base.any():
         mask_ops = load_mask_ops(str(Path(source).resolve()))
@@ -106,13 +112,21 @@ def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, iden
         buffer_size = max(1, int(4 * scale))
         buffer_mask = mask_ops.dilate_mask(base, kernel=(buffer_size, buffer_size))
         bounded = mask_ops.create_bounded_mask(base)
+        shoulder_row = int(np.floor(shoulder_y - .05 * span))
+        if protect_clipped_frame and shoulder_row > 0:
+            bounded[:shoulder_row] = False
         contour = mask_ops.create_contour_following_mask(base, brush_radius=max(1, int(18 * scale)))
         distance = cv2.distanceTransform((~contour).astype(np.uint8), cv2.DIST_L2, 5)
         hybrid = bounded & (contour | (distance <= 100. * scale))
         horizontal, vertical = int(33 * scale), int(16 * scale)
         workspace = mask_ops.asymmetric_dilate_mask(hybrid, left=horizontal, right=horizontal,
                                                    up=vertical, down=vertical)
-        final = (buffer_mask | workspace) & ~exclusion
+        workspace |= buffer_mask
+        if protect_clipped_frame:
+            # Apply after the asymmetric dilation so lower rectangles cannot
+            # spread above the shoulder boundary during that final inflation.
+            workspace = np.where(y < shoulder_row, contour, workspace)
+        final = workspace & ~exclusion
     else:
         final = base
     agnostic = rgb.copy()
