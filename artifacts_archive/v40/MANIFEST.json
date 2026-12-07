@@ -4076,6 +4076,86 @@
     "evaluations/milestone1_preflight/lora_step_1250_landscape_canvas/normal_indoor_shirt.png": {
       "bytes": 509122,
       "sha256": "98034d9cf8907e3cd9b3ed18f2ddf2c32d513483c9eac4af75871d8284123589"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/MANIFEST.json": {
+      "bytes": 3695,
+      "sha256": "a1a3f48ce4a9c8d784dff1c0b87c786fa3140c90894db03c901a4831910180ba"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/checkpoint_index.json": {
+      "bytes": 212,
+      "sha256": "8bc86ecb9af951b7a7b4a184e8c8eb2fda184e915d165fedf40621acc34ed2cb"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/RESUME_MANIFEST.json": {
+      "bytes": 899,
+      "sha256": "f88e07cb818f6402775a3c0202da9a9e477422e8c785000257446c7045eae993"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/training_logs/fashn_fast_lora_validation.json": {
+      "bytes": 986,
+      "sha256": "1f6326e3efd25a06c621cfcec5cfd67b5359ce7c0d111b80407997a0f43814cc"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 213564,
+      "sha256": "eeac34cbf4431ab29e8273841fb058996fe5f3bec7c89846e54f49e564d1fcef"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/training_logs/m1_training_environment.json": {
+      "bytes": 411,
+      "sha256": "18d9ba9c75af4c65933b4b79ff436c16b175ceecacac1ebb6e2d28bd279026ee"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0008.zst": {
+      "bytes": 19160815,
+      "sha256": "32369a4c34ba4ce6abe63aecbfd19a956bfe0a40fef572058fff36ce63b57444"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0009.zst": {
+      "bytes": 19179160,
+      "sha256": "c766caa80f3f1ef016f8fbcb9f7f4de9b34ff60563dc1e782e183e81207d1341"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0001.zst": {
+      "bytes": 19581235,
+      "sha256": "a6c3d0ef8b0f6b16639357858f38fc18a925a6eaa4b30d1937706a187a039ce7"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0000.zst": {
+      "bytes": 19539929,
+      "sha256": "3a759f505034c2c8f16e220afd1711263ec88fe5d0ce1a3ba059c53954889804"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0002.zst": {
+      "bytes": 19591994,
+      "sha256": "1631ca8544a41e6be9e6bce9e559018509bee82982ee2862d25f9a3db5dcd210"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0003.zst": {
+      "bytes": 19502288,
+      "sha256": "1eb5731c6cec84ed8fae3182e35f53fb818498489a22bfcad8d1581ad0d94a5a"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0007.zst": {
+      "bytes": 19081206,
+      "sha256": "68c04cc938b4241d62d0ff971a391246aae8f3e284689e1e49f5e853321d388c"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0006.zst": {
+      "bytes": 19064816,
+      "sha256": "77e2ddf2b7ee80077d693242457baef83f3a0d0cb3dd3a5e9576f28c3d410c0b"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/MANIFEST.json": {
+      "bytes": 2396,
+      "sha256": "8f6c934eb07d19046bb966ac33e1c2b0529c42f66f62bc473b62a8e345632a0a"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0004.zst": {
+      "bytes": 19124549,
+      "sha256": "e2bce8cdebdd43d91cb63c52fe5d590ccb2ae5128ae79ad13770dc0de3bc6804"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0010.zst": {
+      "bytes": 19243818,
+      "sha256": "fd8cbd87a7ba6484c3e72f16f425afcfc90cef5a2281b52cd80a97cb91e31352"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0011.zst": {
+      "bytes": 8207745,
+      "sha256": "b9e21c3cb28dae0e5d678ac5116362866ae6a58613b5f7b620c0782ae0d5efe9"
+    },
+    "training_logs/milestone1/lora/snapshot-0032/fashn_fast_lora_resume/checkpoint_chunks/part-0005.zst": {
+      "bytes": 19097452,
+      "sha256": "f855acffc03c059257663d71e1f93b50b1a9ece8445ec779d4bf4771b3a3ed19"
     }
   }
 }
