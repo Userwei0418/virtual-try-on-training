@@ -5540,6 +5540,46 @@
     "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0007/evaluations/convergence_v31/epoch_015.jpg": {
       "bytes": 136507,
       "sha256": "59f830717b9e8538e8a517622abb28fcb4d89097fb1d4e3cf2aecd6a8c5ef839"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/checkpoint_serialization_variants/epoch-020/v31_epoch_020.pt.zst": {
+      "bytes": 97136,
+      "sha256": "f2e03115eb0a16c72e9e1b1b7dc4986ca1c833908d4c7915f98a94a09c39fe0d"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/checkpoint_serialization_variants/epoch-020/readback.json": {
+      "bytes": 810,
+      "sha256": "bc79938b6e3c2285b31c55ec3944399c0e3c29e8ece6f0687e20a1632770c888"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/checkpoint_serialization_variants/epoch-020/MANIFEST.json": {
+      "bytes": 706,
+      "sha256": "2555b8c9af7436a56cda0d2d61d858bae7f4cd2e8314194a17ea304630bf8468"
+    },
+    "evaluations/milestone1_preflight/student_foreground_gate/probe_student_foreground_gate.py": {
+      "bytes": 6535,
+      "sha256": "e58ee373b3ee37532abe7937d18d10c13a81d69e3a56111052dc18a3919f143c"
+    },
+    "evaluations/milestone1_preflight/student_foreground_gate/results.json": {
+      "bytes": 3978,
+      "sha256": "19079187ce58758e4e9b7c1350d2bc852adc57a23563c02db12c0aca91a76e3e"
+    },
+    "evaluations/milestone1_preflight/student_foreground_gate/epoch-022-precision.jpg": {
+      "bytes": 142763,
+      "sha256": "70a798b7552efaea8a4e73969467aa7f51ad4513fc80791026b80dfdf6347de1"
+    },
+    "evaluations/milestone1_preflight/student_foreground_gate/MANIFEST.json": {
+      "bytes": 1291,
+      "sha256": "11b7251e33d3652c1a4ebcc6b8f4083b65eb473bd99b91d9740aeb256361c186"
+    },
+    "evaluations/milestone1_preflight/student_foreground_gate/visual_review.json": {
+      "bytes": 571,
+      "sha256": "02970e659565d49a8058d3b5ba849238621b18042cc8deb4473f03fcd504bc57"
+    },
+    "evaluations/milestone1_preflight/student_foreground_gate/heldout_comparison.jpg": {
+      "bytes": 546911,
+      "sha256": "40c0c33729b3d83e3c6b659ab92afe10f43da8c6c0f3d0853c7c4452dc1c2951"
+    },
+    "evaluations/milestone1_preflight/student_foreground_gate/epoch-022-precision.json": {
+      "bytes": 3274,
+      "sha256": "55a64c0b6bef9e37e8c799a357fdbc001f47d8c9434c8b50df3d3fa38131de22"
     }
   }
 }

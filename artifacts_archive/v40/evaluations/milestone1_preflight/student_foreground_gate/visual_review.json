@@ -1,0 +1,10 @@
+{
+  "heldout_samples_per_aspect": 55,
+  "used_in_runtime": false,
+  "findings": [
+    "The original Student shows broad cloudy chest shapes, missing twin-mountain ink and remnants of old collars.",
+    "Reweighting the original Student foreground mask toward source skin retains old sleeves in more of the inspected views.",
+    "The precision gain comes with a larger recall loss. The visible-logo IoU is effectively unchanged.",
+    "About half of the Teacher foreground positives also have an erasure target. Only 37–40% are on confident exposed source skin."
+  ]
+}

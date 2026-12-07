@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T06:47:34.217122+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "epoch-022-precision.jpg": {
+      "bytes": 142763,
+      "sha256": "70a798b7552efaea8a4e73969467aa7f51ad4513fc80791026b80dfdf6347de1"
+    },
+    "epoch-022-precision.json": {
+      "bytes": 3274,
+      "sha256": "55a64c0b6bef9e37e8c799a357fdbc001f47d8c9434c8b50df3d3fa38131de22"
+    },
+    "heldout_comparison.jpg": {
+      "bytes": 546911,
+      "sha256": "40c0c33729b3d83e3c6b659ab92afe10f43da8c6c0f3d0853c7c4452dc1c2951"
+    },
+    "probe_student_foreground_gate.py": {
+      "bytes": 6535,
+      "sha256": "e58ee373b3ee37532abe7937d18d10c13a81d69e3a56111052dc18a3919f143c"
+    },
+    "results.json": {
+      "bytes": 3978,
+      "sha256": "19079187ce58758e4e9b7c1350d2bc852adc57a23563c02db12c0aca91a76e3e"
+    },
+    "visual_review.json": {
+      "bytes": 571,
+      "sha256": "02970e659565d49a8058d3b5ba849238621b18042cc8deb4473f03fcd504bc57"
+    }
+  }
+}

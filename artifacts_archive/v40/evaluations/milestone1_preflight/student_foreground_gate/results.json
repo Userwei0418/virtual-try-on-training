@@ -1,0 +1,170 @@
+{
+  "epoch": 22,
+  "sha256": "dd6807e3046506d64fedc3cea19b511b5fca2f93fa6e7cd71b6ab2672f8ea3a8",
+  "results": {
+    "portrait": {
+      "base_psnr": {
+        "mean": 20.22168868671764,
+        "samples": 55
+      },
+      "base_ssim": {
+        "mean": 0.8186612725257874,
+        "samples": 55
+      },
+      "base_lpips": {
+        "mean": 0.2184940213506872,
+        "samples": 55
+      },
+      "base_fg_precision": {
+        "mean": 0.0291429295880764,
+        "samples": 48
+      },
+      "base_fg_recall": {
+        "mean": 0.8255745073232393,
+        "samples": 48
+      },
+      "base_visible_logo_iou": {
+        "mean": 0.008207022139400827,
+        "samples": 51
+      },
+      "soft_psnr": {
+        "mean": 20.027690523320977,
+        "samples": 55
+      },
+      "soft_ssim": {
+        "mean": 0.818535566329956,
+        "samples": 55
+      },
+      "soft_lpips": {
+        "mean": 0.22144129127264023,
+        "samples": 55
+      },
+      "soft_fg_precision": {
+        "mean": 0.0442045469199858,
+        "samples": 48
+      },
+      "soft_fg_recall": {
+        "mean": 0.5070087374994721,
+        "samples": 48
+      },
+      "soft_visible_logo_iou": {
+        "mean": 0.008210167644874138,
+        "samples": 51
+      },
+      "strong_psnr": {
+        "mean": 19.849933086742055,
+        "samples": 55
+      },
+      "strong_ssim": {
+        "mean": 0.819545567035675,
+        "samples": 55
+      },
+      "strong_lpips": {
+        "mean": 0.22538654153997248,
+        "samples": 55
+      },
+      "strong_fg_precision": {
+        "mean": 0.044774089675625905,
+        "samples": 48
+      },
+      "strong_fg_recall": {
+        "mean": 0.37977806402179964,
+        "samples": 48
+      },
+      "strong_visible_logo_iou": {
+        "mean": 0.00825014462073644,
+        "samples": 51
+      },
+      "foreground_label_with_source_skin": {
+        "mean": 0.37125991432575284,
+        "samples": 48
+      },
+      "foreground_label_with_erase_label": {
+        "mean": 0.5040112017578364,
+        "samples": 48
+      }
+    },
+    "closeup": {
+      "base_psnr": {
+        "mean": 18.17355629314076,
+        "samples": 55
+      },
+      "base_ssim": {
+        "mean": 0.7578973770141602,
+        "samples": 55
+      },
+      "base_lpips": {
+        "mean": 0.3817911746488376,
+        "samples": 55
+      },
+      "base_fg_precision": {
+        "mean": 0.04057862624795975,
+        "samples": 31
+      },
+      "base_fg_recall": {
+        "mean": 0.6329442521138976,
+        "samples": 31
+      },
+      "base_visible_logo_iou": {
+        "mean": 0.023014096342077933,
+        "samples": 39
+      },
+      "soft_psnr": {
+        "mean": 18.156380566683683,
+        "samples": 55
+      },
+      "soft_ssim": {
+        "mean": 0.7622718214988708,
+        "samples": 55
+      },
+      "soft_lpips": {
+        "mean": 0.38049922832711175,
+        "samples": 55
+      },
+      "soft_fg_precision": {
+        "mean": 0.05454115277650523,
+        "samples": 31
+      },
+      "soft_fg_recall": {
+        "mean": 0.37405549048223014,
+        "samples": 31
+      },
+      "soft_visible_logo_iou": {
+        "mean": 0.022919939498443946,
+        "samples": 39
+      },
+      "strong_psnr": {
+        "mean": 18.04478600241921,
+        "samples": 55
+      },
+      "strong_ssim": {
+        "mean": 0.7645814418792725,
+        "samples": 55
+      },
+      "strong_lpips": {
+        "mean": 0.38346241072497583,
+        "samples": 55
+      },
+      "strong_fg_precision": {
+        "mean": 0.05414601294928054,
+        "samples": 31
+      },
+      "strong_fg_recall": {
+        "mean": 0.3170905269922887,
+        "samples": 31
+      },
+      "strong_visible_logo_iou": {
+        "mean": 0.022816502424971893,
+        "samples": 39
+      },
+      "foreground_label_with_source_skin": {
+        "mean": 0.3958728902146285,
+        "samples": 31
+      },
+      "foreground_label_with_erase_label": {
+        "mean": 0.5197892792928032,
+        "samples": 31
+      }
+    }
+  }
+}
