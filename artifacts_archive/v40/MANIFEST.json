@@ -1338,8 +1338,8 @@
       "sha256": "675ff16763830cd196486047aeabf29a1a6324b7c98578df4f954ee3384a114c"
     },
     "evaluations/milestone1_preflight/MANIFEST.json": {
-      "bytes": 15692,
-      "sha256": "f706b272ddf361c7f994c2258fb0be13ae504fbe005074ec9f94efd4065b7a95"
+      "bytes": 26665,
+      "sha256": "b0d5db7fa414b969e073050b1e412658c3c3dab3a929cddaa85d26c0dee29515"
     },
     "evaluations/milestone1_preflight/lora_step_0100_native/blind_overview.jpg": {
       "bytes": 92894,
@@ -3880,6 +3880,90 @@
     "training_logs/milestone1/lora/snapshot-0030/checkpoints/fashn_v15_fast_lora.safetensors": {
       "bytes": 87839552,
       "sha256": "f795d9f7a9d4ea3b6e1b54acf2c072e77fcfb48341bb155ccb31a6e72f76b6e9"
+    },
+    "training_logs/milestone1/preflight/lora_progress_1250.png": {
+      "bytes": 165029,
+      "sha256": "5b46164426426c9c6bf0525e59bd65a80b07ce4068ce72343977e1281507613c"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/MANIFEST.json": {
+      "bytes": 1496,
+      "sha256": "834df2f4b934f940e59d00c1008e02fe7310e346138e957e091d54e9dcce62ae"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/lora-1250-native-schedule-180-tail.json": {
+      "bytes": 2705,
+      "sha256": "98fe4a21b905e8f9f76355d4f9a1d6fd642fa7e55083be61a864c193f5c95799"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/lora-1250-native-schedule-extra-tail.json": {
+      "bytes": 2706,
+      "sha256": "904d12cfd0f054b3e015a0b6708e7a6f77c17e3c184e4214bbdfc88e0597b005"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/lora-1250-native-schedule-extra.json": {
+      "bytes": 1254,
+      "sha256": "e0b15dca962b1a4166843860a570ea38efeb1c9957c694560cfb82ce9c53b993"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/lora-1250-native-schedule-tail.json": {
+      "bytes": 2912,
+      "sha256": "7fe7154225955ff84171ce10a3210ddc7f6f7b7891430be94a31863a9e02dfba"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/lora-1250-native-schedule.json": {
+      "bytes": 1429,
+      "sha256": "ad75cffbfb135f1a8653c79bfe729f3f59a78cfc81d4b6d9bca45e2928dfd4fd"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/review.json": {
+      "bytes": 682,
+      "sha256": "855a728d9134fa1f99a852d012d9c99e0885211b9c4e733854593c31166fc35a"
+    },
+    "evaluations/milestone1_preflight/native_schedule_step1250/validate_native_schedule.py": {
+      "bytes": 3358,
+      "sha256": "a15937601cf31eded69c9b97317d961c4c02fa1542facf4d56478a158e302974"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/blind_overview.jpg": {
+      "bytes": 267627,
+      "sha256": "0150c8cbb9502d145c5e96dbf6bb374066bd98da39a5f7cc3eb170e86e629739"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/closeup_overview.jpg": {
+      "bytes": 42989,
+      "sha256": "22476528e4fe21a5d8bbcefe38b0d63685b8b7c981340c704f62ef7a34c0e526"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-arm.png": {
+      "bytes": 528504,
+      "sha256": "9db5fade965d74515ccb90f499909534f5e95b0901c25d89a2e9646a7b80a927"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-contrast.png": {
+      "bytes": 502959,
+      "sha256": "630ed4918fa6ebee73d375c4e1ec61b7f74adb3dfbe3bcddd9a32ff54768f30f"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-crossed.png": {
+      "bytes": 601146,
+      "sha256": "f51704bc0e6382123fabafea3e21f9a3d6daac4f225d25828660fee749ccbb54"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-front.png": {
+      "bytes": 512407,
+      "sha256": "cc13a593b6fdb9e2d0407e65d12873b74d48196d43048629f59930a7518aecd8"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-normal_indoor_shirt.png": {
+      "bytes": 477735,
+      "sha256": "9d706bc8eada32233fca0b34b04f11a872fcabdbde4ee250d64c7bad28035d78"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-side.png": {
+      "bytes": 532510,
+      "sha256": "a66ca3b19b2b9e0e53642da1a22510bd9646fe2b161c018045856c8c86ea5baf"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-turn40.png": {
+      "bytes": 517577,
+      "sha256": "5160fc2ed3b7b7b8ab61326be15954871fed1651bee862fc68cc9f507584d022"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/fashn-step1250-wide_outerwear.png": {
+      "bytes": 518271,
+      "sha256": "27be7533c28c1c48e747f791707305073f578a3d5d9896696e4dd7efea73978a"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/preview_metrics.json": {
+      "bytes": 2882,
+      "sha256": "466535311c881d3bea52de5edfa586436037ad9a9c51df1acc9f3609c798dd8d"
+    },
+    "evaluations/milestone1_preflight/lora_step_1250_native/visual_review.json": {
+      "bytes": 1373,
+      "sha256": "a745dbad937bf9c6d853a6e2bbb46dc18a1a54cfdfb4414e7661973da66a8240"
     }
   }
 }

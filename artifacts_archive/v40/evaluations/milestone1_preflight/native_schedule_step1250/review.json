@@ -1,0 +1,13 @@
+{
+  "step": 1250,
+  "resolution": "FASHN VTON v1.5 native canvas",
+  "configuration": {
+    "inference_steps": 4,
+    "guidance": 1.0,
+    "fixed_seeds": true
+  },
+  "method": "Eight independent groups sampled by source SHA from the first 24 frozen validation pairs, with separate paired testing on the final 31. Blind inputs were excluded from schedule selection.",
+  "result": "Compared with 1.5, 1.8 reduced LPIPS on both subsets and raised PSNR. The separate 31-pair LPIPS remained above 0.055. The 1.95 result worsened LPIPS on the independent 31 pairs despite gains on the pilot.",
+  "production_schedule_changed": false,
+  "created_utc": "2026-12-07T00:02:38.523716+00:00"
+}

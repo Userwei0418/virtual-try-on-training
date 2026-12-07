@@ -1,0 +1,36 @@
+{
+  "adapter_sha256": "f795d9f7a9d4ea3b6e1b54acf2c072e77fcfb48341bb155ccb31a6e72f76b6e9",
+  "training_step": 1250,
+  "source": "frozen validation pool",
+  "full_holdout": false,
+  "remaining_after_probe": false,
+  "guidance": 1.0,
+  "pairs": [
+    "02fe22fd8bd0b1055132d75369d8f93177f60cd921a44e8199473520d88c95d8",
+    "0afb21ebe0d848746ebc6c66640fb58531fad7ba75f22a407b72d473d7e9df21",
+    "0b74bbf307f25cf135ebee182b84c7e41dd0f0323f93bf2b95d345d1f53b44fa",
+    "1569f0b4dd4c30ee12f50130546a65f7922cb931d529e6d61d08fed45a9c1dd5",
+    "2e7e958669e36ea51e3d4a0d2788a0dd1e9e29e86f676539f419f43a934e9ca9",
+    "338e22400425d3b366a46ae3f62648747f362434def783fb2c713bf9a7f6d37e",
+    "51224b7c03c330a7539d3803b85a01609f1b532e159d1852d87bf455d12b78b7",
+    "6ac492442cb096097f632b343cb81c3cd89bc6dd84a9ad2e58f03b0f2fcc7639"
+  ],
+  "scores": {
+    "1.8": {
+      "samples": 8,
+      "psnr": 29.48408555984497,
+      "ssim": 0.9571999311447144,
+      "lpips": 0.04988525784574449,
+      "steps": 4,
+      "elapsed_seconds": 109.54090358293615
+    },
+    "1.95": {
+      "samples": 8,
+      "psnr": 29.84349513053894,
+      "ssim": 0.958335816860199,
+      "lpips": 0.048790407134220004,
+      "steps": 4,
+      "elapsed_seconds": 108.15232637501322
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "checkpoint_step": 1250,
+  "scope": "Native 576x864 interim LoRA rendering",
+  "reviewed": [
+    "blind_overview.jpg",
+    "closeup_overview.jpg"
+  ],
+  "strict_visual_gate_passed": false,
+  "max_face_core_alpha_all_8": 0,
+  "rectangular_crop_boundary_observed": false,
+  "cases": {
+    "front": "Clean collar and no blue shirt edge. The twin peaks remain imperfect in the dark interior and in the bottom stroke.",
+    "side": "Challenging shoulder turn remains centered. Print is small and the reference lighting looks deeper.",
+    "arm": "Forearm lies visibly in front of the clothing in the static sample. Collar seam and exposed print are less well defined.",
+    "contrast": "Bright original Polo is mostly erased. The dark V-shaped collar outline remains.",
+    "turn40": "An invented dark mark remains on the exposed upper arm and a far-sleeve fringe is visible.",
+    "crossed": "No face or forearm overlay in this still. Residual blue source shirt remains where the hair overlaps the shoulder.",
+    "normal_indoor_shirt": "No rectangular boundary. Oversized twin peaks and simplified lower line remain.",
+    "wide_outerwear": "No rectangular boundary. The twin peaks collapse into a small irregular mark and the sleeve-to-skin edge remains unnatural."
+  },
+  "validation_metrics_sha256": "38f2f25968a8d1253ed0e3e8a82ecf7d2465715068e0aa29b8f594dce68f24f7"
+}

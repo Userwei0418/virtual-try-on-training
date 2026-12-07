@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T00:02:38.526544+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "lora-1250-native-schedule-180-tail.json": {
+      "bytes": 2705,
+      "sha256": "98fe4a21b905e8f9f76355d4f9a1d6fd642fa7e55083be61a864c193f5c95799"
+    },
+    "lora-1250-native-schedule-extra-tail.json": {
+      "bytes": 2706,
+      "sha256": "904d12cfd0f054b3e015a0b6708e7a6f77c17e3c184e4214bbdfc88e0597b005"
+    },
+    "lora-1250-native-schedule-extra.json": {
+      "bytes": 1254,
+      "sha256": "e0b15dca962b1a4166843860a570ea38efeb1c9957c694560cfb82ce9c53b993"
+    },
+    "lora-1250-native-schedule-tail.json": {
+      "bytes": 2912,
+      "sha256": "7fe7154225955ff84171ce10a3210ddc7f6f7b7891430be94a31863a9e02dfba"
+    },
+    "lora-1250-native-schedule.json": {
+      "bytes": 1429,
+      "sha256": "ad75cffbfb135f1a8653c79bfe729f3f59a78cfc81d4b6d9bca45e2928dfd4fd"
+    },
+    "review.json": {
+      "bytes": 682,
+      "sha256": "855a728d9134fa1f99a852d012d9c99e0885211b9c4e733854593c31166fc35a"
+    },
+    "validate_native_schedule.py": {
+      "bytes": 3358,
+      "sha256": "a15937601cf31eded69c9b97317d961c4c02fa1542facf4d56478a158e302974"
+    }
+  }
+}

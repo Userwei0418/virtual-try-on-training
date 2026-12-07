@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-06T20:04:20.955845+00:00",
+  "created_utc": "2026-12-07T00:02:40.399739+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -16,6 +16,34 @@
     "checkpoint-storage.json": {
       "bytes": 237,
       "sha256": "3c1215c33d2d6b980ba2b9ed905aab17cc59c850f367d5d0ea281a9dfba69b95"
+    },
+    "chrome720p_native_step1000/linear-1024.json": {
+      "bytes": 1713,
+      "sha256": "bfccb8b75e55879b7e70201ad710113afcf19a13b4836246f6d8ad5f6f098c2c"
+    },
+    "chrome720p_native_step1000/linear-576.json": {
+      "bytes": 1766,
+      "sha256": "7c397fb8f36f2f1f023c73698add18503a26817086837866cb2362e7996b00a0"
+    },
+    "chrome720p_native_step1000/linear-768.json": {
+      "bytes": 1729,
+      "sha256": "5b68b8847a74969bbab843dcdb86bada5b03ffa680bfc40677e52f9fb0d338e9"
+    },
+    "chrome720p_native_step1000/mps_chunked_linears_worker.py": {
+      "bytes": 1336,
+      "sha256": "cd1a21115764308eefde2a37c15590519cd71346f47550ceeed21a53fd21ab23"
+    },
+    "chrome720p_native_step1000/native-linear-parity.json": {
+      "bytes": 411,
+      "sha256": "ef197737d5432c7d156807b5e735407606461079453376a4d684766bc6a71078"
+    },
+    "chrome720p_native_step1000/native-replay.json": {
+      "bytes": 1768,
+      "sha256": "34885cbb61172f5706caff30e04c3624ed44fcf798fa92628abd9072a14e5283"
+    },
+    "chrome720p_native_step1000/review.json": {
+      "bytes": 1469,
+      "sha256": "968c47b80fffbc4aabccd682a4916abbd616bd11285e511e6e12c7e6f00e72a7"
     },
     "chrome720p_native_step250/apple-semantic-model-parity.json": {
       "bytes": 3438,
@@ -89,6 +117,10 @@
       "bytes": 1768,
       "sha256": "d277c5c36eb4134084da6f0b261ad77f1ca38433716a5f9a301585b75c337779"
     },
+    "chrome720p_native_step500/coreml-neural-engine-parser.json": {
+      "bytes": 1769,
+      "sha256": "5d131a32494d963b4ef043c0fadfb5639d474af9fcc49179908bf38a94b56454"
+    },
     "chrome720p_native_step500/deferred-crossfade.json": {
       "bytes": 1757,
       "sha256": "daa31bccc07ee06ca59feaac50893f4531d5a93f4a04afb797599315414ed377"
@@ -106,8 +138,8 @@
       "sha256": "8b0e95844f2a576f10cf6fa702f0ebcbfbc7874c4e9daccc70d13b6cda4fb030"
     },
     "chrome720p_native_step500/review.json": {
-      "bytes": 1799,
-      "sha256": "34ce36f121d2e177e7aa48d5b6e9cfa6b6cb47464920370291fd8031ef8ced50"
+      "bytes": 2140,
+      "sha256": "3a19a2a1ca0a855c41ee517b73605caf44bf2fccc629cfcc2e3a2bc775411635"
     },
     "chrome720p_native_step500/yuv-inline.json": {
       "bytes": 1756,
@@ -116,6 +148,34 @@
     "chrome720p_native_step500/yuv.json": {
       "bytes": 1769,
       "sha256": "d1f1a1c2e1edb1ec7944c82f062888d942642e2f03c56aed4c3dfdaf2f55d30b"
+    },
+    "chrome720p_native_step750/loop-asyncio.json": {
+      "bytes": 1745,
+      "sha256": "4d017bf5e77984cd51fcdd4badd2a5495fdb0f6a79a6e4953468d2013cfab29f"
+    },
+    "chrome720p_native_step750/loop-uvloop.json": {
+      "bytes": 1727,
+      "sha256": "e1985dc70786ba372e6f8e4363981c041bd22291dc7eac32f2d534ae2a4878cb"
+    },
+    "chrome720p_native_step750/packet-baseline.json": {
+      "bytes": 1768,
+      "sha256": "30d82986be45db6e2a3947970bbd89c93f82aa1c18551f46eaf3854097d69988"
+    },
+    "chrome720p_native_step750/packet-reuse.json": {
+      "bytes": 1746,
+      "sha256": "b689a60f7d1de38a42184b798963772bfb7ccdaaca2f0a89f2c5988a2161e08d"
+    },
+    "chrome720p_native_step750/render-priority.json": {
+      "bytes": 1762,
+      "sha256": "263717ec7f5f065dc08ce8c5fe9c72a14bfb2acd72ea61dc6eaae3e674e967d7"
+    },
+    "chrome720p_native_step750/render-standard.json": {
+      "bytes": 1745,
+      "sha256": "c7547db88df379ee191b27bb15f2554cc4e1bd11435e00a861123bd21d840464"
+    },
+    "chrome720p_native_step750/review.json": {
+      "bytes": 1687,
+      "sha256": "bcde696edf6bcb7acdd43cd38dd9fc6cce3f752146b59160c6778824a5e214fa"
     },
     "colab-active-hardware-step450.json": {
       "bytes": 445,
@@ -172,6 +232,30 @@
     "lora_step250_motion/skin_guard/visual_review.json": {
       "bytes": 409,
       "sha256": "1bbd3925734a281162fdbb598e4bbfc7ae13089ff3ef3dbf222f298a7f3ec8a0"
+    },
+    "lora_step750_motion/diagnostic.json": {
+      "bytes": 1251,
+      "sha256": "83a2a0d3d413124c65b52044fd1b04cd14e4d628d661872548d05641f3ccaf8a"
+    },
+    "lora_step750_motion/motion/both_modes_90_frames.mp4": {
+      "bytes": 1042914,
+      "sha256": "46b62fb514287af8994899dfb690dee4ffd31df65d9d7914d19f8b938c3fa09a"
+    },
+    "lora_step750_motion/motion/metrics.json": {
+      "bytes": 26000,
+      "sha256": "cf5c6dd6250b1ad1ddb0717655540e3b35152b37b9671989ae499733a18a264b"
+    },
+    "lora_step750_motion/motion/motion_contact_sheet.jpg": {
+      "bytes": 151145,
+      "sha256": "cef0c069e209e8cbbf83fbe23bb8f95305449791f23a0a18ce3eed6588da7123"
+    },
+    "lora_step750_motion/pose_seed/compared_frames.jpg": {
+      "bytes": 226396,
+      "sha256": "0a075b346da5e1b73460c4bf2b8837e9ed4c7adb3916e7679fb28f2ebe813058"
+    },
+    "lora_step750_motion/pose_seed/metrics.json": {
+      "bytes": 20490,
+      "sha256": "4ffd95e3afe3f94d2bb59a2dce16d7246efa2282b37fa07485e23537e85fc207"
     },
     "lora_step_0100/blind_overview.jpg": {
       "bytes": 262891,
@@ -372,6 +456,182 @@
     "lora_step_0500_native/visual_review.json": {
       "bytes": 1194,
       "sha256": "63cff8000231f7f0bfcea7d1e7ac38bda2f8380f7df964825956b07ce89c04dc"
+    },
+    "lora_step_0750_native/blind_overview.jpg": {
+      "bytes": 267776,
+      "sha256": "8e2430aacaab1586aede6cc5960de28ba71d81d701c48340496352cc34b39f4c"
+    },
+    "lora_step_0750_native/closeup_overview.jpg": {
+      "bytes": 43592,
+      "sha256": "ce1386e75b7f4b7d96b71ffbb6eb26801503b3cfa177ed7949435e75b95cd50b"
+    },
+    "lora_step_0750_native/fashn-step750-arm.png": {
+      "bytes": 529049,
+      "sha256": "9acfcb3883d8112ff1862cc23d2e564473fd319b6dd64fc38cdba970e1f74ddf"
+    },
+    "lora_step_0750_native/fashn-step750-contrast.png": {
+      "bytes": 503747,
+      "sha256": "40916c9f8f490560e8e0b70a689e592c63953a4ff6237e35aeca55226093d64a"
+    },
+    "lora_step_0750_native/fashn-step750-crossed.png": {
+      "bytes": 599521,
+      "sha256": "052fa8793a63228a19457ae7abe1244079b435c46dca7d3c4eab42edb7d1373e"
+    },
+    "lora_step_0750_native/fashn-step750-front.png": {
+      "bytes": 513482,
+      "sha256": "58b5dc5d94f8e33b5cdf355cdff4327693c77f0876896f221ebaf7cbfe0105c3"
+    },
+    "lora_step_0750_native/fashn-step750-normal_indoor_shirt.png": {
+      "bytes": 488027,
+      "sha256": "9aa53c0d45ccb83d4df0d2b4461872a416bb13b2f0499da1a2b2bdeea7f7e540"
+    },
+    "lora_step_0750_native/fashn-step750-side.png": {
+      "bytes": 531983,
+      "sha256": "f4c8f5aabf402b05c5f93fafbde948d5bebeb3c22d4d8aa6f49813076c4a7a07"
+    },
+    "lora_step_0750_native/fashn-step750-turn40.png": {
+      "bytes": 516745,
+      "sha256": "035d705f65f6e16ce62b9a73ed223875c876304ff5b3bb0b08e0eb32acd9f1e0"
+    },
+    "lora_step_0750_native/fashn-step750-wide_outerwear.png": {
+      "bytes": 531530,
+      "sha256": "e5f6872f2c1ccb81bcb535db303c151d4f93ee459d11659ef894fcf07924ad8b"
+    },
+    "lora_step_0750_native/preview_metrics.json": {
+      "bytes": 2881,
+      "sha256": "0988f8f191cb618f8227aa0360ff49410acc015606991e8944aae6b91b790be1"
+    },
+    "lora_step_0750_native/visual_review.json": {
+      "bytes": 1618,
+      "sha256": "f40b4b8362e518cbe540fa68c67ccd86eae39f621a46252c4bb7fb9c912e88ab"
+    },
+    "lora_step_1000_native/blind_overview.jpg": {
+      "bytes": 267551,
+      "sha256": "09f1ab1d598f4982997b488fac6a007af20030d81c0a6f10cf7b3ebbdaf670d1"
+    },
+    "lora_step_1000_native/closeup_overview.jpg": {
+      "bytes": 43255,
+      "sha256": "3d03bca7916e82bf89b8f7616dc0edaca3bc2b51d054385ea68f6647411353e5"
+    },
+    "lora_step_1000_native/fashn-step1000-arm.png": {
+      "bytes": 527259,
+      "sha256": "ed7102356f5f370e010b55c8b6dea57b4e79419bfe32233fd3ab1df8a43730da"
+    },
+    "lora_step_1000_native/fashn-step1000-contrast.png": {
+      "bytes": 504816,
+      "sha256": "9f59e89ca6c28cb26009866c83f65723d854bbcb5dad48780b43d0064dc473b9"
+    },
+    "lora_step_1000_native/fashn-step1000-crossed.png": {
+      "bytes": 602322,
+      "sha256": "a7e8698538683b3be1745645f53d86a2663382563a0818285d37a6e3edd3daa1"
+    },
+    "lora_step_1000_native/fashn-step1000-front.png": {
+      "bytes": 512063,
+      "sha256": "95494abf516a75c5004029bb39cfb30276f7489b8f00e40be4b4e1865dc11f36"
+    },
+    "lora_step_1000_native/fashn-step1000-normal_indoor_shirt.png": {
+      "bytes": 484415,
+      "sha256": "e60f0d9a369a338533e80d56d73bb1f09fb1295bafd68b59244b663f820adbdf"
+    },
+    "lora_step_1000_native/fashn-step1000-side.png": {
+      "bytes": 532240,
+      "sha256": "e8245531b74c7daa1f1be238290391139ed1a1a24e787a19a04e566253ea4687"
+    },
+    "lora_step_1000_native/fashn-step1000-turn40.png": {
+      "bytes": 515637,
+      "sha256": "f26e15567e5a9cca0bd2363af07cd7c97a7d55bc7b5de799da38518a56fae34b"
+    },
+    "lora_step_1000_native/fashn-step1000-wide_outerwear.png": {
+      "bytes": 523381,
+      "sha256": "83232a4e35bc4990ce0509bffea2b1944da8dad2b8b9ee1d2d5085b672b5bd9d"
+    },
+    "lora_step_1000_native/preview_metrics.json": {
+      "bytes": 2881,
+      "sha256": "ed30a8ceedba872ec33d0bd781ee17a19c9388d901db1424fa52cd17b1672a5f"
+    },
+    "lora_step_1000_native/visual_review.json": {
+      "bytes": 1423,
+      "sha256": "196abb5097359555b83083e16cf1cac0fff35d56735ddb9feef9aacfbfabf8a6"
+    },
+    "lora_step_1250_native/blind_overview.jpg": {
+      "bytes": 267627,
+      "sha256": "0150c8cbb9502d145c5e96dbf6bb374066bd98da39a5f7cc3eb170e86e629739"
+    },
+    "lora_step_1250_native/closeup_overview.jpg": {
+      "bytes": 42989,
+      "sha256": "22476528e4fe21a5d8bbcefe38b0d63685b8b7c981340c704f62ef7a34c0e526"
+    },
+    "lora_step_1250_native/fashn-step1250-arm.png": {
+      "bytes": 528504,
+      "sha256": "9db5fade965d74515ccb90f499909534f5e95b0901c25d89a2e9646a7b80a927"
+    },
+    "lora_step_1250_native/fashn-step1250-contrast.png": {
+      "bytes": 502959,
+      "sha256": "630ed4918fa6ebee73d375c4e1ec61b7f74adb3dfbe3bcddd9a32ff54768f30f"
+    },
+    "lora_step_1250_native/fashn-step1250-crossed.png": {
+      "bytes": 601146,
+      "sha256": "f51704bc0e6382123fabafea3e21f9a3d6daac4f225d25828660fee749ccbb54"
+    },
+    "lora_step_1250_native/fashn-step1250-front.png": {
+      "bytes": 512407,
+      "sha256": "cc13a593b6fdb9e2d0407e65d12873b74d48196d43048629f59930a7518aecd8"
+    },
+    "lora_step_1250_native/fashn-step1250-normal_indoor_shirt.png": {
+      "bytes": 477735,
+      "sha256": "9d706bc8eada32233fca0b34b04f11a872fcabdbde4ee250d64c7bad28035d78"
+    },
+    "lora_step_1250_native/fashn-step1250-side.png": {
+      "bytes": 532510,
+      "sha256": "a66ca3b19b2b9e0e53642da1a22510bd9646fe2b161c018045856c8c86ea5baf"
+    },
+    "lora_step_1250_native/fashn-step1250-turn40.png": {
+      "bytes": 517577,
+      "sha256": "5160fc2ed3b7b7b8ab61326be15954871fed1651bee862fc68cc9f507584d022"
+    },
+    "lora_step_1250_native/fashn-step1250-wide_outerwear.png": {
+      "bytes": 518271,
+      "sha256": "27be7533c28c1c48e747f791707305073f578a3d5d9896696e4dd7efea73978a"
+    },
+    "lora_step_1250_native/preview_metrics.json": {
+      "bytes": 2882,
+      "sha256": "466535311c881d3bea52de5edfa586436037ad9a9c51df1acc9f3609c798dd8d"
+    },
+    "lora_step_1250_native/visual_review.json": {
+      "bytes": 1373,
+      "sha256": "a745dbad937bf9c6d853a6e2bbb46dc18a1a54cfdfb4414e7661973da66a8240"
+    },
+    "native_schedule_step1250/MANIFEST.json": {
+      "bytes": 1496,
+      "sha256": "834df2f4b934f940e59d00c1008e02fe7310e346138e957e091d54e9dcce62ae"
+    },
+    "native_schedule_step1250/lora-1250-native-schedule-180-tail.json": {
+      "bytes": 2705,
+      "sha256": "98fe4a21b905e8f9f76355d4f9a1d6fd642fa7e55083be61a864c193f5c95799"
+    },
+    "native_schedule_step1250/lora-1250-native-schedule-extra-tail.json": {
+      "bytes": 2706,
+      "sha256": "904d12cfd0f054b3e015a0b6708e7a6f77c17e3c184e4214bbdfc88e0597b005"
+    },
+    "native_schedule_step1250/lora-1250-native-schedule-extra.json": {
+      "bytes": 1254,
+      "sha256": "e0b15dca962b1a4166843860a570ea38efeb1c9957c694560cfb82ce9c53b993"
+    },
+    "native_schedule_step1250/lora-1250-native-schedule-tail.json": {
+      "bytes": 2912,
+      "sha256": "7fe7154225955ff84171ce10a3210ddc7f6f7b7891430be94a31863a9e02dfba"
+    },
+    "native_schedule_step1250/lora-1250-native-schedule.json": {
+      "bytes": 1429,
+      "sha256": "ad75cffbfb135f1a8653c79bfe729f3f59a78cfc81d4b6d9bca45e2928dfd4fd"
+    },
+    "native_schedule_step1250/review.json": {
+      "bytes": 682,
+      "sha256": "855a728d9134fa1f99a852d012d9c99e0885211b9c4e733854593c31166fc35a"
+    },
+    "native_schedule_step1250/validate_native_schedule.py": {
+      "bytes": 3358,
+      "sha256": "a15937601cf31eded69c9b97317d961c4c02fa1542facf4d56478a158e302974"
     },
     "solver_validation_step500.json": {
       "bytes": 5813,
