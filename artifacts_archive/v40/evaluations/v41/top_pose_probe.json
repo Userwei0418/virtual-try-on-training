@@ -1,0 +1,30 @@
+{
+  "source_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+  "native_input": [
+    1280,
+    720
+  ],
+  "internal_frame": [
+    576,
+    320
+  ],
+  "full_frame_composite": true,
+  "roi": [
+    0,
+    0,
+    576,
+    320
+  ],
+  "canvas_region": [
+    0,
+    24,
+    576,
+    320
+  ],
+  "top_anchored": true,
+  "face_core_pixels": 8137,
+  "face_core_max_alpha": 0,
+  "generator_ms": 26622.881249990314,
+  "total_ms": 26890.19350009039,
+  "keyframe_backend": "mps"
+}

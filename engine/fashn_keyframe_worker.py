@@ -63,8 +63,9 @@ def create_app(renderer, token):
         except (KeyError, ValueError):
             raise HTTPException(status_code=422, detail="Invalid seed") from None
         anchor = request.headers.get("X-VTON-Top-Anchor", "0")
-        if anchor not in ("0", "1"):
-            raise HTTPException(status_code=422, detail="Invalid canvas anchor")
+        align_pose = request.headers.get("X-VTON-Align-Pose", "0")
+        if anchor not in ("0", "1") or align_pose not in ("0", "1"):
+            raise HTTPException(status_code=422, detail="Invalid canvas or pose anchor")
         parts = bytearray()
         async for chunk in request.stream():
             parts.extend(chunk)
@@ -82,7 +83,7 @@ def create_app(renderer, token):
         if app.state.gpu.locked():
             raise HTTPException(status_code=429, detail="The GPU is generating another keyframe")
         async with app.state.gpu:
-            generated = await asyncio.to_thread(renderer.sample, rgb, seed, top_anchored=anchor == "1")
+            generated = await asyncio.to_thread(renderer.sample, rgb, seed, top_anchored=anchor == "1", align_pose=align_pose == "1")
         ok, encoded = cv2.imencode(".png", cv2.cvtColor(generated, cv2.COLOR_RGB2BGR))
         if not ok:
             raise HTTPException(status_code=500, detail="Could not encode keyframe")

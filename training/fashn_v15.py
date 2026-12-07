@@ -140,15 +140,23 @@ class FashnV15:
         pixels = torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2)
         return pixels.to(device=self.device, dtype=torch.float32).div_(127.5).sub_(1).to(self.dtype)
 
-    def condition_pixels(self, images, *, top_anchored=None):
+    def condition_pixels(self, images, *, top_anchored=None, align_pose=None):
         if self.detector is None:
             raise RuntimeError("Precomputed FASHN poses are required when the pose detector is disabled")
         scene, pose, padding = [], [], []
         alignment = (False,) * len(images) if top_anchored is None else top_anchored
-        for image, anchor in zip(images, alignment, strict=True):
+        pose_alignment = (False,) * len(images) if align_pose is None else align_pose
+        for image, anchor, shift_pose in zip(images, alignment, pose_alignment, strict=True):
             canvas, box = fit_canvas(image, self.shape, top_anchored=anchor)
-            results = self.detector(canvas[..., ::-1].copy())
+            # The detector retains its centered portrait context. Translate the
+            # hint to the very same pixel position as the top-anchored RGB.
+            pose_canvas, pose_box = fit_canvas(image, self.shape) if anchor and shift_pose else (canvas, box)
+            results = self.detector(pose_canvas[..., ::-1].copy())
             hint = self.draw_pose(results, *self.shape, grayscale=True)
+            shift = box[1] - pose_box[1]
+            if shift:
+                hint = cv2.warpAffine(hint, np.float32([[1, 0, 0], [0, 1, shift]]),
+                                      tuple(reversed(self.shape)), flags=cv2.INTER_NEAREST)
             scene.append(canvas)
             pose.append(hint[..., None])
             padding.append(box)
@@ -216,8 +224,8 @@ class FashnV15:
         return value
 
     @torch.inference_mode()
-    def generate(self, images, seeds, steps, guidance=1., *, top_anchored=None):
-        pixels, positions, padding = self.condition_pixels(images, top_anchored=top_anchored)
+    def generate(self, images, seeds, steps, guidance=1., *, top_anchored=None, align_pose=None):
+        pixels, positions, padding = self.condition_pixels(images, top_anchored=top_anchored, align_pose=align_pose)
         result = self.euler(pack_noise(seeds, self.shape, self.device, self.dtype),
                             self.tensor(pixels), self.tensor(positions), steps, guidance)
         return self.images(result, padding, [image.shape[:2] for image in images]), positions

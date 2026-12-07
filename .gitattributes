@@ -9,3 +9,4 @@ artifacts_archive/v40/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v40/**/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v40/**/checkpoint_chunks/*.zst filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v40/**/checkpoint_serialization_variants/**/*.zst filter=lfs diff=lfs merge=lfs -text
+dist/benchmark/v41/*.jpg filter=lfs diff=lfs merge=lfs -text

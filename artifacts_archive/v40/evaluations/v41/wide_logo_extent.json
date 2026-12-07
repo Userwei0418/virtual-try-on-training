@@ -1,0 +1,29 @@
+{
+  "diagnostic": "Largest saturated warm component in the same fixed chest region; color extent is not sharpness.",
+  "chest_region": [
+    355,
+    240,
+    940,
+    525
+  ],
+  "results": {
+    "centered": {
+      "component_box": [
+        524,
+        302,
+        266,
+        98
+      ],
+      "orange_pixels": 12058
+    },
+    "v41": {
+      "component_box": [
+        506,
+        328,
+        271,
+        83
+      ],
+      "orange_pixels": 9636
+    }
+  }
+}

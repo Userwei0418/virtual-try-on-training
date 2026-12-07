@@ -1,0 +1,507 @@
+Stage 2 student 1 Tesla T4 torch.float16
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796621460.771840   26704 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796621466.862731   26704 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796621470.136535   26704 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: === 
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ee24c0043f0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7ee24c0043f0, name=CpuAccelerator
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/alex.pth
+V3.1 epoch 16/45 step 1 · loss=4.87033
+V3.1 epoch 16/45 step 10 · loss=4.12448
+V3.1 epoch 16/45 step 50 · loss=3.69642
+V3.1 epoch 16/45 step 100 · loss=4.45711
+V3.1 epoch 16/45 step 150 · loss=4.38057
+V3.1 epoch 16/45 step 200 · loss=4.01543
+V3.1 epoch 16/45 step 250 · loss=4.32553
+V3.1 epoch 16/45 step 300 · loss=3.09341
+V3.1 epoch 16/45 step 350 · loss=4.64799
+V3.1 epoch 16/45 step 400 · loss=3.79941
+V3.1 epoch 16/45 step 450 · loss=4.73733
+V3.1 epoch 16/45 step 500 · loss=3.96966
+V3.1 epoch 16/45 step 550 · loss=3.02053
+V3.1 epoch 16/45 step 600 · loss=3.95918
+V3.1 epoch 16/45 step 650 · loss=3.08567
+V3.1 epoch 16/45 step 700 · loss=3.92929
+V3.1 epoch 16/45 step 750 · loss=5.71248
+V3.1 epoch 16/45 step 800 · loss=4.20322
+V3.1 epoch 16/45 step 850 · loss=4.05468
+V3.1 epoch 16/45 step 900 · loss=4.47983
+V3.1 epoch 16/45 step 950 · loss=4.56849
+V3.1 epoch 16/45 step 1000 · loss=3.86132
+V3.1 epoch 16/45 step 1050 · loss=5.07175
+V3.1 epoch 16/45 step 1100 · loss=4.70831
+V3.1 epoch 16/45 step 1150 · loss=4.65267
+Archive V3.1 pretrained fine-tuning epoch 16/45
+V3.1 epoch 16/45 portrait PSNR=20.025 SSIM=0.8162 LPIPS=0.2198 closeup PSNR=17.984 SSIM=0.7514 LPIPS=0.3912
+V3.1 epoch 17/45 step 1 · loss=3.78443
+V3.1 epoch 17/45 step 10 · loss=5.04529
+V3.1 epoch 17/45 step 50 · loss=4.78674
+V3.1 epoch 17/45 step 100 · loss=3.81833
+V3.1 epoch 17/45 step 150 · loss=3.73231
+V3.1 epoch 17/45 step 200 · loss=4.16116
+V3.1 epoch 17/45 step 250 · loss=5.62822
+V3.1 epoch 17/45 step 300 · loss=3.35819
+V3.1 epoch 17/45 step 350 · loss=4.06383
+V3.1 epoch 17/45 step 400 · loss=4.44547
+V3.1 epoch 17/45 step 450 · loss=3.99923
+V3.1 epoch 17/45 step 500 · loss=3.61226
+V3.1 epoch 17/45 step 550 · loss=3.00790
+V3.1 epoch 17/45 step 600 · loss=3.90074
+V3.1 epoch 17/45 step 650 · loss=3.18641
+V3.1 epoch 17/45 step 700 · loss=4.87607
+V3.1 epoch 17/45 step 750 · loss=4.81298
+V3.1 epoch 17/45 step 800 · loss=4.39092
+V3.1 epoch 17/45 step 850 · loss=4.19339
+V3.1 epoch 17/45 step 900 · loss=4.54915
+V3.1 epoch 17/45 step 950 · loss=3.96855
+V3.1 epoch 17/45 step 1000 · loss=4.12144
+V3.1 epoch 17/45 step 1050 · loss=4.10358
+V3.1 epoch 17/45 step 1100 · loss=3.75378
+V3.1 epoch 17/45 step 1150 · loss=4.26187
+Archive V3.1 pretrained fine-tuning epoch 17/45
+V3.1 epoch 17/45 portrait PSNR=20.029 SSIM=0.8148 LPIPS=0.2233 closeup PSNR=18.075 SSIM=0.7535 LPIPS=0.3842
+V3.1 epoch 18/45 step 1 · loss=3.30657
+V3.1 epoch 18/45 step 10 · loss=4.99007
+V3.1 epoch 18/45 step 50 · loss=4.12179
+V3.1 epoch 18/45 step 100 · loss=3.90380
+V3.1 epoch 18/45 step 150 · loss=4.83112
+V3.1 epoch 18/45 step 200 · loss=3.76577
+V3.1 epoch 18/45 step 250 · loss=4.55460
+V3.1 epoch 18/45 step 300 · loss=4.38943
+V3.1 epoch 18/45 step 350 · loss=3.81347
+V3.1 epoch 18/45 step 400 · loss=4.40490
+V3.1 epoch 18/45 step 450 · loss=4.60124
+V3.1 epoch 18/45 step 500 · loss=3.51899
+V3.1 epoch 18/45 step 550 · loss=3.67090
+V3.1 epoch 18/45 step 600 · loss=3.70564
+V3.1 epoch 18/45 step 650 · loss=4.40541
+V3.1 epoch 18/45 step 700 · loss=3.44315
+V3.1 epoch 18/45 step 750 · loss=4.86347
+V3.1 epoch 18/45 step 800 · loss=3.23045
+V3.1 epoch 18/45 step 850 · loss=3.89598
+V3.1 epoch 18/45 step 900 · loss=4.48775
+V3.1 epoch 18/45 step 950 · loss=4.01770
+V3.1 epoch 18/45 step 1000 · loss=4.28435
+V3.1 epoch 18/45 step 1050 · loss=3.34736
+V3.1 epoch 18/45 step 1100 · loss=4.22324
+V3.1 epoch 18/45 step 1150 · loss=4.26899
+Archive V3.1 pretrained fine-tuning epoch 18/45
+V3.1 epoch 18/45 portrait PSNR=20.090 SSIM=0.8156 LPIPS=0.2238 closeup PSNR=18.019 SSIM=0.7539 LPIPS=0.3854
+V3.1 epoch 19/45 step 1 · loss=3.34878
+V3.1 epoch 19/45 step 10 · loss=4.65166
+V3.1 epoch 19/45 step 50 · loss=3.74890
+V3.1 epoch 19/45 step 100 · loss=4.74931
+V3.1 epoch 19/45 step 150 · loss=3.75214
+V3.1 epoch 19/45 step 200 · loss=4.29292
+V3.1 epoch 19/45 step 250 · loss=3.97286
+V3.1 epoch 19/45 step 300 · loss=3.99415
+V3.1 epoch 19/45 step 350 · loss=3.84626
+V3.1 epoch 19/45 step 400 · loss=4.41668
+V3.1 epoch 19/45 step 450 · loss=3.69767
+V3.1 epoch 19/45 step 500 · loss=3.93925
+V3.1 epoch 19/45 step 550 · loss=3.10436
+V3.1 epoch 19/45 step 600 · loss=4.27606
+V3.1 epoch 19/45 step 650 · loss=4.00224
+V3.1 epoch 19/45 step 700 · loss=3.53757
+V3.1 epoch 19/45 step 750 · loss=4.02794
+V3.1 epoch 19/45 step 800 · loss=4.43556
+V3.1 epoch 19/45 step 850 · loss=3.97713
+V3.1 epoch 19/45 step 900 · loss=3.27849
+V3.1 epoch 19/45 step 950 · loss=3.87725
+V3.1 epoch 19/45 step 1000 · loss=3.84988
+V3.1 epoch 19/45 step 1050 · loss=3.24433
+V3.1 epoch 19/45 step 1100 · loss=3.56225
+V3.1 epoch 19/45 step 1150 · loss=3.60749
+Archive V3.1 pretrained fine-tuning epoch 19/45
+V3.1 epoch 19/45 portrait PSNR=19.975 SSIM=0.8136 LPIPS=0.2264 closeup PSNR=18.078 SSIM=0.7554 LPIPS=0.3842
+V3.1 epoch 20/45 step 1 · loss=2.89519
+V3.1 epoch 20/45 step 10 · loss=3.63292
+V3.1 epoch 20/45 step 50 · loss=3.87728
+V3.1 epoch 20/45 step 100 · loss=3.34469
+V3.1 epoch 20/45 step 150 · loss=3.46119
+V3.1 epoch 20/45 step 200 · loss=3.87408
+V3.1 epoch 20/45 step 250 · loss=3.33885
+V3.1 epoch 20/45 step 300 · loss=2.95132
+V3.1 epoch 20/45 step 350 · loss=4.47779
+V3.1 epoch 20/45 step 400 · loss=3.53861
+V3.1 epoch 20/45 step 450 · loss=3.83792
+V3.1 epoch 20/45 step 500 · loss=3.72342
+V3.1 epoch 20/45 step 550 · loss=4.44538
+V3.1 epoch 20/45 step 600 · loss=3.37470
+V3.1 epoch 20/45 step 650 · loss=4.24397
+V3.1 epoch 20/45 step 700 · loss=4.79475
+V3.1 epoch 20/45 step 750 · loss=3.56546
+V3.1 epoch 20/45 step 800 · loss=4.25910
+V3.1 epoch 20/45 step 850 · loss=3.66345
+V3.1 epoch 20/45 step 900 · loss=3.84101
+V3.1 epoch 20/45 step 950 · loss=3.60282
+V3.1 epoch 20/45 step 1000 · loss=4.05517
+V3.1 epoch 20/45 step 1050 · loss=4.62678
+V3.1 epoch 20/45 step 1100 · loss=4.55347
+V3.1 epoch 20/45 step 1150 · loss=3.82159
+Archive V3.1 pretrained fine-tuning epoch 20/45
+V3.1 epoch 20/45 portrait PSNR=19.930 SSIM=0.8136 LPIPS=0.2278 closeup PSNR=17.951 SSIM=0.7567 LPIPS=0.3827
+V3.1 epoch 21/45 step 1 · loss=4.02123
+V3.1 epoch 21/45 step 10 · loss=4.85642
+V3.1 epoch 21/45 step 50 · loss=5.00895
+V3.1 epoch 21/45 step 100 · loss=3.65810
+V3.1 epoch 21/45 step 150 · loss=3.87718
+V3.1 epoch 21/45 step 200 · loss=4.34320
+V3.1 epoch 21/45 step 250 · loss=3.57029
+V3.1 epoch 21/45 step 300 · loss=3.32747
+V3.1 epoch 21/45 step 350 · loss=2.72546
+V3.1 epoch 21/45 step 400 · loss=4.62220
+V3.1 epoch 21/45 step 450 · loss=4.32958
+V3.1 epoch 21/45 step 500 · loss=3.76177
+V3.1 epoch 21/45 step 550 · loss=3.51863
+V3.1 epoch 21/45 step 600 · loss=3.45695
+V3.1 epoch 21/45 step 650 · loss=4.06334
+V3.1 epoch 21/45 step 700 · loss=4.13856
+V3.1 epoch 21/45 step 750 · loss=2.98776
+V3.1 epoch 21/45 step 800 · loss=3.92480
+V3.1 epoch 21/45 step 850 · loss=4.54671
+V3.1 epoch 21/45 step 900 · loss=3.59828
+V3.1 epoch 21/45 step 950 · loss=4.41549
+V3.1 epoch 21/45 step 1000 · loss=4.79593
+V3.1 epoch 21/45 step 1050 · loss=3.77658
+V3.1 epoch 21/45 step 1100 · loss=4.09116
+V3.1 epoch 21/45 step 1150 · loss=4.04778
+Archive V3.1 pretrained fine-tuning epoch 21/45
+V3.1 epoch 21/45 portrait PSNR=19.983 SSIM=0.8141 LPIPS=0.2266 closeup PSNR=17.996 SSIM=0.7538 LPIPS=0.3860
+V3.1 epoch 22/45 step 1 · loss=3.86918
+V3.1 epoch 22/45 step 10 · loss=3.63541
+V3.1 epoch 22/45 step 50 · loss=4.04865
+V3.1 epoch 22/45 step 100 · loss=3.43095
+V3.1 epoch 22/45 step 150 · loss=4.06910
+V3.1 epoch 22/45 step 200 · loss=4.25570
+V3.1 epoch 22/45 step 250 · loss=4.89414
+V3.1 epoch 22/45 step 300 · loss=4.06442
+V3.1 epoch 22/45 step 350 · loss=3.84814
+V3.1 epoch 22/45 step 400 · loss=3.87896
+V3.1 epoch 22/45 step 450 · loss=3.63638
+V3.1 epoch 22/45 step 500 · loss=4.57797
+V3.1 epoch 22/45 step 550 · loss=3.94408
+V3.1 epoch 22/45 step 600 · loss=4.25674
+V3.1 epoch 22/45 step 650 · loss=3.48488
+V3.1 epoch 22/45 step 700 · loss=3.61664
+V3.1 epoch 22/45 step 750 · loss=4.12844
+V3.1 epoch 22/45 step 800 · loss=4.35236
+V3.1 epoch 22/45 step 850 · loss=3.63663
+V3.1 epoch 22/45 step 900 · loss=3.66228
+V3.1 epoch 22/45 step 950 · loss=3.89394
+V3.1 epoch 22/45 step 1000 · loss=4.82986
+V3.1 epoch 22/45 step 1050 · loss=3.63108
+V3.1 epoch 22/45 step 1100 · loss=4.52622
+V3.1 epoch 22/45 step 1150 · loss=4.52194
+Archive V3.1 pretrained fine-tuning epoch 22/45
+V3.1 epoch 22/45 portrait PSNR=20.129 SSIM=0.8150 LPIPS=0.2260 closeup PSNR=18.101 SSIM=0.7566 LPIPS=0.3827
+V3.1 epoch 23/45 step 1 · loss=3.89082
+V3.1 epoch 23/45 step 10 · loss=4.02597
+V3.1 epoch 23/45 step 50 · loss=4.61101
+V3.1 epoch 23/45 step 100 · loss=3.45427
+V3.1 epoch 23/45 step 150 · loss=3.24444
+V3.1 epoch 23/45 step 200 · loss=3.60175
+V3.1 epoch 23/45 step 250 · loss=4.66037
+V3.1 epoch 23/45 step 300 · loss=3.44440
+V3.1 epoch 23/45 step 350 · loss=3.35950
+V3.1 epoch 23/45 step 400 · loss=4.08145
+V3.1 epoch 23/45 step 450 · loss=4.04180
+V3.1 epoch 23/45 step 500 · loss=4.24319
+V3.1 epoch 23/45 step 550 · loss=3.94551
+V3.1 epoch 23/45 step 600 · loss=3.86243
+V3.1 epoch 23/45 step 650 · loss=3.83718
+V3.1 epoch 23/45 step 700 · loss=3.06524
+V3.1 epoch 23/45 step 750 · loss=4.27357
+V3.1 epoch 23/45 step 800 · loss=3.60219
+V3.1 epoch 23/45 step 850 · loss=4.35395
+V3.1 epoch 23/45 step 900 · loss=4.47606
+V3.1 epoch 23/45 step 950 · loss=3.49530
+V3.1 epoch 23/45 step 1000 · loss=4.29315
+V3.1 epoch 23/45 step 1050 · loss=4.09305
+V3.1 epoch 23/45 step 1100 · loss=4.12198
+V3.1 epoch 23/45 step 1150 · loss=4.03139
+Archive V3.1 pretrained fine-tuning epoch 23/45
+V3.1 epoch 23/45 portrait PSNR=20.105 SSIM=0.8171 LPIPS=0.2257 closeup PSNR=18.090 SSIM=0.7595 LPIPS=0.3815
+V3.1 epoch 24/45 step 1 · loss=3.46107
+V3.1 epoch 24/45 step 10 · loss=4.12551
+V3.1 epoch 24/45 step 50 · loss=3.65013
+V3.1 epoch 24/45 step 100 · loss=4.28135
+V3.1 epoch 24/45 step 150 · loss=4.18612
+V3.1 epoch 24/45 step 200 · loss=3.33830
+V3.1 epoch 24/45 step 250 · loss=2.88074
+V3.1 epoch 24/45 step 300 · loss=4.12840
+V3.1 epoch 24/45 step 350 · loss=5.46952
+V3.1 epoch 24/45 step 400 · loss=5.00102
+V3.1 epoch 24/45 step 450 · loss=3.29913
+V3.1 epoch 24/45 step 500 · loss=4.11704
+V3.1 epoch 24/45 step 550 · loss=4.71551
+V3.1 epoch 24/45 step 600 · loss=2.73283
+V3.1 epoch 24/45 step 650 · loss=4.43116
+V3.1 epoch 24/45 step 700 · loss=2.77004
+V3.1 epoch 24/45 step 750 · loss=3.88055
+V3.1 epoch 24/45 step 800 · loss=3.10122
+V3.1 epoch 24/45 step 850 · loss=3.64705
+V3.1 epoch 24/45 step 900 · loss=3.29515
+V3.1 epoch 24/45 step 950 · loss=4.36226
+V3.1 epoch 24/45 step 1000 · loss=3.45656
+V3.1 epoch 24/45 step 1050 · loss=3.87489
+V3.1 epoch 24/45 step 1100 · loss=4.03106
+V3.1 epoch 24/45 step 1150 · loss=3.90381
+Archive V3.1 pretrained fine-tuning epoch 24/45
+V3.1 epoch 24/45 portrait PSNR=20.024 SSIM=0.8153 LPIPS=0.2268 closeup PSNR=18.029 SSIM=0.7586 LPIPS=0.3818
+V3.1 epoch 25/45 step 1 · loss=3.22733
+V3.1 epoch 25/45 step 10 · loss=4.66537
+V3.1 epoch 25/45 step 50 · loss=3.48956
+V3.1 epoch 25/45 step 100 · loss=3.92739
+V3.1 epoch 25/45 step 150 · loss=3.30028
+V3.1 epoch 25/45 step 200 · loss=4.26401
+V3.1 epoch 25/45 step 250 · loss=3.23018
+V3.1 epoch 25/45 step 300 · loss=4.36343
+V3.1 epoch 25/45 step 350 · loss=4.10966
+V3.1 epoch 25/45 step 400 · loss=4.18219
+V3.1 epoch 25/45 step 450 · loss=3.24241
+V3.1 epoch 25/45 step 500 · loss=3.59443
+V3.1 epoch 25/45 step 550 · loss=3.39576
+V3.1 epoch 25/45 step 600 · loss=4.63760
+V3.1 epoch 25/45 step 650 · loss=3.26321
+V3.1 epoch 25/45 step 700 · loss=3.40654
+V3.1 epoch 25/45 step 750 · loss=4.10993
+V3.1 epoch 25/45 step 800 · loss=3.50114
+V3.1 epoch 25/45 step 850 · loss=3.62083
+V3.1 epoch 25/45 step 900 · loss=5.37300
+V3.1 epoch 25/45 step 950 · loss=3.51680
+V3.1 epoch 25/45 step 1000 · loss=3.23438
+V3.1 epoch 25/45 step 1050 · loss=3.54023
+V3.1 epoch 25/45 step 1100 · loss=4.46122
+V3.1 epoch 25/45 step 1150 · loss=4.24718
+Archive V3.1 pretrained fine-tuning epoch 25/45
+V3.1 epoch 25/45 portrait PSNR=20.022 SSIM=0.8147 LPIPS=0.2289 closeup PSNR=18.034 SSIM=0.7603 LPIPS=0.3820
+V3.1 epoch 26/45 step 1 · loss=4.14006
+V3.1 epoch 26/45 step 10 · loss=3.82873
+V3.1 epoch 26/45 step 50 · loss=3.77773
+V3.1 epoch 26/45 step 100 · loss=4.26864
+V3.1 epoch 26/45 step 150 · loss=4.09604
+V3.1 epoch 26/45 step 200 · loss=3.88289
+V3.1 epoch 26/45 step 250 · loss=3.27155
+V3.1 epoch 26/45 step 300 · loss=3.97399
+V3.1 epoch 26/45 step 350 · loss=2.99551
+V3.1 epoch 26/45 step 400 · loss=4.35216
+V3.1 epoch 26/45 step 450 · loss=4.74849
+V3.1 epoch 26/45 step 500 · loss=3.00160
+V3.1 epoch 26/45 step 550 · loss=4.13910
+V3.1 epoch 26/45 step 600 · loss=3.24780
+V3.1 epoch 26/45 step 650 · loss=3.58272
+V3.1 epoch 26/45 step 700 · loss=3.45996
+V3.1 epoch 26/45 step 750 · loss=2.96578
+V3.1 epoch 26/45 step 800 · loss=3.37046
+V3.1 epoch 26/45 step 850 · loss=4.13436
+V3.1 epoch 26/45 step 900 · loss=3.55502
+V3.1 epoch 26/45 step 950 · loss=4.12218
+V3.1 epoch 26/45 step 1000 · loss=3.90026
+V3.1 epoch 26/45 step 1050 · loss=4.24900
+V3.1 epoch 26/45 step 1100 · loss=3.68788
+V3.1 epoch 26/45 step 1150 · loss=3.38510
+Archive V3.1 pretrained fine-tuning epoch 26/45
+V3.1 epoch 26/45 portrait PSNR=20.147 SSIM=0.8166 LPIPS=0.2247 closeup PSNR=18.174 SSIM=0.7597 LPIPS=0.3806
+V3.1 epoch 27/45 step 1 · loss=3.37182
+V3.1 epoch 27/45 step 10 · loss=4.96216
+V3.1 epoch 27/45 step 50 · loss=3.91813
+V3.1 epoch 27/45 step 100 · loss=2.96784
+V3.1 epoch 27/45 step 150 · loss=4.05184
+V3.1 epoch 27/45 step 200 · loss=3.02293
+V3.1 epoch 27/45 step 250 · loss=5.07463
+V3.1 epoch 27/45 step 300 · loss=3.57004
+V3.1 epoch 27/45 step 350 · loss=4.24430
+V3.1 epoch 27/45 step 400 · loss=4.56284
+V3.1 epoch 27/45 step 450 · loss=5.70567
+V3.1 epoch 27/45 step 500 · loss=4.19524
+V3.1 epoch 27/45 step 550 · loss=4.02875
+V3.1 epoch 27/45 step 600 · loss=3.28519
+V3.1 epoch 27/45 step 650 · loss=3.77698
+V3.1 epoch 27/45 step 700 · loss=2.84508
+V3.1 epoch 27/45 step 750 · loss=3.67188
+V3.1 epoch 27/45 step 800 · loss=4.05697
+V3.1 epoch 27/45 step 850 · loss=4.05200
+V3.1 epoch 27/45 step 900 · loss=3.91936
+V3.1 epoch 27/45 step 950 · loss=3.16335
+V3.1 epoch 27/45 step 1000 · loss=5.32208
+V3.1 epoch 27/45 step 1050 · loss=3.84334
+V3.1 epoch 27/45 step 1100 · loss=3.58092
+V3.1 epoch 27/45 step 1150 · loss=4.19666
+Archive V3.1 pretrained fine-tuning epoch 27/45
+V3.1 epoch 27/45 portrait PSNR=20.283 SSIM=0.8189 LPIPS=0.2223 closeup PSNR=18.212 SSIM=0.7607 LPIPS=0.3819
+V3.1 epoch 28/45 step 1 · loss=3.32340
+V3.1 epoch 28/45 step 10 · loss=3.93882
+V3.1 epoch 28/45 step 50 · loss=4.16609
+V3.1 epoch 28/45 step 100 · loss=3.27891
+V3.1 epoch 28/45 step 150 · loss=4.14198
+V3.1 epoch 28/45 step 200 · loss=3.46211
+V3.1 epoch 28/45 step 250 · loss=3.43403
+V3.1 epoch 28/45 step 300 · loss=3.15998
+V3.1 epoch 28/45 step 350 · loss=4.29110
+V3.1 epoch 28/45 step 400 · loss=3.61399
+V3.1 epoch 28/45 step 450 · loss=4.48681
+V3.1 epoch 28/45 step 500 · loss=3.40299
+V3.1 epoch 28/45 step 550 · loss=3.75005
+V3.1 epoch 28/45 step 600 · loss=4.01521
+V3.1 epoch 28/45 step 650 · loss=3.58987
+V3.1 epoch 28/45 step 700 · loss=4.15193
+V3.1 epoch 28/45 step 750 · loss=4.10075
+V3.1 epoch 28/45 step 800 · loss=4.13818
+V3.1 epoch 28/45 step 850 · loss=4.47580
+V3.1 epoch 28/45 step 900 · loss=3.72238
+V3.1 epoch 28/45 step 950 · loss=4.64587
+V3.1 epoch 28/45 step 1000 · loss=3.97860
+V3.1 epoch 28/45 step 1050 · loss=3.74324
+V3.1 epoch 28/45 step 1100 · loss=4.05700
+V3.1 epoch 28/45 step 1150 · loss=3.27380
+Archive V3.1 pretrained fine-tuning epoch 28/45
+V3.1 epoch 28/45 portrait PSNR=20.179 SSIM=0.8161 LPIPS=0.2264 closeup PSNR=18.261 SSIM=0.7631 LPIPS=0.3801
+V3.1 epoch 29/45 step 1 · loss=2.61084
+V3.1 epoch 29/45 step 10 · loss=4.07379
+V3.1 epoch 29/45 step 50 · loss=2.89797
+V3.1 epoch 29/45 step 100 · loss=3.83805
+V3.1 epoch 29/45 step 150 · loss=3.50458
+V3.1 epoch 29/45 step 200 · loss=3.90381
+V3.1 epoch 29/45 step 250 · loss=2.66197
+V3.1 epoch 29/45 step 300 · loss=3.54748
+V3.1 epoch 29/45 step 350 · loss=4.49810
+V3.1 epoch 29/45 step 400 · loss=3.05215
+V3.1 epoch 29/45 step 450 · loss=4.01494
+V3.1 epoch 29/45 step 500 · loss=5.16140
+V3.1 epoch 29/45 step 550 · loss=4.20863
+V3.1 epoch 29/45 step 600 · loss=3.97396
+V3.1 epoch 29/45 step 650 · loss=2.99089
+V3.1 epoch 29/45 step 700 · loss=4.44656
+V3.1 epoch 29/45 step 750 · loss=4.38001
+V3.1 epoch 29/45 step 800 · loss=3.58817
+V3.1 epoch 29/45 step 850 · loss=3.92441
+V3.1 epoch 29/45 step 900 · loss=4.09390
+V3.1 epoch 29/45 step 950 · loss=2.82710
+V3.1 epoch 29/45 step 1000 · loss=3.93724
+V3.1 epoch 29/45 step 1050 · loss=3.31947
+V3.1 epoch 29/45 step 1100 · loss=2.92427
+V3.1 epoch 29/45 step 1150 · loss=3.52507
+Archive V3.1 pretrained fine-tuning epoch 29/45
+V3.1 epoch 29/45 portrait PSNR=20.175 SSIM=0.8165 LPIPS=0.2268 closeup PSNR=18.298 SSIM=0.7652 LPIPS=0.3777
+V3.1 epoch 30/45 step 1 · loss=3.69963
+V3.1 epoch 30/45 step 10 · loss=4.54919
+V3.1 epoch 30/45 step 50 · loss=4.04265
+V3.1 epoch 30/45 step 100 · loss=4.15915
+V3.1 epoch 30/45 step 150 · loss=3.85950
+V3.1 epoch 30/45 step 200 · loss=3.90415
+V3.1 epoch 30/45 step 250 · loss=5.23653
+V3.1 epoch 30/45 step 300 · loss=4.21466
+V3.1 epoch 30/45 step 350 · loss=3.23965
+V3.1 epoch 30/45 step 400 · loss=3.90380
+V3.1 epoch 30/45 step 450 · loss=3.48304
+V3.1 epoch 30/45 step 500 · loss=3.11125
+V3.1 epoch 30/45 step 550 · loss=3.74153
+V3.1 epoch 30/45 step 600 · loss=4.29085
+V3.1 epoch 30/45 step 650 · loss=4.16434
+V3.1 epoch 30/45 step 700 · loss=3.03135
+V3.1 epoch 30/45 step 750 · loss=3.75983
+V3.1 epoch 30/45 step 800 · loss=3.28768
+V3.1 epoch 30/45 step 850 · loss=3.50651
+V3.1 epoch 30/45 step 900 · loss=3.81484
+V3.1 epoch 30/45 step 950 · loss=2.75854
+V3.1 epoch 30/45 step 1000 · loss=3.88455
+V3.1 epoch 30/45 step 1050 · loss=3.38468
+V3.1 epoch 30/45 step 1100 · loss=2.63307
+V3.1 epoch 30/45 step 1150 · loss=3.33542
+Archive V3.1 pretrained fine-tuning epoch 30/45
+V3.1 epoch 30/45 portrait PSNR=20.272 SSIM=0.8189 LPIPS=0.2240 closeup PSNR=18.249 SSIM=0.7629 LPIPS=0.3792
+V3.1 epoch 31/45 step 1 · loss=2.63615
+V3.1 epoch 31/45 step 10 · loss=4.13743
+V3.1 epoch 31/45 step 50 · loss=4.76632
+V3.1 epoch 31/45 step 100 · loss=3.35157
+V3.1 epoch 31/45 step 150 · loss=4.19596
+V3.1 epoch 31/45 step 200 · loss=4.28042
+V3.1 epoch 31/45 step 250 · loss=2.70292
+V3.1 epoch 31/45 step 300 · loss=3.97380
+V3.1 epoch 31/45 step 350 · loss=7.54488
+V3.1 epoch 31/45 step 400 · loss=4.25771
+V3.1 epoch 31/45 step 450 · loss=4.01852
+V3.1 epoch 31/45 step 500 · loss=3.52141
+V3.1 epoch 31/45 step 550 · loss=3.71268
+V3.1 epoch 31/45 step 600 · loss=3.42298
+V3.1 epoch 31/45 step 650 · loss=3.63405
+V3.1 epoch 31/45 step 700 · loss=2.98921
+V3.1 epoch 31/45 step 750 · loss=3.38188
+V3.1 epoch 31/45 step 800 · loss=4.08019
+V3.1 epoch 31/45 step 850 · loss=3.90191
+V3.1 epoch 31/45 step 900 · loss=3.74818
+V3.1 epoch 31/45 step 950 · loss=3.86182
+V3.1 epoch 31/45 step 1000 · loss=3.32953
+V3.1 epoch 31/45 step 1050 · loss=3.70446
+V3.1 epoch 31/45 step 1100 · loss=4.09176
+V3.1 epoch 31/45 step 1150 · loss=2.75656
+Archive V3.1 pretrained fine-tuning epoch 31/45
+V3.1 epoch 31/45 portrait PSNR=20.243 SSIM=0.8185 LPIPS=0.2245 closeup PSNR=18.258 SSIM=0.7634 LPIPS=0.3783
+V3.1 epoch 32/45 step 1 · loss=3.65407
+V3.1 epoch 32/45 step 10 · loss=4.14472
+V3.1 epoch 32/45 step 50 · loss=2.98460
+V3.1 epoch 32/45 step 100 · loss=3.02402
+V3.1 epoch 32/45 step 150 · loss=4.22452
+V3.1 epoch 32/45 step 200 · loss=3.23020
+V3.1 epoch 32/45 step 250 · loss=3.47235
+V3.1 epoch 32/45 step 300 · loss=4.15038
+V3.1 epoch 32/45 step 350 · loss=4.15305
+V3.1 epoch 32/45 step 400 · loss=3.85381
+V3.1 epoch 32/45 step 450 · loss=4.60744
+V3.1 epoch 32/45 step 500 · loss=4.04253
+V3.1 epoch 32/45 step 550 · loss=4.38538
+V3.1 epoch 32/45 step 600 · loss=3.80481
+V3.1 epoch 32/45 step 650 · loss=3.56922
+V3.1 epoch 32/45 step 700 · loss=2.78112
+V3.1 epoch 32/45 step 750 · loss=4.47942
+V3.1 epoch 32/45 step 800 · loss=3.71334
+V3.1 epoch 32/45 step 850 · loss=4.31302
+V3.1 epoch 32/45 step 900 · loss=3.12015
+V3.1 epoch 32/45 step 950 · loss=5.24145
+V3.1 epoch 32/45 step 1000 · loss=3.46241
+V3.1 epoch 32/45 step 1050 · loss=4.34059
+V3.1 epoch 32/45 step 1100 · loss=3.47520
+V3.1 epoch 32/45 step 1150 · loss=3.70057
+Archive V3.1 pretrained fine-tuning epoch 32/45
+V3.1 epoch 32/45 portrait PSNR=20.228 SSIM=0.8179 LPIPS=0.2245 closeup PSNR=18.290 SSIM=0.7646 LPIPS=0.3746
+V3.1 epoch 33/45 step 1 · loss=3.28874
+V3.1 epoch 33/45 step 10 · loss=3.83055
+V3.1 epoch 33/45 step 50 · loss=3.58529
+V3.1 epoch 33/45 step 100 · loss=4.07268
+V3.1 epoch 33/45 step 150 · loss=3.78838
+V3.1 epoch 33/45 step 200 · loss=3.34221
+V3.1 epoch 33/45 step 250 · loss=3.61224
+V3.1 epoch 33/45 step 300 · loss=3.30043
+V3.1 epoch 33/45 step 350 · loss=2.97243
+V3.1 epoch 33/45 step 400 · loss=4.74265
+V3.1 epoch 33/45 step 450 · loss=3.32275
+V3.1 epoch 33/45 step 500 · loss=3.30802
+V3.1 epoch 33/45 step 550 · loss=4.36740
+V3.1 epoch 33/45 step 600 · loss=2.92949
+V3.1 epoch 33/45 step 650 · loss=4.29981
+V3.1 epoch 33/45 step 700 · loss=2.90434
+V3.1 epoch 33/45 step 750 · loss=4.11408
+V3.1 epoch 33/45 step 800 · loss=3.39793
+V3.1 epoch 33/45 step 850 · loss=4.08151
+V3.1 epoch 33/45 step 900 · loss=4.43109
+[0;31m---------------------------------------------------------------------------[0m[0;31mRuntimeError[0m                              Traceback (most recent call last)[0;32m/tmp/ipykernel_2006/3981278644.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m     41[0m             [0mos[0m[0;34m.[0m[0mkill[0m[0;34m([0m[0mrecord[0m[0;34m[[0m[0;34m'pid'[0m[0;34m][0m[0;34m,[0m [0;36m0[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     42[0m         [0;32mexcept[0m [0mProcessLookupError[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 43[0;31m             [0;32mraise[0m [0mRuntimeError[0m[0;34m([0m[0;34m'The training process exited without saving its result'[0m[0;34m)[0m [0;32mfrom[0m [0;32mNone[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m     44[0m         [0msleep[0m[0;34m([0m[0;36m1[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;31mRuntimeError[0m: The training process exited without saving its result

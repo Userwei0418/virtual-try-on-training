@@ -10,12 +10,13 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   const view = (overlay || stage).getContext("2d");
   const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
   let stream, capture, latest, queued, ready, mirror, status, id = 0;
-  let preparing, prepared;
+  let preparing, prepared, reconnectTimer;
   let painted = 0;
   let overlayActive = false;
   const pending = new Map();
 
   function stop() {
+    clearTimeout(reconnectTimer);
     const oldSocket = stream;
     stream = undefined;
     oldSocket?.close();
@@ -92,7 +93,8 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     socket.onclose = () => {
       if (stream !== socket) return;
       stop();
-      onStatus("本机试衣服务未连接。");
+      onStatus("正在重连本机试衣服务");
+      reconnectTimer = setTimeout(() => connect(mode), 900);
     };
     socket.onmessage = async ({data}) => {
       if (stream !== socket || !(data instanceof ArrayBuffer) || data.byteLength <= HEADER) return;

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/zhouwei5/Documents/codex-macpro/2026-12-05/virtual-try-on/engine/bench_chrome.py", line 337, in <module>
+    asyncio.run(run(parser.parse_args()))
+  File "/Users/zhouwei5/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/zhouwei5/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zhouwei5/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/zhouwei5/Documents/codex-macpro/2026-12-05/virtual-try-on/engine/bench_chrome.py", line 293, in run
+    result = await run_probe(page["webSocketDebuggerUrl"], args.frontend, args.seconds, args.mode,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zhouwei5/Documents/codex-macpro/2026-12-05/virtual-try-on/engine/bench_chrome.py", line 168, in run_probe
+    raise RuntimeError(f"Chrome did not receive enough fresh {mode} paints. {state}")
+RuntimeError: Chrome did not receive enough fresh fashn_livemirror paints. {'ui': '本机试衣服务未连接。', 'connections': [{'status': 'error', 'protocol': ''}, {'status': 'close', 'code': 1006, 'protocol': ''}], 'outbound': None, 'display': 2099, 'neural': 0, 'generated': 0, 'warm_start': 0, 'capture': {}, 'server_keyframes': {'count': 0, 'latest_ms': None, 'seconds_since_last': None}}

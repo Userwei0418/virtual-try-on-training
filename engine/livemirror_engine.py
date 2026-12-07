@@ -32,6 +32,7 @@ class Keyframe:
     elapsed_ms: float
     ready_at: float
     generated: bool = True
+    pose_aligned: bool = False
     premultiplied_rgba: np.ndarray = field(init=False, repr=False)
     support: tuple[int, int, int, int] = field(init=False, repr=False)
 
@@ -223,10 +224,10 @@ class KeyframeRenderer:
     def ready(self):
         return bool(self.remote_url or (self.lora.is_file() and (self.base_weights / "model.safetensors").is_file()))
 
-    def sample(self, rgb, seed, *, top_anchored=False):
+    def sample(self, rgb, seed, *, top_anchored=False, align_pose=False):
         if self.remote_url and perf_counter() >= self.remote_retry_at:
             try:
-                result = self.sample_remote(rgb, seed, top_anchored)
+                result = self.sample_remote(rgb, seed, top_anchored, align_pose)
                 self.last_backend = "colab"
                 return result
             except (OSError, ValueError, cv2.error) as error:
@@ -235,11 +236,11 @@ class KeyframeRenderer:
 
         self.prepare()
         result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.,
-                                      top_anchored=[top_anchored])
+                                      top_anchored=[top_anchored], align_pose=[align_pose])
         self.last_backend = self.device
         return np.asarray(result[0])
 
-    def sample_remote(self, rgb, seed, top_anchored):
+    def sample_remote(self, rgb, seed, top_anchored, align_pose):
         from training.archive import sha256
 
         ok, image = cv2.imencode(".png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
@@ -247,7 +248,8 @@ class KeyframeRenderer:
             raise ValueError("Could not encode keyframe")
         token = os.environ.get("VTON_REMOTE_GPU_TOKEN")
         headers = {"Content-Type": "image/png", "X-VTON-Seed": str(seed),
-                   "X-VTON-Top-Anchor": "1" if top_anchored else "0"}
+                   "X-VTON-Top-Anchor": "1" if top_anchored else "0",
+                   "X-VTON-Align-Pose": "1" if align_pose else "0"}
         if token:
             headers["Authorization"] = f"Bearer {token}"
         request = Request(self.remote_url, data=image.tobytes(), headers=headers)
@@ -295,7 +297,15 @@ class KeyframeRenderer:
             h, w = rgb.shape[:2]
             x0, y0, x1, y1 = visible_roi(parse, points, w, h)
             original = rgb[y0:y1, x0:x1]
-            changed = self.sample(original, seed, top_anchored=self.anchor_near_top and y0 <= .04 * h)
+            top_anchored = self.anchor_near_top and y0 <= .04 * h
+            # A shoulder-only fallback has no arm context to preserve. The
+            # trusted-arm case can align its centered pose with the RGB crop.
+            align_pose = False
+            if top_anchored and points is not None:
+                arms = points[13:17]
+                inside_roi = ((arms[:, :2] >= 0) & (arms[:, :2] <= 1)).all(axis=1)
+                align_pose = bool(((arms[:, 3] >= .40) & inside_roi).any())
+            changed = self.sample(original, seed, top_anchored=top_anchored, align_pose=align_pose)
             if self.semantic_parser is None:
                 from training.real_sources_v31 import SemanticParser
                 self.semantic_parser = SemanticParser()
@@ -306,7 +316,7 @@ class KeyframeRenderer:
             alpha[:y0], alpha[y1:], alpha[:, :x0], alpha[:, x1:] = 0, 0, 0, 0
             shaded = full.astype(np.float32) * (alpha[..., None] / 255)
             return Keyframe(small_gray(rgb), shaded, alpha, sequence,
-                            (perf_counter() - start) * 1000, perf_counter())
+                            (perf_counter() - start) * 1000, perf_counter(), pose_aligned=align_pose)
 
 
 class LiveMirror:

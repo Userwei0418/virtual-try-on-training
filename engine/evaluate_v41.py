@@ -45,7 +45,7 @@ def case(renderer, source, parser, detector, anchor, destination):
         "full_frame_composite": True, "roi": list(roi), "canvas_region": list(canvas), "top_anchored": anchored,
         "face_core_pixels": int(face.sum()), "face_core_max_alpha": int(patch[..., 3][face].max()) if face.any() else None,
         "generator_ms": mirror.current.elapsed_ms, "total_ms": (perf_counter() - start) * 1000,
-        "keyframe_backend": renderer.last_backend,
+        "keyframe_backend": renderer.last_backend, "pose_aligned": mirror.current.pose_aligned,
     }
 
 
@@ -62,7 +62,14 @@ def run(args):
     blind = archive / "datasets/blind_test_6"
     closeups = v40 / "evaluations/live_closeup_gate"
     metrics, portrait, wide = {}, [], []
-    for name in (*CLOSEUPS, *POSES):
+    cases = CLOSEUPS if args.closeups_only else (*CLOSEUPS, *POSES)
+    if args.closeups_only:
+        import json
+        previous = json.loads((output / "visual_measurements.json").read_text())
+        if previous["adapter_sha256"] != sha256(lora):
+            raise ValueError("The existing blind poses belong to a different adapter")
+        metrics.update(previous["cases"])
+    for name in cases:
         source = closeups / f"{name}.jpg" if name in CLOSEUPS else blind / f"{name}.png"
         original, changed, result = case(renderer, source, parser, detector, True, output / f"{name}-v41.png")
         metrics[name] = result
@@ -74,7 +81,8 @@ def run(args):
             with Image.open(blind / f"fashn-{name}.png") as expected:
                 portrait.append((name, [original, changed, expected.convert("RGB")]))
         print(f"{name} {renderer.last_backend} {result['generator_ms']:.1f} ms, canvas top {result['canvas_region'][1]}", flush=True)
-    render_sheet(portrait, output / "blind_overview.jpg", ("Input", "V4.1 Fast-LoRA", "20-step Teacher"))
+    if portrait:
+        render_sheet(portrait, output / "blind_overview.jpg", ("Input", "V4.1 Fast-LoRA", "20-step Teacher"))
     render_sheet(wide, output / "closeup_overview.jpg", ("Input", "Centered padding", "V4.1 top padding"), tile_height=154)
     write_json(output / "visual_measurements.json", {
         "adapter_sha256": sha256(lora), "seed": SEED, "cases": metrics, "model_canvas": list(reversed(NATIVE)),
@@ -88,4 +96,5 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, default=Path(".cache/fashn-src/src/fashn_vton"))
     parser.add_argument("--worker", default="http://127.0.0.1:8780/keyframe")
     parser.add_argument("--remote-timeout", type=float, default=8.)
+    parser.add_argument("--closeups-only", action="store_true")
     run(parser.parse_args())

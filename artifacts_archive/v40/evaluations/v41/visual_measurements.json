@@ -1,0 +1,314 @@
+{
+  "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "seed": 1168786483,
+  "cases": {
+    "normal_indoor_shirt": {
+      "source_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "native_input": [
+        1280,
+        720
+      ],
+      "internal_frame": [
+        576,
+        320
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        0,
+        0,
+        576,
+        320
+      ],
+      "canvas_region": [
+        0,
+        24,
+        576,
+        320
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 19398,
+      "face_core_max_alpha": 0,
+      "generator_ms": 9802.944958209991,
+      "total_ms": 9940.236082999036,
+      "keyframe_backend": "colab",
+      "pose_aligned": false,
+      "centered_comparison": {
+        "source_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+        "native_input": [
+          1280,
+          720
+        ],
+        "internal_frame": [
+          576,
+          320
+        ],
+        "full_frame_composite": true,
+        "roi": [
+          0,
+          0,
+          576,
+          320
+        ],
+        "canvas_region": [
+          0,
+          272,
+          576,
+          320
+        ],
+        "top_anchored": false,
+        "face_core_pixels": 19398,
+        "face_core_max_alpha": 0,
+        "generator_ms": 8759.183832909912,
+        "total_ms": 8905.308957910165,
+        "keyframe_backend": "colab",
+        "pose_aligned": false
+      }
+    },
+    "wide_outerwear": {
+      "source_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "native_input": [
+        1280,
+        720
+      ],
+      "internal_frame": [
+        576,
+        320
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        0,
+        0,
+        576,
+        320
+      ],
+      "canvas_region": [
+        0,
+        24,
+        576,
+        320
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 8137,
+      "face_core_max_alpha": 0,
+      "generator_ms": 8374.403374968097,
+      "total_ms": 8514.443249907345,
+      "keyframe_backend": "colab",
+      "pose_aligned": true,
+      "centered_comparison": {
+        "source_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+        "native_input": [
+          1280,
+          720
+        ],
+        "internal_frame": [
+          576,
+          320
+        ],
+        "full_frame_composite": true,
+        "roi": [
+          0,
+          0,
+          576,
+          320
+        ],
+        "canvas_region": [
+          0,
+          272,
+          576,
+          320
+        ],
+        "top_anchored": false,
+        "face_core_pixels": 8137,
+        "face_core_max_alpha": 0,
+        "generator_ms": 8554.504625033587,
+        "total_ms": 8690.687041031197,
+        "keyframe_backend": "colab",
+        "pose_aligned": false
+      }
+    },
+    "front": {
+      "source_sha256": "8856ddc38dda5329971c4f86ea181032bbe0f2aebb51168db2b28dc8846cc4a8",
+      "native_input": [
+        576,
+        864
+      ],
+      "internal_frame": [
+        384,
+        576
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        12,
+        0,
+        372,
+        576
+      ],
+      "canvas_region": [
+        18,
+        0,
+        540,
+        864
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 9715,
+      "face_core_max_alpha": 0,
+      "generator_ms": 8387.198959011585,
+      "total_ms": 8465.6205419451,
+      "keyframe_backend": "colab"
+    },
+    "side": {
+      "source_sha256": "16aafe2ddeadc8c644e2da13e0cb3fccedf88917a638628c5278eff09ee52a82",
+      "native_input": [
+        576,
+        864
+      ],
+      "internal_frame": [
+        384,
+        576
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        31,
+        0,
+        384,
+        576
+      ],
+      "canvas_region": [
+        23,
+        0,
+        530,
+        864
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 10082,
+      "face_core_max_alpha": 0,
+      "generator_ms": 8016.655832994729,
+      "total_ms": 8086.150291142985,
+      "keyframe_backend": "colab"
+    },
+    "arm": {
+      "source_sha256": "6c460a5e007423b7dc7a2ceba70e1e1a89332367193300a96a738c2b1b1a50ce",
+      "native_input": [
+        576,
+        864
+      ],
+      "internal_frame": [
+        384,
+        576
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        45,
+        0,
+        369,
+        576
+      ],
+      "canvas_region": [
+        45,
+        0,
+        486,
+        864
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 9760,
+      "face_core_max_alpha": 0,
+      "generator_ms": 7879.522833973169,
+      "total_ms": 7948.636834044009,
+      "keyframe_backend": "colab"
+    },
+    "contrast": {
+      "source_sha256": "680345173e4912ce4b53cb31fa57cfa150ea0b425ce3ff98a5b8bb18a8f3d28a",
+      "native_input": [
+        576,
+        864
+      ],
+      "internal_frame": [
+        384,
+        576
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        0,
+        0,
+        384,
+        576
+      ],
+      "canvas_region": [
+        0,
+        0,
+        576,
+        864
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 22199,
+      "face_core_max_alpha": 0,
+      "generator_ms": 8044.689542148262,
+      "total_ms": 8112.274667015299,
+      "keyframe_backend": "colab"
+    },
+    "turn40": {
+      "source_sha256": "2334e27d96ad8a7008a7fe82263924c98940d20ab7dc879899619f64fde9e73d",
+      "native_input": [
+        576,
+        864
+      ],
+      "internal_frame": [
+        384,
+        576
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        0,
+        0,
+        384,
+        576
+      ],
+      "canvas_region": [
+        0,
+        0,
+        576,
+        864
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 25755,
+      "face_core_max_alpha": 0,
+      "generator_ms": 8242.868833011016,
+      "total_ms": 8312.05016700551,
+      "keyframe_backend": "colab"
+    },
+    "crossed": {
+      "source_sha256": "6b079f3ef477eb05b47ff70eaf164128ada8c26d1ceebd9bdfc2f942bc931fc7",
+      "native_input": [
+        576,
+        864
+      ],
+      "internal_frame": [
+        384,
+        576
+      ],
+      "full_frame_composite": true,
+      "roi": [
+        0,
+        0,
+        384,
+        576
+      ],
+      "canvas_region": [
+        0,
+        0,
+        576,
+        864
+      ],
+      "top_anchored": true,
+      "face_core_pixels": 37002,
+      "face_core_max_alpha": 0,
+      "generator_ms": 8567.456957884133,
+      "total_ms": 8634.00841713883,
+      "keyframe_backend": "colab"
+    }
+  },
+  "model_canvas": [
+    576,
+    864
+  ]
+}

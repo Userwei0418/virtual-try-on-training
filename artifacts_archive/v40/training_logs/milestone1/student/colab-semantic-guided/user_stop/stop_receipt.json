@@ -1,0 +1,24 @@
+{
+  "trigger": "User-directed V4.1 cutover",
+  "student_worker_terminated": true,
+  "student_process_group": 26703,
+  "completed_epochs": 32,
+  "partial_epoch": 33,
+  "partial_epoch_logged_steps": 917,
+  "verified_last_full_checkpoint": {
+    "timestamp_utc": "2026-12-07T07:58:33.751232+00:00",
+    "repository": "Userwei0418/virtual-try-on-training",
+    "branch": "runs/v40-m1-student-semantic-snapshot0017-20261207T072648Z",
+    "commit": "ff7e71f8bd8adfc64c4ede62d2958c861191e983",
+    "snapshot": 17,
+    "verified_lfs_capsule_files": 32,
+    "sha256": "a03c643d17e9eff426920150ec588ea613dab8c3683f76418e9ae603c8485f16",
+    "completed_epochs": 32,
+    "git_lfs_spending_limit_usd": 0,
+    "checkpoint_writer_key_revoked": true
+  },
+  "full_step_history_sha256": "022422517562a0b753fefcdbf6f9a211dedbb7ced73ad72f38438f29c1b34e31",
+  "kaggle_latest_known_state": "zhouwei04/pf-warptryon-m1-student-training/2 has status \"KernelWorkerStatus.CANCEL_ACKNOWLEDGED\"",
+  "t4_reassigned_to": "FASHN keyframe inference",
+  "epoch34_upload_key_revoked": true
+}

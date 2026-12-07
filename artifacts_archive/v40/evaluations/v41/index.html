@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4.1 实时试衣验收</title>
+<style>
+:root { color-scheme: dark; font: 1rem/1.5 system-ui }
+body { margin: 3rem auto; max-width: 55rem; padding: 0 1rem; background: #171c19; color: #edf2ee }
+h1 { margin: 0 }
+h2 { margin-bottom: .5rem }
+a { color: #caf1ad }
+table { margin: 1rem 0; border-collapse: collapse; width: 100% }
+th, td { text-align: left; padding: .55rem; border-bottom: 1px solid #405046 }
+img { display: block; width: 100%; height: auto }
+</style>
+<main><h1>V4.1 实时试衣验收</h1>
+<p>尚有项目未达验收门槛</p>
+<table>
+ <thead><tr><th>测量项目</th><th>本轮结果</th></tr></thead>
+ <tbody>
+  <tr><td>55 张留出图，4 步</td><td>28.65 dB · SSIM 0.9469 · LPIPS 0.0583</td></tr>
+  <tr><td>Chrome 720p 显示</td><td>29.24 FPS</td></tr>
+  <tr><td>Chrome 720p 有效追帧</td><td>27.71 FPS</td></tr>
+  <tr><td>最慢 5 秒有效追帧</td><td>17.60 FPS</td></tr>
+  <tr><td>最近一次关键帧</td><td>8.61 秒</td></tr>
+ </tbody>
+</table>
+<h2>两张 720p 近景</h2>
+<p>从左到右为原图、居中补边、24 px 顶部补边。宽外套的双峰印花已重新出现，长袖残留和印花边缘仍未达到验收标准。普通上衣的印花下沿仍出画。</p>
+<img src="closeup_overview.jpg" alt="普通上衣与宽松外套的补边对照">
+<h2>六个盲测姿态</h2>
+<p>从左到右为原图、V4.1、20 步 Teacher。</p>
+<img src="blind_overview.jpg" loading="lazy" alt="六个姿态的试衣结果">
+<p><a href="chrome_720p.json">Chrome 指标</a> · <a href="visual_measurements.json">逐图指标</a> ·
+<a href="acceptance_status.json">验收结果</a></p>
+</main></html>

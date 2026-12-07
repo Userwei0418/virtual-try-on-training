@@ -1,0 +1,6 @@
+{
+  "weights_available": true,
+  "device": "cuda",
+  "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "steps": "4"
+}

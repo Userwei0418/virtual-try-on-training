@@ -1,0 +1,35 @@
+{
+  "transparent_frames_waiting": 875,
+  "alpha_max_each_of_five_frames": [
+    49,
+    99,
+    148,
+    198,
+    247
+  ],
+  "elapsed_seconds": 51.26144208293408,
+  "same_websocket": true,
+  "health": {
+    "ready": true,
+    "device": "mps",
+    "dtype": "float16",
+    "model_version": "v41",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+    "keyframe_backend": "mps",
+    "remote_keyframes_configured": true,
+    "live_mirror": true
+  }
+}

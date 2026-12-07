@@ -390,7 +390,7 @@ if __name__ == "__main__":
     p.add_argument("--remote-gpu-url")
     p.add_argument("--fashn-base", type=Path, default=ROOT / ".cache/v4-fashn-weights")
     p.add_argument("--fashn-src", type=Path, default=ROOT / ".cache/fashn-src/src/fashn_vton")
-    p.add_argument("--lora", type=Path, default=ROOT / "artifacts_archive/v30/checkpoints/fashn_v15_fast_lora.safetensors")
+    p.add_argument("--lora", type=Path)
     p.add_argument("--fast-canvas", action="store_true", help="Opt into the smaller FASHN canvas after a quality check")
     p.add_argument("--raft-scale", type=float, choices=(.5, 1.))
     p.add_argument("--synthesis-scale", type=float, choices=(.5, 1.))
@@ -403,7 +403,9 @@ if __name__ == "__main__":
         timeout = args.remote_timeout
         if timeout is None and args.livemirror_standalone:
             timeout = 15.
-        renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src), GARMENT,
+        version = "v40" if args.livemirror_standalone else "v30"
+        adapter = args.lora or ROOT / "artifacts_archive" / version / "checkpoints/fashn_v15_fast_lora.safetensors"
+        renderer = KeyframeRenderer(args.fashn_base, adapter, str(args.fashn_src), GARMENT,
                                     remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None,
                                     anchor_near_top=args.livemirror_standalone, remote_timeout=timeout)
     weights = None if args.livemirror_standalone else args.weights

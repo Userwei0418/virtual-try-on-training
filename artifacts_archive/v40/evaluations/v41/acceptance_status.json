@@ -1,0 +1,16 @@
+{
+  "release_ready": false,
+  "gates": {
+    "step1250_weights_match_evidence": true,
+    "heldout_quality": true,
+    "six_poses_zero_face_alpha": true,
+    "two_720p_closeups_zero_face_alpha_full_frame": true,
+    "visual_review_wide_outerwear_print": false,
+    "chrome_720p_live_flow": false,
+    "colab_keyframe_worker_used": true
+  },
+  "outstanding": [
+    "visual_review_wide_outerwear_print",
+    "chrome_720p_live_flow"
+  ]
+}

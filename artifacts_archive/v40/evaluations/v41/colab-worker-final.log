@@ -1,0 +1,32 @@
+INFO:     Started server process [67290]
+INFO:     Waiting for application startup.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796631002.174446   67304 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796631006.593576   67304 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+2026-12-07 08:10:17.905437508 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-07 08:10:18.364751197 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8780 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48150 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49230 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50374 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33638 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42868 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36476 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41686 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53322 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57426 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48206 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48214 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39318 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43714 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43598 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33348 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52680 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33624 - "POST /keyframe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32810 - "GET /health HTTP/1.1" 200 OK

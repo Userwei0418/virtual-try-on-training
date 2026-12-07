@@ -1,0 +1,28 @@
+{
+  "reviewed_static": [
+    "front",
+    "side",
+    "arm",
+    "contrast",
+    "turn40",
+    "crossed"
+  ],
+  "reviewed_closeups": [
+    "normal_indoor_shirt",
+    "wide_outerwear"
+  ],
+  "rectangular_crop_box": false,
+  "wide_outerwear_print_improved": false,
+  "findings": {
+    "front": "Chest print is present; lower hem fit differs from the Teacher.",
+    "side": "The dark shirt and perspective are visible; the chest logo is smaller than the Teacher.",
+    "arm": "The front arm is kept visible; the sleeve and hands have softer edges.",
+    "contrast": "The shirt replaced the red polo. Collar and jewelry differ from the Teacher.",
+    "turn40": "The mark is visible with rotation. Sleeve length and tattoos differ from the Teacher.",
+    "crossed": "Forearms stay forward. Dark-blue traces persist at the shoulder.",
+    "normal_indoor_shirt": "The input has no reliable visible arm landmarks. The 24 px RGB remains top-anchored with the direct pose; the lower part of the enlarged print falls outside the camera image.",
+    "wide_outerwear": "The RGB remains top-anchored by 24 px. Aligning the pose with visible arms restored the mark that disappeared in the first top-anchored run. It is still less defined than the centered control and the long-sleeve shape remains."
+  },
+  "wide_outerwear_print_restored_after_pose_shift": true,
+  "closeup_summary": "宽外套的双峰印花已重新出现，长袖残留和印花边缘仍未达到验收标准。普通上衣的印花下沿仍出画。"
+}

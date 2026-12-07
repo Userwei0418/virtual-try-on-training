@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-12-07T08:15:37.654957+00:00",
+  "live_at": "http://127.0.0.1:8768/",
+  "engine": "http://127.0.0.1:8769/",
+  "verified_services": {
+    "frontend": true,
+    "engine": true,
+    "engine_reported": {
+      "ready": true,
+      "device": "mps",
+      "dtype": "float16",
+      "model_version": "v41",
+      "shapes": [
+        [
+          384,
+          576
+        ],
+        [
+          576,
+          320
+        ]
+      ],
+      "conditioning": "semantic",
+      "pretrained_feature_scales": null,
+      "student_sha256": null,
+      "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "keyframe_backend": "colab",
+      "remote_keyframes_configured": true,
+      "live_mirror": true
+    },
+    "worker": true,
+    "worker_reported": {
+      "weights_available": true,
+      "device": "cuda",
+      "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "steps": "4"
+    }
+  },
+  "colab_assignments": "[pfwarp-v40-m1-student-epoch3] gpu-t4-s-usw1b3-crfekgqf6a9z | Hardware: T4 | Shape: Standard | Variant: GPU",
+  "colab_usage": "Current balance: 2406.95 compute units\nUsage rate: 1.32/hr\nActive assignments: 1",
+  "remote_deadline_seconds": 15,
+  "worker_bound_to_loopback": true,
+  "ports_hot_reloaded": true,
+  "student_training_stopped": true,
+  "student_stop_receipt_sha256": "8490b3f973b931aad3214da11d3fb6c66d24c7ac9ed6872761054552f25553e8",
+  "quality_gate_file": "acceptance_status.json",
+  "deployed_per_immediate_cutover_request": true,
+  "comparison_url": "http://127.0.0.1:8768/benchmark/v41/",
+  "remote_source_sha256": {
+    "training/fashn_v15.py": "2f65653e93619120d95f6c79e96ec809546fb0eb75ff5451f2be2ab8d2577d1d",
+    "engine/livemirror_engine.py": "c8584cdac25ead2d18e377db675a897f16f35b9295882a8ac9739923dc5d276d",
+    "engine/fashn_keyframe_worker.py": "b9bf5270ce9ae746aa8b8e8f1cddd8f6fc98a44286c0a53d76bcf92824bf0832",
+    "engine/fashn_coreml.py": "dd43d118705fceecaa978b80ee47db969f1917be304a7da26c340238e3d63074"
+  },
+  "browser_sha256": "35653df3cb8e3b30562d6bdc30a378f1b269a20574254ff75e2391f8e2ff79e9",
+  "visual_sha256": "52cf3250ef9698b876ef2ad85df734dafa1ceb379728ffd21d2c254b599ac2eb",
+  "acceptance_status_sha256": "0aa60cb37739b09aff90ddc56da3119d94f69c093df731d18614199c7e062231"
+}
