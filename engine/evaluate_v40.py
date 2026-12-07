@@ -5,6 +5,7 @@ from html import escape
 import json
 from pathlib import Path
 from shutil import copyfile
+import subprocess
 from time import perf_counter
 
 import cv2
@@ -28,8 +29,8 @@ def composite(original, rgba):
     return Image.alpha_composite(original.convert("RGBA"), edit).convert("RGB")
 
 
-def render_sheet(rows, destination, titles):
-    tile_w, tile_h = 213, 280
+def render_sheet(rows, destination, titles, *, tile_height=280):
+    tile_w, tile_h = 213, tile_height
     canvas = Image.new("RGB", (tile_w * len(titles), tile_h * len(rows) + 26), "#20242a")
     draw = ImageDraw.Draw(canvas)
     for x, label in enumerate(titles):
@@ -125,14 +126,23 @@ async def motion_run(clip, output, student, renderer, pose, parser):
     capture = cv2.VideoCapture(str(clip))
     folder = output / "motion"
     folder.mkdir(parents=True, exist_ok=True)
-    video = cv2.VideoWriter(str(folder / "both_modes_90_frames.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 30., (1280, 720))
-    if not capture.isOpened() or not video.isOpened():
+    if not capture.isOpened():
         capture.release()
-        video.release()
-        raise ValueError("Could not open the motion benchmark input or output")
+        raise ValueError("Could not open the motion benchmark input")
+    try:
+        video = subprocess.Popen(
+            ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pixel_format", "rgb24",
+             "-video_size", "1280x720", "-framerate", "30", "-i", "pipe:0", "-c:v", "libx264",
+             "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+             str(folder / "both_modes_90_frames.mp4")],
+            stdin=subprocess.PIPE,
+        )
+    except OSError:
+        capture.release()
+        raise
     student_state = StreamState()
     mirror = LiveMirror(renderer, 0x45AA4433)
-    rows = []
+    rows, review_frames = [], []
     try:
         for index in range(90):
             ok, frame = capture.read()
@@ -162,21 +172,29 @@ async def motion_run(clip, output, student, renderer, pose, parser):
                          "face_core_pixels": int(face.sum()),
                          "face_alpha_max": [int(patch[..., 3][face].max()) if face.any() else None for patch in patches],
                          "protected_forearm_pixels": int((arm >= .999).sum()) if arm is not None else 0})
-            views = [composite(Image.fromarray(rgb), patch).resize((640, 360)) for patch in patches]
+            original = Image.fromarray(rgb)
+            views = [composite(original, patch).resize((640, 360)) for patch in patches]
+            if index in {0, 14, 29, 44, 59, 70, 79, 89}:
+                review_frames.append((f"Frame {index + 1}", [original, *views]))
             side_by_side = np.concatenate([np.asarray(view) for view in views], axis=1)
             labelled = np.zeros((720, 1280, 3), dtype=np.uint8)
             labelled[180:540] = side_by_side
             cv2.putText(labelled, "V3.1 offline", (30, 145), cv2.FONT_HERSHEY_SIMPLEX, .9, (255, 255, 255), 2)
             cv2.putText(labelled, "LiveMirror", (670, 145), cv2.FONT_HERSHEY_SIMPLEX, .9, (255, 255, 255), 2)
-            video.write(cv2.cvtColor(labelled, cv2.COLOR_RGB2BGR))
+            video.stdin.write(memoryview(labelled))
     finally:
         capture.release()
-        video.release()
+        video.stdin.close()
+        video_status = video.wait()
         if mirror.task is not None:
             await asyncio.gather(mirror.task, return_exceptions=True)
+    if video_status:
+        raise RuntimeError("Could not encode the 90-frame Chrome comparison video")
     result = {"input_sha256": sha256(clip), "original_size": [1280, 720], "frames": rows,
               "method": "sequential visual replay; browser throughput measured separately"}
     write_json(folder / "metrics.json", result)
+    render_sheet(review_frames, folder / "overview.jpg",
+                 ("Input", "V3.1 offline", "LiveMirror"), tile_height=154)
     return {"frames": len(rows), "frames_with_face": sum(row["face_core_pixels"] > 0 for row in rows),
             "face_alpha_max": max(max((v or 0) for v in row["face_alpha_max"]) for row in rows)}
 
@@ -215,6 +233,10 @@ def publish_comparison(results, blind, mesh, evaluation, closeups, destination):
             (live / f"v31-{name}.png", "V3.1 离线试衣"),
             (live / f"livemirror-{name}.png", "LiveMirror 关键帧"),
         ), closeup=True))
+    motion = evaluation / "motion"
+    copyfile(motion / "both_modes_90_frames.mp4", destination / "motion-90-frames.mp4")
+    copyfile(motion / "overview.jpg", destination / "motion-overview.jpg")
+    copyfile(motion / "metrics.json", destination / "motion-metrics.json")
     write_json(destination / "metrics.json", results)
     timing = results["timing"]["576x320"]
     samples = "\n".join(sections)
@@ -229,13 +251,18 @@ section div {{ display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); ga
 .closeup div {{ grid-template-columns: repeat(3,minmax(0,1fr)) }}
 figure {{ margin: 0 }} figcaption {{ margin-bottom: .4rem; font-size: .86rem }}
 img {{ width: 100%; display: block; aspect-ratio: 2 / 3; object-fit: contain; background: #222926 }}
+.motion video {{ width: 100%; background: #222926 }}
 .closeup img {{ aspect-ratio: 16 / 9 }}
 @media (max-width: 720px) {{ section div, .closeup div {{ grid-template-columns: repeat(2,minmax(0,1fr)); }} }}
 </style>
 <main><h1>实时试衣 V4.0 盲测对比</h1>
 <p>Apple M5 FP16 离线模型 · 576×320 · p50 {timing['model_p50']:.1f} ms · p95 {timing['model_p95']:.1f} ms。
 <a href="metrics.json">测量指标 JSON</a></p>
-{samples}</main></html>
+{samples}
+<section class="motion"><h2>90 帧连续抬手</h2>
+<video controls preload="metadata" src="motion-90-frames.mp4" aria-label="两种试衣模式的 90 帧对比"></video>
+<p><a href="motion-overview.jpg">关键帧对比</a> · <a href="motion-metrics.json">逐帧指标 JSON</a></p>
+</section></main></html>
 """
     (destination / "index.html").write_text(page, encoding="utf-8")
 
