@@ -1,0 +1,16 @@
+{
+  "gpu": "Tesla T4",
+  "runtime_fp": "torch.float16",
+  "stop_confirmed": true,
+  "loRA_session_absent_from_provider": true,
+  "active_assignments": 0,
+  "post_release_usage_cu_per_hr": 0.0,
+  "remaining_cu": 2417.77,
+  "last_snapshot": 33,
+  "files_verified": 6,
+  "local_manifest_sha256": "6677d217ce1ead7ec4d7eda4e142a047d309010a3f2b1952446f92e3bf05a13e",
+  "trained_updates": 1500,
+  "selected_weight_step": 1250,
+  "adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "recorded_utc": "2026-12-07T00:47:54.835196+00:00"
+}

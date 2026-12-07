@@ -1,0 +1,8 @@
+{
+  "verified_git_commit": "b01dca6aab2814f3499025f1bb8f7cdd6602b060",
+  "verified_snapshot": "snapshot-0032",
+  "checked_github_archive_files": 19,
+  "selected_adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "raw_final_optimizer_sha256": "ceebc0d399122859c5fd8cdd12508359f7d96a2f2f77f23706accfbd200d74bd",
+  "github_lfs_readback_equals_local_final": true
+}

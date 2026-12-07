@@ -1,0 +1,46 @@
+{
+  "completed_training_updates": 1500,
+  "selected_adapter_weight_step": 1250,
+  "adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "official_validation_sha256": "1f6326e3efd25a06c621cfcec5cfd67b5359ce7c0d111b80407997a0f43814cc",
+  "visual_gate_passed": false,
+  "approved_static": 0,
+  "visual_static_checked": 6,
+  "visual_closeups_checked": 2,
+  "face_core_alpha_max_8_images": 0,
+  "observed_rectangular_crop_boundary": false,
+  "images": {
+    "front": {
+      "approved": false,
+      "observation": "Source collar is erased. The peaks remain smaller than the Teacher and have a dark interior and irregular lower stroke."
+    },
+    "side": {
+      "approved": false,
+      "observation": "Shoulder orientation remains clear. The print is shrunken and jersey folds and underarm shadows look flatter than the Teacher."
+    },
+    "arm": {
+      "approved": false,
+      "observation": "The forearm is in front in the static frame, but the sleeve contour and visible fragment of the emblem are jagged."
+    },
+    "contrast": {
+      "approved": false,
+      "observation": "The red and green Polo is mostly removed, with a dark V trace at the old collar and a narrow source-color edge at the sleeve."
+    },
+    "turn40": {
+      "approved": false,
+      "observation": "The model introduces a dark tattoo-like patch on the exposed arm and leaves a fringe near the far sleeve."
+    },
+    "crossed": {
+      "approved": false,
+      "observation": "The crossed forearms stay opaque, while the source blue shirt is still visible below the hair and the peaks are too tall."
+    },
+    "normal_indoor_shirt": {
+      "approved": false,
+      "observation": "The 1280×720 frame has no rectangular edit boundary. The peaks and lower strip are oversized."
+    },
+    "wide_outerwear": {
+      "approved": false,
+      "observation": "The 1280×720 frame has no rectangular edit boundary. The peaks collapse and the sleeve-to-skin shading remains unnatural."
+    }
+  }
+}

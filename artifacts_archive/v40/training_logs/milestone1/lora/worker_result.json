@@ -1,0 +1,22 @@
+{
+  "result": {
+    "returncode": 0
+  },
+  "snapshot": 33,
+  "lines": [
+    "Fast-LoRA step 1200/1500 · loss=0.20139",
+    "Archive FASHN Fast-LoRA step 1200/1500",
+    "Fast-LoRA step 1250/1500 · loss=0.00201",
+    "Archive FASHN Fast-LoRA step 1250/1500",
+    "Fast-LoRA step 1300/1500 · loss=0.25751",
+    "Archive FASHN Fast-LoRA step 1300/1500",
+    "Fast-LoRA step 1350/1500 · loss=0.00448",
+    "Archive FASHN Fast-LoRA step 1350/1500",
+    "Fast-LoRA step 1400/1500 · loss=0.18642",
+    "Archive FASHN Fast-LoRA step 1400/1500",
+    "Fast-LoRA step 1450/1500 · loss=0.00190",
+    "Archive FASHN Fast-LoRA step 1450/1500",
+    "Fast-LoRA step 1500/1500 · loss=0.30578",
+    "Archive FASHN Fast-LoRA step 1500/1500"
+  ]
+}

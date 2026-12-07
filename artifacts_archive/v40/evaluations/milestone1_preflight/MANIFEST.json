@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T00:34:40.418261+00:00",
+  "created_utc": "2026-12-07T00:57:07.807544+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -248,6 +248,78 @@
     "lora_canvas_validation_step250.json": {
       "bytes": 4102,
       "sha256": "d370af7c735876dc4dd8ccecc1ce036b580012d36311fd9e4c93181f3b07d1af"
+    },
+    "lora_final_selected_motion/MANIFEST.json": {
+      "bytes": 980,
+      "sha256": "19f7fa6836b5c6d4f4feeaa808bd10500ff106b575826980990dea18ea3acaa1"
+    },
+    "lora_final_selected_motion/comparison.mp4": {
+      "bytes": 992563,
+      "sha256": "fb676f688c809a3c839d255a55a7f82c64afc8d67e917233cb142a1c622a9c01"
+    },
+    "lora_final_selected_motion/metrics.json": {
+      "bytes": 18871,
+      "sha256": "8b5cc218f0ec1b66ddb3f2c72eb25174a1f3b5fbc63c5f4b9161f87da1bac434"
+    },
+    "lora_final_selected_motion/motion_review.jpg": {
+      "bytes": 130390,
+      "sha256": "938b15d02e8efe8ccf7d49430da43eccf58d28f091d59c6f2066450d7e567e60"
+    },
+    "lora_final_selected_motion/visual_review.json": {
+      "bytes": 872,
+      "sha256": "bc374114aaf454fcb2bd1d539d41f64d2aaaba9ec58bbbee3ec80bb97793c7b0"
+    },
+    "lora_final_selected_native/MANIFEST.json": {
+      "bytes": 2196,
+      "sha256": "97c2823a22c7a0c4f27a110494cf6189e8534b42e953a5f6f80fce24d8d17dbc"
+    },
+    "lora_final_selected_native/blind_overview.jpg": {
+      "bytes": 267627,
+      "sha256": "0150c8cbb9502d145c5e96dbf6bb374066bd98da39a5f7cc3eb170e86e629739"
+    },
+    "lora_final_selected_native/closeup_overview.jpg": {
+      "bytes": 42989,
+      "sha256": "22476528e4fe21a5d8bbcefe38b0d63685b8b7c981340c704f62ef7a34c0e526"
+    },
+    "lora_final_selected_native/fashn-step1500-arm.png": {
+      "bytes": 528504,
+      "sha256": "9db5fade965d74515ccb90f499909534f5e95b0901c25d89a2e9646a7b80a927"
+    },
+    "lora_final_selected_native/fashn-step1500-contrast.png": {
+      "bytes": 502959,
+      "sha256": "630ed4918fa6ebee73d375c4e1ec61b7f74adb3dfbe3bcddd9a32ff54768f30f"
+    },
+    "lora_final_selected_native/fashn-step1500-crossed.png": {
+      "bytes": 601146,
+      "sha256": "f51704bc0e6382123fabafea3e21f9a3d6daac4f225d25828660fee749ccbb54"
+    },
+    "lora_final_selected_native/fashn-step1500-front.png": {
+      "bytes": 512407,
+      "sha256": "cc13a593b6fdb9e2d0407e65d12873b74d48196d43048629f59930a7518aecd8"
+    },
+    "lora_final_selected_native/fashn-step1500-normal_indoor_shirt.png": {
+      "bytes": 477735,
+      "sha256": "9d706bc8eada32233fca0b34b04f11a872fcabdbde4ee250d64c7bad28035d78"
+    },
+    "lora_final_selected_native/fashn-step1500-side.png": {
+      "bytes": 532510,
+      "sha256": "a66ca3b19b2b9e0e53642da1a22510bd9646fe2b161c018045856c8c86ea5baf"
+    },
+    "lora_final_selected_native/fashn-step1500-turn40.png": {
+      "bytes": 517577,
+      "sha256": "5160fc2ed3b7b7b8ab61326be15954871fed1651bee862fc68cc9f507584d022"
+    },
+    "lora_final_selected_native/fashn-step1500-wide_outerwear.png": {
+      "bytes": 518271,
+      "sha256": "27be7533c28c1c48e747f791707305073f578a3d5d9896696e4dd7efea73978a"
+    },
+    "lora_final_selected_native/preview_metrics.json": {
+      "bytes": 2956,
+      "sha256": "7f72168aa7508f3b1decff2285c53f1cd45078ef1977e5fd75dbaec6fed0512c"
+    },
+    "lora_final_selected_native/visual_review.json": {
+      "bytes": 2008,
+      "sha256": "bd48b320382557cb7dfa2939a495093806893ed88551bd931f5ce9ca074b4072"
     },
     "lora_loss_through_0450.json": {
       "bytes": 381,

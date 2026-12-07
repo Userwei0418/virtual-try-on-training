@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T00:50:22.445784+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "blind_overview.jpg": {
+      "bytes": 267627,
+      "sha256": "0150c8cbb9502d145c5e96dbf6bb374066bd98da39a5f7cc3eb170e86e629739"
+    },
+    "closeup_overview.jpg": {
+      "bytes": 42989,
+      "sha256": "22476528e4fe21a5d8bbcefe38b0d63685b8b7c981340c704f62ef7a34c0e526"
+    },
+    "fashn-step1500-arm.png": {
+      "bytes": 528504,
+      "sha256": "9db5fade965d74515ccb90f499909534f5e95b0901c25d89a2e9646a7b80a927"
+    },
+    "fashn-step1500-contrast.png": {
+      "bytes": 502959,
+      "sha256": "630ed4918fa6ebee73d375c4e1ec61b7f74adb3dfbe3bcddd9a32ff54768f30f"
+    },
+    "fashn-step1500-crossed.png": {
+      "bytes": 601146,
+      "sha256": "f51704bc0e6382123fabafea3e21f9a3d6daac4f225d25828660fee749ccbb54"
+    },
+    "fashn-step1500-front.png": {
+      "bytes": 512407,
+      "sha256": "cc13a593b6fdb9e2d0407e65d12873b74d48196d43048629f59930a7518aecd8"
+    },
+    "fashn-step1500-normal_indoor_shirt.png": {
+      "bytes": 477735,
+      "sha256": "9d706bc8eada32233fca0b34b04f11a872fcabdbde4ee250d64c7bad28035d78"
+    },
+    "fashn-step1500-side.png": {
+      "bytes": 532510,
+      "sha256": "a66ca3b19b2b9e0e53642da1a22510bd9646fe2b161c018045856c8c86ea5baf"
+    },
+    "fashn-step1500-turn40.png": {
+      "bytes": 517577,
+      "sha256": "5160fc2ed3b7b7b8ab61326be15954871fed1651bee862fc68cc9f507584d022"
+    },
+    "fashn-step1500-wide_outerwear.png": {
+      "bytes": 518271,
+      "sha256": "27be7533c28c1c48e747f791707305073f578a3d5d9896696e4dd7efea73978a"
+    },
+    "preview_metrics.json": {
+      "bytes": 2956,
+      "sha256": "7f72168aa7508f3b1decff2285c53f1cd45078ef1977e5fd75dbaec6fed0512c"
+    },
+    "visual_review.json": {
+      "bytes": 2008,
+      "sha256": "bd48b320382557cb7dfa2939a495093806893ed88551bd931f5ce9ca074b4072"
+    }
+  }
+}

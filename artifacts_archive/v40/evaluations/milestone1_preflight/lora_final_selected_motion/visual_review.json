@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "frames_processed": 90,
+  "frames_with_face_core": 90,
+  "maximum_face_core_alpha": 0,
+  "frames_with_fully_protected_forearm_core": 85,
+  "maximum_fully_protected_forearm_core_alpha": 0,
+  "observations": [
+    "Frames 1, 15, 30 and 60 retain recognizable garment placement and the facial identity remains unpainted.",
+    "At frame 45 and frames 71–90, rapid forearm turns leave ghosted bare arms and torn sleeve pieces outside the protected semantic core. Some latent sleeves remain in the visible original video.",
+    "The twin-mountain print changes silhouette under fast motion in the later frames.",
+    "The right-edge graphic in frame 90 also appears in the input."
+  ],
+  "replay": "1280×720 generated from the selected trained adapter. Fixed first keyframe, sequential DIS replay. Timing excludes browser and asynchronous refresh."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T00:50:55.766841+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "comparison.mp4": {
+      "bytes": 992563,
+      "sha256": "fb676f688c809a3c839d255a55a7f82c64afc8d67e917233cb142a1c622a9c01"
+    },
+    "metrics.json": {
+      "bytes": 18871,
+      "sha256": "8b5cc218f0ec1b66ddb3f2c72eb25174a1f3b5fbc63c5f4b9161f87da1bac434"
+    },
+    "motion_review.jpg": {
+      "bytes": 130390,
+      "sha256": "938b15d02e8efe8ccf7d49430da43eccf58d28f091d59c6f2066450d7e567e60"
+    },
+    "visual_review.json": {
+      "bytes": 872,
+      "sha256": "bc374114aaf454fcb2bd1d539d41f64d2aaaba9ec58bbbee3ec80bb97793c7b0"
+    }
+  }
+}
