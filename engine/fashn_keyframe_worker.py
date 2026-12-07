@@ -16,7 +16,7 @@ from PIL import Image
 import uvicorn
 
 from engine.realtime_server import GARMENT
-from engine.livemirror_engine import KeyframeRenderer, keyframe_thread_qos
+from engine.livemirror_engine import AGNOSTIC_MEDIA, KeyframeRenderer, encode_agnostic_keyframe, keyframe_thread_qos
 
 
 CUDA_PROVIDER = "CUDAExecutionProvider"
@@ -67,7 +67,8 @@ def create_app(renderer, token):
     async def health():
         return {"weights_available": renderer.ready(), "device": renderer.device,
                 "lora_sha256": renderer.loaded_lora_sha256, "steps": renderer.settings["steps"] if renderer.net else None,
-                "pose_providers": app.state.pose_providers, "transport": "jpeg-92-444"}
+                "pose_providers": app.state.pose_providers, "agnostic_mode": renderer.agnostic_mode,
+                "transport": "jpeg-92-444+mask" if renderer.agnostic_mode == "v53" else "jpeg-92-444"}
 
     @app.post("/keyframe")
     async def keyframe(request: Request):
@@ -107,13 +108,15 @@ def create_app(renderer, token):
             raise HTTPException(status_code=429, detail="The GPU is generating another keyframe")
         async with app.state.gpu:
             generated = await asyncio.to_thread(renderer.sample, rgb, seed, top_anchored=anchor == "1", align_pose=align_pose == "1")
+        headers = {"X-VTON-LoRA-SHA256": renderer.loaded_lora_sha256} if renderer.loaded_lora_sha256 else None
+        if renderer.agnostic_mode == "v53":
+            return Response(encode_agnostic_keyframe(*generated), media_type=AGNOSTIC_MEDIA, headers=headers)
         # Preserve PNG only for clients which explicitly request it.
         extension, params = (".jpg", [cv2.IMWRITE_JPEG_QUALITY, 92, cv2.IMWRITE_JPEG_SAMPLING_FACTOR,
                                       cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444]) if content_type == "image/jpeg" else (".png", [])
         ok, encoded = cv2.imencode(extension, cv2.cvtColor(generated, cv2.COLOR_RGB2BGR), params)
         if not ok:
             raise HTTPException(status_code=500, detail="Could not encode keyframe")
-        headers = {"X-VTON-LoRA-SHA256": renderer.loaded_lora_sha256} if renderer.loaded_lora_sha256 else None
         return Response(encoded.tobytes(), media_type=content_type, headers=headers)
 
     return app
@@ -129,6 +132,7 @@ if __name__ == "__main__":
     p.add_argument("--coreml-cache", type=Path, default=Path(".cache/fashn-coreml"))
     p.add_argument("--fast-canvas", action="store_true")
     p.add_argument("--native-webcam", action="store_true", help="Use the native V5.0 adapter and pruned garment grid")
+    p.add_argument("--agnostic-mode", choices=("v53",))
     args = p.parse_args()
     token = os.environ.get("VTON_REMOTE_GPU_TOKEN", "")
     if not token:
@@ -141,5 +145,6 @@ if __name__ == "__main__":
             os.nice(5)
     renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src) if args.fashn_src else None,
                                 GARMENT, shape=(576, 384) if args.fast_canvas else None, device=args.device,
-                                coreml_cache=args.coreml_cache, native_webcam=args.native_webcam)
+                                coreml_cache=args.coreml_cache, native_webcam=args.native_webcam,
+                                agnostic_mode=args.agnostic_mode)
     uvicorn.run(create_app(renderer, token), host="127.0.0.1", port=args.port)

@@ -1,0 +1,90 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796656066.286828    1061 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796656069.639785    1061 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+From https://github.com/fashn-AI/fashn-vton-1.5
+ * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -> FETCH_HEAD
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Validated /content/v531-sweep/weights and /content/v531-sweep/source/src/fashn_vton
+Tesla T4, 15360 MiB, 580.82.07
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796656161.303589     965 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796656164.686996     965 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796656172.411659     965 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: ===
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ac21c0045d0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ac210004440, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7ac204004aa0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+2026-12-07 15:09:42.958067179 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-07 15:09:43.990881827 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-07 15:09:44.049901806 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.
+2026-12-07 15:09:44.049967300 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.
+W0000 00:00:1796656185.517287    1598 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+V5.3.1 teacher oi-38dde2b71edf6611 {"background_psnr_db": 100.0, "raw_background_psnr_db": 55.21494856574136, "scene_pixels": 80931, "face_alpha": 0.0, "face_keepout_pixels": 19692, "erased_mask_fraction": 0.6506407937885802, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.0024554778900921733, "chin_white_rim": {"original_white_collar_pixels": 0, "retained_white_collar_pixels": 0, "retained_fraction": null}, "outer_shoulder_ghost": {"candidate_pixels": 5159, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 2, "inference_ms": 77911.78626300002, "decode_inclusive_ms": 78059.38140900002, "matte_ms": 521.2304830000107}
+V5.3.1 teacher oi-9bbf8af223aa423f {"background_psnr_db": 100.0, "raw_background_psnr_db": 49.371652727592625, "scene_pixels": 125910, "face_alpha": 0.0, "face_keepout_pixels": 15674, "erased_mask_fraction": 0.5658365885416666, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.007005201105385738, "chin_white_rim": {"original_white_collar_pixels": 18, "retained_white_collar_pixels": 12, "retained_fraction": 0.6666666666666666}, "outer_shoulder_ghost": {"candidate_pixels": 7427, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 2, "inference_ms": 77911.78626300002, "decode_inclusive_ms": 78059.38140900002, "matte_ms": 525.8958119999875}
+V5.3.1 teacher oi-03feb3e6845bc3aa {"background_psnr_db": 100.0, "raw_background_psnr_db": 49.695195922240515, "scene_pixels": 94524, "face_alpha": 0.0, "face_keepout_pixels": 28261, "erased_mask_fraction": 0.593041690779321, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.0001377473713209973, "chin_white_rim": {"original_white_collar_pixels": 806, "retained_white_collar_pixels": 0, "retained_fraction": 0.0}, "outer_shoulder_ghost": {"candidate_pixels": 872, "undercovered_pixels": 117, "undercovered_fraction": 0.1341743119266055}, "batch_size": 2, "inference_ms": 81278.41926500008, "decode_inclusive_ms": 81316.81277400002, "matte_ms": 483.9201199999934}
+V5.3.1 teacher v12_vid_07_dramatic_sidelight_folds_f005 {"background_psnr_db": 100.0, "raw_background_psnr_db": 49.977748653064474, "scene_pixels": 73388, "face_alpha": 0.0, "face_keepout_pixels": 114815, "erased_mask_fraction": 0.39304832175925924, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.0013675626212957656, "chin_white_rim": {"original_white_collar_pixels": 15, "retained_white_collar_pixels": 0, "retained_fraction": 0.0}, "outer_shoulder_ghost": {"candidate_pixels": 147, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 2, "inference_ms": 81278.41926500008, "decode_inclusive_ms": 81316.81277400002, "matte_ms": 472.8793379999843}
+V5.3.1 teacher normal_indoor_shirt {"background_psnr_db": 100.0, "raw_background_psnr_db": 49.581019484635235, "scene_pixels": 100699, "face_alpha": 0.0, "face_keepout_pixels": 95703, "erased_mask_fraction": 0.7781184895833333, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.0, "chin_white_rim": {"original_white_collar_pixels": 2660, "retained_white_collar_pixels": 8, "retained_fraction": 0.0030075187969924814}, "outer_shoulder_ghost": {"candidate_pixels": 10589, "undercovered_pixels": 12, "undercovered_fraction": 0.0011332514873925773}, "batch_size": 2, "inference_ms": 85795.00103399994, "decode_inclusive_ms": 85838.58497099993, "matte_ms": 1165.358126000001}
+V5.3.1 teacher wide_outerwear {"background_psnr_db": 100.0, "raw_background_psnr_db": 50.8317663958173, "scene_pixels": 151646, "face_alpha": 0.0, "face_keepout_pixels": 37709, "erased_mask_fraction": 0.7659624565972222, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.03452982462730955, "chin_white_rim": {"original_white_collar_pixels": 0, "retained_white_collar_pixels": 0, "retained_fraction": null}, "outer_shoulder_ghost": {"candidate_pixels": 12164, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 2, "inference_ms": 85795.00103399994, "decode_inclusive_ms": 85838.58497099993, "matte_ms": 902.2754689999601}
+V5.3.1 lora oi-38dde2b71edf6611 {"background_psnr_db": 100.0, "raw_background_psnr_db": 50.847374340314104, "scene_pixels": 80931, "face_alpha": 0.0, "face_keepout_pixels": 19692, "erased_mask_fraction": 0.6506407937885802, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.002423657442272404, "chin_white_rim": {"original_white_collar_pixels": 0, "retained_white_collar_pixels": 0, "retained_fraction": null}, "outer_shoulder_ghost": {"candidate_pixels": 3883, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 1, "inference_ms": 3199.633085999949, "decode_inclusive_ms": 3222.892211000044, "matte_ms": 475.545612000019}
+V5.3.1 lora oi-9bbf8af223aa423f {"background_psnr_db": 100.0, "raw_background_psnr_db": 48.2710238792624, "scene_pixels": 125910, "face_alpha": 0.0, "face_keepout_pixels": 15674, "erased_mask_fraction": 0.5658365885416666, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.018565894747004236, "chin_white_rim": {"original_white_collar_pixels": 18, "retained_white_collar_pixels": 12, "retained_fraction": 0.6666666666666666}, "outer_shoulder_ghost": {"candidate_pixels": 7622, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 1, "inference_ms": 3199.6795750000047, "decode_inclusive_ms": 3224.2758979999735, "matte_ms": 640.5287140000837}
+V5.3.1 lora oi-03feb3e6845bc3aa {"background_psnr_db": 100.0, "raw_background_psnr_db": 48.52386917050079, "scene_pixels": 94524, "face_alpha": 0.0, "face_keepout_pixels": 28261, "erased_mask_fraction": 0.593041690779321, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.0001311879726866641, "chin_white_rim": {"original_white_collar_pixels": 806, "retained_white_collar_pixels": 0, "retained_fraction": 0.0}, "outer_shoulder_ghost": {"candidate_pixels": 835, "undercovered_pixels": 117, "undercovered_fraction": 0.14011976047904193}, "batch_size": 1, "inference_ms": 3202.1273079999446, "decode_inclusive_ms": 3222.383100000002, "matte_ms": 483.4248299999899}
+V5.3.1 lora v12_vid_07_dramatic_sidelight_folds_f005 {"background_psnr_db": 100.0, "raw_background_psnr_db": 48.94323464112106, "scene_pixels": 73388, "face_alpha": 0.0, "face_keepout_pixels": 114815, "erased_mask_fraction": 0.39304832175925924, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.0013977294438243487, "chin_white_rim": {"original_white_collar_pixels": 15, "retained_white_collar_pixels": 0, "retained_fraction": 0.0}, "outer_shoulder_ghost": {"candidate_pixels": 146, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 1, "inference_ms": 3207.3129039999912, "decode_inclusive_ms": 3226.0849110000436, "matte_ms": 488.5429880000629}
+V5.3.1 lora normal_indoor_shirt {"background_psnr_db": 100.0, "raw_background_psnr_db": 46.52315185288201, "scene_pixels": 100699, "face_alpha": 0.0, "face_keepout_pixels": 95703, "erased_mask_fraction": 0.7781184895833333, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 9.915210783216664e-06, "chin_white_rim": {"original_white_collar_pixels": 2660, "retained_white_collar_pixels": 18, "retained_fraction": 0.006766917293233083}, "outer_shoulder_ghost": {"candidate_pixels": 7052, "undercovered_pixels": 12, "undercovered_fraction": 0.0017016449234259785}, "batch_size": 1, "inference_ms": 3211.9887390000486, "decode_inclusive_ms": 3234.856112999978, "matte_ms": 1226.750946999914}
+V5.3.1 lora wide_outerwear {"background_psnr_db": 100.0, "raw_background_psnr_db": 48.673631865902735, "scene_pixels": 151646, "face_alpha": 0.0, "face_keepout_pixels": 37709, "erased_mask_fraction": 0.7659624565972222, "top_black_wedge_pixels": 0, "retained_original_clothes_ratio": 0.10717393890443723, "chin_white_rim": {"original_white_collar_pixels": 0, "retained_white_collar_pixels": 0, "retained_fraction": null}, "outer_shoulder_ghost": {"candidate_pixels": 24856, "undercovered_pixels": 0, "undercovered_fraction": 0.0}, "batch_size": 1, "inference_ms": 3199.6754219999275, "decode_inclusive_ms": 3220.6808720000026, "matte_ms": 908.364143999961}
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7ac21c0045d0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7ac210004440, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7ac204004aa0, name=CpuAccelerator

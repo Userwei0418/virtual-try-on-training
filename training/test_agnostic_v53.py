@@ -3,11 +3,50 @@ from unittest.mock import patch
 
 import cv2
 import numpy as np
+import torch
 
+from engine.livemirror_engine import decode_agnostic_keyframe, encode_agnostic_keyframe, has_visible_torso
 from training.agnostic_v53 import agnostic_edit_matte, apache2_clothing_agnostic_v53, strict_identity_keepout, visible_roi_v53
+from training.hardware import v531_cuda_profile
 
 
 class AgnosticV53Test(unittest.TestCase):
+    def test_binary_transport_and_pose_guard(self):
+        rgb = np.full((24, 40, 3), 90, dtype=np.uint8)
+        erased = np.zeros(rgb.shape[:2], dtype=bool)
+        exclusion = np.zeros_like(erased)
+        erased[12:, 5:25] = True
+        exclusion[:12, 5:25] = True
+        output, actual_erase, actual_exclusion = decode_agnostic_keyframe(
+            encode_agnostic_keyframe(rgb, erased, exclusion), rgb.shape)
+        np.testing.assert_array_equal(output, rgb)
+        np.testing.assert_array_equal(actual_erase, erased)
+        np.testing.assert_array_equal(actual_exclusion, exclusion)
+        pose = np.zeros((33, 4), dtype=np.float32)
+        pose[11] = (.22, .9, 0, .9)
+        pose[12] = (.78, .9, 0, .9)
+        self.assertFalse(has_visible_torso(pose, 1280, 720))
+        pose[11:13, 1] = .45
+        self.assertTrue(has_visible_torso(pose, 1280, 720))
+
+    @patch("torch.cuda.is_available", return_value=True)
+    @patch("torch.cuda.get_device_name")
+    @patch("training.hardware.cuda_amp_dtype")
+    def test_verified_accelerators_use_native_dtype_and_batch(self, dtype, name, _available):
+        expected = (("NVIDIA H100 80GB HBM3", "H100", torch.bfloat16, 10),
+                    ("NVIDIA A100-SXM4-40GB", "A100", torch.bfloat16, 8),
+                    ("NVIDIA L4", "L4", torch.bfloat16, 3), ("Tesla T4", "T4", torch.float16, 2))
+        for model, kind, precision, batch in expected:
+            with self.subTest(gpu=model):
+                name.return_value = model
+                dtype.return_value = precision
+                profile = v531_cuda_profile("cuda:0")
+                self.assertEqual((profile["gpu_class"], profile["dtype"], profile["default_teacher_batch"]),
+                                 (kind, str(precision), batch))
+        dtype.return_value = torch.bfloat16
+        with self.assertRaisesRegex(RuntimeError, "Native precision"):
+            v531_cuda_profile("cuda:0")
+
     def test_identity_dilation_and_face_hull_exclude_white_collar(self):
         hair, skin, face, clothes = np.zeros((4, 18, 18), dtype=np.float32)
         face[5:8, 6:12] = .61
@@ -52,7 +91,7 @@ class AgnosticV53Test(unittest.TestCase):
 
     def test_color_matching_is_clamped_and_leaves_clothes_and_skin_unchanged(self):
         old_rgb = np.full((80, 80, 3), 130, np.uint8)
-        new_rgb = np.full_like(old_rgb, 60)
+        new_rgb = old_rgb.copy()
         old_parse = np.zeros((6, 80, 80), dtype=np.float32)
         old_parse[0] = 1.
         new_parse = old_parse.copy()
@@ -60,12 +99,13 @@ class AgnosticV53Test(unittest.TestCase):
         new_parse[2, 40, 41] = .9
         erased = np.zeros((80, 80), bool)
         erased[18:62, 18:62] = True
+        new_rgb[erased] = 60
         alpha, rgb = agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased,
                                         np.zeros_like(erased), return_rgb=True)
         self.assertTrue(np.allclose(rgb[38, 40], 88.))
         self.assertTrue(np.all(rgb[40, 40:42] == 60))
         self.assertTrue(np.all(alpha[40, 40:42] == 1))
-        self.assertTrue(np.all(rgb[~erased] == 60))
+        self.assertTrue(np.all(rgb[~erased] == 130))
 
     @patch("training.agnostic_v52.load_mask_ops")
     def test_clipped_hip_does_not_shorten_erase_and_top_background_survives(self, load_ops):

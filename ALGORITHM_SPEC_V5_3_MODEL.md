@@ -56,3 +56,18 @@ Wire `agnostic_mode="v53"` through FashnV15 and the keyframe worker. Run CUDA DW
 Evaluate the six-case V5.3.1 gate (wide outerwear Student retention <5%), six static blind poses, two 1280×720 close-up holdouts, and 96 held-out Flow frames. Replay `9cbd03bc5ac88deb30e4c41596b83d4d.mp4` from local cache only. Exclude the private video and its frames from all external uploads and artifact archives.
 
 Archive code, manifests, paired and rejected shards, logs, checkpoints, and permitted evaluations under `artifacts_archive/v53/` to a private `runs/v53-<UTC-timestamp>` GitHub LFS branch. Verify every archived file by SHA-256 readback. Require visible quality and identity, L4 keyframe latency ≤1.5 s target with ≤2.5 s ceiling, and Chrome 1280×720 minimum five-second cadence ≥24 FPS with display near 30 FPS. On full clearance, hot-swap `:8781`, `:8769`, and `:8768` to three-step native V5.3 on L4 and verify live Chrome. On a gate miss, preserve V4.3.1 and archive the measured evidence.
+
+### Accelerator fallback and local staging amendment
+
+Stage candidate crops and provenance locally on CPU while the independent GPU request runs. The entry evaluation still gates Teacher labeling and distillation. Its numerical and visual thresholds apply on all authorized accelerators.
+
+Preserve the existing `:8781` Colab session. For a second Colab runtime, try A100, H100, L4, then T4. After transient 503s and a 45-second backoff, retry the pool once in the same order. Use the actual native precision and record the GPU name, precision, and batch in entry and Teacher receipts.
+
+| GPU | Teacher batch | Native precision |
+| --- | ---: | --- |
+| H100 | 10 | BF16 |
+| A100 | 8 | BF16 |
+| L4 | 3 | BF16 |
+| T4 | 2 | FP16 |
+
+If the Colab sweep is exhausted by 503s, use the authenticated private Kaggle T4 workflow for the entry evaluation. Data-parallel Teacher labeling may use two T4 shards after the numerical and visual checks pass. Merge receipts and enforce the global accepted-pair quota before distilling. Retry an independent Colab A100, H100, and L4 once before Kaggle FP16 distillation. Benchmark the exact three-step 864×576 path on the eventual serving GPU class before authorizing cutover.

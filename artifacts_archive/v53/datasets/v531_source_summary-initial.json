@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "val/bulk": 20,
+    "val/desk_tight": 6,
+    "val/desk_chest": 34,
+    "train/desk_chest": 510,
+    "train/desk_tight": 90,
+    "train/bulk": 540,
+    "train/flow": 275,
+    "val/flow": 26
+  },
+  "totals": {
+    "train": 1415,
+    "val": 86
+  },
+  "rejected": {
+    "insufficient_visible_skin": 259,
+    "monochrome_or_sepia": 559,
+    "unnatural_skin_chrominance": 364,
+    "shoulder_visibility": 4
+  },
+  "holdout_phashes": 89,
+  "overlays": 0
+}

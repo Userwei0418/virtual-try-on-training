@@ -1,0 +1,35 @@
+{
+  "state": "ready",
+  "gpu": "T4",
+  "session": "pfwarp-v531-sweep-t4-r1",
+  "attempts": [
+    {
+      "gpu": "A100",
+      "session": "pfwarp-v531-sweep-a100-r1",
+      "round": 1,
+      "result": "http_503",
+      "log": "v531-sweep-r1-A100.log"
+    },
+    {
+      "gpu": "H100",
+      "session": "pfwarp-v531-sweep-h100-r1",
+      "round": 1,
+      "result": "http_503",
+      "log": "v531-sweep-r1-H100.log"
+    },
+    {
+      "gpu": "L4",
+      "session": "pfwarp-v531-sweep-l4-r1",
+      "round": 1,
+      "result": "http_503",
+      "log": "v531-sweep-r1-L4.log"
+    },
+    {
+      "gpu": "T4",
+      "session": "pfwarp-v531-sweep-t4-r1",
+      "round": 1,
+      "result": "ready",
+      "log": "v531-sweep-r1-T4.log"
+    }
+  ]
+}

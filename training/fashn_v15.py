@@ -130,11 +130,15 @@ def native_rope_grid(ids, shape, patch_size, rope_scale):
 class FashnV15:
     def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False,
                  *, dtype=None, load_pose_detector=True, garment_shape=None, prune_garment_bg=False, garment_dilation=3,
-                 rope_scale=1., pad_mode="legacy"):
+                 rope_scale=1., pad_mode="legacy", agnostic_mode=None):
         self.device = torch.device(device)
         if pad_mode not in ("legacy", "zero"):
             raise ValueError(f"Unknown FASHN padding mode: {pad_mode}")
         self.pad_mode = pad_mode
+        if agnostic_mode not in (None, "v53") or (agnostic_mode and pad_mode != "zero"):
+            raise ValueError("V5.3 agnostic generation requires explicit zero padding")
+        self.agnostic_mode = agnostic_mode
+        self.agnostic_parser = self.agnostic_poses = None
         self.cooperative = cooperative and self.device.type == "mps"
         self.modules, pose, self.utils = upstream(source, cooperative=self.cooperative)
         self.dtype = (dtype if dtype is not None else
@@ -305,6 +309,28 @@ class FashnV15:
         result = self.euler(pack_noise(seeds, self.shape, self.device, self.dtype),
                             self.tensor(pixels), self.tensor(positions), steps, guidance)
         return self.images(result, padding, [image.shape[:2] for image in images]), positions
+
+    @torch.inference_mode()
+    def generate_agnostic(self, image, seed, steps):
+        if self.agnostic_mode != "v53" or self.detector is None:
+            raise RuntimeError("Enable V5.3 agnostic mode and the unmasked DWPose detector")
+        from training.agnostic_v53 import apache2_clothing_agnostic_v53
+        from training.real_sources_v31 import SemanticParser
+        from training.teacher_factory import PoseReader
+        from training.teacher_v30 import restore_pose
+
+        if self.agnostic_parser is None:
+            self.agnostic_parser = SemanticParser()
+            self.agnostic_poses = PoseReader()
+        parsed = self.agnostic_parser(image)
+        pose = self.detector(image[..., ::-1].copy())
+        landmarks = restore_pose(image, self.agnostic_poses)
+        source = Path(self.modules.__file__).parent
+        gray, erased, _, exclusion = apache2_clothing_agnostic_v53(image, parsed, pose, landmarks, source=source)
+        canvas, hint, box = self.zero_padded_condition(gray, pose)
+        noise = pack_noise([seed], self.shape, self.device, self.dtype)
+        values = self.euler(noise, self.tensor([canvas]), self.tensor([hint]), steps, guidance=1.)
+        return np.asarray(self.images(values, [box], [image.shape[:2]])[0]), erased, exclusion
 
     @staticmethod
     def images(value, padding, sizes):

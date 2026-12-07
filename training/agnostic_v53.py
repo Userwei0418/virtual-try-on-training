@@ -60,11 +60,23 @@ def agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased_mask, exc
     reference = (outside & (old[..., 0] >= .60) & (new[..., 0] >= .60)).astype(np.float32)
     background = editable & ~new_person
     colors = new_rgb.astype(np.float32)
-    if reference.any() and background.any():
-        support = cv2.GaussianBlur(reference, (0, 0), 22)
-        differences = (old_rgb.astype(np.float32) - colors) * reference[..., None]
-        offset = cv2.GaussianBlur(differences, (0, 0), 22) / np.maximum(support[..., None], 1e-4)
-        colors[background] = np.clip(colors[background] + np.clip(offset[background], -28, 28), 0, 255)
+    if core.any() and reference.any() and background.any():
+        # A correctly preserved exterior has near-zero old/new difference.
+        # Compare that observed band with the regenerated side of the seam.
+        inner = (background & (d_out <= 16)).astype(np.float32)
+        if inner.any():
+            def local_mean(pixels, support):
+                weights = cv2.GaussianBlur(support, (0, 0), 22)
+                sums = cv2.GaussianBlur(pixels * support[..., None], (0, 0), 22)
+                return sums / np.maximum(weights[..., None], 1e-4), weights
+
+            exterior, outside_support = local_mean(old_rgb.astype(np.float32), reference)
+            interior, inside_support = local_mean(colors, inner)
+            support = np.minimum(outside_support, inside_support)
+            weight = np.clip(support[background] / .04, 0, 1)
+            weight = weight * weight * (3 - 2 * weight)
+            offset = np.clip(exterior[background] - interior[background], -28, 28)
+            colors[background] = np.clip(colors[background] + weight[:, None] * offset, 0, 255)
     return alpha, colors
 
 

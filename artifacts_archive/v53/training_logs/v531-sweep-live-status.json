@@ -1,0 +1,48 @@
+{
+  "listeners": {
+    "8768": [
+      59515
+    ],
+    "8769": [
+      50427
+    ],
+    "8781": [
+      98676
+    ]
+  },
+  "frontend_tag": "v43",
+  "engine": {
+    "ready": true,
+    "device": "mps",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+    "keyframe_backend": "colab",
+    "remote_keyframes_configured": true,
+    "live_mirror": true
+  },
+  "worker": {
+    "weights_available": true,
+    "device": "cuda",
+    "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+    "steps": "4",
+    "pose_providers": [
+      "CUDAExecutionProvider",
+      "CUDAExecutionProvider"
+    ],
+    "transport": "jpeg-92-444"
+  }
+}

@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache, partial
 import logging
 import os
+import struct
 import sys
 from pathlib import Path
 import threading
@@ -25,6 +26,7 @@ PARSE_FLOW_SIZE = (160, 90)
 FADE_FRAMES = 5
 MAX_RESIDUAL_PX = 8.
 ARM_REFRESH = .08
+AGNOSTIC_MEDIA = "application/x-virtual-try-on-v53"
 log = logging.getLogger(__name__)
 
 
@@ -311,14 +313,47 @@ class RemoteWorkerBusy(RuntimeError):
     """Raised when the remote GPU worker is busy generating an in-flight keyframe (HTTP 429/503)."""
 
 
+def encode_agnostic_keyframe(rgb, erased, exclusion):
+    ok, image = cv2.imencode(".jpg", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92,
+                             cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
+    mask_ok, mask = cv2.imencode(".png", erased.astype(np.uint8) | (exclusion.astype(np.uint8) << 1))
+    if not ok or not mask_ok:
+        raise ValueError("Could not encode V5.3 keyframe")
+    return struct.pack("!I", image.nbytes) + image.tobytes() + mask.tobytes()
+
+
+def decode_agnostic_keyframe(packet, shape):
+    if len(packet) < 5:
+        raise ValueError("Incomplete V5.3 response")
+    length = struct.unpack_from("!I", packet)[0]
+    if not 0 < length < len(packet) - 4:
+        raise ValueError("Malformed V5.3 response length")
+    image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8, offset=4, count=length), cv2.IMREAD_COLOR)
+    bits = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8, offset=4 + length), cv2.IMREAD_GRAYSCALE)
+    if image is None or bits is None or image.shape != shape or bits.shape != shape[:2] or (bits > 3).any():
+        raise ValueError("Invalid V5.3 image or erase-mask shape")
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB), (bits & 1) != 0, (bits & 2) != 0
+
+
+def has_visible_torso(points, width, height):
+    if points is None or points[11:13, 3].min() < .35:
+        return False
+    shoulders = points[11:13, :2] * (width, height)
+    span = np.linalg.norm(shoulders[0] - shoulders[1])
+    return bool(span > 1 and height - shoulders[:, 1].mean() >= .45 * span)
+
+
 class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
                  coreml_cache=Path(".cache/fashn-coreml"), *, anchor_near_top=False, remote_timeout=None,
-                 native_webcam=False):
+                 native_webcam=False, agnostic_mode=None):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
         self.native_webcam = native_webcam
+        self.agnostic_mode = agnostic_mode
+        if agnostic_mode not in (None, "v53") or (agnostic_mode and (native_webcam or anchor_near_top or device == "coreml")):
+            raise ValueError("V5.3 agnostic generation needs centered PyTorch conditioning")
         if native_webcam and (anchor_near_top or shape is not None or device == "coreml"):
             raise ValueError("V5.0 webcam inference requires its native canvas and PyTorch backend")
         self.remote_url = remote_url
@@ -371,6 +406,9 @@ class KeyframeRenderer:
                 log.warning("Remote FASHN worker unavailable (%s); using local M5", type(error).__name__)
 
         self.prepare()
+        if self.agnostic_mode == "v53":
+            self.last_backend = self.device
+            return self.net.generate_agnostic(rgb, seed, int(self.settings["steps"]))
         result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.,
                                       top_anchored=[top_anchored], align_pose=[align_pose])
         self.last_backend = self.device
@@ -399,8 +437,9 @@ class KeyframeRenderer:
             request = Request(self.remote_url, data=image.tobytes(), headers=headers)
             try:
                 with urlopen(request, timeout=self.remote_timeout) as response:
-                    packet = response.read(8 << 20)
+                    packet = response.read((8 << 20) + 1)
                     digest = response.headers.get("X-VTON-LoRA-SHA256")
+                    media = response.headers.get_content_type()
                 break
             except HTTPError as error:
                 if error.code != 415 or not self.remote_jpeg:
@@ -411,6 +450,13 @@ class KeyframeRenderer:
             self.expected_lora_sha256 = sha256(self.lora)
         if digest != self.expected_lora_sha256:
             raise ValueError("Remote worker returned a different LoRA checkpoint")
+        if len(packet) > 8 << 20:
+            raise ValueError("Remote worker keyframe exceeds size limit")
+        if self.agnostic_mode == "v53":
+            if media != AGNOSTIC_MEDIA:
+                raise ValueError("Remote worker omitted its V5.3 agnostic mask")
+            self.loaded_lora_sha256 = digest
+            return decode_agnostic_keyframe(packet, rgb.shape)
         image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8), cv2.IMREAD_COLOR)
         if image is None or image.shape != rgb.shape:
             raise ValueError("Remote worker returned an invalid RGB shape")
@@ -427,7 +473,7 @@ class KeyframeRenderer:
         if sha256(weights) != BASE_SHA256:
             raise ValueError("The local FASHN weights have the wrong SHA-256")
         with Image.open(self.garment) as base:
-            if self.native_webcam:
+            if self.native_webcam or self.agnostic_mode == "v53":
                 cloth = base.convert("RGBA")
             else:
                 cloth = Image.new("RGB", base.size, "white")
@@ -441,6 +487,14 @@ class KeyframeRenderer:
             from training.distill_fashn_lora import load_lora
             options = {}
             shape = self.shape or NATIVE
+            if self.agnostic_mode == "v53":
+                from safetensors import safe_open
+
+                with safe_open(self.lora, framework="pt") as file:
+                    metadata = file.metadata() or {}
+                if (metadata.get("agnostic_mode"), metadata.get("steps"), metadata.get("pad_mode")) != ("v53", "3", "zero"):
+                    raise ValueError("Adapter does not match V5.3 agnostic three-step conditioning")
+                options = dict(agnostic_mode="v53", pad_mode="zero", rope_scale=1.5 if shape == (576, 384) else 1.)
             if self.native_webcam:
                 from safetensors import safe_open
 
@@ -461,6 +515,8 @@ class KeyframeRenderer:
         with self.lock:
             start = perf_counter()
             h, w = rgb.shape[:2]
+            if self.agnostic_mode == "v53":
+                return self.make_agnostic(rgb, parse, points, seed, sequence, start)
             x0, y0, x1, y1 = (0, 0, w, h) if self.native_webcam and w >= h else visible_roi(parse, points, w, h)
             original = rgb[y0:y1, x0:x1]
             top_anchored = self.anchor_near_top and y0 <= .04 * h
@@ -485,6 +541,27 @@ class KeyframeRenderer:
             return Keyframe(small_gray(rgb), shaded, alpha, sequence,
                             (perf_counter() - start) * 1000, perf_counter(), pose_aligned=align_pose,
                             points_k=points.copy() if points is not None else None)
+
+    def make_agnostic(self, rgb, parse, points, seed, sequence, start):
+        from training.agnostic_v53 import agnostic_edit_matte, visible_roi_v53
+        from training.real_sources_v31 import SemanticParser
+
+        height, width = rgb.shape[:2]
+        x0, y0, x1, y1 = visible_roi_v53(parse, points, width, height)
+        region = np.s_[y0:y1, x0:x1]
+        original = rgb[region]
+        changed, erased, excluded = self.sample(original, seed)
+        if self.semantic_parser is None:
+            self.semantic_parser = SemanticParser()
+        new_parse = self.semantic_parser(changed)
+        old_parse = sized_maps(parse, (width, height))[region].transpose(2, 0, 1)
+        alpha_roi, matched = agnostic_edit_matte(original, changed, old_parse, new_parse, erased, excluded, return_rgb=True)
+        alpha = np.zeros((height, width), dtype=np.float32)
+        premultiplied = np.zeros(rgb.shape, dtype=np.float32)
+        alpha[region] = alpha_roi
+        premultiplied[region] = matched * (alpha_roi[..., None] / 255.)
+        return Keyframe(small_gray(rgb), premultiplied, alpha, sequence, (perf_counter() - start) * 1000,
+                        perf_counter(), points_k=points.copy() if points is not None else None)
 
 
 class LiveMirror:
@@ -545,6 +622,8 @@ class LiveMirror:
             finally:
                 self.task = None
         if points is None or not self.renderer.ready() or self.task is not None or start - self.last_request < self.min_interval:
+            return
+        if getattr(self.renderer, "agnostic_mode", None) == "v53" and not has_visible_torso(points, w, h):
             return
         if self.last_error and start - self.last_request < 2:
             return

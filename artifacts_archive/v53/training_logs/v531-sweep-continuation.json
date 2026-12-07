@@ -1,0 +1,16 @@
+{
+  "allocation": "independent_colab_t4",
+  "entry_numerical": "5/5",
+  "all_six_zero_black_wedges": true,
+  "entry_visual_passed": false,
+  "blocked_at": "entry_wide_outerwear_background_seam",
+  "curated_candidates": {
+    "val": 101,
+    "train": 1415
+  },
+  "holdout_pHash_isolation": 89,
+  "manifest_sha256": "82ee50e33b824f901713b82b8e9f2ba6c9892dd8e1b27135561d4ed7ccba7d44",
+  "phase2": "not_started",
+  "phase3": "not_started",
+  "phase4": "not_started"
+}

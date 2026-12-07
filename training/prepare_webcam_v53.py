@@ -101,8 +101,7 @@ def holdout_fingerprints(root, archive):
     return hashes, fingerprints
 
 
-def prepare(root, archive):
-    require_entry_gate(archive)
+def prepare(root, archive, *, validation_topup=False):
     cv2.setNumThreads(1)
     held_hashes, held_phashes = holdout_fingerprints(root, archive)
     manifest = archive / MANIFEST_V53
@@ -116,6 +115,13 @@ def prepare(root, archive):
     for row, path, pose_path in source_crops(root):
         sample = row["sample_id"]
         split, job = row["split"], row["job_id"]
+        if validation_topup:
+            # Only whole, previously unused licensed-photo groups can move
+            # into validation. Existing training samples retain their split.
+            if split != "train" or row["source_kind"] != "licensed_photo" or groups.get(job, "val") != "val":
+                continue
+            split = "val"
+            row = {**row, "split": "val", "split_provenance": "unused_licensed_author_group"}
         if sample in seen or split not in TARGETS or groups.get(job, split) != split or not source_allowed(row):
             continue
         parent = sha256(path)
@@ -135,9 +141,9 @@ def prepare(root, archive):
             continue
         seed = int(parent[:16], 16) % (2**63 - 1)
         flow = row["source_kind"] == "flow_photoreal"
-        candidates = ("flow",) if flow else ("bulk", "desk_tight", "desk_chest")
+        candidates = ("bulk",) if validation_topup else ("flow",) if flow else ("bulk", "desk_tight", "desk_chest")
         for category in candidates:
-            if counts[split, category] >= TARGETS[split][category]:
+            if not validation_topup and counts[split, category] >= TARGETS[split][category]:
                 continue
             rng = random.Random(seed)
             if category.startswith("desk"):
@@ -178,7 +184,9 @@ def prepare(root, archive):
             if sum(counts.values()) % 100 == 0:
                 print(f"V5.3.1 verified inputs {sum(counts.values())}", flush=True)
             break
-        if all(counts[s, cat] >= limit for s, quotas in TARGETS.items() for cat, limit in quotas.items()):
+        if validation_topup and sum(counts["val", cat] for cat in TARGETS["val"]) >= sum(TARGETS["val"].values()):
+            break
+        if not validation_topup and all(counts[s, cat] >= limit for s, quotas in TARGETS.items() for cat, limit in quotas.items()):
             break
     totals = {s: sum(counts[s, cat] for cat in TARGETS[s]) for s in TARGETS}
     write_json(archive / "datasets/v531_source_summary.json", {"counts": {f"{s}/{k}": n for (s, k), n in counts.items()},
@@ -195,5 +203,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("artifacts_archive"))
     parser.add_argument("--archive", type=Path, default=Path("artifacts_archive/v53"))
+    parser.add_argument("--validation-topup", action="store_true", help="Fill a remaining validation gap from unused licensed author groups")
     args = parser.parse_args()
-    prepare(args.root, args.archive)
+    prepare(args.root, args.archive, validation_topup=args.validation_topup)

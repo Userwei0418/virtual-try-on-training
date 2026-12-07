@@ -1,0 +1,1 @@
+[pfwarp-v40-m1-student-epoch3] gpu-t4-s-usw1b3-crfekgqf6a9z | Hardware: T4 | Shape: Standard | Variant: GPU

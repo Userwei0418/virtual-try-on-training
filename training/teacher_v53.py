@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import json
 from pathlib import Path
 from time import perf_counter
 
@@ -15,6 +16,7 @@ from training.archive import append_record, read_lines, sha256, write_json
 from training.evaluate_agnostic_v52 import prepare
 from training.evaluate_agnostic_v53 import compose, infer, quality_failures
 from training.fashn_v15 import BASE_SHA256, FashnV15, NATIVE, NOISE_VERSION, fit_canvas
+from training.hardware import v531_cuda_profile
 from training.prepare_webcam_v53 import MANIFEST_V53, require_entry_gate
 from training.real_sources_v31 import SemanticParser
 from training.teacher_factory import GARMENT, REVISION
@@ -24,6 +26,35 @@ from training.teacher_v30 import decomposed_targets
 TEACHER_MANIFEST = Path("datasets/v531_teacher_manifest.jsonl")
 TEACHER_STEPS, GUIDANCE = 20, 1.5
 REQUIRED = {"train": 1050, "val": 60}
+
+
+def shard_paths(archive, count, index):
+    suffix = f"-shard-{index:02d}-of-{count:02d}" if count > 1 else ""
+    return (archive / TEACHER_MANIFEST.with_stem(TEACHER_MANIFEST.stem + suffix),
+            archive / f"training_logs/v531_teacher_summary{suffix}.json")
+
+
+def merge_teacher_shards(archive, count):
+    require_entry_gate(archive)
+    ledgers, summaries = zip(*(shard_paths(archive, count, i) for i in range(count)), strict=True)
+    workers = [json.loads(path.read_text()) for path in summaries]
+    rows = [record for path in ledgers for record in read_lines(path)]
+    expected = {row["sample_id"] for row in read_lines(archive / MANIFEST_V53)}
+    if len(rows) != len(expected) or {row["sample_id"] for row in rows} != expected:
+        raise ValueError("V5.3.1 Teacher shards do not cover each curated input exactly once")
+    manifest = archive / TEACHER_MANIFEST
+    staged = manifest.with_suffix(".tmp")
+    staged.unlink(missing_ok=True)
+    for row in sorted(rows, key=lambda record: record["sample_id"]):
+        append_record(staged, row)
+    staged.replace(manifest)
+    accepted = Counter(row["split"] for row in rows if row["accepted"])
+    passed = all(accepted[split] >= goal for split, goal in REQUIRED.items())
+    write_json(archive / "training_logs/v531_teacher_summary.json", {"accepted": accepted, "inputs": len(rows),
+               "passed": passed, "workers": workers, "gpu": [worker["gpu"] for worker in workers],
+               "dtype": [worker["dtype"] for worker in workers]})
+    if not passed:
+        raise ValueError(f"Teacher QC quota not met: {dict(accepted)}")
 
 
 def save_image(path, pixels):
@@ -76,17 +107,21 @@ def archive_pair(archive, row, case, image, parser):
 def label(args):
     archive = args.archive
     require_entry_gate(archive)
-    if torch.cuda.get_device_name(args.device) != "NVIDIA L4" or sha256(args.weights / "model.safetensors") != BASE_SHA256:
-        raise ValueError("Full V5.3.1 labeling requires the approved independent L4 and pinned base weights")
+    hardware = v531_cuda_profile(args.device)
+    batch_size = args.batch or hardware["default_teacher_batch"]
+    if sha256(args.weights / "model.safetensors") != BASE_SHA256:
+        raise ValueError("Full V5.3.1 labeling requires the pinned base weights")
     rows = read_lines(archive / MANIFEST_V53)
     totals = Counter(r["split"] for r in rows)
     if totals["train"] < 1250 or totals["val"] < 90:
         raise ValueError(f"Insufficient authorized V5.3.1 inputs: {totals}")
-    history = read_lines(archive / TEACHER_MANIFEST)
+    selected = rows[args.shard_index::args.shards]
+    manifest, summary = shard_paths(archive, args.shards, args.shard_index)
+    history = read_lines(manifest)
     prior = {r["sample_id"] for r in history}
-    if len(prior) != len(history):
-        raise ValueError("Duplicate V5.3.1 label receipt")
-    pending = [r for r in rows if r["sample_id"] not in prior]
+    if len(prior) != len(history) or not prior <= {r["sample_id"] for r in selected}:
+        raise ValueError("Duplicate or mismatched V5.3.1 label receipt")
+    pending = [r for r in selected if r["sample_id"] not in prior]
     accepted = Counter(r["split"] for r in history if r["accepted"])
     parser = SemanticParser()
     with Image.open(GARMENT) as garment:
@@ -94,9 +129,10 @@ def label(args):
     providers = [getattr(runtime.detector.pose_estimation, name).get_providers() for name in ("session_det", "session_pose")]
     if not all(names and names[0] == "CUDAExecutionProvider" for names in providers):
         raise RuntimeError(f"Both DWpose sessions must prioritize CUDA: {providers}")
-    for offset in range(0, len(pending), args.batch):
+    print(f"V5.3.1 Teacher {hardware} batch={batch_size} shard={args.shard_index + 1}/{args.shards}", flush=True)
+    for offset in range(0, len(pending), batch_size):
         start = perf_counter()
-        batch = pending[offset:offset + args.batch]
+        batch = pending[offset:offset + batch_size]
         cases = []
         for row in batch:
             folder = archive / row["pair"]
@@ -113,15 +149,15 @@ def label(args):
                                  [(c["roi"][3] - c["roi"][1], c["roi"][2] - c["roi"][0]) for c in cases])
         for row, case, image in zip(batch, cases, outputs, strict=True):
             entry = archive_pair(archive, row, case, image, parser)
-            append_record(archive / TEACHER_MANIFEST, entry)
+            append_record(manifest, {**entry, "teacher_gpu": hardware["gpu"], "teacher_dtype": hardware["dtype"]})
             if entry["accepted"]:
                 accepted[row["split"]] += 1
-        print(f"V5.3.1 labels {len(prior) + offset + len(batch)}/{len(rows)} accepted={dict(accepted)} "
+        print(f"V5.3.1 labels {len(prior) + offset + len(batch)}/{len(selected)} accepted={dict(accepted)} "
               f"elapsed={perf_counter() - start:.1f}s", flush=True)
-    passed = all(accepted[split] >= limit for split, limit in REQUIRED.items())
-    write_json(archive / "training_logs/v531_teacher_summary.json", {"accepted": accepted, "inputs": totals,
-               "passed": passed, "dwpose_providers": providers})
-    if not passed:
+    passed = all(accepted[split] >= limit for split, limit in REQUIRED.items()) if args.shards == 1 else None
+    write_json(summary, {"accepted": accepted, "inputs": len(selected), "completed": True,
+               "passed": passed, "dwpose_providers": providers, **hardware, "teacher_batch": batch_size})
+    if passed is False:
         raise ValueError(f"Teacher QC quota not met: {dict(accepted)}")
 
 
@@ -130,10 +166,12 @@ if __name__ == "__main__":
     for name in ("archive", "weights", "source"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
-    parser.add_argument("--batch", default=3, type=int)
+    parser.add_argument("--batch", type=int, help="Defaults to the verified GPU profile")
+    parser.add_argument("--shards", default=1, type=int)
+    parser.add_argument("--shard-index", default=0, type=int)
     args = parser.parse_args()
-    if args.batch < 1:
-        parser.error("--batch must be positive")
+    if (args.batch is not None and args.batch < 1) or not 0 <= args.shard_index < args.shards:
+        parser.error("Use a positive batch and a valid shard index")
     cv2.setNumThreads(1)
     torch.set_num_threads(2)
     label(args)

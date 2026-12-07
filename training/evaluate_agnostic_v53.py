@@ -16,6 +16,7 @@ from training.archive import sha256, write_json
 from training.distill_fashn_lora import load_lora
 from training.evaluate_agnostic_v52 import IDS, LORA_SHA, make_sheet, prepare
 from training.fashn_v15 import BASE_SHA256, FashnV15, NATIVE, pack_noise
+from training.hardware import v531_cuda_profile
 from training.real_sources_v31 import SemanticParser
 from training.teacher_factory import GARMENT, PoseReader, REVISION
 from training.teacher_v30 import psnr
@@ -144,11 +145,13 @@ def render(runtime, cases, rows, parser, archive, mode, steps, guidance, batch):
             Image.fromarray(np.rint(alpha * 255).astype(np.uint8)).save(directory / f"{mode}-alpha.png")
             if mode == "teacher":
                 Image.fromarray(mask.astype(np.uint8) * 255).save(directory / "final-mask.png")
+                image.save(directory / "teacher-raw-roi.png")
             print(f"V5.3.1 {mode} {row['id']} {json.dumps(metrics)}", flush=True)
 
 
 @torch.inference_mode()
 def run(args):
+    hardware = v531_cuda_profile(args.device)
     if sha256(args.weights / "model.safetensors") != BASE_SHA256 or sha256(args.lora) != LORA_SHA:
         raise ValueError("Unexpected base checkpoint or Step-1250 adapter")
     root = args.archive
@@ -178,7 +181,8 @@ def run(args):
         directory = root / "evaluations" / SAMPLES / row["id"]
         directory.mkdir(parents=True, exist_ok=True)
         Image.fromarray(case["preview"]).save(directory / "condition-preview.png")
-    render(runtime, cases, rows, parser, root, "teacher", 20, 1.5, args.batch)
+    batch = args.batch or hardware["default_teacher_batch"]
+    render(runtime, cases, rows, parser, root, "teacher", 20, 1.5, batch)
     load_lora(runtime.core, args.lora, merge=True)
     infer(runtime, cases[:1], rows[:1], 3, 1.)  # Exclude a complete warm-up from the six solo measurements.
     render(runtime, cases, rows, parser, root, "lora", 3, 1., 1)
@@ -198,7 +202,7 @@ def run(args):
                                      "min_ms": min(times), "max_ms": max(times), "includes_transport": False,
                                      "clock": "CUDA-synchronized wall time around Euler sampling, after one warm-up"},
               "base_sha256": BASE_SHA256, "lora_sha256": LORA_SHA, "source_revision": REVISION,
-              "pad_mode": "zero", "dtype": str(runtime.dtype), "gpu": torch.cuda.get_device_name(runtime.device),
+              "pad_mode": "zero", **hardware, "teacher_batch": batch,
               "dwpose_providers": [getattr(runtime.detector.pose_estimation, name).get_providers()
                                    for name in ("session_det", "session_pose")]}
     write_json(root / GATE, report)
@@ -209,9 +213,9 @@ if __name__ == "__main__":
     for name in ("archive", "weights", "source", "lora"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
-    parser.add_argument("--batch", default=2, type=int)
+    parser.add_argument("--batch", type=int, help="Defaults to the verified GPU profile")
     args = parser.parse_args()
-    if args.batch < 1 or not args.device.startswith("cuda"):
+    if (args.batch is not None and args.batch < 1) or not args.device.startswith("cuda"):
         parser.error("Phase 1 requires CUDA and a positive Teacher batch size")
     cv2.setNumThreads(1)
     torch.set_num_threads(2)
