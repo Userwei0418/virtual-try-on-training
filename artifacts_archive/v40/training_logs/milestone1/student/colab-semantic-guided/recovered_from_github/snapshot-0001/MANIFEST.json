@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T06:16:39.303776+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "GITHUB_READBACK.json": {
+      "bytes": 478,
+      "sha256": "ca2d4a8a125842e8c6eabc7e25ee123fc0dc116550b05698052f20997cc54350"
+    },
+    "PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 2367,
+      "sha256": "89a4218b6c6438d40e509cd7f48a81725ff8e8c4bf6def93fc7105f93dad1a17"
+    },
+    "RESUME_MANIFEST.json": {
+      "bytes": 2341,
+      "sha256": "c55b070dd8ec5011f8c7232416d28d0105c0d76d58f5de18dcd555807bca85e9"
+    },
+    "checkpoint_saved_locally.json": {
+      "bytes": 674,
+      "sha256": "0e81e64c7109deb517e7f93939ad2ee875131df7f56ca43531e9ec0f78b75f4d"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "evaluations/convergence_v31/epoch_010.jpg": {
+      "bytes": 133659,
+      "sha256": "448284db4891860687a5a0a845e9e75dab3836fda4fecd9f4001483e6913f29a"
+    },
+    "evaluations/convergence_v31/epoch_015.jpg": {
+      "bytes": 136507,
+      "sha256": "59f830717b9e8538e8a517622abb28fcb4d89097fb1d4e3cf2aecd6a8c5ef839"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1777,
+      "sha256": "91a22068ece9008a504e7f6a901c394d3e1ba6a7528af0fbebb56bba722c89cb"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 432,
+      "sha256": "ae73f88c6a6d18bef556bf2ec6661365ad06e6d75fa157db727f45fcb75aab0f"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 2729720,
+      "sha256": "88873aa5c6384cf75b91af8a2c17cdfe160579bcad002df544d3a168e328cb45"
+    }
+  }
+}
