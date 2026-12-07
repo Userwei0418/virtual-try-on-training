@@ -1,0 +1,16 @@
+{
+  "epoch": 15,
+  "resume_sha256": "194ed9331135cac850f3c16c564a66e54b3adfac8e226a740bede6fb70734e44",
+  "provider_snapshot_manifest_sha256": "adb7c4bca15bcd8df96c94d9bf9910877676e30f9bfafeac9b827f28bcff0d93",
+  "old_worker": "run-bd_zg8m2",
+  "source_sha256": {
+    "training/train_student_v31.py": "88d0bc1a4a65c1f0402dc194556b51515bad6cb1a8c78761039d5d1bdba2ef92"
+  },
+  "loss_settings": {
+    "logo_uv_alignment_weight": 0.8,
+    "mask_positive_weight": 0.28,
+    "visible_fabric_weight": 0.35
+  },
+  "retired": true,
+  "guided_worker": "run-30gottka"
+}
