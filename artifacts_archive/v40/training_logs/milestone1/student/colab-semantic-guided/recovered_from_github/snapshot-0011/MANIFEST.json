@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T07:22:39.013431+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "GITHUB_READBACK.json": {
+      "bytes": 479,
+      "sha256": "5c6d5d924468aac62615fd5152ef38af59c53ea5667aa89378010c0acd55144e"
+    },
+    "PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 2381,
+      "sha256": "d0590fa5736a462cd808a8607cf1a5bed301855a47194f808fa3366d85bec697"
+    },
+    "RESUME_MANIFEST.json": {
+      "bytes": 3020,
+      "sha256": "d6d844df27455582782a051b3afd91b4cc6a551b6d5daff9ef8e4da0c808d4ab"
+    },
+    "checkpoint_saved_locally.json": {
+      "bytes": 674,
+      "sha256": "b0577a918522704fee41298d67773b8640302e6b10b0af0ce03239c3691cad1b"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "evaluations/convergence_v31/epoch_010.jpg": {
+      "bytes": 133659,
+      "sha256": "448284db4891860687a5a0a845e9e75dab3836fda4fecd9f4001483e6913f29a"
+    },
+    "evaluations/convergence_v31/epoch_015.jpg": {
+      "bytes": 136507,
+      "sha256": "59f830717b9e8538e8a517622abb28fcb4d89097fb1d4e3cf2aecd6a8c5ef839"
+    },
+    "evaluations/convergence_v31/epoch_020.jpg": {
+      "bytes": 140985,
+      "sha256": "195b321a13d5c8d0ea69d4fc7294329b8012bb38b310315be3188b2c839193c5"
+    },
+    "evaluations/convergence_v31/epoch_025.jpg": {
+      "bytes": 140667,
+      "sha256": "884f211cd9bb8fe503ee08f3d3b62d2598a8e01e0ea441ac0a74a76a1359d89c"
+    },
+    "evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
+      "bytes": 291627,
+      "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "evaluations/preflight/uv_prior_calibration_v31.json": {
+      "bytes": 1475,
+      "sha256": "f817b28a3bf223a5616d074266123fd57b0ebf537225665a46a7cdf479d63bbf"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1777,
+      "sha256": "91a22068ece9008a504e7f6a901c394d3e1ba6a7528af0fbebb56bba722c89cb"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 432,
+      "sha256": "ae73f88c6a6d18bef556bf2ec6661365ad06e6d75fa157db727f45fcb75aab0f"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 4444534,
+      "sha256": "94b0df6f790ad549480d2e6c1494f50cd53685609564415695960c01eadccb62"
+    }
+  }
+}

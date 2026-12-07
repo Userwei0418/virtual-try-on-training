@@ -1,0 +1,46 @@
+{
+  "architecture": "PFWarpTryOnV31",
+  "torchvision": "0.29.1+cu130",
+  "synthesis": {
+    "checkpoint": "timm/resnet34.ra4_e3600_r224_in1k",
+    "url": "https://huggingface.co/timm/resnet34.ra4_e3600_r224_in1k/resolve/3d148ac100644e64a44c430675df721acddd3300/model.safetensors",
+    "revision": "3d148ac100644e64a44c430675df721acddd3300",
+    "sha256": "efaf289437d52469c302784a482d5a7137565683f16bffc1cba5108ff2f855ad",
+    "implementation_license": "BSD-3-Clause",
+    "checkpoint_license": "Apache-2.0",
+    "checkpoint_terms_verified": true,
+    "license_evidence": "https://huggingface.co/timm/resnet34.ra4_e3600_r224_in1k"
+  },
+  "correspondence": {
+    "architecture": "torchvision RAFT-Small",
+    "initialization": "identity_residual",
+    "checkpoint_loaded": false,
+    "weight_source": "project_training_only",
+    "implementation_license": "BSD-3-Clause",
+    "excluded_checkpoint": "C_T_V2",
+    "excluded_checkpoint_dataset_terms": "https://lmb.informatik.uni-freiburg.de/resources/datasets/SceneFlowDatasets.en.html"
+  },
+  "training_framing": {
+    "landscape_extreme": "nose_above_frame_with_two_visible_shoulders",
+    "extreme_horizontal_shoulder_span": [
+      0.42,
+      0.86
+    ],
+    "bulky_augmentation_probability": 0.45
+  },
+  "semantic_parser": {
+    "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+    "asset": "selfie_multiclass_256x256",
+    "source": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"
+  },
+  "pretrained_backbones": false,
+  "pretrained_synthesis": true,
+  "config": {
+    "backbone": "resnet34",
+    "raft_scale": 1.0,
+    "pretrained_correspondence": false
+  },
+  "logo_uv_alignment_weight": 0.8,
+  "mask_positive_weight": 0.28,
+  "visible_fabric_weight": 0.35
+}
