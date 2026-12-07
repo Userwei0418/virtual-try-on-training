@@ -1,0 +1,17 @@
+{
+  "mode": "lora",
+  "gpus": [
+    "Tesla T4"
+  ],
+  "amp_dtype": "torch.float16",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "dataset": {
+    "train_real": 998,
+    "val_real": 55,
+    "train_rescued_flow": 178,
+    "canonical_manifest_sha256": "e96f62e049c79306d2cea4a40aca86315d7050bb5b843bea95eb387a005d95c3"
+  },
+  "lora_closeup_augmentation": true
+}
