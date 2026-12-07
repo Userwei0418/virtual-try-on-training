@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "val/bulk": 5,
+    "val/desk": 5,
+    "val/flow": 5
+  },
+  "rejected": {
+    "no_authentic_outerwear_or_raised_arm": 9,
+    "insufficient_visible_skin": 2,
+    "monochrome_or_sepia": 9,
+    "unnatural_skin_chrominance": 5,
+    "native_crop": 2,
+    "source_metadata_or_blacklist": 12
+  },
+  "held_out_flow_frames": 96,
+  "synthetic_clothing_overlays": 0
+}

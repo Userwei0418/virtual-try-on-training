@@ -19,6 +19,8 @@ CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SCRIPT = """
 const samples = window.pfwarpBench = {display: [], neural: [], current: null, last: -1, time: -1, connections: [], packet: null};
 samples.capture = {};
+samples.sentFrames = [];
+samples.receivedFrames = [];
 const NativeWorker = window.Worker;
 window.Worker = class extends NativeWorker {
   constructor(url, options) {
@@ -46,7 +48,11 @@ window.WebSocket = class extends NativeWebSocket {
     this.addEventListener("message", event => {
       if (!(event.data instanceof ArrayBuffer) || event.data.byteLength < 20) return;
       const meta = new DataView(event.data);
-      if (meta.getUint32(0) === 0x56544f4e) return;
+      if (meta.getUint32(0) === 0x56544f4e) {
+        if (meta.byteLength >= 32) samples.receivedFrames.push([performance.now(), meta.getUint32(12, true),
+          meta.getUint8(5), meta.getFloat32(24, true), meta.getFloat32(28, true)]);
+        return;
+      }
       samples.current = {id:meta.getUint32(0, true), sent:meta.getFloat64(4, true),
                          model:meta.getFloat32(12, true), server:meta.getFloat32(16, true)};
     });
@@ -55,6 +61,7 @@ window.WebSocket = class extends NativeWebSocket {
     if (buffer instanceof ArrayBuffer && buffer.byteLength > 540) {
       const meta = new DataView(buffer);
       const v3 = meta.getUint32(0) === 0x56544f4e;
+      if (v3) samples.sentFrames.push([performance.now(), meta.getUint32(12, true), meta.getFloat64(16, true)]);
       const data = new Float32Array(buffer, v3 ? 24 : 12,132);
       samples.packet = {bytes:buffer.byteLength, nonfinite:data.filter(n=>!Number.isFinite(n)).length,
                         max:Math.max(...data.map(n=>Math.abs(n)))};
@@ -89,13 +96,14 @@ document.querySelector("#stage").addEventListener("vton-neural-paint", ({detail}
   if (detail.id <= samples.last) return;
   const now = performance.now();
   samples.last = detail.id;
-  samples.neural.push({painted:now, e2e:now-detail.sent, model:detail.model, server:detail.server, method:detail.method});
+  samples.neural.push({painted:now, id:detail.id, e2e:now-detail.sent, model:detail.model, server:detail.server, method:detail.method});
 });
 true
 """
 
 
-async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframes=False, startup_timeout=None):
+async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframes=False, startup_timeout=None,
+                    trace_output=None):
     async with connect(debugger, max_size=8 << 20) as socket:
         next_id = 0
 
@@ -169,6 +177,7 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
         metric_socket = await evaluate("pfwarpBench.engineSocket") if require_keyframes else None
         keyframes_before = await keyframe_metrics(metric_socket) if metric_socket else None
         await evaluate("pfwarpBench.neural.length = pfwarpBench.display.length = 0; "
+                       "pfwarpBench.sentFrames.length = pfwarpBench.receivedFrames.length = 0; "
                        "pfwarpBench.capture = {}; pfwarpBench.started = performance.now()")
         await asyncio.sleep(seconds)
         result = await evaluate("({...pfwarpBench, observedMs: performance.now() - pfwarpBench.started})")
@@ -185,6 +194,13 @@ async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframe
             return len(times) / observed_seconds
 
         started = result["started"]
+        if trace_output is not None:
+            trace_output.parent.mkdir(parents=True, exist_ok=True)
+            write_json(trace_output, {"observed_ms": result["observedMs"],
+                       "display_ms": [t - started for t in display],
+                       "sent": [[t - started, frame, captured - started] for t, frame, captured in result["sentFrames"]],
+                       "received": [[row[0] - started, *row[1:]] for row in result["receivedFrames"]],
+                       "painted": [{**row, "painted": row["painted"] - started} for row in neural]})
 
         def cadence(times):
             stamps = np.asarray(times) - started
@@ -291,7 +307,7 @@ async def run(args):
             else:
                 raise RuntimeError("Chrome started but its local benchmark page never became ready")
             result = await run_probe(page["webSocketDebuggerUrl"], args.frontend, args.seconds, args.mode,
-                                     args.require_keyframes, args.startup_timeout)
+                                     args.require_keyframes, args.startup_timeout, getattr(args, "trace_output", None))
             result["clip_sha256"] = sha256(args.clip)
             result["checkpoint_state"] = args.checkpoint_state
             result["background_throttling_disabled"] = args.active_tab
@@ -328,6 +344,7 @@ if __name__ == "__main__":
     parser.add_argument("--chrome", type=Path, default=CHROME)
     parser.add_argument("--seconds", type=int, default=18)
     parser.add_argument("--startup-timeout", type=int, help="Maximum wait for real neural paints before the timed sample")
+    parser.add_argument("--trace-output", type=Path, help="Save capture, transport, and paint timestamps for cadence diagnosis")
     parser.add_argument("--active-tab", action="store_true", help="Use foreground scheduling for the isolated replay tab")
     parser.add_argument("--mode", choices=("raw", "neural", "fashn_livemirror"), default="neural")
     parser.add_argument("--require-keyframes", action="store_true")

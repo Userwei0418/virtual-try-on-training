@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "live_worker_port": 8781,
+  "attempts": [
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "seconds": 55,
+      "browser_display_fps": 29.704716214572635,
+      "e2e_p95_ms": 101.20999994278098,
+      "fashn_optical_flow_fps": 28.70486346561211,
+      "fashn_optical_flow_cadence": {
+        "window_seconds": 5,
+        "min_window_fps": 22.4,
+        "min_window_start_seconds": 45.045200000047686,
+        "longest_gap_ms": 334.2999999523163
+      },
+      "local_proof_sha256": "73fd069b36dd41f44c0e1364c0f7ee36e0c6c091ba8de0002e68ed78ea05c26b"
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "seconds": 55,
+      "browser_display_fps": 29.39893094796553,
+      "e2e_p95_ms": 100.89999983310554,
+      "fashn_optical_flow_fps": 29.01712664994,
+      "fashn_optical_flow_cadence": {
+        "window_seconds": 5,
+        "min_window_fps": 23.8,
+        "min_window_start_seconds": 34.26920000004768,
+        "longest_gap_ms": 383.40000009536743
+      },
+      "local_proof_sha256": "7d81ad4e453b0c538b544de7f07178ec91e9f220166f0f2db7f9c6e6ae2e1579"
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "seconds": 55,
+      "browser_display_fps": 29.943930127219485,
+      "e2e_p95_ms": 68.36500006675813,
+      "fashn_optical_flow_fps": 29.598493167646218,
+      "fashn_optical_flow_cadence": {
+        "window_seconds": 5,
+        "min_window_fps": 25.2,
+        "min_window_start_seconds": 4.319700000047684,
+        "longest_gap_ms": 483.40000009536743
+      },
+      "local_proof_sha256": "9f4431c7cc97384fbfabe6199e5976cc7ffdd96270276d500bb49ab6a30243ca"
+    }
+  ],
+  "first_dip_trace": "45.045–50.045s: display 141, sent 115, received 115, painted 112",
+  "second_dip_trace": "34.269–39.269s: display 133, sent 124, received 120, painted 119",
+  "changes": [
+    "shared semantic parser",
+    "four LiveMirror transport slots and two resize slots",
+    "bounded chronological canvas paint queue"
+  ]
+}

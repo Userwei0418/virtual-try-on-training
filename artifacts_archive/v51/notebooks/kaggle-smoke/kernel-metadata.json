@@ -1,0 +1,17 @@
+{
+  "id": "zhouwei04/pfwarp-v51-fast-canvas-smoke",
+  "title": "pfwarp v51 fast canvas smoke",
+  "code_file": "smoke.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "zhouwei04/pfwarp-v51-smoke-inputs-20261207"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

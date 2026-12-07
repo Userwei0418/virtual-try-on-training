@@ -244,6 +244,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
         if standalone or app.state.engine.semantic:
             from training.real_sources_v31 import SemanticParser
             app.state.native_parser = await asyncio.to_thread(SemanticParser)
+            if keyframe_renderer is not None and keyframe_renderer.semantic_parser is None:
+                keyframe_renderer.semantic_parser = app.state.native_parser
         app.state.gpu = asyncio.Lock()
         app.state.times = defaultdict(lambda: deque(maxlen=600))
         app.state.keyframes = deque(maxlen=600)

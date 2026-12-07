@@ -112,9 +112,23 @@ def garment_patch_indices(foreground, patch_size, dilation):
     return active
 
 
+def native_rope_grid(ids, shape, patch_size, rope_scale):
+    if rope_scale == 1.:
+        return ids
+    if rope_scale != 1.5 or tuple(shape) != FAST:
+        raise ValueError("Native RoPE interpolation at 1.5 is defined on the 576x384 fast canvas")
+    rows = torch.linspace(0, NATIVE[0] // patch_size - 1, shape[0] // patch_size, device=ids.device)
+    cols = torch.linspace(0, NATIVE[1] // patch_size - 1, shape[1] // patch_size, device=ids.device)
+    projected = ids.clone()
+    projected[..., 1] = rows[ids[..., 1].long()]
+    projected[..., 2] = cols[ids[..., 2].long()]
+    return projected
+
+
 class FashnV15:
     def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False,
-                 *, dtype=None, load_pose_detector=True, garment_shape=None, prune_garment_bg=False, garment_dilation=3):
+                 *, dtype=None, load_pose_detector=True, garment_shape=None, prune_garment_bg=False, garment_dilation=3,
+                 rope_scale=1.):
         self.device = torch.device(device)
         self.cooperative = cooperative and self.device.type == "mps"
         self.modules, pose, self.utils = upstream(source, cooperative=self.cooperative)
@@ -168,10 +182,12 @@ class FashnV15:
                 self.null_garment_tokens = self.null_garment_tokens.index_select(1, indices)
                 g_ids = g_ids.index_select(1, indices)
             _, x_ids = self.modules.prepare(torch.empty(1, 1, self.shape[0] // patch, self.shape[1] // patch))
+            x_ids = native_rope_grid(x_ids, self.shape, patch, rope_scale)
+            g_ids = native_rope_grid(g_ids.cpu(), self.garment_shape, patch, rope_scale)
             # The upstream rotary math uses float64, which Apple MPS lacks.
             # Positions are fixed for a canvas, so compute once on CPU.
             self.x_position = self.core.pe_embedder(x_ids).to(self.device)
-            self.g_position = self.core.pe_embedder(g_ids.cpu()).to(self.device)
+            self.g_position = self.core.pe_embedder(g_ids).to(self.device)
             self.position = self.x_position
             self.both_positions = torch.cat((self.g_position, self.x_position), dim=2)
 

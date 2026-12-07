@@ -2,17 +2,26 @@ const MAGIC = 0x56544f4e;
 const HEADER = 32;
 const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
+const LIVEMIRROR_IN_FLIGHT = 4;
+const LIVEMIRROR_CAPTURE_SLOTS = 2;
+const MAX_BUFFERED_BYTES = 1500000;
+const MAX_PREPARED_AGE_MS = 180;
+const MAX_QUEUED_PAINTS = 2;
+const MAX_QUEUED_PAINT_AGE_MS = 80;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
-  const semantic = ["v31", "v41", "v43", "v50"].includes(document.body.dataset.neuralVersion);
+  const semantic = ["v31", "v41", "v43", "v50", "v51"].includes(document.body.dataset.neuralVersion);
   const version = semantic ? 4 : 3;
 
   const view = (overlay || stage).getContext("2d");
   const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
-  let stream, capture, latest, queued, ready, mirror, status, id = 0;
-  let preparing, prepared, reconnectTimer;
+  let stream, capture, latest, ready, mirror, status, id = 0;
+  let prepared, reconnectTimer;
+  let preparing = 0, newestPreparedId = 0;
+  let inFlightLimit = MAX_IN_FLIGHT, captureSlots = 1;
   let painted = 0;
   let overlayActive = false;
+  const queuedPaints = [];
   const pending = new Map();
 
   function stop() {
@@ -24,20 +33,22 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     capture = undefined;
     ready = false;
     latest?.bitmap?.close();
-    latest = queued = undefined;
+    latest = undefined;
+    queuedPaints.length = 0;
     if (overlayActive) view.clearRect(0, 0, view.canvas.width, view.canvas.height);
     overlayActive = false;
     prepared?.bitmap.close();
-    preparing = prepared = undefined;
+    preparing = 0;
+    prepared = undefined;
     pending.clear();
   }
 
   function sendPrepared() {
-    if (!prepared || pending.size >= MAX_IN_FLIGHT || !capture || stream?.readyState !== WebSocket.OPEN
-        || stream.bufferedAmount > 600000) return;
+    if (!prepared || pending.size >= inFlightLimit || !capture || stream?.readyState !== WebSocket.OPEN
+        || stream.bufferedAmount > MAX_BUFFERED_BYTES) return;
     const job = prepared;
     prepared = undefined;
-    if (job.mirror !== mirror || performance.now() - job.sent > 42) {
+    if (job.mirror !== mirror || performance.now() - job.sent > MAX_PREPARED_AGE_MS) {
       job.bitmap.close();
       return;
     }
@@ -50,6 +61,8 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     const photoreal = mode === "fashn_livemirror";
     const protocol = photoreal ? "fashn-livemirror-v4" : (semantic ? "pfwarp-v31" : "pfwarp-v30");
     stop();
+    inFlightLimit = photoreal ? LIVEMIRROR_IN_FLIGHT : MAX_IN_FLIGHT;
+    captureSlots = photoreal ? LIVEMIRROR_CAPTURE_SLOTS : 1;
     onStatus("正在连接全画幅实时试衣");
     const socketPort = document.body.dataset.neuralPort || "8771";
     const socket = new WebSocket(`ws://127.0.0.1:${socketPort}/ws`, protocol);
@@ -140,10 +153,13 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
         latest?.bitmap?.close();
         const received = performance.now();
         const sent = meta.getFloat64(16, true);
-        // On the 1:1 overlay, keep the immediately preceding result for one display tick.
-        // This avoids dropping real updates when two replies arrive between animation frames.
-        queued = direct && latest?.pixels && latest.id > painted && latest.mirror === job.mirror
-          && sent - latest.sent <= 37 ? latest : undefined;
+        // Short server stalls can send several distinct patches back together.
+        // Keep the latest pending paints in order while they are still useful.
+        if (direct && latest?.pixels && latest.id > painted && latest.mirror === job.mirror
+            && sent - latest.sent <= 2 * MAX_QUEUED_PAINT_AGE_MS) {
+          queuedPaints.push(latest);
+          if (queuedPaints.length > MAX_QUEUED_PAINTS) queuedPaints.shift();
+        }
         latest = {id: frameId, bitmap, pixels: direct ? pixels : null, left, top,
           mirror: job.mirror, sent,
           modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
@@ -164,8 +180,9 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   function draw(video, frame, mirrored, now) {
     mirror = mirrored;
     const width = view.canvas.width, height = view.canvas.height;
-    const visible = queued && queued.mirror === mirrored && now - queued.received < 33 ? queued : latest;
-    queued = undefined;
+    while (queuedPaints.length && (queuedPaints[0].id <= painted || queuedPaints[0].mirror !== mirrored
+        || now - queuedPaints[0].received >= MAX_QUEUED_PAINT_AGE_MS)) queuedPaints.shift();
+    const visible = queuedPaints.shift() || latest;
     const fresh = visible && visible.mirror === mirrored && now - visible.received < 180;
     if (overlay) {
       // Native video updates underneath the overlay without repainting its pixels.
@@ -196,25 +213,31 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   }
 
   function submit(video, now, mirrored) {
-    if (!ready || !capture || preparing || stream?.readyState !== WebSocket.OPEN
-        || stream.bufferedAmount > 600000 || !video.videoWidth || !video.videoHeight) return false;
+    if (!ready || !capture || preparing >= captureSlots || stream?.readyState !== WebSocket.OPEN
+        || stream.bufferedAmount > MAX_BUFFERED_BYTES || !video.videoWidth || !video.videoHeight) return false;
     mirror = mirrored;
     const landscape = video.videoWidth >= video.videoHeight;
     const [width, height] = landscape ? [576, 320] : [384, 576];
     const worker = capture;
     const job = {id: ++id, width, height, mirror: mirrored, sent: now};
-    preparing = createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"});
-    preparing.then(bitmap => {
+    preparing++;
+    createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"}).then(bitmap => {
       if (worker !== capture) {
         bitmap.close();
         return;
       }
-      preparing = undefined;
+      preparing--;
+      // A slower resize can finish after the newer frame has already been sent.
+      if (job.id <= newestPreparedId) {
+        bitmap.close();
+        return;
+      }
+      newestPreparedId = job.id;
       prepared?.bitmap.close();
       prepared = {...job, bitmap};
       sendPrepared();
     }, () => {
-      if (worker === capture) preparing = undefined;
+      if (worker === capture) preparing--;
     });
     return true;
   }

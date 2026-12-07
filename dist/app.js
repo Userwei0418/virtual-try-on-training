@@ -3,7 +3,7 @@ import { createDemo, createRenderer } from "./render.js";
 import { createNeuralStream } from "./neural-stream.js";
 import { createNeuralStreamV30 } from "./neural-stream-v30.js";
 
-const fullFrameNeural = ["v30", "v31", "v41", "v43", "v50"].includes(document.body.dataset.neuralVersion);
+const fullFrameNeural = ["v30", "v31", "v41", "v43", "v50", "v51"].includes(document.body.dataset.neuralVersion);
 
 const ui = Object.fromEntries([
   "stage", "video", "camera", "demo", "occlusion", "mirror", "source-dot", "source-status",

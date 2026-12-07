@@ -26,7 +26,7 @@ DEPICTIONS = re.compile(r"\b(statue|statuette|sculpture|figurine|mannequin|puppe
 OUTERWEAR = re.compile(r"\b(jacket|sweater|hoodie|sweatshirt|coat|fleece|jumper|knitwear|crewneck)\b", re.I)
 
 
-def fit_webcam(rgb, points, bounds, category, rng):
+def fit_webcam(rgb, points, bounds, category, rng, *, max_shoulder_y=None):
     h, w = rgb.shape[:2]
     left, top, right, bottom = bounds
     observed = rgb[top:bottom, left:right]
@@ -47,6 +47,8 @@ def fit_webcam(rgb, points, bounds, category, rng):
     width = min(width, ow, oh * ratio)
     height = width / ratio
     shoulders = points[11:13, :2] * (ow, oh)
+    if max_shoulder_y is not None:
+        y = max(y, float(shoulders[:, 1].mean()) - max_shoulder_y * height)
     x = float(np.clip(x, max(0., shoulders[:, 0].max() - width), min(ow - width, shoulders[:, 0].min())))
     y = float(np.clip(y, max(0., shoulders[:, 1].max() - .92 * height), min(oh - height, shoulders[:, 1].min())))
     if not (0 <= x <= ow - width + .01 and 0 <= y <= oh - height + .01):
@@ -56,6 +58,8 @@ def fit_webcam(rgb, points, bounds, category, rng):
     points[:, :2] = (points[:, :2] * (ow, oh) - (x, y)) / (width, height)
     points[:, 2] *= ow / width
     points[((points[:, :2] < 0) | (points[:, :2] > 1)).any(axis=1), 3] = .01
+    if max_shoulder_y is not None and points[11:13, 1].mean() > max_shoulder_y + .01:
+        return None
     span = float(np.linalg.norm((points[11, :2] - points[12, :2]) * (1., 1. / ratio)))
     if points[11:13, 3].min() < .35 or not .20 <= span <= .89:
         return None
