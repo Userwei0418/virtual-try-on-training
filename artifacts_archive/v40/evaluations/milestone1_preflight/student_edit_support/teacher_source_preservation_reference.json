@@ -1,0 +1,49 @@
+{
+  "scope": "Reference-only diagnostic; no prediction, tuned weights or release scores.",
+  "values": {
+    "portrait": {
+      "input_unchanged": {
+        "mean_psnr": 16.568969535827637,
+        "p05_psnr": 11.213262367248536,
+        "samples": 55
+      },
+      "teacher_preserve_face_and_hair": {
+        "mean_psnr": 51.498399491743605,
+        "p05_psnr": 31.978989791870116,
+        "samples": 55
+      },
+      "teacher_preserve_face_hair_and_confident_room": {
+        "mean_psnr": 51.498399491743605,
+        "p05_psnr": 31.978989791870116,
+        "samples": 55
+      },
+      "teacher_inside_edit_labels_preserve_source_elsewhere": {
+        "mean_psnr": 30.783239607377485,
+        "p05_psnr": 23.847957611083984,
+        "samples": 55
+      }
+    },
+    "closeup": {
+      "input_unchanged": {
+        "mean_psnr": 13.380005359649658,
+        "p05_psnr": 7.197371864318848,
+        "samples": 55
+      },
+      "teacher_preserve_face_and_hair": {
+        "mean_psnr": 47.36605113636364,
+        "p05_psnr": 30.3243709564209,
+        "samples": 55
+      },
+      "teacher_preserve_face_hair_and_confident_room": {
+        "mean_psnr": 47.36605113636364,
+        "p05_psnr": 30.3243709564209,
+        "samples": 55
+      },
+      "teacher_inside_edit_labels_preserve_source_elsewhere": {
+        "mean_psnr": 29.902130230990323,
+        "p05_psnr": 19.250410652160646,
+        "samples": 55
+      }
+    }
+  }
+}

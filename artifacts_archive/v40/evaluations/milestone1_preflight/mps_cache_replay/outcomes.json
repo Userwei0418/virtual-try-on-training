@@ -1,0 +1,11 @@
+{
+  "scope": "Isolated M5 LiveMirror preview with native selected adapter and an intermediate warm start.",
+  "trial_3_foreground_browser_min_5_second_fps": 23.8,
+  "trial_3_generated_keyframes": 1,
+  "trial_4_startup_outcome": "Expired without a completed generated keyframe. 1215 effective warm-start updates recorded.",
+  "keyframe_driver_memory_bytes": {
+    "before_cache_release": 3263889408,
+    "after_cache_release": 2190147584
+  },
+  "allocator_experiment_adopted": false
+}

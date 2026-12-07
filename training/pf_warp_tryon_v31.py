@@ -242,6 +242,15 @@ def uv_to_image_displacement(grid, offset):
     return torch.stack(((by * u - ay * v) / stable, (ax * v - bx * u) / stable), dim=-1)
 
 
+def dilate_mask(mask, radius):
+    size = 2 * radius + 1
+    if mask.device.type == "mps":
+        # A square maximum equals the consecutive horizontal and vertical maxima.
+        horizontal = F.max_pool2d(mask, (1, size), stride=1, padding=(0, radius))
+        return F.max_pool2d(horizontal, (size, 1), stride=1, padding=(radius, 0))
+    return F.max_pool2d(mask, size, stride=1, padding=radius)
+
+
 class PFWarpTryOnV31(nn.Module):
     def __init__(self, backbone="resnet34", pretrained=True, raft_scale=1.0, synthesis_scale=1.0,
                  pretrained_correspondence=True):
@@ -270,7 +279,7 @@ class PFWarpTryOnV31(nn.Module):
         warp = F.grid_sample(garment, grid.to(garment.dtype), align_corners=False)
         rgb, alpha = warp[:, :3], warp[:, 3:]
         identity = (parse[:, 1:2] + parse[:, 3:4]).clamp(0, 1)
-        face_core = F.max_pool2d((identity >= .50).to(person.dtype), 5, stride=1, padding=2)
+        face_core = dilate_mask((identity >= .50).to(person.dtype), 2)
         head = torch.maximum(pose[:, 9:10], torch.maximum(identity, face_core))
         results = dict(coarse_warp=initial, flow=delta, sample_grid=grid, uv_prior=uv, warped_rgb=rgb,
                        warped_alpha=alpha, head_keepout=head, delta_tps_4x4=control, delta_local=local)
@@ -284,10 +293,14 @@ class PFWarpTryOnV31(nn.Module):
         shaded = (rgb * shading + .06 * raw[:, 3:6].tanh() * border).clamp(0, 1)
         fg_logits = raw[:, 6:7]
         foreground = fg_logits.sigmoid()
-        cloth_mask = alpha * (1 - foreground) * (1 - head)
+        old_clothes = dilate_mask(parse[:, 4:5], 5)
+        # The original clothes and the pose-anchored garment define where an edit
+        # can appear, even when the learned residual grid drifts into the room.
+        garment_support = (old_clothes > .15) | (initial[:, 3:4] >= .03)
+        editable = (1 - head) * garment_support
+        cloth_mask = alpha * (1 - foreground) * editable
         erase_logits = raw[:, 7:8] - 12 * head
-        dilated_clothes = F.max_pool2d(parse[:, 4:5], kernel_size=11, stride=1, padding=5).clamp(.15, 1.)
-        erase = erase_logits.sigmoid() * (1 - head) * dilated_clothes
+        erase = erase_logits.sigmoid() * editable * old_clothes.clamp(.15, 1.)
         visible_core = (alpha >= .985) & (foreground <= .5)
         erase = erase.masked_fill(visible_core, 0.)
         erased_person = torch.lerp(person, generated, erase)

@@ -1,0 +1,8 @@
+{
+  "intermediate_epoch": 16,
+  "garment_focus": "The source clothes and geometric prior remove disconnected wall patches without a rectangular crop.",
+  "normal_closeup": "Logo still distorted and sleeves dirty.",
+  "wide_closeup": "Logo missing with a broad light spot and visibly synthetic forearms.",
+  "quality_gate_passed": false,
+  "cloud_training_source_changed": false
+}

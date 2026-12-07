@@ -1,0 +1,69 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "fashn_livemirror",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "startup_timeout_seconds": 150,
+  "seconds": 75,
+  "observed_seconds": 75.04059999990463,
+  "display_frames": 2201,
+  "browser_display_fps": 29.33078893296159,
+  "display_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 27.8,
+    "min_window_start_seconds": 40.7925,
+    "longest_gap_ms": 235.09999990463257
+  },
+  "neural_painted_frames": 2081,
+  "browser_e2e_fps": 27.73165459767972,
+  "e2e_p50_ms": 51.19999999999709,
+  "e2e_p95_ms": 117.90000014305406,
+  "browser_model_p95_ms": 19.50604248046875,
+  "server_p50_ms": 15.344959259033203,
+  "server_p95_ms": 50.68916702270508,
+  "active_ui": "光流合成 45.1 ms · 本机往返 116.7 ms",
+  "socket": [
+    {
+      "status": "open",
+      "protocol": "fashn-livemirror-v4"
+    }
+  ],
+  "last_outbound_packet": {
+    "bytes": 553512,
+    "nonfinite": 0,
+    "max": 2.3064346313476562
+  },
+  "capture": {
+    "sent": 2084,
+    "webcodecs": 2084
+  },
+  "update_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 23.8,
+    "min_window_start_seconds": 38.7085,
+    "longest_gap_ms": 517.3000001907349
+  },
+  "fashn_optical_flow_frames": 2081,
+  "fashn_optical_flow_fps": 27.73165459767972,
+  "fashn_optical_flow_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 23.8,
+    "min_window_start_seconds": 38.7085,
+    "longest_gap_ms": 517.3000001907349
+  },
+  "warm_start_frames": 0,
+  "fashn_keyframes_during_sample": 1,
+  "latest_keyframe_ms": 37612.17408301309,
+  "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+  "checkpoint_state": "intermediate",
+  "background_throttling_disabled": true,
+  "student_sha256": "69c3f09b0c65cf1a0c3379a8f61b8f802ebde19cc6c59c67832b167f65cb5544",
+  "lora_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "pretrained_feature_scales": {
+    "raft_scale": 0.5,
+    "synthesis_scale": 0.5
+  }
+}

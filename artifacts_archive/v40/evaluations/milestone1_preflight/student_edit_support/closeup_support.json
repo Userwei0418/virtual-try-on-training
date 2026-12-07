@@ -1,0 +1,27 @@
+{
+  "epoch": 16,
+  "checkpoint_sha256": "9288f38518e3bd8af34a3476a6cce8f51021ce22069f76329f1d11e04f0c4335",
+  "scope": "Intermediate Student ROI diagnostic",
+  "cases": {
+    "normal_indoor_shirt": {
+      "source_sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "input_resolution": [
+        1280,
+        720
+      ],
+      "background_alpha_max": 0.0,
+      "fully_protected_face_alpha_max": 0.0,
+      "pixels_outside_edited_region_preserved": true
+    },
+    "wide_outerwear": {
+      "source_sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "input_resolution": [
+        1280,
+        720
+      ],
+      "background_alpha_max": 0.0,
+      "fully_protected_face_alpha_max": 0.0,
+      "pixels_outside_edited_region_preserved": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T06:25:53.428092+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "closeup_support.jpg": {
+      "bytes": 53343,
+      "sha256": "36b61d4d0f733a0b68036f37f2f5c740c7dbdf07097fd0d52c33be998a7ea83f"
+    },
+    "closeup_support.json": {
+      "bytes": 817,
+      "sha256": "2ef57ead01f093e9404b8897fb693e1f5f2903b4e8f937cc4c171680e35a4446"
+    },
+    "heldout-ablation.jpg": {
+      "bytes": 118427,
+      "sha256": "033b36b6bcbdd5eafdac8daa891b074e23d681672668b1713d584c8c5b875ee5"
+    },
+    "heldout-ablation.json": {
+      "bytes": 3297,
+      "sha256": "1eb8bec345321e3ee359868d685bbadc3a585e55bab3e5adaea16230dac4cf40"
+    },
+    "integrated_heldout.json": {
+      "bytes": 3278,
+      "sha256": "cb21079327c2d472c0712b9a1bd78e0af3c87346282aa2ea48ded8018dcb1153"
+    },
+    "teacher_source_preservation_reference.json": {
+      "bytes": 1426,
+      "sha256": "4b30a82ee76fd4f4ec4e247450a248ba12e3c867700917af006f93bc225a84e4"
+    },
+    "visual_review.json": {
+      "bytes": 380,
+      "sha256": "9313e8e92857a99fbf701cba8ac593966dfda7dc46a23330f2692a645a75f078"
+    }
+  }
+}
