@@ -1,0 +1,442 @@
+{
+  "cases": [
+    {
+      "id": "oi-38dde2b71edf6611",
+      "input": "datasets/inputs/oi-38dde2b71edf6611.png",
+      "sha256": "55e114f052afaf08f4b03c0f262b076d10b3d560a6a60906b42f4d895ceaa6c0",
+      "seed": 4577548811526338081,
+      "provenance": {
+        "sample_id": "oi-38dde2b71edf6611",
+        "identity": "oi-38dde2b71edf6611",
+        "job_id": "open-images-flickr-https://www.flickr.com/people/61192342@N03/",
+        "image_id": "38dde2b71edf6611",
+        "source_url": "https://open-images-dataset.s3.amazonaws.com/validation/38dde2b71edf6611.jpg",
+        "license": "CC-BY-2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "attribution": "Jassim msahri",
+        "author_url": "https://www.flickr.com/people/61192342@N03/",
+        "title": "في كل لحظة أشتاقلك &quot; @yousef_alraeesi  by Me",
+        "original_url": "https://www.flickr.com/photos/61192342@N03/11478354484/",
+        "dataset": "https://storage.googleapis.com/openimages/web/download_v7.html",
+        "source_kind": "licensed_photo",
+        "annotation_box": [
+          0.216606,
+          0.288809,
+          0.687726,
+          0.980144
+        ],
+        "crop_xyxy": [
+          113,
+          0,
+          812,
+          1024
+        ],
+        "shoulder_span": 0.3782995343208313,
+        "clothes_fraction": 0.119537353515625,
+        "original_sha256": "46a567e2424670ca60cfb9359e46abe0cfd9f4573ff3441a060fe91c382024be",
+        "perceptual_hash": "ffcd30e146f18126",
+        "input_sha256": "9c2491678bb1e6a0185422c5a0f79e2f6176dc090157127d3297e0e3c546940d",
+        "pair": "datasets/inputs/oi-38dde2b71edf6611",
+        "split": "val",
+        "person_name": "person.png",
+        "transform": "subject crop, Lanczos, edge padding",
+        "parser_sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+        "category_v51": "desk",
+        "parent_sha256": "bf86b8642509f620c4e4f81ce735daf8be7a8d344890c4bdaf636fe3428a75a6",
+        "source_crop": [
+          146.73348024014788,
+          488.99921345717604,
+          342.496459193768,
+          192.6542582964945
+        ],
+        "active_sha256": "55e114f052afaf08f4b03c0f262b076d10b3d560a6a60906b42f4d895ceaa6c0",
+        "active_box": [
+          0,
+          180,
+          384,
+          216
+        ],
+        "skin_qc": {
+          "median_saturation": 0.43137254901960786,
+          "rgb_correlation": 0.7415454121207675,
+          "parsed_skin_fraction": 0.07503255208333333,
+          "human_skin_chrominance_fraction": 0.7731983610508556
+        },
+        "seed": 4577548811526338081
+      },
+      "roi": [
+        0,
+        0,
+        768,
+        432
+      ],
+      "active_box": [
+        0,
+        270,
+        576,
+        324
+      ],
+      "teacher": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 54.482371079811436,
+        "scene_pixels": 46418,
+        "retained_original_clothes_ratio": 0.003939014290871254,
+        "original_clothes_pixels": 188372,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.7672375337577161,
+        "matte_fraction": 0.7479323398919753,
+        "numerical_pass": true,
+        "batch_inference_seconds": 33.830387202,
+        "inference_batch_size": 2
+      },
+      "lora": {
+        "background_psnr_db": 84.2540907856152,
+        "raw_background_psnr_db": 49.58881627827711,
+        "scene_pixels": 46418,
+        "retained_original_clothes_ratio": 0.012241734440362686,
+        "original_clothes_pixels": 188372,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.7672375337577161,
+        "matte_fraction": 0.7358699845679012,
+        "numerical_pass": true,
+        "batch_inference_seconds": 3.4705022559999748,
+        "inference_batch_size": 2
+      }
+    },
+    {
+      "id": "oi-03feb3e6845bc3aa",
+      "input": "datasets/inputs/oi-03feb3e6845bc3aa.png",
+      "sha256": "cc38730b895441c8fbec81f6ac90e296d65b0043f7809185b6ed8fdaf9efac1f",
+      "seed": 4450282638664586912,
+      "provenance": {
+        "sample_id": "oi-03feb3e6845bc3aa",
+        "identity": "oi-03feb3e6845bc3aa",
+        "job_id": "open-images-flickr-https://www.flickr.com/people/dc07703/",
+        "image_id": "03feb3e6845bc3aa",
+        "source_url": "https://open-images-dataset.s3.amazonaws.com/validation/03feb3e6845bc3aa.jpg",
+        "license": "CC-BY-2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "attribution": "Daren Clarke",
+        "author_url": "https://www.flickr.com/people/dc07703/",
+        "title": "Chef Richard Corrigan - MasterClass (70)",
+        "original_url": "https://www.flickr.com/photos/dc07703/6881088206",
+        "dataset": "https://storage.googleapis.com/openimages/web/download_v7.html",
+        "source_kind": "licensed_photo",
+        "annotation_box": [
+          0.297917,
+          0.132812,
+          0.864583,
+          0.870313
+        ],
+        "crop_xyxy": [
+          130,
+          22,
+          761,
+          968
+        ],
+        "shoulder_span": 0.3304944932460785,
+        "clothes_fraction": 0.2940165201822917,
+        "original_sha256": "4527c53600dce4922f12aef35881c6f26e74e23abb8ce2db935c4352ef050def",
+        "perceptual_hash": "2e40d2bcc2b67cf2",
+        "input_sha256": "520d9f387185bc57ac1a142d5d0bcaedd7491718beeaf3115f65b4d51ca7914d",
+        "pair": "datasets/inputs/oi-03feb3e6845bc3aa",
+        "split": "val",
+        "person_name": "person.png",
+        "transform": "subject crop, Lanczos, edge padding",
+        "parser_sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+        "category_v51": "bulk",
+        "parent_sha256": "bdc2947b33b0d69f07f8b3c86e26aa9302d7ef1815ab42f42c02bb45e8b86aa4",
+        "source_crop": [
+          0.0,
+          190.6310243727021,
+          576,
+          324.0
+        ],
+        "active_sha256": "cc38730b895441c8fbec81f6ac90e296d65b0043f7809185b6ed8fdaf9efac1f",
+        "active_box": [
+          0,
+          180,
+          384,
+          216
+        ],
+        "skin_qc": {
+          "median_saturation": 0.19607843137254902,
+          "rgb_correlation": 0.9462449330848904,
+          "parsed_skin_fraction": 0.1040943287037037,
+          "human_skin_chrominance_fraction": 0.9856092193653
+        },
+        "seed": 4450282638664586912
+      },
+      "roi": [
+        0,
+        0,
+        768,
+        432
+      ],
+      "active_box": [
+        0,
+        270,
+        576,
+        324
+      ],
+      "teacher": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 50.20952229569034,
+        "scene_pixels": 66606,
+        "retained_original_clothes_ratio": 0.00017751946139280456,
+        "original_clothes_pixels": 152096,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.6831898630401234,
+        "matte_fraction": 0.5116825810185185,
+        "numerical_pass": true,
+        "batch_inference_seconds": 33.830387202,
+        "inference_batch_size": 2
+      },
+      "lora": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 47.57830699411856,
+        "scene_pixels": 66606,
+        "retained_original_clothes_ratio": 0.00013807069219440353,
+        "original_clothes_pixels": 152096,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.6831898630401234,
+        "matte_fraction": 0.5018596884645061,
+        "numerical_pass": true,
+        "batch_inference_seconds": 3.4705022559999748,
+        "inference_batch_size": 2
+      }
+    },
+    {
+      "id": "v12_vid_07_dramatic_sidelight_folds_f005",
+      "input": "datasets/inputs/v12_vid_07_dramatic_sidelight_folds_f005.png",
+      "sha256": "bb316316b679c5d9f21e45384954dad63f0c15f4762c42fcbf84b0464b2b113f",
+      "seed": 7455564801511936289,
+      "provenance": {
+        "sample_id": "v12_vid_07_dramatic_sidelight_folds_f005",
+        "file": "v12_vid_07_dramatic_sidelight_folds_f005.jpg",
+        "job_id": "v12_vid_07_dramatic_sidelight_folds",
+        "identity": "v12_vid_07_dramatic_sidelight_folds",
+        "source_kind": "flow_photoreal",
+        "source": "Google Flow (Veo 3.1 Lite)",
+        "license": "Project synthetic imagery (Google AI Ultra Flow)",
+        "split": "val",
+        "input_sha256": "492cbf5bbec8ab6aa40b6ff5a565b366e5b2647c8a057e4ee2654f2c667e8fec",
+        "source_sha256": "d86763d65bc966c11d33003b5c5425b1b518d18c03bff3854856bf8b7cb60b96",
+        "category": "E_lighting_plus_body_diversity",
+        "frame_index": 4,
+        "pair": "datasets/inputs/v12_vid_07_dramatic_sidelight_folds_f005",
+        "person_name": "person.png",
+        "category_v51": "flow",
+        "parent_sha256": "67777caf8a06512123d003884ce1f86ae72e9279da9e4927ef3c3cda7bfce2b4",
+        "source_crop": [
+          0.0,
+          160.51618652343748,
+          576,
+          324.0
+        ],
+        "active_sha256": "bb316316b679c5d9f21e45384954dad63f0c15f4762c42fcbf84b0464b2b113f",
+        "active_box": [
+          0,
+          180,
+          384,
+          216
+        ],
+        "skin_qc": {
+          "median_saturation": 0.5529411764705883,
+          "rgb_correlation": 0.8499093297487906,
+          "parsed_skin_fraction": 0.1766161506558642,
+          "human_skin_chrominance_fraction": 0.9984470194719867
+        },
+        "seed": 7455564801511936289
+      },
+      "roi": [
+        0,
+        0,
+        768,
+        432
+      ],
+      "active_box": [
+        0,
+        270,
+        576,
+        324
+      ],
+      "teacher": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 50.38454357541609,
+        "scene_pixels": 65448,
+        "retained_original_clothes_ratio": 0.003316984375790059,
+        "original_clothes_pixels": 98885,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.4244429976851852,
+        "matte_fraction": 0.37963264371141975,
+        "numerical_pass": true,
+        "batch_inference_seconds": 33.57238354200001,
+        "inference_batch_size": 2
+      },
+      "lora": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 47.78254918717295,
+        "scene_pixels": 65448,
+        "retained_original_clothes_ratio": 0.0029832633867624006,
+        "original_clothes_pixels": 98885,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.4244429976851852,
+        "matte_fraction": 0.38009681230709874,
+        "numerical_pass": true,
+        "batch_inference_seconds": 3.4118115649999936,
+        "inference_batch_size": 2
+      }
+    },
+    {
+      "id": "normal_indoor_shirt",
+      "input": "datasets/inputs/normal_indoor_shirt.jpg",
+      "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+      "seed": 3055489959978081776,
+      "provenance": {
+        "sample_id": "oi-d28ac93c410a1e9d",
+        "job_id": "open-images-flickr-https://www.flickr.com/people/jarkkolaine/",
+        "attribution": "Jarkko Laine",
+        "author_url": "https://www.flickr.com/people/jarkkolaine/",
+        "license": "CC-BY-2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "original_url": "https://www.flickr.com/photos/jarkkolaine/9410377164",
+        "source_url": "https://open-images-dataset.s3.amazonaws.com/validation/d28ac93c410a1e9d.jpg",
+        "original_sha256": "c12579c391676ed7c2f2608b00c338ba7ec2fa648cd53c507c798284ce82a767",
+        "file": "normal_indoor_shirt.jpg",
+        "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e",
+        "source_crop_xyxy": [
+          223,
+          263,
+          598,
+          473
+        ],
+        "dimensions": [
+          1280,
+          720
+        ],
+        "subset": "held_out_actual_photography"
+      },
+      "roi": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "active_box": [
+        0,
+        270,
+        576,
+        324
+      ],
+      "teacher": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 43.928973609696165,
+        "scene_pixels": 6064,
+        "retained_original_clothes_ratio": 0.0005679236710586097,
+        "original_clothes_pixels": 704320,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.8841677517361111,
+        "matte_fraction": 0.7893142361111111,
+        "numerical_pass": true,
+        "batch_inference_seconds": 33.57238354200001,
+        "inference_batch_size": 2
+      },
+      "lora": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 37.81001700349584,
+        "scene_pixels": 6064,
+        "retained_original_clothes_ratio": 0.000555145388459791,
+        "original_clothes_pixels": 704320,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.8841677517361111,
+        "matte_fraction": 0.7966373697916667,
+        "numerical_pass": true,
+        "batch_inference_seconds": 3.4118115649999936,
+        "inference_batch_size": 2
+      }
+    },
+    {
+      "id": "wide_outerwear",
+      "input": "datasets/inputs/wide_outerwear.jpg",
+      "sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+      "seed": 6063275559312696319,
+      "provenance": {
+        "sample_id": "oi-876e3de92c2e00c9",
+        "job_id": "open-images-flickr-https://www.flickr.com/people/smallkaa/",
+        "attribution": "Ralf Smallkaa",
+        "author_url": "https://www.flickr.com/people/smallkaa/",
+        "license": "CC-BY-2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "original_url": "https://www.flickr.com/photos/smallkaa/6341337426",
+        "source_url": "https://open-images-dataset.s3.amazonaws.com/validation/876e3de92c2e00c9.jpg",
+        "original_sha256": "57753c38ac135ea0b6915ee2d3a6c078178ff071d0c45d07e3092aee58f72d82",
+        "file": "wide_outerwear.jpg",
+        "sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97",
+        "source_crop_xyxy": [
+          316,
+          311,
+          589,
+          465
+        ],
+        "dimensions": [
+          1280,
+          720
+        ],
+        "subset": "held_out_actual_photography"
+      },
+      "roi": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "active_box": [
+        0,
+        270,
+        576,
+        324
+      ],
+      "teacher": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 48.68683762932817,
+        "scene_pixels": 69008,
+        "retained_original_clothes_ratio": 0.033221887693545935,
+        "original_clothes_pixels": 637381,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.8579676649305555,
+        "matte_fraction": 0.7163758680555555,
+        "numerical_pass": true,
+        "batch_inference_seconds": 16.445798863999983,
+        "inference_batch_size": 1
+      },
+      "lora": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 45.26455132145264,
+        "scene_pixels": 69008,
+        "retained_original_clothes_ratio": 0.07285909055964956,
+        "original_clothes_pixels": 637381,
+        "face_alpha": 0.0,
+        "gray_mask_fraction": 0.8579676649305555,
+        "matte_fraction": 0.7170106336805555,
+        "numerical_pass": false,
+        "batch_inference_seconds": 1.5972436880000487,
+        "inference_batch_size": 1
+      }
+    }
+  ],
+  "duration_seconds": 102.577318349,
+  "all_teacher_numerical_pass": true,
+  "visual_pass": null,
+  "source_revision": "7c0f10af3f91ad4048fe9729c470a13ef905d25a",
+  "pad_mode": "zero",
+  "fill_rgb": 127,
+  "base_sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a",
+  "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "dtype": "torch.bfloat16",
+  "gpu": "NVIDIA L4",
+  "dwpose_det_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ]
+}

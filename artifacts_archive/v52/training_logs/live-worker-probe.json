@@ -1,0 +1,8 @@
+{
+  "worker_port": 8781,
+  "bytes": 27990,
+  "round_trip_ms": 5994.305250002071,
+  "step1250_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "frontend_unchanged": true,
+  "engine_unchanged": true
+}

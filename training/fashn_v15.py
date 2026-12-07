@@ -88,14 +88,16 @@ def pack_noise(seeds, shape, device, dtype):
     return torch.stack(items).to(device=device, dtype=dtype)
 
 
-def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE, top_anchored=False, value=0):
+def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE, top_anchored=False, value=0, interpolation=None):
     h, w = rgb.shape[:2]
     out_h, out_w = shape
     scale = min(out_w / w, out_h / h)
     cw, ch = max(1, round(w * scale)), max(1, round(h * scale))
     left = (out_w - cw) // 2
     top = min(24, out_h - ch) if top_anchored else (out_h - ch) // 2
-    image = cv2.resize(rgb, (cw, ch), interpolation=cv2.INTER_AREA if scale <= 1 else cv2.INTER_CUBIC)
+    if interpolation is None:
+        interpolation = cv2.INTER_AREA if scale <= 1 else cv2.INTER_CUBIC
+    image = cv2.resize(rgb, (cw, ch), interpolation=interpolation)
     output = cv2.copyMakeBorder(image, top, out_h - ch - top, left, out_w - cw - left, border, value=value)
     return output, (left, top, cw, ch)
 
@@ -128,8 +130,11 @@ def native_rope_grid(ids, shape, patch_size, rope_scale):
 class FashnV15:
     def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False,
                  *, dtype=None, load_pose_detector=True, garment_shape=None, prune_garment_bg=False, garment_dilation=3,
-                 rope_scale=1.):
+                 rope_scale=1., pad_mode="legacy"):
         self.device = torch.device(device)
+        if pad_mode not in ("legacy", "zero"):
+            raise ValueError(f"Unknown FASHN padding mode: {pad_mode}")
+        self.pad_mode = pad_mode
         self.cooperative = cooperative and self.device.type == "mps"
         self.modules, pose, self.utils = upstream(source, cooperative=self.cooperative)
         self.dtype = (dtype if dtype is not None else
@@ -157,7 +162,9 @@ class FashnV15:
             rgb = garment.convert("RGB")
             if alpha is not None:
                 rgb = Image.composite(rgb, Image.new("RGB", garment.size, "white"), alpha)
-            if garment_shape is None and not prune_garment_bg:
+            if self.pad_mode == "zero":
+                framed, _ = fit_canvas(np.asarray(rgb), self.garment_shape, border=cv2.BORDER_CONSTANT)
+            elif garment_shape is None and not prune_garment_bg:
                 framed, _ = fit_canvas(np.asarray(rgb), self.garment_shape, border=cv2.BORDER_REFLECT_101)
             else:
                 framed, _ = fit_canvas(np.asarray(rgb), self.garment_shape, border=cv2.BORDER_CONSTANT,
@@ -195,6 +202,13 @@ class FashnV15:
         pixels = torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2)
         return pixels.to(device=self.device, dtype=torch.float32).div_(127.5).sub_(1).to(self.dtype)
 
+    def zero_padded_condition(self, image, keypoints, *, top_anchored=False):
+        canvas, box = fit_canvas(image, self.shape, border=cv2.BORDER_CONSTANT, top_anchored=top_anchored)
+        drawing = self.draw_pose(keypoints, *image.shape[:2], grayscale=True)
+        pose, _ = fit_canvas(drawing, self.shape, border=cv2.BORDER_CONSTANT, top_anchored=top_anchored,
+                             interpolation=cv2.INTER_NEAREST_EXACT)
+        return canvas, pose[..., None], box
+
     def condition_pixels(self, images, *, top_anchored=None, align_pose=None):
         if self.detector is None:
             raise RuntimeError("Precomputed FASHN poses are required when the pose detector is disabled")
@@ -202,6 +216,13 @@ class FashnV15:
         alignment = (False,) * len(images) if top_anchored is None else top_anchored
         pose_alignment = (False,) * len(images) if align_pose is None else align_pose
         for image, anchor, shift_pose in zip(images, alignment, pose_alignment, strict=True):
+            if self.pad_mode == "zero":
+                keypoints = self.detector(image[..., ::-1].copy())
+                canvas, hint, box = self.zero_padded_condition(image, keypoints, top_anchored=anchor)
+                scene.append(canvas)
+                pose.append(hint)
+                padding.append(box)
+                continue
             canvas, box = fit_canvas(image, self.shape, top_anchored=anchor)
             # The detector retains its centered portrait context. Translate the
             # hint to the very same pixel position as the top-anchored RGB.

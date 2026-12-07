@@ -1,0 +1,201 @@
+{
+  "release": "v52",
+  "files": {
+    "datasets/ab_inputs.json": {
+      "bytes": 8918,
+      "sha256": "1660d2cbb3169a51abf5448cf636f6d4a07781ada7472c1cca55ea7ae121a0af"
+    },
+    "datasets/inputs/normal_indoor_shirt.jpg": {
+      "bytes": 107758,
+      "sha256": "2a6747ee0f441df020226cffc4f129c2bbf1db9674f38efa769fea253222a02e"
+    },
+    "datasets/inputs/oi-03feb3e6845bc3aa.png": {
+      "bytes": 309846,
+      "sha256": "cc38730b895441c8fbec81f6ac90e296d65b0043f7809185b6ed8fdaf9efac1f"
+    },
+    "datasets/inputs/oi-38dde2b71edf6611.png": {
+      "bytes": 207023,
+      "sha256": "55e114f052afaf08f4b03c0f262b076d10b3d560a6a60906b42f4d895ceaa6c0"
+    },
+    "datasets/inputs/v12_vid_07_dramatic_sidelight_folds_f005.png": {
+      "bytes": 351324,
+      "sha256": "bb316316b679c5d9f21e45384954dad63f0c15f4762c42fcbf84b0464b2b113f"
+    },
+    "datasets/inputs/wide_outerwear.jpg": {
+      "bytes": 132147,
+      "sha256": "542514ff202423ff68634103935eef8cf10bd112d4235d4be2ff14e895006d97"
+    },
+    "evaluations/agnostic-ab-metrics.json": {
+      "bytes": 17064,
+      "sha256": "c1f6facf025ed2e9d2be53f805face81bd8ef6818484b266e5dd36c2378c8021"
+    },
+    "evaluations/agnostic-ab-overview.jpg": {
+      "bytes": 318673,
+      "sha256": "975bc16e45701b3c9088d941a936833d30b49a69f032e9b909230a00a2bcebbb"
+    },
+    "evaluations/samples/normal_indoor_shirt/condition-preview.png": {
+      "bytes": 114772,
+      "sha256": "3d46e89acf2eb159fd67716c6267a5462d184d51cab99b7946a764b6735f90ed"
+    },
+    "evaluations/samples/normal_indoor_shirt/final-mask.png": {
+      "bytes": 4015,
+      "sha256": "7569b18ec5f32395711f12fd14f59222d5e6a6b4f181666ab46e94de67a9fd9f"
+    },
+    "evaluations/samples/normal_indoor_shirt/lora-alpha.png": {
+      "bytes": 23521,
+      "sha256": "0caf23c8cb1e5d31ec812f74066bc7cf9773fbee90ddb7993d2ffc8cff25cde1"
+    },
+    "evaluations/samples/normal_indoor_shirt/lora.png": {
+      "bytes": 643573,
+      "sha256": "566f29aaa1da9dd4ef82adb39bd55dc1128c506fdd041301fd7ba83b0c8cfad3"
+    },
+    "evaluations/samples/normal_indoor_shirt/teacher-alpha.png": {
+      "bytes": 23627,
+      "sha256": "47fe58c7c1f0a4f27d2451a2013b1b5765686360265d91106174590fa105cf89"
+    },
+    "evaluations/samples/normal_indoor_shirt/teacher.png": {
+      "bytes": 377844,
+      "sha256": "3acc42126e5581569d9ed1aaa0dd26884fdf84f8cba36b3c40e05a021f7408dc"
+    },
+    "evaluations/samples/oi-03feb3e6845bc3aa/condition-preview.png": {
+      "bytes": 106725,
+      "sha256": "964599b1a11b76402d1644bf4fc4f38e50769f71577c672441be6f089e8fbc88"
+    },
+    "evaluations/samples/oi-03feb3e6845bc3aa/final-mask.png": {
+      "bytes": 2511,
+      "sha256": "107f72d15b6f81319379b9bd5473344409d4a75c26de7e228ad219955c928a34"
+    },
+    "evaluations/samples/oi-03feb3e6845bc3aa/lora-alpha.png": {
+      "bytes": 20079,
+      "sha256": "5d372e4187a55a045443e3484c0e0504511ca33da8b1669baab63e238bd031c6"
+    },
+    "evaluations/samples/oi-03feb3e6845bc3aa/lora.png": {
+      "bytes": 319393,
+      "sha256": "a8f2427afcb37c5671d15984372147867b99c37f513a2c71f0a46fe7222f842c"
+    },
+    "evaluations/samples/oi-03feb3e6845bc3aa/teacher-alpha.png": {
+      "bytes": 22011,
+      "sha256": "51dfbe421b30140b6146c7f2921fe83ccdd46429cb026b3dbd8f019fc0765996"
+    },
+    "evaluations/samples/oi-03feb3e6845bc3aa/teacher.png": {
+      "bytes": 295103,
+      "sha256": "013f190abed0c8c74edfbf7a2855455f4ea709ceaddb09765dc31f2f78a111c3"
+    },
+    "evaluations/samples/oi-38dde2b71edf6611/condition-preview.png": {
+      "bytes": 44585,
+      "sha256": "11d64ae80c7f9741a42b7152f457831688e6908e4d2df0c552125da236d61391"
+    },
+    "evaluations/samples/oi-38dde2b71edf6611/final-mask.png": {
+      "bytes": 2660,
+      "sha256": "14f93f3e64bb44ac4e16af8ac85d122c6d17345a78de46b1bf5d57b16b7035ec"
+    },
+    "evaluations/samples/oi-38dde2b71edf6611/lora-alpha.png": {
+      "bytes": 26577,
+      "sha256": "72eb7f838273e4392a8184933ea59aadf1ef94bcc95e0e618a95803f3c61eecb"
+    },
+    "evaluations/samples/oi-38dde2b71edf6611/lora.png": {
+      "bytes": 258828,
+      "sha256": "59d2ff1e3333ace50af0f96d79b3e250c0d7a738508b9d77791752dca27ba8ac"
+    },
+    "evaluations/samples/oi-38dde2b71edf6611/teacher-alpha.png": {
+      "bytes": 25998,
+      "sha256": "b27aa0f3364d07d1bd42f13810bfa304e4e4e8d2298cdce4a71e70a98d0dd77f"
+    },
+    "evaluations/samples/oi-38dde2b71edf6611/teacher.png": {
+      "bytes": 198451,
+      "sha256": "19712c8cba4597f99694e8a69c595ef95870d1fd68dece0075574148e534bfe6"
+    },
+    "evaluations/samples/v12_vid_07_dramatic_sidelight_folds_f005/condition-preview.png": {
+      "bytes": 214636,
+      "sha256": "972dcf20c37d64651263c600d95ee98c66470f1ba4f331ed30f806b8d3f976fa"
+    },
+    "evaluations/samples/v12_vid_07_dramatic_sidelight_folds_f005/final-mask.png": {
+      "bytes": 1975,
+      "sha256": "44588aabb1d628e6a1337ed17292f9d7950a7091bebd6958e2a0ddc027e56e6b"
+    },
+    "evaluations/samples/v12_vid_07_dramatic_sidelight_folds_f005/lora-alpha.png": {
+      "bytes": 16331,
+      "sha256": "127fd6856ce3ddefe50bc3c91a9829d99344f3267814db2768630004d8cb20eb"
+    },
+    "evaluations/samples/v12_vid_07_dramatic_sidelight_folds_f005/lora.png": {
+      "bytes": 343320,
+      "sha256": "8e7af9d027cd2858a6424748244ba69aee1bd8a01459ea0b8fed6b0b14545c30"
+    },
+    "evaluations/samples/v12_vid_07_dramatic_sidelight_folds_f005/teacher-alpha.png": {
+      "bytes": 16410,
+      "sha256": "e392f78dcb73e1fdebf4c90c35a2082069f9b85b6dba0f63bd3cfe0cdad6d6d1"
+    },
+    "evaluations/samples/v12_vid_07_dramatic_sidelight_folds_f005/teacher.png": {
+      "bytes": 295663,
+      "sha256": "618f0ffceea592b76238bab858e906d9eb6a16f0d2b271b9585a580bdf6acb5b"
+    },
+    "evaluations/samples/wide_outerwear/condition-preview.png": {
+      "bytes": 120479,
+      "sha256": "3a5d26bde3a012ed620376ed58fbcf4ff369dc1340476376522d37e20032848d"
+    },
+    "evaluations/samples/wide_outerwear/final-mask.png": {
+      "bytes": 3717,
+      "sha256": "c31090e2e315bb874b66bcf497036b3fbd04c5643b00a9f90f08a3627b1c0603"
+    },
+    "evaluations/samples/wide_outerwear/lora-alpha.png": {
+      "bytes": 39905,
+      "sha256": "afd6500d5cdd70426e00d81e7186ab420ebb62f97e3543dc4a2287853781d9a1"
+    },
+    "evaluations/samples/wide_outerwear/lora.png": {
+      "bytes": 737984,
+      "sha256": "5eefc702d61a5463090b8b1aca20b53522b1ad28795ca87e4f7ddffcd15183c1"
+    },
+    "evaluations/samples/wide_outerwear/teacher-alpha.png": {
+      "bytes": 39306,
+      "sha256": "6838ad65dec1434cbad847ae19dd3c4bbda089b5fbf518d4c92e49571f51b502"
+    },
+    "evaluations/samples/wide_outerwear/teacher.png": {
+      "bytes": 638609,
+      "sha256": "bee7f9a82af836d0f23082d35886ca567374071ea6aa1ab1f978360840ef2cfa"
+    },
+    "notebooks/colab-phase1.sh": {
+      "bytes": 775,
+      "sha256": "39fbd122b9c20e4d64c690207ca23145d4fec3f080c84de5dc9d70fccca3f5ec"
+    },
+    "notebooks/phase1-inputs.tar.gz": {
+      "bytes": 1112701,
+      "sha256": "d7fc456e5ee948f6ae894b62b8356fbeacb6eba4ddd396c9e20da96663bda281"
+    },
+    "notebooks/phase1-program.tar.gz": {
+      "bytes": 1940379,
+      "sha256": "4b23ed6f461cef53843b1009d0ce601ddff14324e0e4a441d1172c946277b4dc"
+    },
+    "training_logs/agnostic-ab-metrics-raw.json": {
+      "bytes": 15672,
+      "sha256": "d1fcd38fc481b63bfeeed25b441ccf2b8ee4fbe9ed55dd8a939e3df2e6b4bda1"
+    },
+    "training_logs/colab-connect.log": {
+      "bytes": 102,
+      "sha256": "f47984eae99316c8aa86452c1e36f6e2996f7a84dd676a9e70d02f2f2ea526cd"
+    },
+    "training_logs/live-worker-health.json": {
+      "bytes": 228,
+      "sha256": "d96c1d1eb29f77c7714dd1dbe067806efc59460b4b0ba26d20138f7c7c8e1ad0"
+    },
+    "training_logs/live-worker-probe.json": {
+      "bytes": 229,
+      "sha256": "3d1b4ae0c21bb1f58c667005c0726a50c3e80a9e00296d8fd1014ba272e14178"
+    },
+    "training_logs/phase1-colab.log": {
+      "bytes": 12576,
+      "sha256": "f8d5f977f1ae00334d451b40a9bb2fccb66cef892c0bfcc46b33feca75c0ed36"
+    },
+    "training_logs/remote-evaluations.sha256": {
+      "bytes": 3937,
+      "sha256": "005c038a5293bb7adfa2c167d677aef32b9305cf1a39f17f43dfc2b7f8661183"
+    },
+    "training_logs/request-L4.log": {
+      "bytes": 70,
+      "sha256": "c41de287f2d4b0a8b93d352db6597dd3d094a9acd2220ebe65d2e1ea01f23d67"
+    },
+    "training_logs/usage-before.txt": {
+      "bytes": 81,
+      "sha256": "8c69decd4483ffce779426b6bce4cc97de30072073d3b021607ba5bf7e98e5ef"
+    }
+  }
+}
