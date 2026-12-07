@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T05:58:09.104423+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "chrome_trial_1.json": {
+      "bytes": 2050,
+      "sha256": "066fd2d9eb0d850853855e568a43653a2ee6f37c9f0e27052b20cae4a6d19733"
+    },
+    "chrome_trial_2.json": {
+      "bytes": 2050,
+      "sha256": "f9a9fa4d4057f81e8461152bc40cc516b719611fe24a8abd8130fb81d03c726b"
+    },
+    "interpretation.json": {
+      "bytes": 367,
+      "sha256": "838032200a103cb14750f11efa1480eb6a66e6ecf00d61373b16cef3426ae178"
+    },
+    "rgba_parity.json": {
+      "bytes": 1587,
+      "sha256": "7e9bc1a9f5074d31a2b2dc9b2b0e421796c63ba745a87178a12c33f804af3a1d"
+    }
+  }
+}

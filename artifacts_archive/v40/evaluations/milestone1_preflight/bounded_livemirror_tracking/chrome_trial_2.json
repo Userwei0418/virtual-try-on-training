@@ -1,0 +1,69 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "fashn_livemirror",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "startup_timeout_seconds": 150,
+  "seconds": 75,
+  "observed_seconds": 75.03279999995232,
+  "display_frames": 2067,
+  "browser_display_fps": 27.547952362184454,
+  "display_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 23.2,
+    "min_window_start_seconds": 29.56539999985695,
+    "longest_gap_ms": 483.10000014305115
+  },
+  "neural_painted_frames": 1559,
+  "browser_e2e_fps": 20.777579938386822,
+  "e2e_p50_ms": 84.6000000476779,
+  "e2e_p95_ms": 201.31000002861546,
+  "browser_model_p95_ms": 40.05615348815912,
+  "server_p50_ms": 30.74708366394043,
+  "server_p95_ms": 103.03935089111322,
+  "active_ui": "光流合成 18.6 ms · 本机往返 100.0 ms",
+  "socket": [
+    {
+      "status": "open",
+      "protocol": "fashn-livemirror-v4"
+    }
+  ],
+  "last_outbound_packet": {
+    "bytes": 553512,
+    "nonfinite": 0,
+    "max": 2.302274703979492
+  },
+  "capture": {
+    "sent": 1577,
+    "webcodecs": 1577
+  },
+  "update_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 12.4,
+    "min_window_start_seconds": 30.883099999904633,
+    "longest_gap_ms": 2249.899999856949
+  },
+  "fashn_optical_flow_frames": 1559,
+  "fashn_optical_flow_fps": 20.777579938386822,
+  "fashn_optical_flow_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 12.4,
+    "min_window_start_seconds": 30.883099999904633,
+    "longest_gap_ms": 2249.899999856949
+  },
+  "warm_start_frames": 0,
+  "fashn_keyframes_during_sample": 0,
+  "latest_keyframe_ms": 90167.03629097901,
+  "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+  "checkpoint_state": "intermediate",
+  "background_throttling_disabled": true,
+  "student_sha256": "69c3f09b0c65cf1a0c3379a8f61b8f802ebde19cc6c59c67832b167f65cb5544",
+  "lora_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "pretrained_feature_scales": {
+    "raft_scale": 0.5,
+    "synthesis_scale": 0.5
+  }
+}

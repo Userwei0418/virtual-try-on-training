@@ -353,16 +353,17 @@ class LiveMirror:
         y0 = max(0, min(height, top - int(np.ceil(max_y * height / FLOW_SIZE[1])) - 2))
         y1 = max(y0, min(height, bottom - int(np.floor(min_y * height / FLOW_SIZE[1])) + 2))
         region = np.s_[y0:y1, x0:x1]
-        rgba = np.zeros((height, width, 4), dtype=np.float32)
+        rgba = np.empty((y1 - y0, x1 - x0, 4), dtype=np.float32)
         if x1 > x0 and y1 > y0:
             mx = xx[region] + moved[region][..., 0] * width / FLOW_SIZE[0]
             my = yy[region] + moved[region][..., 1] * height / FLOW_SIZE[1]
-            cv2.remap(key.premultiplied_rgba, mx, my, cv2.INTER_LINEAR, dst=rgba[region],
+            cv2.remap(key.premultiplied_rgba, mx, my, cv2.INTER_LINEAR, dst=rgba,
                       borderMode=cv2.BORDER_CONSTANT)
         qx, qy = map_coordinates(*FLOW_SIZE)
         aligned_gray = cv2.remap(key.gray, qx + flow[..., 0], qy + flow[..., 1], cv2.INTER_LINEAR,
                                  borderMode=cv2.BORDER_REFLECT_101)
-        alpha = rgba[..., 3]
+        alpha = np.zeros((height, width), dtype=np.float32)
+        alpha[region] = rgba[..., 3]
         foreground = cv2.compare(cv2.resize(alpha, FLOW_SIZE, interpolation=cv2.INTER_AREA), .25, cv2.CMP_GT)
         residual = cv2.absdiff(curr, aligned_gray)
         score = cv2.mean(residual, mask=foreground)[0]
@@ -380,9 +381,15 @@ class LiveMirror:
             old_layer, _, (left, top, right, bottom) = self.warp(self.previous, gray, w, h)
             self.fade_frames += 1
             amount = self.fade_frames / FADE_FRAMES
-            x0, y0, x1, y1 = min(x0, left), min(y0, top), max(x1, right), max(y1, bottom)
-            region = np.s_[y0:y1, x0:x1]
-            cv2.addWeighted(old_layer[region], 1 - amount, layer[region], amount, 0, dst=layer[region])
+            xmin, ymin, xmax, ymax = min(x0, left), min(y0, top), max(x1, right), max(y1, bottom)
+            extent = (ymax - ymin, xmax - xmin, 4)
+            if extent[0] and extent[1]:
+                old_box = np.zeros(extent, dtype=np.float32)
+                box = np.zeros_like(old_box)
+                old_box[top - ymin:bottom - ymin, left - xmin:right - xmin] = old_layer
+                box[y0 - ymin:y1 - ymin, x0 - xmin:x1 - xmin] = layer
+                layer = cv2.addWeighted(old_box, 1 - amount, box, amount, 0, dst=box)
+            x0, y0, x1, y1 = xmin, ymin, xmax, ymax
         if x0 == x1 or y0 == y1:
             empty = (np.empty((0, 0, 4), dtype=np.uint8), 0, 0) if compact else bytes(h * w * 4)
             return empty, (perf_counter() - start) * 1000
@@ -396,7 +403,7 @@ class LiveMirror:
         if arms is not None:
             protected = np.maximum(protected, arms)
         region = np.s_[y0:y1, x0:x1]
-        image, alpha = layer[region][..., :3], layer[region][..., 3]
+        image, alpha = layer[..., :3], layer[..., 3]
         denominator = cv2.max(alpha, 1e-5)
         color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
         rgb_patch = cv2.convertScaleAbs(color, alpha=255.)

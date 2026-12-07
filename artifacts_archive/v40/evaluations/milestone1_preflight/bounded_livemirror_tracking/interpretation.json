@@ -1,0 +1,10 @@
+{
+  "fixed_input": "720p motion fixture and selected step-1250 Fast-LoRA tensors, native FASHN canvas",
+  "student_stage": "intermediate warm-start checkpoint",
+  "transparent_edge_case_passed": true,
+  "same_rgba_bytes": true,
+  "cases": 360,
+  "trial_1_minimum_5_second_fps": 26.2,
+  "trial_2_minimum_5_second_fps": 12.4,
+  "sustained_browser_gate_passed": false
+}
