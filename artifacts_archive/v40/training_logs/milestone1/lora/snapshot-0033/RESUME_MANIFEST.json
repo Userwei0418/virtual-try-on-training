@@ -1,0 +1,29 @@
+{
+  "message": "Archive completed Milestone 1 worker run",
+  "files": {
+    "checkpoints/fashn_fast_lora_resume.pt": {
+      "bytes": 263712811,
+      "sha256": "ceebc0d399122859c5fd8cdd12508359f7d96a2f2f77f23706accfbd200d74bd"
+    },
+    "checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 411,
+      "sha256": "18d9ba9c75af4c65933b4b79ff436c16b175ceecacac1ebb6e2d28bd279026ee"
+    },
+    "training_logs/m1_worker_result.json": {
+      "bytes": 92,
+      "sha256": "565d83b55e8983b57c21e9a6d5ab6e05c54494bc2031b023123974ae35c727a7"
+    },
+    "training_logs/fashn_fast_lora_validation.json": {
+      "bytes": 986,
+      "sha256": "1f6326e3efd25a06c621cfcec5cfd67b5359ce7c0d111b80407997a0f43814cc"
+    },
+    "training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 213564,
+      "sha256": "eeac34cbf4431ab29e8273841fb058996fe5f3bec7c89846e54f49e564d1fcef"
+    }
+  }
+}
