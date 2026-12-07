@@ -1,0 +1,14 @@
+{
+  "epoch": 10,
+  "checkpoint_name": "v31_epoch_010.pt",
+  "original_sha256": "2ed04301342c1123fb512ce66da5279713bed81da8459273d6806894b8e94cf0",
+  "original_bytes": 360714581,
+  "delta_sha256": "d30876dcca1e9ba56f44faf0e0aa4aa9f075e261f3813eca4e1f23bdcbaba2a4",
+  "delta_bytes": 97238,
+  "reference_sha256": "d7d9e5bc9f4febed171aeb0e9ebed387279fa008110d95a2a3805b6320fce2d4",
+  "reference_commit": "e951d98185c9fde904a55a1ed13e27b296082cf9",
+  "reference_branch": "runs/v40-m1-student-guided-snapshot0003-20261207T044812Z",
+  "reference_archive": "artifacts_archive/v40/training_logs/milestone1/student/colab-logo-guided/resume-capsules/snapshot-0003",
+  "reference_checkpoint_name": "v31_resume.pt",
+  "restore_program": "python -m training.checkpoint_zip_delta restore BASE_PT DELTA_ZST OUTPUT_PT"
+}

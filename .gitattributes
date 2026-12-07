@@ -8,3 +8,4 @@ artifacts_archive/datasets/flow_v12_assets/raw_quads/*.jpg filter=lfs diff=lfs m
 artifacts_archive/v40/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v40/**/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v40/**/checkpoint_chunks/*.zst filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v40/**/checkpoint_serialization_variants/**/*.zst filter=lfs diff=lfs merge=lfs -text
