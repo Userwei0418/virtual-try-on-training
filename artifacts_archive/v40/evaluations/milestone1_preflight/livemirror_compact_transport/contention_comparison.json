@@ -1,0 +1,10 @@
+{
+  "scope": "Identical 75-second 1280x720 motion replay, same Chrome version and captured clip SHA-256.",
+  "camera_control_min_5s_fps": 29.6,
+  "cached_keyframe_tracking_min_5s_fps": 29.4,
+  "native_keyframe_tracking_min_5s_fps": 3.4,
+  "cached_control_uses_previously_rendered_keyframes": true,
+  "native_keyframe_count": 1,
+  "native_ms": 57752.25004204549,
+  "production_accepted": false
+}

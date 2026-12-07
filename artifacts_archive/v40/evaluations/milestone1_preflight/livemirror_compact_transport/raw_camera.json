@@ -1,0 +1,22 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "raw",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "startup_timeout_seconds": 35,
+  "seconds": 75,
+  "observed_seconds": 75.00370000004769,
+  "display_frames": 2249,
+  "browser_display_fps": 29.98518739740266,
+  "display_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 29.6,
+    "min_window_start_seconds": 28.997400000095368,
+    "longest_gap_ms": 66.70000004768372
+  },
+  "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+  "checkpoint_state": "untrained_preflight"
+}

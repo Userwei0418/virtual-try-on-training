@@ -1,0 +1,23 @@
+{
+  "event": "epoch",
+  "epoch": 5,
+  "validation": {
+    "portrait": {
+      "psnr": 19.543906021118165,
+      "ssim": 0.8043221235275269,
+      "lpips": 0.23664909276095303,
+      "logo_iou": 0.0,
+      "face_alpha_max": 0.0
+    },
+    "closeup": {
+      "psnr": 17.70118833021684,
+      "ssim": 0.7448676824569702,
+      "lpips": 0.40153557922352445,
+      "logo_iou": 0.0014323888685215604,
+      "face_alpha_max": 0.0
+    }
+  },
+  "mean_loss": 4.776948368468252,
+  "seconds": 430.273355841,
+  "training_real_pairs": 998
+}

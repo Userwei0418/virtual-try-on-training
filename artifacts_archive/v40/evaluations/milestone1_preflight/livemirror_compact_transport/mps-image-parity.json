@@ -1,0 +1,21 @@
+{
+  "adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "scope": "same native canvas, same fixed seed, verified trained adapter and same inputs",
+  "seed": 1168786483,
+  "cases": {
+    "normal_indoor_shirt": {
+      "byte_equal": true,
+      "max_pixel_difference": 0.0,
+      "pixel_psnr": null,
+      "native_ms": 15931.471166899428,
+      "cooperative_ms": 37284.88612500951
+    },
+    "wide_outerwear": {
+      "byte_equal": true,
+      "max_pixel_difference": 0.0,
+      "pixel_psnr": null,
+      "native_ms": 19143.924708943814,
+      "cooperative_ms": 33862.518292153254
+    }
+  }
+}

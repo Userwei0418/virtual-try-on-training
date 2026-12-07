@@ -1,0 +1,30 @@
+{
+  "scope": "isolated CPU experiment on the exact original twin mountain garment; no change to training",
+  "results": {
+    "0.0": {
+      "logo_iou": 0.48136481642723083,
+      "bce_positive_support_nonzero_grad_fraction": 0.042523033916950226,
+      "uv_bounds_positive_support_nonzero_grad_fraction": 0.05102764070034027
+    },
+    "0.1": {
+      "logo_iou": 0.014135556295514107,
+      "bce_positive_support_nonzero_grad_fraction": 0.031183557584881783,
+      "uv_bounds_positive_support_nonzero_grad_fraction": 0.9454287886619568
+    },
+    "0.2": {
+      "logo_iou": 0.0,
+      "bce_positive_support_nonzero_grad_fraction": 0.0,
+      "uv_bounds_positive_support_nonzero_grad_fraction": 1.0
+    },
+    "0.35": {
+      "logo_iou": 0.0,
+      "bce_positive_support_nonzero_grad_fraction": 0.0,
+      "uv_bounds_positive_support_nonzero_grad_fraction": 1.0
+    },
+    "0.5": {
+      "logo_iou": 0.0,
+      "bce_positive_support_nonzero_grad_fraction": 0.0,
+      "uv_bounds_positive_support_nonzero_grad_fraction": 1.0
+    }
+  }
+}

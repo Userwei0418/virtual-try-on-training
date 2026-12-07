@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T03:27:52.916787+00:00",
+  "created_utc": "2026-12-07T04:12:42.739203+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -9,6 +9,10 @@
   },
   "environment": null,
   "files": {
+    "cached_keyframe_tracking.json": {
+      "bytes": 1774,
+      "sha256": "aac16832e113d24662fecdcdfeab9d260a93249c0d8547d8f51be4fa5bb727dd"
+    },
     "chrome-engine.log": {
       "bytes": 3309,
       "sha256": "8fb9d9ded7a599e0f1467cf1829d6304d4ceecac9e22ac6c5e88aaa1600b4fa3"
@@ -21,9 +25,49 @@
       "bytes": 691,
       "sha256": "5b3f7877a3e97f3c2df6d8e3a0ddec0f69bffc8c0648bca5c6f29c69c565a356"
     },
+    "contention_comparison.json": {
+      "bytes": 395,
+      "sha256": "e1c67b81a847b22b61fc91b3b9cc9466ef5951ff58380de7fa1593b9c7244782"
+    },
+    "final-native-foreground-chrome-720p.json": {
+      "bytes": 1797,
+      "sha256": "3160351aa92e451f00f0400e3fbfebd10a8ca3eba02864886df6c8c14193a820"
+    },
+    "final-native-production-prewarmed-720p.json": {
+      "bytes": 1758,
+      "sha256": "67388ef37d91b10193faa3ea46afd94959a3a74e642407585d627f28cd624408"
+    },
+    "final-utility-keyframe-four-gigaops.json": {
+      "bytes": 1742,
+      "sha256": "d359bfdeef49346e66da33dd31b9664fbb3a12c95c20e65577bae5b8f5723dc5"
+    },
+    "final-warmed-utility-keyframe.json": {
+      "bytes": 1748,
+      "sha256": "c2970d197788792c19cf01301050e1a31172eb950b5a15a49a7a803ea6822266"
+    },
+    "logo-flow-gradient-diagnostic.json": {
+      "bytes": 1035,
+      "sha256": "29b6d8d07e6dc846f11565e38954746d049367da097ab0b7e1d45499a4f7f32e"
+    },
+    "mps-image-parity.json": {
+      "bytes": 626,
+      "sha256": "1f98607d06b74f954c4ae12abd156dd699e7f5d1098f66f3864eeb99f403e2d5"
+    },
+    "native_keyframe_and_tracking.json": {
+      "bytes": 1785,
+      "sha256": "7d59767c75d779b6b11fb55c74ec3d7b086a0c09ae62ed170433b4a7c2e0e44c"
+    },
     "pixel_parity.json": {
       "bytes": 682,
       "sha256": "197adc395f2399b7c8220a0b523aab33948d8ef47cb65bbdaaf1b7d89a35432c"
+    },
+    "raw_camera.json": {
+      "bytes": 603,
+      "sha256": "929f89456c6e0528b1de7067716616c436ce55f763af3b66a0f4ecd7d6a436cc"
+    },
+    "tracking_only_diagnostic_engine.py": {
+      "bytes": 2220,
+      "sha256": "fea71bcf76cb5b33f1dd9020af947739fbadf1847d864abf065689a077fa479e"
     }
   }
 }
