@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T05:06:39.003329+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "GITHUB_READBACK.json": {
+      "bytes": 475,
+      "sha256": "0388fbc461a2f24498cd508ceea6a30929fb4c19c6f8daecc30845d5de98bd77"
+    },
+    "PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 1724,
+      "sha256": "ea87bdba7f12cf4c2b5827e742e5a5bd6d7428ca62a7c18fc25ec7a2cb386cc2"
+    },
+    "checkpoints/student_v31_best.safetensors": {
+      "bytes": 90121264,
+      "sha256": "eb16a8b6ec4d79179d4ae7c29ee67845947b07be2a39575f2bf9f2614e1f0053"
+    },
+    "checkpoints/student_v31_fused_fp16.safetensors": {
+      "bytes": 45008174,
+      "sha256": "4597312e14b3cbe7fb32e48f38367458a0ee54f4115705793c66cfd1ae2266c0"
+    },
+    "checkpoints/v31_resume.pt": {
+      "bytes": 360709856,
+      "sha256": "debdbe679c13398a087e53886b10ec28fc6033d1befb6f12f5cd0c01f38d2f69"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1712,
+      "sha256": "dd0cea8bcf6cd4dd9ee4b562146f3f592550321ee085f8be8f1514ff07fc2730"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 412,
+      "sha256": "458cddc59a18cd62184b9cd634f0cc327fb111fa1f543fe23aa9cc727aa21355"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 1529335,
+      "sha256": "d754a753280431e782745864e2f90a03bc9f913a5acd4685582667eaa836dd83"
+    }
+  }
+}

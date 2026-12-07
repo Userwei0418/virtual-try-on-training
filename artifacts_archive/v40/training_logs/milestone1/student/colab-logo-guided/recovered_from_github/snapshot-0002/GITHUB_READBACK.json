@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-07T05:06:38.366737+00:00",
+  "repository": "Userwei0418/virtual-try-on-training",
+  "branch": "runs/v40-m1-student-guided-snapshot0002-20261207T043908Z",
+  "commit": "3ff3f73427f75d61e2b22a9780f0e05353a273e6",
+  "snapshot": 2,
+  "verified_lfs_capsule_files": 25,
+  "sha256": "debdbe679c13398a087e53886b10ec28fc6033d1befb6f12f5cd0c01f38d2f69",
+  "completed_epochs": 9,
+  "git_lfs_spending_limit_usd": 0,
+  "checkpoint_writer_key_revoked": true
+}
