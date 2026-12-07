@@ -5772,6 +5772,82 @@
     "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0013/evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
       "bytes": 291627,
       "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/checkpoint_saved_locally.json": {
+      "bytes": 1012,
+      "sha256": "8b0df7c1be5228daa03f9240a297eca16cdaf4ef140af6eb893cb111406f74b2"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 2699,
+      "sha256": "d1320b0681953324b54547260ef9b8ab9441ffadd1fdb1a7edc9c4c244852979"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/GITHUB_READBACK.json": {
+      "bytes": 479,
+      "sha256": "ce70cd02a50663bda23457c8e87702e0209b8681c86666c079f90eb02b6183b1"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/MANIFEST.json": {
+      "bytes": 3357,
+      "sha256": "32c407198091872b9eacd5e4aa931ef87306c284e4a643499e5bdd4bed7e4aa5"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/RESUME_MANIFEST.json": {
+      "bytes": 3893,
+      "sha256": "566c5f3c2525db2b2e673af067703f6b7a4e3ec9d3a7a122b17e348b0a4c17e1"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/training_logs/v31_metrics_history.jsonl": {
+      "bytes": 5130562,
+      "sha256": "c7ddaf60bc5542b8e020b21032a2e79874103bb10cb18abff20dae8af16470d6"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/training_logs/v31_best_validation.json": {
+      "bytes": 430,
+      "sha256": "5930be95ff78e7ba253272d4973d34b3965104d77b11c432abc6756162434b22"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/training_logs/model_provenance.json": {
+      "bytes": 1777,
+      "sha256": "91a22068ece9008a504e7f6a901c394d3e1ba6a7528af0fbebb56bba722c89cb"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/convergence_v31/epoch_030.jpg": {
+      "bytes": 140898,
+      "sha256": "94584d6d7424a33b06750b8c425e326c137d8fde2540ceccf918e89a8f7f2d6b"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/convergence_v31/epoch_025.jpg": {
+      "bytes": 140667,
+      "sha256": "884f211cd9bb8fe503ee08f3d3b62d2598a8e01e0ea441ac0a74a76a1359d89c"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/convergence_v31/epoch_020.jpg": {
+      "bytes": 140985,
+      "sha256": "195b321a13d5c8d0ea69d4fc7294329b8012bb38b310315be3188b2c839193c5"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/convergence_v31/epoch_010.jpg": {
+      "bytes": 133659,
+      "sha256": "448284db4891860687a5a0a845e9e75dab3836fda4fecd9f4001483e6913f29a"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/convergence_v31/epoch_015.jpg": {
+      "bytes": 136507,
+      "sha256": "59f830717b9e8538e8a517622abb28fcb4d89097fb1d4e3cf2aecd6a8c5ef839"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/preflight/uv_prior_calibration_v31.json": {
+      "bytes": 1475,
+      "sha256": "f817b28a3bf223a5616d074266123fd57b0ebf537225665a46a7cdf479d63bbf"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
+      "bytes": 291627,
+      "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/checkpoint_serialization_variants/epoch-030/NAMED_PROVIDER_MANIFEST.json": {
+      "bytes": 2699,
+      "sha256": "d1320b0681953324b54547260ef9b8ab9441ffadd1fdb1a7edc9c4c244852979"
+    },
+    "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/checkpoint_serialization_variants/epoch-030/receipt.json": {
+      "bytes": 354,
+      "sha256": "4cac3b1903d57c4c9cf51ac5b38f8695965742c1c31e89ac19bb7ceda4a4363e"
     }
   }
 }

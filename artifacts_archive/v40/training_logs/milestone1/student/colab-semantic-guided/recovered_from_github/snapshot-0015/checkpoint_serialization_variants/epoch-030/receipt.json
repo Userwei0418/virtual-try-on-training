@@ -1,0 +1,9 @@
+{
+  "epoch": 30,
+  "source_snapshot": 15,
+  "named_sha256": "7491cb967d144adb14e370769e71c7fbd4cbb39ced648de072c8bfe4610cd10d",
+  "named_bytes": 360714581,
+  "resume_sha256": "b03dff65559da4b89924594c6af0078b73fe1d3c92394a7a84d5f82dfeaa680e",
+  "delta_sha256": "b39f8e9d26591e1c182e0b16c69b07f9549b68ba6dc05585e6d6098fe7e1b642",
+  "delta_bytes": 97107
+}
