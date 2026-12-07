@@ -1,0 +1,11 @@
+{
+  "base_step": 1250,
+  "base_sha256": "d99e5fea1a31062fb2be84dd1660bc22db804c13d0b7061af7f61f01e4e66873",
+  "target_step": 1300,
+  "target_sha256": "4ff18886f8eefe9d05b765e83c9222ebb7870581b8ef78eba1420ee75e61ad3f",
+  "original_bytes": 263712811,
+  "independent_zstd_bytes": 220316839,
+  "exact_xor_zstd_bytes": 201865055,
+  "exact_uint32_delta_zstd_bytes": 202163433,
+  "restored_every_block_identical": true
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T00:02:40.399739+00:00",
+  "created_utc": "2026-12-07T00:21:29.443760+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -16,6 +16,66 @@
     "checkpoint-storage.json": {
       "bytes": 237,
       "sha256": "3c1215c33d2d6b980ba2b9ed905aab17cc59c850f367d5d0ea281a9dfba69b95"
+    },
+    "chrome720p_native_attention_step1000/MANIFEST.json": {
+      "bytes": 2456,
+      "sha256": "b379057c0da8302bc78b3871bbecfb6501ffcca8b77794f98f3822ff1c3a4697"
+    },
+    "chrome720p_native_attention_step1000/bench_cadence_kernel_schedule.py": {
+      "bytes": 3695,
+      "sha256": "a090b87b2bccadb94f9bea75b9dfcc535eb61c81bbd08cf19e2d9a425e24695a"
+    },
+    "chrome720p_native_attention_step1000/checkpoint-delta-probe.json": {
+      "bytes": 414,
+      "sha256": "5d74101e3e5c9ef5b06769424616e350e7ea8a9d41da4109b0ed65c92f6a8307"
+    },
+    "chrome720p_native_attention_step1000/linear768-pause35-parameters.json": {
+      "bytes": 145,
+      "sha256": "d39fce69884423cc2bccbcbbc7cb027121621a90e813d98edf4ea09887e96a9f"
+    },
+    "chrome720p_native_attention_step1000/linear768-pause35.json": {
+      "bytes": 1736,
+      "sha256": "8f7426b7f0a14af58c882f760ec2dfec10d10cd9884c29bd537d84621cf35f79"
+    },
+    "chrome720p_native_attention_step1000/mps_cadence_kernel_worker.py": {
+      "bytes": 2054,
+      "sha256": "107eaf103dff7504f765a680fa5606a6be3fa5b8aabda3d333bb9391d39bdbea"
+    },
+    "chrome720p_native_attention_step1000/query1152-parameters.json": {
+      "bytes": 208,
+      "sha256": "c4c8c6a9abb121fc18c180a4a60742da2e5849f736d8fab51bdb5aadb300f357"
+    },
+    "chrome720p_native_attention_step1000/query1152-pause18-parameters.json": {
+      "bytes": 209,
+      "sha256": "b12140a0ac1b047ea7d9b0307e29f6b95b1d5ec0bb1c6ced9c5714a7fee63448"
+    },
+    "chrome720p_native_attention_step1000/query1152-pause18.json": {
+      "bytes": 1755,
+      "sha256": "c3e6bdc1f8bcb4344683cc210c22e1d0bb4789a79e10839b1d563d696b381001"
+    },
+    "chrome720p_native_attention_step1000/query1152-repeat-parameters.json": {
+      "bytes": 208,
+      "sha256": "c4c8c6a9abb121fc18c180a4a60742da2e5849f736d8fab51bdb5aadb300f357"
+    },
+    "chrome720p_native_attention_step1000/query1152-repeat.json": {
+      "bytes": 1762,
+      "sha256": "86623fdf872f04c02ccaac0c2a1247aad25a4c5c96a84288600b41106c829aca"
+    },
+    "chrome720p_native_attention_step1000/query1152.json": {
+      "bytes": 1763,
+      "sha256": "dccced06e4a79e3eb45236d03789cbecc3c0c46e617ad63c9850b14dfc943946"
+    },
+    "chrome720p_native_attention_step1000/query864-parameters.json": {
+      "bytes": 207,
+      "sha256": "416353b221367586704193fe021ac0d11598105a2ebe4737cbd04e4c43a45047"
+    },
+    "chrome720p_native_attention_step1000/query864.json": {
+      "bytes": 1727,
+      "sha256": "18d05f54ce7d6838d608b9e16b3511540ab4318d333aec7ee4b87e3026e9abc3"
+    },
+    "chrome720p_native_attention_step1000/review.json": {
+      "bytes": 1138,
+      "sha256": "e51120cbb4b30d444264a910a53d95d77e5f8b5e6a2446b74758aceffeafddb2"
     },
     "chrome720p_native_step1000/linear-1024.json": {
       "bytes": 1713,

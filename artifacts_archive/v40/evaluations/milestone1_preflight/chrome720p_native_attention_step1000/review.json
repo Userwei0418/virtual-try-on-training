@@ -1,0 +1,35 @@
+{
+  "scope": "Verified Step-1000 LoRA plus initialization-only Student bootstrap, unchanged native diffusion canvas",
+  "chrome": "75-second 1280x720 real-motion virtual-camera replay",
+  "runs": {
+    "linear768-pause35": {
+      "fps": 28.23465423877951,
+      "min_5s_fps": 21.8,
+      "keyframe_ms": 34036.84116713703
+    },
+    "query1152": {
+      "fps": 26.555078458758544,
+      "min_5s_fps": 23.6,
+      "keyframe_ms": 28510.18083305098
+    },
+    "query1152-pause18": {
+      "fps": 27.344515564740803,
+      "min_5s_fps": 22.0,
+      "keyframe_ms": 32322.381250094622
+    },
+    "query864": {
+      "fps": 26.66158319148844,
+      "min_5s_fps": 21.0,
+      "keyframe_ms": 28532.319125020877
+    },
+    "query1152-repeat": {
+      "fps": 26.367145843142335,
+      "min_5s_fps": 23.4,
+      "keyframe_ms": 29907.004999928176
+    }
+  },
+  "gate_minimum_5s_fps": 24,
+  "passed": false,
+  "deployed": false,
+  "result": "1152-token attention groups gave the strongest 5-second cadence. Minimum was 23.6 FPS on the first run and 23.4 FPS on a repeat. All schedules refreshed native diffusion keyframes less frequently than stock."
+}
