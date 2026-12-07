@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T01:18:28.185333+00:00",
+  "created_utc": "2026-12-07T01:30:22.886616+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -248,6 +248,22 @@
     "lora_canvas_validation_step250.json": {
       "bytes": 4102,
       "sha256": "d370af7c735876dc4dd8ccecc1ce036b580012d36311fd9e4c93181f3b07d1af"
+    },
+    "lora_chin_only_training_probe/MANIFEST.json": {
+      "bytes": 839,
+      "sha256": "af25d1da77d9e088a4450df4ac19b4db55ae2b42f4020e0d4f9c2691a3272cf1"
+    },
+    "lora_chin_only_training_probe/comparison.jpg": {
+      "bytes": 129428,
+      "sha256": "e2f9265fde88d45f5e7750de00d021205d7cdf2535fa5da5e83fc8b5997954e4"
+    },
+    "lora_chin_only_training_probe/metrics.json": {
+      "bytes": 1660,
+      "sha256": "03c4e6c5a0b1e73e39597c601407da3c92ea420164946d4161c07e39dffc0b12"
+    },
+    "lora_chin_only_training_probe/visual_review.json": {
+      "bytes": 475,
+      "sha256": "730158ce24f8f0114b25b217495bebc1ed9cc4eb9c69831ba097b087484f625c"
     },
     "lora_final_selected_motion/MANIFEST.json": {
       "bytes": 980,

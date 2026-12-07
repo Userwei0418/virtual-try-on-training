@@ -1,0 +1,9 @@
+{
+  "reason": "Original program bundle was missing the project's lossless checkpoint restore module.",
+  "remote_optimizer_updates": 0,
+  "dataset_transfer_verified": true,
+  "prior_program_sha256": "0c7b305cd20bdc9fbe293f4f3eb6b48f2aa86dbe4d622230ed5bf888fd56abcc",
+  "corrected_program_sha256": "d54ea731ac258b39edce40e13f145c5bcbe841e405f6970c8b73b6cfbb4e442a",
+  "original_bootstrap_log_sha256": "aa183f81b9c8504c6c370b8add3d94cec33fec8764fb205eac07a0a471484c5b",
+  "lossless_bootstrap_log": "bootstrap.log.gz"
+}

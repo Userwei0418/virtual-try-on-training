@@ -1,0 +1,20 @@
+{
+  "starting_updates": 1500,
+  "completion_updates": 1800,
+  "source_snapshot_manifest_sha256": "f88e07cb818f6402775a3c0202da9a9e477422e8c785000257446c7045eae993",
+  "source_adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "source_optimizer_sha256": "ceebc0d399122859c5fd8cdd12508359f7d96a2f2f77f23706accfbd200d74bd",
+  "frozen_inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "program_sha256": "d54ea731ac258b39edce40e13f145c5bcbe841e405f6970c8b73b6cfbb4e442a",
+  "source_sha256": {
+    "training/dataset_v30.py": "d4963b74371a30feea83cb3db9f5e1435e3a847d45bff1c8a80de2902badc89d",
+    "training/distill_fashn_lora.py": "39e67e86ad88afd0ee3c808bbe81af243980297ab410cb81a30b4f9ef6390f29",
+    "training/milestone1_worker.py": "72b9f7e3166b46fd267ae22185e93c3a9b9f7c9eab48647f7e703c1f27b908da",
+    "training/checkpoint_archive.py": "11e246f50a77db8bc387018e492de2802a99f603350ca5318e6215dcd4223c9d"
+  },
+  "trial_closeup_fraction": 0.25,
+  "teacher_regeneration": false,
+  "started": false,
+  "exclusive_existing_cu": true,
+  "bootstrap_attempt": 2
+}

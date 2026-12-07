@@ -153,7 +153,9 @@ def restore_checkpoint(snapshot, archive, input_sha256, mode, expected_manifest_
 
 
 def run(mode, inputs, workspace, output, input_sha256, updates, epochs, until_epoch,
-        resume_snapshot=None, resume_sha256=None):
+        resume_snapshot=None, resume_sha256=None, closeup_augmentation=False):
+    if closeup_augmentation and mode != "lora":
+        raise ValueError("Fast-LoRA close-up augmentation requires the LoRA trainer")
     os.environ.update(HF_HUB_DISABLE_XET="1", HF_HUB_DISABLE_TELEMETRY="1", OMP_NUM_THREADS="1")
     install()
     import torch
@@ -179,11 +181,12 @@ def run(mode, inputs, workspace, output, input_sha256, updates, epochs, until_ep
             restore_checkpoint(resume_snapshot, archive, input_sha256, mode, resume_sha256)
         write_json(logs / "m1_training_environment.json", {"mode": mode, "gpus": [torch.cuda.get_device_name(i)
                    for i in range(torch.cuda.device_count())], "amp_dtype": str(precision), "torch": str(torch.__version__),
-                   "cuda": torch.version.cuda, "inputs_sha256": input_sha256, "dataset": dataset})
+                   "cuda": torch.version.cuda, "inputs_sha256": input_sha256, "dataset": dataset,
+                   "lora_closeup_augmentation": closeup_augmentation})
         if mode == "lora":
             from training.distill_fashn_lora import train
 
-            train(archive, weights, publisher.publish, updates=updates)
+            train(archive, weights, publisher.publish, updates=updates, closeup_augmentation=closeup_augmentation)
         else:
             from training.train_student_v31 import train
 
@@ -212,4 +215,5 @@ if __name__ == "__main__":
     parser.add_argument("--until-epoch", type=int)
     parser.add_argument("--resume-snapshot", type=Path)
     parser.add_argument("--resume-sha256")
+    parser.add_argument("--closeup-augmentation", action="store_true")
     run(**vars(parser.parse_args()))

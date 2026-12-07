@@ -1338,8 +1338,8 @@
       "sha256": "675ff16763830cd196486047aeabf29a1a6324b7c98578df4f954ee3384a114c"
     },
     "evaluations/milestone1_preflight/MANIFEST.json": {
-      "bytes": 34133,
-      "sha256": "7b96fdfcbfd9414cee35f9bb2b28f973b8f587300e62db0552950a503b7a17f6"
+      "bytes": 34794,
+      "sha256": "187c4055a9d6381fb6c0b5d943111f69423c885a9b0b133829dd38019a3447d0"
     },
     "evaluations/milestone1_preflight/lora_step_0100_native/blind_overview.jpg": {
       "bytes": 92894,
@@ -4380,6 +4380,70 @@
     "notebooks/colab_student_chin_framing/MANIFEST.json": {
       "bytes": 988,
       "sha256": "31a15d047c075a5c9c3dbbab0d3711a904d47d5e2e2514b736203269f370033e"
+    },
+    "training_logs/milestone1/preflight/lora_closeup_aug_input_check.json": {
+      "bytes": 342,
+      "sha256": "1cb6f75a6c47ce3dafeb68f8b94392a8d33ebb8cf72da8635559535327a284f5"
+    },
+    "notebooks/colab_lora_chin_continuation/bootstrap.py": {
+      "bytes": 3066,
+      "sha256": "0672f562de84f142e547df79e5e3ad66b33fc9e253da93539a149da684288fc1"
+    },
+    "notebooks/colab_lora_chin_continuation/program.zip": {
+      "bytes": 159834,
+      "sha256": "d54ea731ac258b39edce40e13f145c5bcbe841e405f6970c8b73b6cfbb4e442a"
+    },
+    "notebooks/colab_lora_chin_continuation/allocation.json": {
+      "bytes": 127,
+      "sha256": "005916b0ea09009675b377a386f753bacfb1990d810e14a54519ff1dd21c167a"
+    },
+    "notebooks/colab_lora_chin_continuation/MANIFEST.json": {
+      "bytes": 1884,
+      "sha256": "d304ef25e38ae2e61e76f2265ff71e9b429f268be80e971e56fcd26bba20d2bd"
+    },
+    "notebooks/colab_lora_chin_continuation/fetch-lfs-worker.py": {
+      "bytes": 2602,
+      "sha256": "fba280bc2233bf56f89f58e8a5ab1c6c5d48ef24bb85af2c49a3c10c52ba984f"
+    },
+    "notebooks/colab_lora_chin_continuation/boot_submission.json": {
+      "bytes": 285,
+      "sha256": "48b99eb804ac152d9a560e8d1e4bdba0fc3acbab6936f2bdb8e070b72ecf53b8"
+    },
+    "notebooks/colab_lora_chin_continuation/run-plan.json": {
+      "bytes": 1127,
+      "sha256": "7d10a6ba094f1c950a06ce0a5acad4e8e381e67cb54a1dec0f426be09f97a134"
+    },
+    "notebooks/colab_lora_chin_continuation/first_bootstrap_attempt/failure.json": {
+      "bytes": 517,
+      "sha256": "798e015f9382b642cbe5857f8a344057f653d6353f07653ff6f1c36856d2d862"
+    },
+    "notebooks/colab_lora_chin_continuation/first_bootstrap_attempt/boot_submission.json": {
+      "bytes": 269,
+      "sha256": "976d21fe2b778e6dc63b07bcdc1a9c1d72d8697c27700413ba0ba277f5a097fa"
+    },
+    "notebooks/colab_lora_chin_continuation/first_bootstrap_attempt/run-plan.json": {
+      "bytes": 995,
+      "sha256": "1a2f8570b0b0396bc71af6cfd3d3bd503d069d5be7a8f29a14d6d3c7e0b4c1e2"
+    },
+    "evaluations/milestone1_preflight/lora_chin_only_training_probe/metrics.json": {
+      "bytes": 1660,
+      "sha256": "03c4e6c5a0b1e73e39597c601407da3c92ea420164946d4161c07e39dffc0b12"
+    },
+    "evaluations/milestone1_preflight/lora_chin_only_training_probe/comparison.jpg": {
+      "bytes": 129428,
+      "sha256": "e2f9265fde88d45f5e7750de00d021205d7cdf2535fa5da5e83fc8b5997954e4"
+    },
+    "evaluations/milestone1_preflight/lora_chin_only_training_probe/MANIFEST.json": {
+      "bytes": 839,
+      "sha256": "af25d1da77d9e088a4450df4ac19b4db55ae2b42f4020e0d4f9c2691a3272cf1"
+    },
+    "evaluations/milestone1_preflight/lora_chin_only_training_probe/visual_review.json": {
+      "bytes": 475,
+      "sha256": "730158ce24f8f0114b25b217495bebc1ed9cc4eb9c69831ba097b087484f625c"
+    },
+    "notebooks/colab_lora_chin_continuation/first_bootstrap_attempt/bootstrap.log.gz": {
+      "bytes": 702,
+      "sha256": "9cb59c26647a40582a92fa4c507047e6fbcb09ae7ba3867902db29c364bfc097"
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "training_pair_count": 998,
+  "model_canvas": [
+    576,
+    864
+  ],
+  "source_roster_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "repeat_is_bit_identical": true,
+  "original_pair_is_unchanged": true,
+  "seed_recipe_preserved": true,
+  "move_batch_cpu_contract_verified": true,
+  "steps_executed": 0
+}

@@ -1,0 +1,8 @@
+{
+  "hardware": "Tesla T4",
+  "program_sha256": "d54ea731ac258b39edce40e13f145c5bcbe841e405f6970c8b73b6cfbb4e442a",
+  "bootstrap_sha256": "0672f562de84f142e547df79e5e3ad66b33fc9e253da93539a149da684288fc1",
+  "staged": true,
+  "verified_remote_optimizer_start": false,
+  "attempt": 2
+}

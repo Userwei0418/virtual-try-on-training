@@ -1,0 +1,43 @@
+{
+  "adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "samples": [
+    {
+      "source_sha256": "0067fab9fe3535aab8fb1e00375e5bc6c8090be2e96150692debc56cd3baeae5",
+      "crop_nose_y": -0.06188475340604782,
+      "crop_horizontal_shoulder_span": 0.6167470216751099,
+      "fabric_psnr": 17.55233147122793,
+      "visible_fabric_pixels": 62095,
+      "keyframe_ms": 15563.930040923879
+    },
+    {
+      "source_sha256": "006af389611ccbe1a1240a0006c42c3b18eb16c690d5ba9dc6c653e16b35cfc6",
+      "crop_nose_y": -0.06188466399908066,
+      "crop_horizontal_shoulder_span": 0.6167470216751099,
+      "fabric_psnr": 15.366853260778711,
+      "visible_fabric_pixels": 81592,
+      "keyframe_ms": 14548.086791066453
+    },
+    {
+      "source_sha256": "0086c5dbece80659df14a8c18398efe6573520c8d0f1d3441631db17e1167279",
+      "crop_nose_y": -0.061884719878435135,
+      "crop_horizontal_shoulder_span": 0.6167470216751099,
+      "fabric_psnr": 16.045938038610743,
+      "visible_fabric_pixels": 87894,
+      "keyframe_ms": 14275.555209023878
+    },
+    {
+      "source_sha256": "0092a3feada281e61f0423c6e17e86b74ed3c08cf3c29a510b36f5477d8ffa59",
+      "crop_nose_y": -0.06188473105430603,
+      "crop_horizontal_shoulder_span": 0.6167470216751099,
+      "fabric_psnr": 19.474093937658594,
+      "visible_fabric_pixels": 60770,
+      "keyframe_ms": 13678.904000204057
+    }
+  ],
+  "shape": [
+    576,
+    320
+  ],
+  "scope": "Preflight on four distinct frozen training groups. The target is the corresponding crop of the earlier Teacher, not a newly diffused image or a blind frame.",
+  "changes_to_frozen_training_data": false
+}

@@ -1,0 +1,9 @@
+{
+  "observed_on_four_training_groups": [
+    "The narrow exposed torso shifts the twin-mountain print from the Teacher location.",
+    "The guitar hand and microphone constrain where cloth and logo should remain visible.",
+    "The clipped-neck candidate introduces a necklace on the yellow-shirt portrait."
+  ],
+  "training_use": "The diagnostic supports synchronized crops of existing pairs. No new teacher labels were requested.",
+  "strict_blind_gate_evidence": false
+}
