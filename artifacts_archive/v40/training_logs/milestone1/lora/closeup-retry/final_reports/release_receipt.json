@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-12-07T05:53:22.832422+00:00",
+  "released_session": "pfwarp-v40-m1-lora-retry",
+  "local_readback": {
+    "archive_source": "Colab verified against the independently fetched private GitHub manifest",
+    "commit": "41d0ec1a83765cea2820529dfab79b4ad33d323b",
+    "branch": "runs/v40-m1-lora-snapshot0007-20261207T050610Z",
+    "verified_files": 19,
+    "raw_sha256": "5040bd9a959a494d45f9da2b2639fc960ce0ae8cf50914d960eba3b996958c67",
+    "completed_updates": 1800,
+    "selected_adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816"
+  },
+  "active_assignments": [
+    "[pfwarp-v40-m1-student-epoch3] gpu-t4-s-usw1b3-crfekgqf6a9z | Hardware: T4 | Shape: Standard | Variant: GPU"
+  ],
+  "account_usage": [
+    "Current balance: 2409.80 compute units",
+    "Usage rate: 1.32/hr",
+    "Active assignments: 1"
+  ],
+  "paid_top_up": false
+}

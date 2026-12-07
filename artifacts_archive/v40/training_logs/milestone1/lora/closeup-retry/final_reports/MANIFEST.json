@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T05:40:21.446619+00:00",
+  "created_utc": "2026-12-07T05:53:22.847783+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -40,6 +40,10 @@
     "official-colab-follow.log": {
       "bytes": 3226,
       "sha256": "def71bc0ca5da55ca3a7202831208ddbe117f82180e4ea79788d7e160dcdc7e3"
+    },
+    "release_receipt.json": {
+      "bytes": 894,
+      "sha256": "40d066c6599a1e1867c4e0e78dbf81603a312db0b762bee376b40b9dd4ce87e1"
     },
     "selected_adapter.json": {
       "bytes": 551,
