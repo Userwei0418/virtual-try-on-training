@@ -4464,6 +4464,94 @@
     "training_logs/milestone1/student/version-02-cancellation.json": {
       "bytes": 288,
       "sha256": "f8ddeac3d0460723a11f7683fb53d8b8a759f989b0c1c768b5395d5199c11bfa"
+    },
+    "notebooks/colab_student_fp16_recovery/bootstrap-student.py": {
+      "bytes": 1520,
+      "sha256": "20f107865d45371ff97cf34163fe2facfb167eae0ab974348ab8ecbe9f1e34c5"
+    },
+    "notebooks/colab_student_fp16_recovery/training-program.zip": {
+      "bytes": 162763,
+      "sha256": "3ab4be9035c80ecc530c3e28e44e59da16dd435ff5eb262e90fe00b5bb405931"
+    },
+    "notebooks/colab_student_fp16_recovery/allocation.json": {
+      "bytes": 77,
+      "sha256": "2d9a3e0bed6b17d53ecb9ad5ac70e3cc552eeaade9f846088be69e0bad052971"
+    },
+    "notebooks/colab_student_fp16_recovery/MANIFEST.json": {
+      "bytes": 1120,
+      "sha256": "e843a6287d00c24e5eb2fc6ba8334fd6f5612746dc6f953d1e35221264651dfb"
+    },
+    "notebooks/colab_student_fp16_recovery/launch.json": {
+      "bytes": 754,
+      "sha256": "b7a66984aa7d081da774a3bfcf93ed05cf9d25911c2169963fb75ac0bc25b08c"
+    },
+    "notebooks/colab_student_fp16_recovery/fetch-lfs-worker.py": {
+      "bytes": 2590,
+      "sha256": "75e039ce3e9ad3c72ceeefa57a000c46268f61f18f31856f9cdafbbb9a917e83"
+    },
+    "training_logs/milestone1/lora/closeup-trial/early_training_confirmation.json": {
+      "bytes": 777,
+      "sha256": "134223bbc96910adde743da82406b49781620a4a8060810dc4360e7d82361a59"
+    },
+    "training_logs/milestone1/lora/closeup-trial/release.json": {
+      "bytes": 91,
+      "sha256": "a5d9a128bbb597fd06808238e88240dcec1888a3df266392e7ed1ea3075caeb7"
+    },
+    "training_logs/milestone1/lora/closeup-trial/crop_recipe_audit.json": {
+      "bytes": 506,
+      "sha256": "2eb2d4b1e262d2d5803463c61d950fe0691ab7450243c1d34e4b6cc2af0927e7"
+    },
+    "training_logs/milestone1/lora/closeup-trial/partial_snapshot_recovered/source_snapshot_MANIFEST.json": {
+      "bytes": 899,
+      "sha256": "98c3d665a75f33549c5f209067a87bc0e79726486f870c87a3ddb6ab030917cf"
+    },
+    "training_logs/milestone1/lora/closeup-trial/partial_snapshot_recovered/recovery.json": {
+      "bytes": 516,
+      "sha256": "0e5c68b7edfcab391c41aac971b1e1f9c696d4c1cddbc1824bd68592baf5f833"
+    },
+    "training_logs/milestone1/student/colab-fallback/early_training_confirmation.json": {
+      "bytes": 835,
+      "sha256": "d29c4daf3ac1b92b829374bb497c1ffc832215481e27ba4e3cb419c4b4b6ead4"
+    },
+    "training_logs/milestone1/student/colab-fallback/release.json": {
+      "bytes": 91,
+      "sha256": "a5d9a128bbb597fd06808238e88240dcec1888a3df266392e7ed1ea3075caeb7"
+    },
+    "training_logs/milestone1/student/colab-fallback/step_619_fp32_source_check.json": {
+      "bytes": 441,
+      "sha256": "bf7e783c33630b3902f898a7c28f6f17b5c75b3e6a2f6ac2f213e129156cdfff"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/source_snapshot_MANIFEST.json": {
+      "bytes": 1216,
+      "sha256": "3e6691886761673da55d57842cbfa56d9248465c3e70675e24fcf2ab247b6d14"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/recovery.json": {
+      "bytes": 615,
+      "sha256": "9f59b9c6a72452ba6a59621283b93ece781382aac79b59a1693c29558f1aeb45"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/training_logs/v31_metrics_history.jsonl": {
+      "bytes": 72833,
+      "sha256": "ba4991d3e2286039f92e496c3a202c62fd2d03ae33abf2ae64961ab98b5bd5d3"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/training_logs/m1_worker_result.json": {
+      "bytes": 84,
+      "sha256": "7672e00dca5a54a6f8e080e74c6cfe06571780bc5918379d786df901ebb26ebb"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/training_logs/model_provenance.json": {
+      "bytes": 1677,
+      "sha256": "32bf3ce818c2d5d7baac8b4a6ad108451581175444507f9cbb47d94938096e42"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/evaluations/preflight/uv_prior_calibration_v31.json": {
+      "bytes": 1475,
+      "sha256": "f817b28a3bf223a5616d074266123fd57b0ebf537225665a46a7cdf479d63bbf"
+    },
+    "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
+      "bytes": 291627,
+      "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
     }
   }
 }

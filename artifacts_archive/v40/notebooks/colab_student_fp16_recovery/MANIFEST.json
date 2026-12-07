@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T02:57:20.307609+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "allocation.json": {
+      "bytes": 77,
+      "sha256": "2d9a3e0bed6b17d53ecb9ad5ac70e3cc552eeaade9f846088be69e0bad052971"
+    },
+    "bootstrap-student.py": {
+      "bytes": 1520,
+      "sha256": "20f107865d45371ff97cf34163fe2facfb167eae0ab974348ab8ecbe9f1e34c5"
+    },
+    "fetch-lfs-worker.py": {
+      "bytes": 2590,
+      "sha256": "75e039ce3e9ad3c72ceeefa57a000c46268f61f18f31856f9cdafbbb9a917e83"
+    },
+    "launch.json": {
+      "bytes": 754,
+      "sha256": "b7a66984aa7d081da774a3bfcf93ed05cf9d25911c2169963fb75ac0bc25b08c"
+    },
+    "training-program.zip": {
+      "bytes": 162763,
+      "sha256": "3ab4be9035c80ecc530c3e28e44e59da16dd435ff5eb262e90fe00b5bb405931"
+    }
+  }
+}

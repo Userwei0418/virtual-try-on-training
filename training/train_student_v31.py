@@ -200,11 +200,16 @@ class StudentBatch(nn.Module):
         self.register_buffer("anchors", anchors, persistent=False)
         self.amp_dtype = amp_dtype
 
-    def forward(self, person, points, semantic, conditions):
-        with torch.autocast("cuda", dtype=self.amp_dtype):
+    def forward(self, person, points, semantic, conditions, *, full_precision=False):
+        with torch.autocast("cuda", dtype=self.amp_dtype, enabled=not full_precision):
             return self.student(person.contiguous(memory_format=torch.channels_last), points,
                                 self.cloth.expand(len(person), -1, -1, -1), self.anchors,
                                 semantic, conditions=conditions)
+
+
+def finite_prediction(output):
+    return torch.stack([torch.isfinite(output[name]).all() for name in
+                        ("output_rgb", "sample_grid", "fg_occ_logits", "erase_logits")]).all().item()
 
 
 @torch.inference_mode()
@@ -219,6 +224,13 @@ def validation(model, datasets, cloth, anchors, logo, perceptual, archive, epoch
             with torch.autocast("cuda", dtype=amp_dtype):
                 output = model(source, batch["points"], cloth.expand(len(source), -1, -1, -1), anchors,
                                batch["semantic"].float() / 255)
+            if not finite_prediction(output):
+                if amp_dtype == torch.float16:
+                    del output
+                    output = model(source, batch["points"], cloth.expand(len(source), -1, -1, -1), anchors,
+                                   batch["semantic"].float() / 255)
+                if not finite_prediction(output):
+                    raise FloatingPointError(f"Nonfinite V3.1 {key} validation output at epoch {epoch}")
             rgb = output["output_rgb"].float()
             scores["psnr"].extend(psnr(rgb, target).tolist())
             scores["lpips"].extend(perceptual(rgb * 2 - 1, target * 2 - 1).flatten().tolist())
@@ -279,6 +291,8 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
     ]
     optimizer = torch.optim.AdamW(optimizer_groups, fused=True, weight_decay=1e-4)
     scaler = torch.amp.GradScaler("cuda", enabled=amp_dtype == torch.float16)
+    normalization = [value for name, value in net.named_buffers()
+                     if name.rsplit(".", 1)[-1] in {"running_mean", "running_var", "num_batches_tracked"}]
     scheduler = PhaseBCosineSchedule(optimizer, T_max=epochs, eta_min=1e-5)
     cloth, anchors, logo = garment_input("cuda")
     forward = StudentBatch(net, cloth, anchors, amp_dtype)
@@ -291,6 +305,7 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
     history = archive / "training_logs/v31_metrics_history.jsonl"
     state_file = checkpoints / "v31_resume.pt"
     best, start = -float("inf"), 1
+    resumed_losses = []
     if state_file.exists():
         state = torch.load(state_file, map_location="cuda", weights_only=True)
         if state["config"] != backbone_config:
@@ -302,6 +317,18 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
         if scaler.is_enabled() and state.get("scaler"):
             scaler.load_state_dict(state["scaler"])
         best, start = state["best"], state["epoch"] + 1
+        resumed_losses = state.get("partial_step_losses", [])
+        if state.get("cpu_rng") is not None:
+            torch.set_rng_state(state["cpu_rng"].cpu())
+        if len(state.get("cuda_rng", ())) == torch.cuda.device_count():
+            torch.cuda.set_rng_state_all([value.cpu() for value in state["cuda_rng"]])
+
+    def checkpoint(epoch, partial_losses=()):
+        return dict(epoch=epoch, best=best, model=net.state_dict(), ema=ema.state_dict(),
+                    optimizer=optimizer.state_dict(), schedule=scheduler.state_dict(), config=backbone_config,
+                    scaler=scaler.state_dict(), partial_step_losses=list(partial_losses),
+                    cpu_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state_all())
+
     last_epoch = epochs if until_epoch is None else min(epochs, until_epoch)
     for epoch in range(start, last_epoch + 1):
         t0 = perf_counter()
@@ -309,13 +336,16 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
         loaders = [
             DataLoader(dataset, batch_sampler=FramingBatches(
                 dataset, batch_size, SEED, epoch, "A", extreme_eligible=dataset.closeup_eligible),
-                num_workers=workers, pin_memory=True)
-            for dataset in data
+                num_workers=workers, pin_memory=True, generator=torch.Generator().manual_seed(SEED + 2 * epoch + index))
+            for index, dataset in enumerate(data)
         ]
-        losses = []
+        losses = resumed_losses.copy() if epoch == start else []
+        completed = len(losses)
         with history.open("a", encoding="utf-8", buffering=1) as stream:
-            for pair in zip(*loaders, strict=True):
-                for raw in pair:
+            for batch_index, pair in enumerate(zip(*loaders, strict=True)):
+                for aspect_index, raw in enumerate(pair):
+                    if 2 * batch_index + aspect_index < completed:
+                        continue
                     batch = tensors(raw, "cuda")
                     person, target, points, masks = (batch[key] for key in ("person", "target", "points", "mask"))
                     semantic = batch["semantic"].float() / 255
@@ -325,14 +355,31 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
                     synthetic_clothes = resize_semantic_erase(erase, masks[:, 3:4], semantic)
                     masks[:, 3:4] = erase
                     optimizer.zero_grad(set_to_none=True)
-                    out = forward(person, points, synthetic_clothes, terms)
-                    ink = supervised_warp(out, logo)
-                    parts = phase_b(out, person, target, masks, ink, gradient, perceptual)
-                    warp_parts = phase_a(out, target, masks, ink)
                     warp_weight = .65 if epoch <= 10 else .25
-                    loss = sum(parts.values()) + warp_weight * sum(warp_parts.values())
-                    if not torch.isfinite(loss).item():
-                        raise FloatingPointError(f"Nonfinite V3.1 loss at epoch {epoch}, step {len(losses) + 1}")
+                    retries = (False, True) if scaler.is_enabled() else (False,)
+                    previous = [value.clone() for value in normalization] if scaler.is_enabled() else []
+                    for full_precision in retries:
+                        out = forward(person, points, synthetic_clothes, terms, full_precision=full_precision)
+                        invalid = ["model prediction"]
+                        if finite_prediction(out):
+                            ink = supervised_warp(out, logo)
+                            parts = phase_b(out, person, target, masks, ink, gradient, perceptual)
+                            warp_parts = phase_a(out, target, masks, ink)
+                            loss = sum(parts.values()) + warp_weight * sum(warp_parts.values())
+                            if torch.isfinite(loss).item():
+                                break
+                            invalid = [name for name, value in {**parts, **warp_parts}.items()
+                                       if not torch.isfinite(value).item()]
+                            del ink, parts, warp_parts, loss
+                        if full_precision or not scaler.is_enabled():
+                            raise FloatingPointError(f"Nonfinite V3.1 loss at epoch {epoch}, "
+                                                     f"step {len(losses) + 1}: {', '.join(invalid)}")
+                        with torch.no_grad():
+                            for running, saved in zip(normalization, previous, strict=True):
+                                running.copy_(saved)
+                        del out
+                        print(f"V3.1 epoch {epoch}/{epochs} step {len(losses) + 1} "
+                              "retrying nonfinite FP16 forward in FP32", flush=True)
                     scaler.scale(loss).backward()
                     scaler.unscale_(optimizer)
                     torch.nn.utils.clip_grad_norm_(net.parameters(), 5., error_if_nonfinite=not scaler.is_enabled())
@@ -349,9 +396,13 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
                     losses.append(value)
                     stream.write(json.dumps({"event": "step", "epoch": epoch, "step": len(losses),
                                              "shape": list(person.shape[-2:]), "loss": value,
-                                             "optimizer_updated": updated}, allow_nan=False) + "\n")
+                                             "optimizer_updated": updated, "used_fp32_retry": full_precision},
+                                            allow_nan=False) + "\n")
                     if len(losses) in (1, 10) or len(losses) % 50 == 0:
                         print(f"V3.1 epoch {epoch}/{epochs} step {len(losses)} · loss={value:.5f}", flush=True)
+                    if epoch == 1 and len(losses) in (100, 600):
+                        save_atomic(state_file, checkpoint(epoch - 1, losses))
+                        publisher.publish(f"Archive V3.1 first epoch partial checkpoint at step {len(losses)}")
             metrics = validation(ema, valid, cloth, anchors, logo, perceptual, archive, epoch, amp_dtype)
             scheduler.step()
             score = min(m["psnr"] for m in metrics.values())
@@ -362,9 +413,7 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
             record = {"event": "epoch", "epoch": epoch, "validation": metrics, "mean_loss": float(np.mean(losses)),
                       "seconds": perf_counter() - t0, "training_real_pairs": total}
             stream.write(json.dumps(record, allow_nan=False) + "\n")
-        state = dict(epoch=epoch, best=best, model=net.state_dict(), ema=ema.state_dict(),
-                     optimizer=optimizer.state_dict(), schedule=scheduler.state_dict(), config=backbone_config,
-                     scaler=scaler.state_dict())
+        state = checkpoint(epoch)
         save_atomic(state_file, state)
         if epoch % 10 == 0 or epoch == epochs:
             save_atomic(checkpoints / f"v31_epoch_{epoch:03d}.pt", state)

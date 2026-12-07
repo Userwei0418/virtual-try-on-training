@@ -1,0 +1,45 @@
+{
+  "training_sample_sizes_with_successful_updates": [
+    {
+      "height": 320,
+      "width": 576,
+      "updates": 161
+    },
+    {
+      "height": 576,
+      "width": 384,
+      "updates": 163
+    }
+  ],
+  "latest_step": {
+    "event": "step",
+    "epoch": 1,
+    "step": 330,
+    "shape": [
+      320,
+      576
+    ],
+    "loss": 6.329131126403809,
+    "optimizer_updated": true
+  },
+  "early_updates": {
+    "gpu": [
+      "Tesla T4"
+    ],
+    "dtype": "torch.float16",
+    "first_update": {
+      "event": "step",
+      "epoch": 1,
+      "step": 3,
+      "shape": [
+        576,
+        384
+      ],
+      "loss": 6.177494049072266,
+      "optimizer_updated": true
+    },
+    "real_train_pairs": 998,
+    "rescued_flow_pairs": 178,
+    "input_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c"
+  }
+}

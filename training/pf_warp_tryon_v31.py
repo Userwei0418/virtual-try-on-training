@@ -187,7 +187,13 @@ class PretrainedClothFlow(nn.Module):
         centers = torch.stack((xx, yy), 0).to(feat_cloth.dtype)[None]
         grid = torch.stack(((xx + .5) * (2 / fw) - 1, (yy + .5) * (2 / fh) - 1), -1)[None]
         feat_cloth = F.grid_sample(feat_cloth, (grid + shift).to(feat_cloth.dtype), align_corners=False)
-        self.raft.corr_block.build_pyramid(feat_body, feat_cloth)
+        if self.training and feat_body.device.type == "cuda" and feat_body.dtype == torch.float16:
+            # RAFT normalizes its pairwise dot products after the matmul, so
+            # float16 can overflow before the normalization takes effect.
+            with torch.autocast("cuda", enabled=False):
+                self.raft.corr_block.build_pyramid(feat_body.float(), feat_cloth.float())
+        else:
+            self.raft.corr_block.build_pyramid(feat_body, feat_cloth)
         context_input = self.context_adapter(torch.cat((pose, semantic), 1))
         if context_input.shape[-2:] != (ih, iw):
             context_input = resize(context_input, (ih, iw))

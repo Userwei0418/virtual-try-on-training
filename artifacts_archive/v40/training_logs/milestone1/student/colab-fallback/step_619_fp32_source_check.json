@@ -1,0 +1,11 @@
+{
+  "portrait_step_after_recovered_prefix": 619,
+  "frozen_training_pairs": 1176,
+  "same_sampler_frame_indices": [
+    944,
+    351
+  ],
+  "cpu_initial_fp32_forward_and_losses_finite": true,
+  "nan_model_output_detected": true,
+  "limitation": "The obsolete unarchived CUDA optimizer weights were unavailable. This check isolates source tensors and their losses at the reproducible batch, not the exact previous FP16 runtime trajectory."
+}

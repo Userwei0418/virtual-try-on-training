@@ -1,0 +1,13 @@
+{
+  "frozen_inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "continuation_step_range": [
+    1501,
+    1800
+  ],
+  "total_pair_presentations": 600,
+  "scheduled_augmented_presentations": 150,
+  "geometry_verified_augmented_presentations": 147,
+  "total_unrolled_presentations": 150,
+  "geometry_verified_augmented_unrolled_presentations": 73,
+  "scope": "Deterministic draw and crop audit on the protected frozen training list, not a completed optimization report."
+}

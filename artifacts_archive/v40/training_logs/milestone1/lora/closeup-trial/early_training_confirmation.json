@@ -1,0 +1,36 @@
+{
+  "latest_step": {
+    "event": "step",
+    "step": 1547,
+    "loss": 0.001620184804778546,
+    "reflow": 0.001620184804778546,
+    "unrolled": null,
+    "optimizer_updated": true
+  },
+  "successful_continuation_updates": 47,
+  "early_updates": {
+    "gpus": [
+      "Tesla T4"
+    ],
+    "dtype": "torch.float16",
+    "augmentation": true,
+    "updates": [
+      {
+        "event": "step",
+        "step": 1501,
+        "loss": 0.002289608877617866,
+        "reflow": 0.002289608877617866,
+        "unrolled": null,
+        "optimizer_updated": true
+      },
+      {
+        "event": "step",
+        "step": 1502,
+        "loss": 0.0023440040240529925,
+        "reflow": 0.0023440040240529925,
+        "unrolled": null,
+        "optimizer_updated": true
+      }
+    ]
+  }
+}

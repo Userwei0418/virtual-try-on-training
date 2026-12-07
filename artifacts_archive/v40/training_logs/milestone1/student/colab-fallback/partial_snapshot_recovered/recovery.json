@@ -1,0 +1,16 @@
+{
+  "original_transfer_sha256": "2805efbc35fcdcb9d3f93976a910e7767aff59a66a9134d7192d907a050781a0",
+  "original_transfer_bytes": 25559040,
+  "verified_complete_files": [
+    "evaluations/preflight/uv_prior_calibration_v31.json",
+    "evaluations/preflight/uv_prior_calibration_check_v31.jpg",
+    "training_logs/m1_worker_result.json",
+    "training_logs/model_provenance.json",
+    "training_logs/v31_metrics_history.jsonl",
+    "training_logs/m1_training_environment.json"
+  ],
+  "incomplete_or_missing_files": [
+    "datasets/v31_flow_semantic.tar.zst"
+  ],
+  "resumable_optimizer_checkpoint_recovered": false
+}

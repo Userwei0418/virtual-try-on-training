@@ -1,0 +1,13 @@
+{
+  "original_transfer_sha256": "1ca926129c86a1979d9b2c66ae32c22e37ff09c8b255ee20ea2178f3e9a2cac1",
+  "original_transfer_bytes": 105127936,
+  "verified_complete_files": [],
+  "incomplete_or_missing_files": [
+    "checkpoints/fashn_fast_lora_resume.pt",
+    "checkpoints/fashn_v15_fast_lora.safetensors",
+    "training_logs/fashn_fast_lora_metrics.jsonl",
+    "training_logs/fashn_fast_lora_validation.json",
+    "training_logs/m1_training_environment.json"
+  ],
+  "resumable_optimizer_checkpoint_recovered": false
+}
