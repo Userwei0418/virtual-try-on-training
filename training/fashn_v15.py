@@ -1,5 +1,5 @@
 """Pinned FASHN v1.5 pixel-flow runtime with deterministic cached conditioning."""
-from functools import lru_cache
+from functools import lru_cache, partial
 from importlib import import_module, machinery, util
 import math
 from pathlib import Path
@@ -24,7 +24,7 @@ FAST = (576, 384)
 
 def mps_attention_with_yield(queries, keys, values):
     attention = torch.nn.functional.scaled_dot_product_attention
-    query_chunk = 1728
+    query_chunk = 1152
     if queries.device.type != "mps" or queries.size(-2) <= query_chunk:
         return attention(queries, keys, values)
     output = []
@@ -34,6 +34,25 @@ def mps_attention_with_yield(queries, keys, values):
         torch.mps.synchronize()
         sleep(.0015)
     return torch.cat(output, dim=-2)
+
+
+def mps_projection_with_yield(layer, source):
+    linear = torch.nn.functional.linear
+    tokens = 768
+    if (source.device.type != "mps" or source.ndim != 3 or source.shape[1] <= tokens
+            or source.shape[1] * layer.weight.numel() < 4_000_000_000):
+        return linear(source, layer.weight, layer.bias)
+    output = []
+    for chunk in source.split(tokens, dim=1):
+        output.append(linear(chunk.contiguous(), layer.weight, layer.bias))
+        torch.mps.synchronize()
+        sleep(.001)
+    return torch.cat(output, dim=1)
+
+
+def enable_mps_projection_yield(layer):
+    if isinstance(layer, torch.nn.Linear):
+        layer.forward = partial(mps_projection_with_yield, layer)
 
 
 @lru_cache(maxsize=4)
@@ -67,12 +86,13 @@ def pack_noise(seeds, shape, device, dtype):
     return torch.stack(items).to(device=device, dtype=dtype)
 
 
-def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE):
+def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE, top_anchored=False):
     h, w = rgb.shape[:2]
     out_h, out_w = shape
     scale = min(out_w / w, out_h / h)
     cw, ch = max(1, round(w * scale)), max(1, round(h * scale))
-    left, top = (out_w - cw) // 2, (out_h - ch) // 2
+    left = (out_w - cw) // 2
+    top = min(24, out_h - ch) if top_anchored else (out_h - ch) // 2
     image = cv2.resize(rgb, (cw, ch), interpolation=cv2.INTER_AREA if scale <= 1 else cv2.INTER_CUBIC)
     output = cv2.copyMakeBorder(image, top, out_h - ch - top, left, out_w - cw - left, border)
     return output, (left, top, cw, ch)
@@ -95,6 +115,8 @@ class FashnV15:
             core.load_state_dict(state, strict=True, assign=True)
             del state
         self.core = core.eval().requires_grad_(False).to(device=self.device, dtype=self.dtype)
+        if self.cooperative:
+            self.core.apply(enable_mps_projection_yield)
         self.detector = detector
         if self.detector is None and load_pose_detector:
             self.detector = pose.DWposeDetector(checkpoints_dir=str(Path(weights) / "dwpose"),
@@ -118,12 +140,13 @@ class FashnV15:
         pixels = torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2)
         return pixels.to(device=self.device, dtype=torch.float32).div_(127.5).sub_(1).to(self.dtype)
 
-    def condition_pixels(self, images):
+    def condition_pixels(self, images, *, top_anchored=None):
         if self.detector is None:
             raise RuntimeError("Precomputed FASHN poses are required when the pose detector is disabled")
         scene, pose, padding = [], [], []
-        for image in images:
-            canvas, box = fit_canvas(image, self.shape)
+        alignment = (False,) * len(images) if top_anchored is None else top_anchored
+        for image, anchor in zip(images, alignment, strict=True):
+            canvas, box = fit_canvas(image, self.shape, top_anchored=anchor)
             results = self.detector(canvas[..., ::-1].copy())
             hint = self.draw_pose(results, *self.shape, grayscale=True)
             scene.append(canvas)
@@ -193,8 +216,8 @@ class FashnV15:
         return value
 
     @torch.inference_mode()
-    def generate(self, images, seeds, steps, guidance=1.):
-        pixels, positions, padding = self.condition_pixels(images)
+    def generate(self, images, seeds, steps, guidance=1., *, top_anchored=None):
+        pixels, positions, padding = self.condition_pixels(images, top_anchored=top_anchored)
         result = self.euler(pack_noise(seeds, self.shape, self.device, self.dtype),
                             self.tensor(pixels), self.tensor(positions), steps, guidance)
         return self.images(result, padding, [image.shape[:2] for image in images]), positions

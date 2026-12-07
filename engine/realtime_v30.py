@@ -226,6 +226,9 @@ def decode_request(packet, protocol=PROTO):
 
 
 def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_scale=None, synthesis_scale=None):
+    standalone = weights is None
+    if standalone and keyframe_renderer is None:
+        raise ValueError("Standalone LiveMirror needs FASHN weights or a keyframe worker")
     @asynccontextmanager
     async def lifespan(app):
         if keyframe_renderer:
@@ -236,9 +239,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             prioritize_live_tracking()
             asyncio.get_running_loop().set_default_executor(
                 ThreadPoolExecutor(max_workers=4, initializer=prioritize_live_tracking))
-        app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights, raft_scale=raft_scale,
-                                                   synthesis_scale=synthesis_scale)
-        if app.state.engine.semantic:
+        app.state.engine = None if standalone else await asyncio.to_thread(
+            RealtimeEngineV30, weights, raft_scale=raft_scale, synthesis_scale=synthesis_scale)
+        if standalone or app.state.engine.semantic:
             from training.real_sources_v31 import SemanticParser
             app.state.native_parser = await asyncio.to_thread(SemanticParser)
         app.state.gpu = asyncio.Lock()
@@ -250,12 +253,15 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
 
     @app.get("/health")
     async def health():
+        engine = app.state.engine
         return {"ready": True, "device": "mps", "dtype": "float16",
-                "model_version": "v31" if app.state.engine.semantic else "v30",
-                "shapes": sorted(SHAPES), "conditioning": app.state.engine.condition_mode,
-                "pretrained_feature_scales": app.state.engine.scales,
-                "student_sha256": app.state.engine.weights_sha256,
+                "model_version": "v41" if standalone else ("v31" if engine.semantic else "v30"),
+                "shapes": sorted(SHAPES), "conditioning": "semantic" if standalone else engine.condition_mode,
+                "pretrained_feature_scales": None if standalone else engine.scales,
+                "student_sha256": None if standalone else engine.weights_sha256,
                 "lora_sha256": getattr(keyframe_renderer, "loaded_lora_sha256", None),
+                "keyframe_backend": getattr(keyframe_renderer, "last_backend", None),
+                "remote_keyframes_configured": bool(getattr(keyframe_renderer, "remote_url", None)),
                 "live_mirror": keyframe_renderer.ready() if keyframe_renderer else False}
 
     @app.get("/metrics")
@@ -273,7 +279,13 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
     @app.websocket("/ws")
     async def live(socket: WebSocket):
         engine = app.state.engine
-        allowed = (V31_PROTO, LIVEMIRROR_PROTO) if engine.semantic and keyframe_renderer else ((V31_PROTO,) if engine.semantic else (PROTO,))
+        semantic = standalone or engine.semantic
+        if standalone:
+            allowed = (LIVEMIRROR_PROTO,)
+        elif semantic:
+            allowed = (V31_PROTO, LIVEMIRROR_PROTO) if keyframe_renderer else (V31_PROTO,)
+        else:
+            allowed = (PROTO,)
         protocol = next((tag for tag in socket.scope.get("subprotocols", ()) if tag in allowed), None)
         if socket.headers.get("origin") not in origins or protocol is None:
             await socket.close(code=1008)
@@ -284,7 +296,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             mirror = LiveMirror(keyframe_renderer, secrets.randbits(62))
         else:
             mirror = None
-        if engine.semantic:
+        if semantic:
             from engine.livemirror_engine import NativeParseSession, semantic_pose
             parser = NativeParseSession(app.state.native_parser)
         else:
@@ -318,18 +330,21 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                     parse = parser.submit(pixels)
                 if points is None and parse is not None:
                     points = semantic_pose(parse)
-                if mirror is not None and parse is not None and mirror.current is not None:
+                if mirror is not None and parse is not None:
                     gray = small_gray(pixels)
                     mirror.submit(pixels, parse, points, frame_id, gray=gray)
-                    tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray, compact=True)
+                    if mirror.current is not None:
+                        tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray, compact=True)
                 if tracked is not None:
                     (layer, x, y), model_ms = tracked
                     patch = bounded_patch_payload(layer, w, h, x, y)
                     method = 1 if mirror.current.generated else 2
-                elif points is None or (engine.semantic and parse is None):
+                elif mirror is not None:
+                    patch, model_ms, method = PATCH_BOUNDS.pack(0, 0, 0, 0), 0., 3
+                elif points is None or (semantic and parse is None):
                     patch, model_ms, method = bytes(w * h * 4), 0., 3
                 else:
-                    method = 2 if mirror is not None else 0
+                    method = 0
                     async with app.state.gpu:
                         job = asyncio.create_task(asyncio.to_thread(engine.infer, pixels, points, previous, parse))
                         try:
@@ -337,18 +352,13 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                         except asyncio.CancelledError:
                             await job
                             raise
-                    if mirror is not None:
-                        mirror.prime(pixels, patch, frame_id)
-                        mirror.submit(pixels, parse, points, frame_id)
                 server_ms = (perf_counter() - begin) * 1000
                 app.state.times[f"{w}x{h} method={method}"].append((model_ms, server_ms))
                 if (mirror is not None and mirror.current is not None and mirror.current.generated
                         and mirror.current.sequence != recorded_key):
                     recorded_key = mirror.current.sequence
                     app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at))
-                version = 4 if engine.semantic else VERSION
-                if protocol == LIVEMIRROR_PROTO and tracked is None:
-                    patch = PATCH_BOUNDS.pack(0, 0, 0, 0) if method == 3 else patch_payload(patch, w, h)
+                version = 4 if semantic else VERSION
                 await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
 
         tasks = [asyncio.create_task(coro()) for coro in (receive, reply)]
@@ -375,6 +385,8 @@ if __name__ == "__main__":
     p.add_argument("--weights", type=Path, default=WEIGHTS)
     p.add_argument("--port", type=int, default=8771)
     p.add_argument("--livemirror", action="store_true")
+    p.add_argument("--livemirror-standalone", action="store_true")
+    p.add_argument("--remote-timeout", type=float)
     p.add_argument("--remote-gpu-url")
     p.add_argument("--fashn-base", type=Path, default=ROOT / ".cache/v4-fashn-weights")
     p.add_argument("--fashn-src", type=Path, default=ROOT / ".cache/fashn-src/src/fashn_vton")
@@ -386,10 +398,15 @@ if __name__ == "__main__":
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
         raise RuntimeError("Disable MPS CPU fallback for this service")
     renderer = None
-    if args.livemirror:
+    if args.livemirror or args.livemirror_standalone:
         from engine.livemirror_engine import KeyframeRenderer
+        timeout = args.remote_timeout
+        if timeout is None and args.livemirror_standalone:
+            timeout = 15.
         renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src), GARMENT,
-                                    remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None)
-    uvicorn.run(create_service(args.weights, keyframe_renderer=renderer,
+                                    remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None,
+                                    anchor_near_top=args.livemirror_standalone, remote_timeout=timeout)
+    weights = None if args.livemirror_standalone else args.weights
+    uvicorn.run(create_service(weights, keyframe_renderer=renderer,
                                raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale), host="127.0.0.1", port=args.port,
                 ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False, ws="websockets-sansio")

@@ -5848,6 +5848,10 @@
     "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0015/checkpoint_serialization_variants/epoch-030/receipt.json": {
       "bytes": 354,
       "sha256": "4cac3b1903d57c4c9cf51ac5b38f8695965742c1c31e89ac19bb7ceda4a4363e"
+    },
+    "checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816"
     }
   }
 }

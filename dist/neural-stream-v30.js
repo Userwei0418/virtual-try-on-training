@@ -4,7 +4,7 @@ const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
-  const semantic = document.body.dataset.neuralVersion === "v31";
+  const semantic = ["v31", "v41"].includes(document.body.dataset.neuralVersion);
   const version = semantic ? 4 : 3;
 
   const view = (overlay || stage).getContext("2d");
@@ -49,7 +49,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     const photoreal = mode === "fashn_livemirror";
     const protocol = photoreal ? "fashn-livemirror-v4" : (semantic ? "pfwarp-v31" : "pfwarp-v30");
     stop();
-    onStatus("正在连接本机 M5 全画幅神经试衣");
+    onStatus("正在连接全画幅实时试衣");
     const socketPort = document.body.dataset.neuralPort || "8771";
     const socket = new WebSocket(`ws://127.0.0.1:${socketPort}/ws`, protocol);
     stream = socket;
@@ -92,7 +92,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     socket.onclose = () => {
       if (stream !== socket) return;
       stop();
-      onStatus("本机 V3 神经试衣服务未连接。");
+      onStatus("本机试衣服务未连接。");
     };
     socket.onmessage = async ({data}) => {
       if (stream !== socket || !(data instanceof ArrayBuffer) || data.byteLength <= HEADER) return;
@@ -111,8 +111,9 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       sendPrepared();
       const method = meta.getUint8(5);
       if (method === 3) {
-        if (status !== "正在寻找上半身") onStatus("正在寻找上半身");
-        status = "正在寻找上半身";
+        const hint = photoreal ? "原画面 · 正在生成试衣关键帧" : "正在寻找上半身";
+        if (status !== hint) onStatus(hint);
+        status = hint;
         return;
       }
       let left = 0, top = 0, patchWidth = width, patchHeight = height, offset = HEADER;

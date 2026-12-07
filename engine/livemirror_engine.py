@@ -6,7 +6,6 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 import logging
 import os
-import re
 from pathlib import Path
 import threading
 from time import perf_counter
@@ -200,18 +199,22 @@ class NativeParseSession:
 
 class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
-                 coreml_cache=Path(".cache/fashn-coreml")):
+                 coreml_cache=Path(".cache/fashn-coreml"), *, anchor_near_top=False, remote_timeout=None):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
         self.remote_url = remote_url
         self.coreml_cache = Path(coreml_cache)
+        self.anchor_near_top = anchor_near_top
+        self.remote_retry_at = 0.
+        self.last_backend = None
+        self.expected_lora_sha256 = None
         if remote_url:
             url = urlparse(remote_url)
             local = url.hostname in ("127.0.0.1", "localhost", "::1")
             if url.username or url.password or (url.scheme != "https" and not (url.scheme == "http" and local)):
                 raise ValueError("Keyframe worker URL must use HTTPS or local HTTP")
-            self.remote_timeout = 90 if local else 30
+            self.remote_timeout = remote_timeout if remote_timeout is not None else (90 if local else 30)
         self.net = None
         self.loaded_lora_sha256 = None
         self.semantic_parser = None
@@ -220,30 +223,46 @@ class KeyframeRenderer:
     def ready(self):
         return bool(self.remote_url or (self.lora.is_file() and (self.base_weights / "model.safetensors").is_file()))
 
-    def sample(self, rgb, seed):
-        if self.remote_url:
-            ok, image = cv2.imencode(".png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
-            if not ok:
-                raise ValueError("Could not encode keyframe")
-            token = os.environ.get("VTON_REMOTE_GPU_TOKEN")
-            headers = {"Content-Type": "image/png", "X-VTON-Seed": str(seed)}
-            if token:
-                headers["Authorization"] = f"Bearer {token}"
-            request = Request(self.remote_url, data=image.tobytes(), headers=headers)
-            # The first Core ML prediction can compile kernels on a cold worker.
-            # The independent display loop keeps using the latest available layer.
-            with urlopen(request, timeout=self.remote_timeout) as response:
-                packet = response.read(8 << 20)
-                digest = response.headers.get("X-VTON-LoRA-SHA256", "")
-                self.loaded_lora_sha256 = digest if re.fullmatch(r"[0-9a-f]{64}", digest) else None
-            image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8), cv2.IMREAD_COLOR)
-            if image is None or image.shape != rgb.shape:
-                raise ValueError("Remote worker returned an invalid RGB shape")
-            return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    def sample(self, rgb, seed, *, top_anchored=False):
+        if self.remote_url and perf_counter() >= self.remote_retry_at:
+            try:
+                result = self.sample_remote(rgb, seed, top_anchored)
+                self.last_backend = "colab"
+                return result
+            except (OSError, ValueError, cv2.error) as error:
+                self.remote_retry_at = perf_counter() + 10
+                log.warning("Remote FASHN worker unavailable (%s); using local M5", type(error).__name__)
 
         self.prepare()
-        result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.)
+        result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.,
+                                      top_anchored=[top_anchored])
+        self.last_backend = self.device
         return np.asarray(result[0])
+
+    def sample_remote(self, rgb, seed, top_anchored):
+        from training.archive import sha256
+
+        ok, image = cv2.imencode(".png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+        if not ok:
+            raise ValueError("Could not encode keyframe")
+        token = os.environ.get("VTON_REMOTE_GPU_TOKEN")
+        headers = {"Content-Type": "image/png", "X-VTON-Seed": str(seed),
+                   "X-VTON-Top-Anchor": "1" if top_anchored else "0"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        request = Request(self.remote_url, data=image.tobytes(), headers=headers)
+        with urlopen(request, timeout=self.remote_timeout) as response:
+            packet = response.read(8 << 20)
+            digest = response.headers.get("X-VTON-LoRA-SHA256")
+        if self.expected_lora_sha256 is None:
+            self.expected_lora_sha256 = sha256(self.lora)
+        if digest != self.expected_lora_sha256:
+            raise ValueError("Remote worker returned a different LoRA checkpoint")
+        image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8), cv2.IMREAD_COLOR)
+        if image is None or image.shape != rgb.shape:
+            raise ValueError("Remote worker returned an invalid RGB shape")
+        self.loaded_lora_sha256 = digest
+        return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
     def prepare(self):
         if self.net is not None:
@@ -276,7 +295,7 @@ class KeyframeRenderer:
             h, w = rgb.shape[:2]
             x0, y0, x1, y1 = visible_roi(parse, points, w, h)
             original = rgb[y0:y1, x0:x1]
-            changed = self.sample(original, seed)
+            changed = self.sample(original, seed, top_anchored=self.anchor_near_top and y0 <= .04 * h)
             if self.semantic_parser is None:
                 from training.real_sources_v31 import SemanticParser
                 self.semantic_parser = SemanticParser()
@@ -314,7 +333,7 @@ class LiveMirror:
             try:
                 newest = self.task.result()
                 self.previous, self.current = self.current, newest
-                self.fade_frames = 0 if self.previous is not None else FADE_FRAMES
+                self.fade_frames = 0
                 self.last_error = None
             except Exception as error:
                 if self.last_error != str(error):
@@ -377,7 +396,11 @@ class LiveMirror:
         if gray is None:
             gray = small_gray(rgb)
         layer, residual, (x0, y0, x1, y1) = self.warp(self.current, gray, w, h)
-        if self.previous is not None and self.fade_frames < FADE_FRAMES:
+        opacity = 1.
+        if self.previous is None and self.fade_frames < FADE_FRAMES:
+            self.fade_frames += 1
+            opacity = self.fade_frames / FADE_FRAMES
+        elif self.previous is not None and self.fade_frames < FADE_FRAMES:
             old_layer, _, (left, top, right, bottom) = self.warp(self.previous, gray, w, h)
             self.fade_frames += 1
             amount = self.fade_frames / FADE_FRAMES
@@ -407,7 +430,7 @@ class LiveMirror:
         denominator = cv2.max(alpha, 1e-5)
         color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
         rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
-        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected[region]), alpha=255.)
+        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected[region]), alpha=255. * opacity)
         if compact:
             rgba = np.empty((y1 - y0, x1 - x0, 4), dtype=np.uint8)
             cv2.mixChannels([rgb_patch, alpha_mask], [rgba], (0, 0, 1, 1, 2, 2, 3, 3))

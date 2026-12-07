@@ -235,10 +235,10 @@ class FashnCoreML:
             value = value + (end - t) * magnitude
         return value
 
-    def generate(self, images, seeds, steps, guidance=1.):
+    def generate(self, images, seeds, steps, guidance=1., *, top_anchored=None):
         if len(images) != 1 or len(seeds) != 1 or steps != self.steps or guidance != 1.:
             raise ValueError("The Core ML worker expects one frame using the selected CFG-free schedule")
-        person, points, padding = FashnV15.condition_pixels(self, images)
+        person, points, padding = FashnV15.condition_pixels(self, images, top_anchored=top_anchored)
         noise = pack_noise(seeds, self.shape, "cpu", torch.float16)
         value = self.euler(noise, self.tensor(person), self.tensor(points))
         return FashnV15.images(value, padding, [images[0].shape[:2]]), points

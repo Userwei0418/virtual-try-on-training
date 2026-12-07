@@ -295,13 +295,18 @@ async def run(args):
             result["clip_sha256"] = sha256(args.clip)
             result["checkpoint_state"] = args.checkpoint_state
             result["background_throttling_disabled"] = args.active_tab
-            if args.checkpoint_state == "trained" and args.mode != "raw":
+            if args.checkpoint_state in ("trained", "intermediate") and args.mode != "raw":
                 health = await asyncio.to_thread(engine_json, result.pop("engine_socket"))
-                if health.get("model_version") != "v31" or health.get("student_sha256") != sha256(args.student):
+                standalone = getattr(args, "standalone", False)
+                if standalone:
+                    if (args.mode != "fashn_livemirror" or health.get("model_version") != "v41"
+                            or health.get("student_sha256") is not None):
+                        raise ValueError("Chrome did not use standalone V4.1 LiveMirror")
+                elif health.get("model_version") != "v31" or health.get("student_sha256") != sha256(args.student):
                     raise ValueError("Chrome did not use the expected V3.1 model")
                 if args.mode == "fashn_livemirror" and health.get("lora_sha256") != sha256(args.lora):
                     raise ValueError("Chrome did not use the expected FASHN Fast-LoRA")
-                for key in ("student_sha256", "lora_sha256", "pretrained_feature_scales"):
+                for key in ("student_sha256", "lora_sha256", "pretrained_feature_scales", "model_version", "keyframe_backend"):
                     result[key] = health.get(key)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             write_json(args.output, result)
@@ -325,7 +330,8 @@ if __name__ == "__main__":
     parser.add_argument("--active-tab", action="store_true", help="Use foreground scheduling for the isolated replay tab")
     parser.add_argument("--mode", choices=("raw", "neural", "fashn_livemirror"), default="neural")
     parser.add_argument("--require-keyframes", action="store_true")
-    parser.add_argument("--checkpoint-state", choices=("untrained_preflight", "trained"), required=True)
+    parser.add_argument("--standalone", action="store_true", help="Require the standalone V4.1 service")
+    parser.add_argument("--checkpoint-state", choices=("untrained_preflight", "intermediate", "trained"), required=True)
     parser.add_argument("--student", type=Path, default=Path("artifacts_archive/v30/checkpoints/student_v31_fused_fp16.safetensors"))
     parser.add_argument("--lora", type=Path, default=Path("artifacts_archive/v30/checkpoints/fashn_v15_fast_lora.safetensors"))
     asyncio.run(run(parser.parse_args()))

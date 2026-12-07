@@ -1,7 +1,9 @@
 """Optional GPU endpoint for authenticated FASHN keyframe requests."""
 import argparse
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+import ctypes
 from pathlib import Path
 import os
 import secrets
@@ -15,11 +17,29 @@ from engine.realtime_server import GARMENT
 from engine.livemirror_engine import KeyframeRenderer
 
 
+def keyframe_thread_qos():
+    setter = ctypes.CDLL(None).pthread_set_qos_class_self_np
+    setter.argtypes = (ctypes.c_uint, ctypes.c_int)
+    setter.restype = ctypes.c_int
+    setter(0x11, 0)  # QOS_CLASS_UTILITY in the Darwin SDK.
+
+
+def warm_up_keyframe_worker(renderer):
+    neutral_frame = np.full((320, 576, 3), 127, dtype=np.uint8)
+    renderer.sample(neutral_frame, 0)
+
+
 def create_app(renderer, token):
     @asynccontextmanager
     async def lifespan(app):
         app.state.gpu = asyncio.Lock()
-        if renderer.device == "coreml":
+        if renderer.device == "mps":
+            asyncio.get_running_loop().set_default_executor(
+                ThreadPoolExecutor(max_workers=1, initializer=keyframe_thread_qos))
+            await asyncio.to_thread(warm_up_keyframe_worker, renderer)
+        elif renderer.device == "cuda":
+            await asyncio.to_thread(warm_up_keyframe_worker, renderer)
+        elif renderer.device == "coreml":
             await asyncio.to_thread(renderer.prepare)
         yield
 
@@ -27,7 +47,8 @@ def create_app(renderer, token):
 
     @app.get("/health")
     async def health():
-        return {"weights_available": renderer.ready(), "device": renderer.device}
+        return {"weights_available": renderer.ready(), "device": renderer.device,
+                "lora_sha256": renderer.loaded_lora_sha256, "steps": renderer.settings["steps"] if renderer.net else None}
 
     @app.post("/keyframe")
     async def keyframe(request: Request):
@@ -41,6 +62,9 @@ def create_app(renderer, token):
                 raise ValueError(seed)
         except (KeyError, ValueError):
             raise HTTPException(status_code=422, detail="Invalid seed") from None
+        anchor = request.headers.get("X-VTON-Top-Anchor", "0")
+        if anchor not in ("0", "1"):
+            raise HTTPException(status_code=422, detail="Invalid canvas anchor")
         parts = bytearray()
         async for chunk in request.stream():
             parts.extend(chunk)
@@ -58,7 +82,7 @@ def create_app(renderer, token):
         if app.state.gpu.locked():
             raise HTTPException(status_code=429, detail="The GPU is generating another keyframe")
         async with app.state.gpu:
-            generated = await asyncio.to_thread(renderer.sample, rgb, seed)
+            generated = await asyncio.to_thread(renderer.sample, rgb, seed, top_anchored=anchor == "1")
         ok, encoded = cv2.imencode(".png", cv2.cvtColor(generated, cv2.COLOR_RGB2BGR))
         if not ok:
             raise HTTPException(status_code=500, detail="Could not encode keyframe")
