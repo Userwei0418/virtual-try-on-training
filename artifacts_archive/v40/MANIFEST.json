@@ -4976,6 +4976,34 @@
     "training_logs/milestone1/student/colab-logo-guided/recovered_from_github/snapshot-0001/evaluations/convergence_v31/epoch_005.jpg": {
       "bytes": 132996,
       "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "training_logs/milestone1/lora/closeup-retry/snapshot-0004/checkpoint_saved_locally.json": {
+      "bytes": 354,
+      "sha256": "de0ecade45f6ead8ba40396c37e37a17c638e368fb207768329d47fa988b254f"
+    },
+    "training_logs/milestone1/lora/closeup-retry/snapshot-0004/MANIFEST.json": {
+      "bytes": 1381,
+      "sha256": "91269398fc7ec200afefceaa293872e78bd4571a90f2a95ca35f95e0eaa09b5b"
+    },
+    "training_logs/milestone1/lora/closeup-retry/snapshot-0004/RESUME_MANIFEST.json": {
+      "bytes": 899,
+      "sha256": "6f18bd748cc0d2b6fc6696e264fb47a628376c642773fbf3fb429c8d55d489b9"
+    },
+    "training_logs/milestone1/lora/closeup-retry/snapshot-0004/training_logs/fashn_fast_lora_validation.json": {
+      "bytes": 986,
+      "sha256": "1f6326e3efd25a06c621cfcec5cfd67b5359ce7c0d111b80407997a0f43814cc"
+    },
+    "training_logs/milestone1/lora/closeup-retry/snapshot-0004/training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 242122,
+      "sha256": "931d6c38f56fcdad785a58b08106eb8476625f2a6975e3ad51e902494ebf2021"
+    },
+    "training_logs/milestone1/lora/closeup-retry/snapshot-0004/training_logs/m1_training_environment.json": {
+      "bytes": 448,
+      "sha256": "c23c6bfb215560b6ec976a1198b42066b676232e448d2560f13ca5ac5ce70753"
+    },
+    "training_logs/milestone1/lora/closeup-retry/snapshot-0004/checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643"
     }
   }
 }
