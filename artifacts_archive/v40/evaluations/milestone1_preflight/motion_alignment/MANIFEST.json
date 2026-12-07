@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T06:42:25.051817+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "alignment_comparison.jpg": {
+      "bytes": 192012,
+      "sha256": "e1ceeb41590a646aeb8bff9fe0e1177ea2c47bc8e16d06e5a0b1ca6d610765f2"
+    },
+    "alignment_metrics.json": {
+      "bytes": 27073,
+      "sha256": "f31e11e593c3b8ad21ec589e2e62827b9fca012cb7800d190afe37b982c2d6a2"
+    },
+    "probe_motion_alignment.py": {
+      "bytes": 6378,
+      "sha256": "cd4da0f39c787f29ed5a52ad60a61506bcccc7b8cb16ffa2f325ab632f3174ee"
+    },
+    "visual_review.json": {
+      "bytes": 582,
+      "sha256": "c13281235fa21bbad9356d75a24f101cc27f7ea011de10d78ddabdf8c41d24bb"
+    }
+  }
+}

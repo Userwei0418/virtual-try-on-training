@@ -1,0 +1,30 @@
+{
+  "used_in_runtime": false,
+  "both_methods_max_face_alpha": 0,
+  "adjacent_mapping_selected_frames": [
+    46,
+    47,
+    54,
+    55,
+    68,
+    69,
+    78,
+    86,
+    87
+  ],
+  "reviewed_frames": [
+    1,
+    15,
+    30,
+    45,
+    60,
+    71,
+    80,
+    90
+  ],
+  "findings": [
+    "Both methods retained duplicated skin at frame 45 and torn sleeve shapes at frames 71, 80 and 90.",
+    "Adjacent mapping changed nine frames. The primary sleeve and print defects persisted.",
+    "Sequential tracking p95 increased from 16.22 ms to 20.03 ms in this matched replay."
+  ]
+}

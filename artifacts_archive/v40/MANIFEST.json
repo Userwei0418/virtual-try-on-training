@@ -5488,6 +5488,26 @@
     "training_logs/milestone1/student/colab-semantic-guided/recovered_from_github/snapshot-0003/evaluations/convergence_v31/epoch_015.jpg": {
       "bytes": 136507,
       "sha256": "59f830717b9e8538e8a517622abb28fcb4d89097fb1d4e3cf2aecd6a8c5ef839"
+    },
+    "evaluations/milestone1_preflight/motion_alignment/alignment_metrics.json": {
+      "bytes": 27073,
+      "sha256": "f31e11e593c3b8ad21ec589e2e62827b9fca012cb7800d190afe37b982c2d6a2"
+    },
+    "evaluations/milestone1_preflight/motion_alignment/alignment_comparison.jpg": {
+      "bytes": 192012,
+      "sha256": "e1ceeb41590a646aeb8bff9fe0e1177ea2c47bc8e16d06e5a0b1ca6d610765f2"
+    },
+    "evaluations/milestone1_preflight/motion_alignment/probe_motion_alignment.py": {
+      "bytes": 6378,
+      "sha256": "cd4da0f39c787f29ed5a52ad60a61506bcccc7b8cb16ffa2f325ab632f3174ee"
+    },
+    "evaluations/milestone1_preflight/motion_alignment/MANIFEST.json": {
+      "bytes": 1006,
+      "sha256": "c8b2043150cbcd42a8da11c2e6aad7e6d4f78eee04c12f277f6e2041f33ac43d"
+    },
+    "evaluations/milestone1_preflight/motion_alignment/visual_review.json": {
+      "bytes": 582,
+      "sha256": "c13281235fa21bbad9356d75a24f101cc27f7ea011de10d78ddabdf8c41d24bb"
     }
   }
 }
