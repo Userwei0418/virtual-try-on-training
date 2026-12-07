@@ -1,0 +1,57 @@
+{
+  "message": "Archive V3.1 pretrained fine-tuning epoch 22/45",
+  "files": {
+    "checkpoints/student_v31_fused_fp16.safetensors": {
+      "bytes": 45008174,
+      "sha256": "6da0c8c7604a9ae626683bd468993bc63ad0a2275f6b10c7fdcfff093cbc4faf"
+    },
+    "checkpoints/v31_resume.pt": {
+      "bytes": 360709856,
+      "sha256": "dd6807e3046506d64fedc3cea19b511b5fca2f93fa6e7cd71b6ab2672f8ea3a8"
+    },
+    "checkpoints/student_v31_best.safetensors": {
+      "bytes": 90121264,
+      "sha256": "1fc86a19f1f3e193df9d4e55bb22cf5cf113180be14fd176e2b4b72e6ac7ff8e"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 3758516,
+      "sha256": "05b3ca5ac89e8c913b6386dba93dd18a14fced98f70acddef24594d9314c8583"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 432,
+      "sha256": "ae73f88c6a6d18bef556bf2ec6661365ad06e6d75fa157db727f45fcb75aab0f"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1777,
+      "sha256": "91a22068ece9008a504e7f6a901c394d3e1ba6a7528af0fbebb56bba722c89cb"
+    },
+    "evaluations/convergence_v31/epoch_020.jpg": {
+      "bytes": 140985,
+      "sha256": "195b321a13d5c8d0ea69d4fc7294329b8012bb38b310315be3188b2c839193c5"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "evaluations/convergence_v31/epoch_010.jpg": {
+      "bytes": 133659,
+      "sha256": "448284db4891860687a5a0a845e9e75dab3836fda4fecd9f4001483e6913f29a"
+    },
+    "evaluations/convergence_v31/epoch_015.jpg": {
+      "bytes": 136507,
+      "sha256": "59f830717b9e8538e8a517622abb28fcb4d89097fb1d4e3cf2aecd6a8c5ef839"
+    },
+    "evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
+      "bytes": 291627,
+      "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "evaluations/preflight/uv_prior_calibration_v31.json": {
+      "bytes": 1475,
+      "sha256": "f817b28a3bf223a5616d074266123fd57b0ebf537225665a46a7cdf479d63bbf"
+    }
+  }
+}

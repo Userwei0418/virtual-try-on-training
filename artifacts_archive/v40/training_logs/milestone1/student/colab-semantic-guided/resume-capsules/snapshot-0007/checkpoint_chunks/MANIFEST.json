@@ -1,0 +1,103 @@
+{
+  "filename": "v31_resume.pt",
+  "bytes": 360709856,
+  "sha256": "dd6807e3046506d64fedc3cea19b511b5fca2f93fa6e7cd71b6ab2672f8ea3a8",
+  "parts": [
+    {
+      "path": "part-0000.zst",
+      "sha256": "d8e649eeb713fe3922b8ec09005be3ec2468eed62d619ca056972324d5467a26",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0001.zst",
+      "sha256": "78838093749c919b1a7ae35728fa24c678fe0fff8bb1c10cda3f22b6feccfbd8",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0002.zst",
+      "sha256": "214c47cbfb23075d581e47ef6ad3a2e23567a9746cda6332ef05da418de2cbe4",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0003.zst",
+      "sha256": "40bf4d3f2774fe32144b61e213488be992e7205646660ba3d392b3bf1c66fb99",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0004.zst",
+      "sha256": "a5db25e73b763242de6eff5212f389ea7893ef87f45c0c52aaabf89fc1f7ba11",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0005.zst",
+      "sha256": "5b39f10aa8e6204f899998ef404088543faa9e4515a083d4630d8c03a99ab735",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0006.zst",
+      "sha256": "8d28e777fa22d9ace98f885785e79ed345b0e3c7c3dfe4d586533917ca61c420",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0007.zst",
+      "sha256": "ae301da0c44754cc212b115427a1ec0a063d0208effc3c1c78a546f646eca7fb",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0008.zst",
+      "sha256": "0587db07bb2265bee64fcb60783799a868c4a74da8e42c207d48842c564a17fc",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0009.zst",
+      "sha256": "4c332a950df99338ed12c722d704dbdab2b2cf53b5f0f1c7b6f5443bf1786b15",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0010.zst",
+      "sha256": "37435da30a1614d8cf2c93bae368ea65a13f963a87c91dfe47ed203d9414704a",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0011.zst",
+      "sha256": "1c3d008feb85a31b2f10fd331d408d0bda65f8c2d8eee3b3e674f77f14ca2d38",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0012.zst",
+      "sha256": "b603d7d9f4e8f6a886e24dec30f240b53dcaf2c1f2dc331edfa1a97267351eea",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0013.zst",
+      "sha256": "9a4d4904ff1c93fc0c64693e40d3917610c7b14b89b24464cb9264aa25fc2ae6",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0014.zst",
+      "sha256": "bccb31cfd9d72122fb03005421365abcb14e1d96b2341925c8bce461613b9cd9",
+      "bytes": 23068672,
+      "encoding": "word_shuffle"
+    },
+    {
+      "path": "part-0015.zst",
+      "sha256": "8bd8173c942d09d55583b3dc7534ab7eed28e83f299619e8c5b842dab2691d1c",
+      "bytes": 14679776,
+      "encoding": "word_shuffle"
+    }
+  ]
+}
