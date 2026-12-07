@@ -1,0 +1,123 @@
+{
+  "modes": {
+    "A": {
+      "samples": [
+        {
+          "sample_id": "oi-38dde2b71edf6611",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        },
+        {
+          "sample_id": "oi-03feb3e6845bc3aa",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f005",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        }
+      ],
+      "qc_passes": 0,
+      "elapsed_s": 64.86280566699998
+    },
+    "B": {
+      "samples": [
+        {
+          "sample_id": "oi-38dde2b71edf6611",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        },
+        {
+          "sample_id": "oi-03feb3e6845bc3aa",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f005",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        }
+      ],
+      "qc_passes": 0,
+      "elapsed_s": 43.04864084299999
+    },
+    "C": {
+      "samples": [
+        {
+          "sample_id": "oi-38dde2b71edf6611",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        },
+        {
+          "sample_id": "oi-03feb3e6845bc3aa",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f005",
+          "passed": false,
+          "qc_reasons": [
+            "bad_or_blank_teacher",
+            "active_background_below_24db",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {}
+        }
+      ],
+      "qc_passes": 0,
+      "elapsed_s": 131.942639778
+    }
+  },
+  "automatic_winner": null,
+  "visual_winner": null,
+  "smoke_budget_s": 90,
+  "noise_coupling_c": "native_float32_area_3to2_variance_normalized_v1",
+  "samples": [
+    "oi-38dde2b71edf6611",
+    "oi-03feb3e6845bc3aa",
+    "v12_vid_07_dramatic_sidelight_folds_f005"
+  ],
+  "elapsed_s": 239.87538747500003,
+  "within_90_seconds": false
+}

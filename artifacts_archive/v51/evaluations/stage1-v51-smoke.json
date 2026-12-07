@@ -1,0 +1,238 @@
+{
+  "modes": {
+    "A": {
+      "samples": [
+        {
+          "sample_id": "oi-38dde2b71edf6611",
+          "passed": false,
+          "qc_reasons": [
+            "outer_background",
+            "missing_graphite_fabric",
+            "active_background_below_24db"
+          ],
+          "qc": {
+            "shoulder_span": 0.6408959435834115,
+            "visible_face_points": 0,
+            "face_psnr": null,
+            "outer_background_psnr": 9.254182166794365,
+            "graphite_mean_luma": 0.019310522639085264,
+            "fabric_fraction": 0.38580246913580246,
+            "logo_pixels": 472,
+            "semantic_background_psnr": 10.450394080904488,
+            "teacher_parse_clothes_fraction": 0.6128231095679012,
+            "retained_original_clothes_ratio": 0.0002903038513644281
+          }
+        },
+        {
+          "sample_id": "oi-03feb3e6845bc3aa",
+          "passed": false,
+          "qc_reasons": [
+            "missing_graphite_fabric",
+            "missing_twin_mountain_print"
+          ],
+          "qc": {
+            "shoulder_span": 0.33269775931314816,
+            "visible_face_points": 11,
+            "face_psnr": 41.964685355321876,
+            "outer_background_psnr": 27.074034060204106,
+            "graphite_mean_luma": 0.06711525443874898,
+            "fabric_fraction": 0.24563560956790123,
+            "logo_pixels": 0,
+            "semantic_background_psnr": 35.702447419877316,
+            "teacher_parse_clothes_fraction": 0.2682171103395062,
+            "retained_original_clothes_ratio": 0.0
+          }
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f005",
+          "passed": false,
+          "qc_reasons": [
+            "outer_background",
+            "missing_graphite_fabric",
+            "active_background_below_24db"
+          ],
+          "qc": {
+            "shoulder_span": 0.5475693357562735,
+            "visible_face_points": 2,
+            "face_psnr": null,
+            "outer_background_psnr": 16.693669058968034,
+            "graphite_mean_luma": 0.020128260490167183,
+            "fabric_fraction": 0.38111255787037035,
+            "logo_pixels": 2169,
+            "semantic_background_psnr": 14.148407641023788,
+            "teacher_parse_clothes_fraction": 0.35710841049382713,
+            "retained_original_clothes_ratio": 0.0
+          }
+        }
+      ],
+      "qc_passes": 0,
+      "elapsed_s": 64.86280566699998
+    },
+    "B": {
+      "samples": [
+        {
+          "sample_id": "oi-38dde2b71edf6611",
+          "passed": false,
+          "qc_reasons": [
+            "outer_background",
+            "active_background_below_24db"
+          ],
+          "qc": {
+            "shoulder_span": 0.6408959435834115,
+            "visible_face_points": 0,
+            "face_psnr": null,
+            "outer_background_psnr": 14.244059038381868,
+            "graphite_mean_luma": 0.1934346349113527,
+            "fabric_fraction": 0.4515938464506173,
+            "logo_pixels": 1037,
+            "semantic_background_psnr": 13.538877238493956,
+            "teacher_parse_clothes_fraction": 0.4967206790123457,
+            "retained_original_clothes_ratio": 0.022353396555060964
+          }
+        },
+        {
+          "sample_id": "oi-03feb3e6845bc3aa",
+          "passed": false,
+          "qc_reasons": [
+            "outer_background",
+            "active_background_below_24db"
+          ],
+          "qc": {
+            "shoulder_span": 0.33269775931314816,
+            "visible_face_points": 11,
+            "face_psnr": 41.51060379970214,
+            "outer_background_psnr": 15.792671373837688,
+            "graphite_mean_luma": 0.1075584706744236,
+            "fabric_fraction": 0.25939187885802467,
+            "logo_pixels": 29,
+            "semantic_background_psnr": 15.166872243540004,
+            "teacher_parse_clothes_fraction": 0.286108699845679,
+            "retained_original_clothes_ratio": 0.0
+          }
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f005",
+          "passed": false,
+          "qc_reasons": [
+            "outer_background",
+            "missing_graphite_fabric",
+            "active_background_below_24db"
+          ],
+          "qc": {
+            "shoulder_span": 0.5475693357562735,
+            "visible_face_points": 2,
+            "face_psnr": null,
+            "outer_background_psnr": 17.38092328954234,
+            "graphite_mean_luma": 0.0633449353642166,
+            "fabric_fraction": 0.35695167824074076,
+            "logo_pixels": 2040,
+            "semantic_background_psnr": 15.271748397238465,
+            "teacher_parse_clothes_fraction": 0.3289086612654321,
+            "retained_original_clothes_ratio": 0.0
+          }
+        }
+      ],
+      "qc_passes": 0,
+      "elapsed_s": 43.04864084299999
+    },
+    "C": {
+      "samples": [
+        {
+          "sample_id": "oi-38dde2b71edf6611",
+          "passed": false,
+          "qc_reasons": [
+            "outer_background",
+            "active_background_below_24db"
+          ],
+          "qc": {
+            "shoulder_span": 0.6408959435834115,
+            "visible_face_points": 0,
+            "face_psnr": null,
+            "outer_background_psnr": 21.178864391236726,
+            "graphite_mean_luma": 0.2050936791975949,
+            "fabric_fraction": 0.5090301890432098,
+            "logo_pixels": 978,
+            "semantic_background_psnr": 22.687084541741044,
+            "teacher_parse_clothes_fraction": 0.5793306327160493,
+            "retained_original_clothes_ratio": 0.0
+          }
+        },
+        {
+          "sample_id": "oi-03feb3e6845bc3aa",
+          "passed": true,
+          "qc_reasons": [],
+          "qc": {
+            "shoulder_span": 0.33269775931314816,
+            "visible_face_points": 11,
+            "face_psnr": 39.14230678895797,
+            "outer_background_psnr": 31.16503222757428,
+            "graphite_mean_luma": 0.10661921963984827,
+            "fabric_fraction": 0.22933545524691357,
+            "logo_pixels": 1057,
+            "semantic_background_psnr": 33.6686178477454,
+            "teacher_parse_clothes_fraction": 0.3708887924382716,
+            "retained_original_clothes_ratio": 0.0
+          }
+        },
+        {
+          "sample_id": "v12_vid_07_dramatic_sidelight_folds_f005",
+          "passed": false,
+          "qc_reasons": [
+            "missing_graphite_fabric",
+            "outer_background",
+            "active_background_below_24db"
+          ],
+          "qc": {
+            "shoulder_span": 0.5475693357562735,
+            "visible_face_points": 2,
+            "face_psnr": null,
+            "outer_background_psnr": 22.340288123886225,
+            "graphite_mean_luma": 0.04467390249736558,
+            "fabric_fraction": 0.4035493827160494,
+            "logo_pixels": 2700,
+            "semantic_background_psnr": 16.49094944591975,
+            "teacher_parse_clothes_fraction": 0.37894241898148145,
+            "retained_original_clothes_ratio": 0.0
+          }
+        }
+      ],
+      "qc_passes": 1,
+      "elapsed_s": 131.942639778
+    }
+  },
+  "automatic_winner": null,
+  "visual_winner": null,
+  "smoke_budget_s": 90,
+  "noise_coupling_c": "native_float32_area_3to2_variance_normalized_v1",
+  "samples": [
+    "oi-38dde2b71edf6611",
+    "oi-03feb3e6845bc3aa",
+    "v12_vid_07_dramatic_sidelight_folds_f005"
+  ],
+  "elapsed_s": 239.87538747500003,
+  "within_90_seconds": false,
+  "qc_revision": {
+    "source_resize": "INTER_AREA 768x432 to 384x216 before all QC comparisons",
+    "generated_png_unchanged": true,
+    "remote_timing_unchanged": true,
+    "original_report_sha256": "9519af2ae76315202facd3bf4d8e7861ea5c96715dafeb70b6de32f0a2396de4"
+  },
+  "visual_review": {
+    "reviewed_all_modes": true,
+    "A": {
+      "desk": "Neck and background heavily repainted; chest print clipped.",
+      "bulk": "Visible original white outerwear on the left and smeared lower torso.",
+      "flow": "Background changed and chest print cut by the bottom edge."
+    },
+    "B": {
+      "desk": "Background and neckline shifted; chest print clipped.",
+      "bulk": "Bright yellow background repaint; lower shirt boundary blends into the torso.",
+      "flow": "Background and garment boundary changed; chest print clipped."
+    },
+    "C": {
+      "desk": "Smoother neckline, with the twin-mountain mark cut by the lower edge.",
+      "bulk": "Automated QC pass; old white outerwear is visible on the left and across the lower front.",
+      "flow": "Twin-mountain mark is visible; background preservation remains below the gate."
+    }
+  }
+}

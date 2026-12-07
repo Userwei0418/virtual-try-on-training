@@ -1,0 +1,33 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+dopamine-rl 4.1.2 requires gym<=0.25.2, but you have gym 0.26.2 which is incompatible.
+ydf 0.15.0 requires protobuf<7.0.0,>=5.29.1, but you have protobuf 7.36.2 which is incompatible.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796642470.381795       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+From https://github.com/fashn-AI/fashn-vton-1.5
+ * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -> FETCH_HEAD
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796642514.990874      63 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1796642521.958424      63 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: ===
+third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7fac34004550, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+/usr/local/lib/python3.13/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+2026-12-07 11:22:17.019923428 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+2026-12-07 11:22:17.446721154 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0
+V5.1 smoke A: 0/3 in 64.9s
+V5.1 smoke B: 0/3 in 43.0s
+V5.1 smoke C: 0/3 in 131.9s
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7fac34004550, name=CpuAccelerator
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 279922 bytes to __results__.html

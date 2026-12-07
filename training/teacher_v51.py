@@ -75,6 +75,8 @@ def render(runtime, mode, people, seeds):
 def quality_check(source, output, box, points, parser):
     x, y, w, h = box
     active = output[y:y + h, x:x + w]
+    if source.shape[:2] != active.shape[:2]:
+        source = cv2.resize(source, (w, h), interpolation=cv2.INTER_AREA)
     original = parser(source)
     target = parser(active)
     rejected, metrics, masks = teacher_masks(source, active, points, original, target)

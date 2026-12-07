@@ -1,0 +1,1 @@
+zhouwei04/pfwarp-v51-fast-canvas-smoke has status "KernelWorkerStatus.COMPLETE"

@@ -189,6 +189,42 @@
       "bytes": 376,
       "sha256": "4312c53eddf6f5576ff606ea54e924d0ef3846ae335ed14027cceca8b27ee8c2"
     },
+    "evaluations/smoke-A-bulk.png": {
+      "bytes": 173933,
+      "sha256": "bab1384ef9ecc01afc878c4ceba8875f40ee160e684fdb52bef4ef634971b925"
+    },
+    "evaluations/smoke-A-desk.png": {
+      "bytes": 255721,
+      "sha256": "0e205b65996e8aac13e53f9693d57d48a78b9f8e0a6477e7493d08e5fc6d991e"
+    },
+    "evaluations/smoke-A-flow.png": {
+      "bytes": 206635,
+      "sha256": "b522c42b4f088fcb6620953a67ea10ce181e2ea420b1b467f754073e9baebff7"
+    },
+    "evaluations/smoke-B-bulk.png": {
+      "bytes": 172525,
+      "sha256": "415786f8a898a9201df99bc9566f85d8a1350391a993489929a798d02e793a83"
+    },
+    "evaluations/smoke-B-desk.png": {
+      "bytes": 204616,
+      "sha256": "74f2639faa73edc86de0b3aaa3fb89e4d2b9e66120568ae46305aa1e0ce839f8"
+    },
+    "evaluations/smoke-B-flow.png": {
+      "bytes": 199346,
+      "sha256": "e8e8fd194391c0b5ed01264bf5729049f62dd99e19c8f7436abc33a815c1645f"
+    },
+    "evaluations/smoke-C-bulk.png": {
+      "bytes": 177058,
+      "sha256": "0bc406e6ff89289ab568d2c27b78a28e65653c7017b49a5eb5d1291ef5ca505a"
+    },
+    "evaluations/smoke-C-desk.png": {
+      "bytes": 123393,
+      "sha256": "fd5cf56e9c0f78e498af2afd525d8f4fac8428da08b4471b63befed8921717cc"
+    },
+    "evaluations/smoke-C-flow.png": {
+      "bytes": 169288,
+      "sha256": "9bd097056aad80deb5bbd67800c8f4d5cbc6f1383eb25d3b557d6d4a37ea9bb0"
+    },
     "evaluations/smoke-input-review.jpg": {
       "bytes": 61075,
       "sha256": "00d92f066081a05c1898501c1e73146e71f08aa6cfead3b0dc0aaade176b566d"
@@ -196,6 +232,14 @@
     "evaluations/smoke-selection.json": {
       "bytes": 264,
       "sha256": "2e54445a55deb1551d4113e05f75767f38f14589443d23c5252064a3c4d47afd"
+    },
+    "evaluations/stage1-v51-smoke-overview.jpg": {
+      "bytes": 199803,
+      "sha256": "30cbdc1802cf6048e9708bb6971ded53cc7c5a2d5cfaff3a68dfe274a28684d6"
+    },
+    "evaluations/stage1-v51-smoke.json": {
+      "bytes": 8594,
+      "sha256": "a8863953352e853ea7cfb2a49e3d8d975ae2a59e17b92e36c190bf0871a50b82"
     },
     "evaluations/v431-cadence.json": {
       "bytes": 2007,
@@ -221,6 +265,10 @@
       "bytes": 2009271,
       "sha256": "17f602a4c90a3cdd45345e123344d1afdf6576bbef0529261f339e34c7582745"
     },
+    "training_logs/kaggle-current-status.txt": {
+      "bytes": 80,
+      "sha256": "e1aeb00882a1022e2c2e4975bb9eb37ce1b40174c8201764b960c69342adfb32"
+    },
     "training_logs/kaggle-submission.log": {
       "bytes": 131,
       "sha256": "2aa8e6d2a00d78daa8ce79230e77785d5f5c47070212a8f4ec5480469ebee7d9"
@@ -228,6 +276,14 @@
     "training_logs/kaggle-v1-mount-error.log": {
       "bytes": 1346,
       "sha256": "bae99e1679ba2617118e98656b43a04418f46fc895556c6a7acf9323d4d7df09"
+    },
+    "training_logs/kaggle-v2-complete.log": {
+      "bytes": 4933,
+      "sha256": "e62583c6934e21de4885e640b16f9e698c5e842e38b36134755f3c35e023b832"
+    },
+    "training_logs/kaggle-v2-stream.log": {
+      "bytes": 2971,
+      "sha256": "41a5ca5a0140d2b3d08bbb2be21b60341b08f8870b0f7c9f0272dd51d7d20a34"
     },
     "training_logs/prepare-smoke.log": {
       "bytes": 9386,
@@ -244,6 +300,14 @@
     "training_logs/request-T4.log": {
       "bytes": 389,
       "sha256": "dd2e7b625d643bf25ac1f41022e1edf3e3b6afd7c100ec6682e8f5c41eba2990"
+    },
+    "training_logs/stage1-v51-smoke-overview-raw.jpg": {
+      "bytes": 206737,
+      "sha256": "0b3285b92356334b241428cd3fc1e9dd252eca454b220d712ce72dac993aaecb"
+    },
+    "training_logs/stage1-v51-smoke-raw.json": {
+      "bytes": 3193,
+      "sha256": "9519af2ae76315202facd3bf4d8e7861ea5c96715dafeb70b6de32f0a2396de4"
     },
     "training_logs/usage-before.txt": {
       "bytes": 81,

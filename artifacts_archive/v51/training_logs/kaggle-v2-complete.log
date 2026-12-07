@@ -1,0 +1,34 @@
+[{"stream_name":"stderr","time":13.400015674,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":13.400054371,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":13.400058857,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":31.104843241,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":31.104889737,"data":"I0000 00:00:1796642470.381795       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":36.807764959,"data":"From https://github.com/fashn-AI/fashn-vton-1.5\n"}
+,{"stream_name":"stderr","time":36.807789685,"data":" * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -\u003e FETCH_HEAD\n"}
+,{"stream_name":"stderr","time":61.794518045,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":75.714048094,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":75.714081284,"data":"I0000 00:00:1796642514.990874      63 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":82.681505312,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stderr","time":82.681551591,"data":"E0000 00:00:1796642521.958424      63 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3\n"}
+,{"stream_name":"stderr","time":82.681559184,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stderr","time":82.681564094,"data":"third_party/odml/litert_lm/runtime/engine/engine_factory.h:170\n"}
+,{"stream_name":"stderr","time":82.703732553,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":82.703764168,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7fac34004550, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":82.703768522,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":82.704410891,"data":"INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":82.705081332,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":97.565536314,"data":"/usr/local/lib/python3.13/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'\n"}
+,{"stream_name":"stderr","time":97.565578049,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":97.743035432,"data":"\u001b[0;93m2026-12-07 11:22:17.019923428 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0\u001b[m\n"}
+,{"stream_name":"stderr","time":98.170084822,"data":"\u001b[0;93m2026-12-07 11:22:17.446721154 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:950 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0\u001b[m\n"}
+,{"stream_name":"stdout","time":147.674074752,"data":"V5.1 smoke A: 0/3 in 64.9s\n"}
+,{"stream_name":"stdout","time":190.727209585,"data":"V5.1 smoke B: 0/3 in 43.0s\n"}
+,{"stream_name":"stdout","time":322.674797681,"data":"V5.1 smoke C: 0/3 in 131.9s\n"}
+,{"stream_name":"stderr","time":322.677904686,"data":"INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7fac34004550, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":330.661768445,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":330.661818724,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":330.861082078,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":330.861125147,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":331.628859628,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":332.117305667,"data":"[NbConvertApp] Writing 279922 bytes to __results__.html\n"}
+]
