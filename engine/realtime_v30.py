@@ -247,15 +247,22 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
         app.state.gpu = asyncio.Lock()
         app.state.times = defaultdict(lambda: deque(maxlen=600))
         app.state.keyframes = deque(maxlen=600)
-        yield
+        if keyframe_renderer:
+            keyframe_renderer.start()
+        try:
+            yield
+        finally:
+            if keyframe_renderer:
+                keyframe_renderer.close()
 
     app = FastAPI(lifespan=lifespan)
 
     @app.get("/health")
     async def health():
         engine = app.state.engine
+        live_version = "v50" if getattr(keyframe_renderer, "native_webcam", False) else "v43"
         return {"ready": True, "device": "mps", "dtype": "float16",
-                "model_version": "v41" if standalone else ("v31" if engine.semantic else "v30"),
+                "model_version": live_version if standalone else ("v31" if engine.semantic else "v30"),
                 "shapes": sorted(SHAPES), "conditioning": "semantic" if standalone else engine.condition_mode,
                 "pretrained_feature_scales": None if standalone else engine.scales,
                 "student_sha256": None if standalone else engine.weights_sha256,
@@ -392,6 +399,7 @@ if __name__ == "__main__":
     p.add_argument("--fashn-src", type=Path, default=ROOT / ".cache/fashn-src/src/fashn_vton")
     p.add_argument("--lora", type=Path)
     p.add_argument("--fast-canvas", action="store_true", help="Opt into the smaller FASHN canvas after a quality check")
+    p.add_argument("--native-webcam", action="store_true", help="Use the native V5.0 LiveMirror adapter")
     p.add_argument("--raft-scale", type=float, choices=(.5, 1.))
     p.add_argument("--synthesis-scale", type=float, choices=(.5, 1.))
     args = p.parse_args()
@@ -405,9 +413,11 @@ if __name__ == "__main__":
             timeout = 15.
         version = "v40" if args.livemirror_standalone else "v30"
         adapter = args.lora or ROOT / "artifacts_archive" / version / "checkpoints/fashn_v15_fast_lora.safetensors"
+        if args.native_webcam and (not args.livemirror_standalone or args.lora is None):
+            p.error("--native-webcam requires standalone mode with the explicit V5.0 --lora path")
         renderer = KeyframeRenderer(args.fashn_base, adapter, str(args.fashn_src), GARMENT,
                                     remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None,
-                                    anchor_near_top=args.livemirror_standalone, remote_timeout=timeout)
+                                    anchor_near_top=False, remote_timeout=timeout, native_webcam=args.native_webcam)
     weights = None if args.livemirror_standalone else args.weights
     uvicorn.run(create_service(weights, keyframe_renderer=renderer,
                                raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale), host="127.0.0.1", port=args.port,

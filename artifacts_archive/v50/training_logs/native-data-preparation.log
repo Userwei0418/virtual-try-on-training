@@ -1,0 +1,76 @@
+E0000 00:00:1796637838.290872 82280707 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: ===
+./third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x84d7fa580, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+WARNING: [model_load.cc:438] Sparsity tensors may not yet be fully supported.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x84ce705a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x84ce71500, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+Native webcam inputs 100 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 7, ('train', 'desk'): 3}
+Native webcam inputs 200 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 42, ('train', 'desk'): 68}
+Native webcam inputs 300 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 84, ('train', 'desk'): 126}
+Native webcam inputs 400 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 126, ('train', 'desk'): 184}
+Native webcam inputs 500 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 175, ('train', 'desk'): 235}
+Native webcam inputs 600 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 217, ('train', 'desk'): 293}
+Native webcam inputs 700 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 265, ('train', 'desk'): 345}
+Native webcam inputs 800 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 293, ('train', 'desk'): 417}
+Native webcam inputs 900 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 336, ('train', 'desk'): 474}
+Native webcam inputs 1000 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 374, ('train', 'desk'): 536}
+Native webcam inputs 1100 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 419, ('train', 'desk'): 591}
+Native webcam inputs 1200 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 454, ('train', 'desk'): 656}
+Native webcam inputs 1300 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 530, ('train', 'desk'): 680}
+W0000 00:00:1796637996.417425 82281238 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796637996.417409 82281246 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+Native webcam inputs 1400 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 620, ('train', 'desk'): 680, ('train', 'flow'): 10}
+Native webcam inputs 1500 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 620, ('train', 'desk'): 680, ('train', 'flow'): 110}
+Native webcam inputs 1600 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 620, ('train', 'desk'): 680, ('train', 'flow'): 210}
+Native webcam inputs 1700 {('val', 'bulk'): 45, ('val', 'desk'): 45, ('train', 'bulk'): 620, ('train', 'desk'): 680, ('train', 'flow'): 262, ('val', 'flow'): 48}
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x84d7fa580, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x84ce705a0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x84ce71500, name=CpuAccelerator

@@ -4,7 +4,7 @@ const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
-  const semantic = ["v31", "v41"].includes(document.body.dataset.neuralVersion);
+  const semantic = ["v31", "v41", "v43", "v50"].includes(document.body.dataset.neuralVersion);
   const version = semantic ? 4 : 3;
 
   const view = (overlay || stage).getContext("2d");

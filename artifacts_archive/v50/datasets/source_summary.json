@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "val/bulk": 45,
+    "val/desk": 45,
+    "train/bulk": 620,
+    "train/desk": 680,
+    "train/flow": 326,
+    "val/flow": 48
+  },
+  "rejected": {
+    "native_crop": 53,
+    "shoulders": 4
+  },
+  "held_out_flow_frames": 96
+}

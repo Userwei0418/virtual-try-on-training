@@ -20,6 +20,8 @@ BASE_SHA256 = "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
 NOISE_VERSION = "torch_cpu_float32_nchw_per_sample_v1"
 NATIVE = (864, 576)
 FAST = (576, 384)
+WEBCAM_NATIVE = (432, 768)
+GARMENT_SHAPE = (576, 384)
 
 
 def mps_attention_with_yield(queries, keys, values):
@@ -86,7 +88,7 @@ def pack_noise(seeds, shape, device, dtype):
     return torch.stack(items).to(device=device, dtype=dtype)
 
 
-def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE, top_anchored=False):
+def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE, top_anchored=False, value=0):
     h, w = rgb.shape[:2]
     out_h, out_w = shape
     scale = min(out_w / w, out_h / h)
@@ -94,20 +96,33 @@ def fit_canvas(rgb, shape, *, border=cv2.BORDER_REPLICATE, top_anchored=False):
     left = (out_w - cw) // 2
     top = min(24, out_h - ch) if top_anchored else (out_h - ch) // 2
     image = cv2.resize(rgb, (cw, ch), interpolation=cv2.INTER_AREA if scale <= 1 else cv2.INTER_CUBIC)
-    output = cv2.copyMakeBorder(image, top, out_h - ch - top, left, out_w - cw - left, border)
+    output = cv2.copyMakeBorder(image, top, out_h - ch - top, left, out_w - cw - left, border, value=value)
     return output, (left, top, cw, ch)
+
+
+def garment_patch_indices(foreground, patch_size, dilation):
+    if dilation < 1 or dilation % 2 != 1:
+        raise ValueError("Garment patch dilation must be a positive odd integer")
+    mask = torch.from_numpy(np.ascontiguousarray(foreground, dtype=np.float32))[None, None]
+    pooled = torch.nn.functional.max_pool2d(mask, patch_size, stride=patch_size)
+    halo = torch.nn.functional.max_pool2d(pooled, dilation, stride=1, padding=dilation // 2)
+    active = torch.nonzero(halo.flatten(), as_tuple=True)[0]
+    if active.numel() == 0:
+        raise ValueError("No foreground garment patches on the canvas")
+    return active
 
 
 class FashnV15:
     def __init__(self, weights, garment, device, shape=NATIVE, source=None, core=None, detector=None, cooperative=False,
-                 *, dtype=None, load_pose_detector=True):
+                 *, dtype=None, load_pose_detector=True, garment_shape=None, prune_garment_bg=False, garment_dilation=3):
         self.device = torch.device(device)
         self.cooperative = cooperative and self.device.type == "mps"
         self.modules, pose, self.utils = upstream(source, cooperative=self.cooperative)
         self.dtype = (dtype if dtype is not None else
                       cuda_amp_dtype(self.device) if self.device.type == "cuda" else torch.float16)
         self.shape = tuple(shape)
-        if any(n % 12 for n in self.shape):
+        self.garment_shape = tuple(garment_shape) if garment_shape is not None else self.shape
+        if any(n <= 0 or n % 12 for n in (*self.shape, *self.garment_shape)):
             raise ValueError("FASHN image dimensions must be divisible by patch size 12")
         if core is None:
             core = self.modules.TryOnModel(input_shape=self.shape)
@@ -124,17 +139,41 @@ class FashnV15:
         self.draw_pose = pose.draw_pose
         self.checkpoint_blocks = False
         with torch.no_grad():
-            framed, _ = fit_canvas(np.asarray(garment.convert("RGB")), self.shape, border=cv2.BORDER_REFLECT_101)
-            empty_pose = np.zeros(self.shape, dtype=np.uint8)
+            alpha = garment.getchannel("A") if "A" in garment.getbands() else None
+            rgb = garment.convert("RGB")
+            if alpha is not None:
+                rgb = Image.composite(rgb, Image.new("RGB", garment.size, "white"), alpha)
+            if garment_shape is None and not prune_garment_bg:
+                framed, _ = fit_canvas(np.asarray(rgb), self.garment_shape, border=cv2.BORDER_REFLECT_101)
+            else:
+                framed, _ = fit_canvas(np.asarray(rgb), self.garment_shape, border=cv2.BORDER_CONSTANT,
+                                       value=(255, 255, 255))
+            empty_pose = np.zeros(self.garment_shape, dtype=np.uint8)
             cloth = self.tensor([framed])
             pose_tensor = self.tensor([empty_pose[..., None]])
             joined = torch.cat((cloth, pose_tensor), 1)
-            self.garment_tokens, ids = self.modules.prepare(self.core.garment_embedder(joined))
+            self.garment_tokens, g_ids = self.modules.prepare(self.core.garment_embedder(joined))
             self.null_garment_tokens, _ = self.modules.prepare(self.core.garment_embedder(torch.zeros_like(joined)))
+            self.garment_token_count = int(g_ids.shape[1])
+            self.active_garment_indices = None
+            patch = self.core.patch_size
+            if prune_garment_bg:
+                foreground = np.any(framed < 250, axis=-1)
+                if alpha is not None:
+                    alpha_canvas, _ = fit_canvas(np.asarray(alpha), self.garment_shape, border=cv2.BORDER_CONSTANT)
+                    foreground |= alpha_canvas > 0
+                self.active_garment_indices = garment_patch_indices(foreground, patch, garment_dilation)
+                indices = self.active_garment_indices.to(self.device)
+                self.garment_tokens = self.garment_tokens.index_select(1, indices)
+                self.null_garment_tokens = self.null_garment_tokens.index_select(1, indices)
+                g_ids = g_ids.index_select(1, indices)
+            _, x_ids = self.modules.prepare(torch.empty(1, 1, self.shape[0] // patch, self.shape[1] // patch))
             # The upstream rotary math uses float64, which Apple MPS lacks.
             # Positions are fixed for a canvas, so compute once on CPU.
-            self.position = self.core.pe_embedder(ids.cpu()).to(self.device)
-            self.both_positions = torch.cat((self.position, self.position), 2)
+            self.x_position = self.core.pe_embedder(x_ids).to(self.device)
+            self.g_position = self.core.pe_embedder(g_ids.cpu()).to(self.device)
+            self.position = self.x_position
+            self.both_positions = torch.cat((self.g_position, self.x_position), dim=2)
 
     def tensor(self, images):
         pixels = torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2)
