@@ -77,13 +77,21 @@ def garment_grid(points, anchors, geometry, height, width, coefficients):
 
 
 def patch_payload(patch, width, height):
+    pixels = np.frombuffer(patch, dtype=np.uint8).reshape(height, width, 4)
+    return bounded_patch_payload(pixels, width, height, 0, 0)
+
+
+def bounded_patch_payload(pixels, width, height, offset_x, offset_y):
     import cv2
 
-    pixels = np.frombuffer(patch, dtype=np.uint8).reshape(height, width, 4)
+    if not pixels.size:
+        return PATCH_BOUNDS.pack(0, 0, 0, 0)
     x, y, w, h = cv2.boundingRect(pixels[..., 3])
-    if w * h * 4 + PATCH_BOUNDS.size >= len(patch):
-        return patch
-    return PATCH_BOUNDS.pack(x, y, w, h) + pixels[y:y + h, x:x + w].tobytes()
+    if not w or not h:
+        return PATCH_BOUNDS.pack(0, 0, 0, 0)
+    if w == width and h == height:
+        return pixels.tobytes()
+    return PATCH_BOUNDS.pack(x + offset_x, y + offset_y, w, h) + pixels[y:y + h, x:x + w].tobytes()
 
 
 class RealtimeEngineV30:
@@ -313,9 +321,10 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 if mirror is not None and parse is not None and mirror.current is not None:
                     gray = small_gray(pixels)
                     mirror.submit(pixels, parse, points, frame_id, gray=gray)
-                    tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray)
+                    tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray, compact=True)
                 if tracked is not None:
-                    patch, model_ms = tracked
+                    (layer, x, y), model_ms = tracked
+                    patch = bounded_patch_payload(layer, w, h, x, y)
                     method = 1 if mirror.current.generated else 2
                 elif points is None or (engine.semantic and parse is None):
                     patch, model_ms, method = bytes(w * h * 4), 0., 3
@@ -338,7 +347,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                     recorded_key = mirror.current.sequence
                     app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at))
                 version = 4 if engine.semantic else VERSION
-                if protocol == LIVEMIRROR_PROTO:
+                if protocol == LIVEMIRROR_PROTO and tracked is None:
                     patch = PATCH_BOUNDS.pack(0, 0, 0, 0) if method == 3 else patch_payload(patch, w, h)
                 await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
 

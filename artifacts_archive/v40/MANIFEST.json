@@ -4552,6 +4552,26 @@
     "training_logs/milestone1/student/colab-fallback/partial_snapshot_recovered/evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
       "bytes": 291627,
       "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "evaluations/milestone1_preflight/livemirror_compact_transport/chrome-engine.log": {
+      "bytes": 3309,
+      "sha256": "8fb9d9ded7a599e0f1467cf1829d6304d4ceecac9e22ac6c5e88aaa1600b4fa3"
+    },
+    "evaluations/milestone1_preflight/livemirror_compact_transport/chrome-worker.log": {
+      "bytes": 468,
+      "sha256": "647e457565ca0538a1b444bf98b37ca270aa83fae743ae073be06469a59dff4c"
+    },
+    "evaluations/milestone1_preflight/livemirror_compact_transport/MANIFEST.json": {
+      "bytes": 981,
+      "sha256": "96458668588a3c025a00a0e4ef6e475f01fe328cc4eb457f04fe38a462fa984d"
+    },
+    "evaluations/milestone1_preflight/livemirror_compact_transport/pixel_parity.json": {
+      "bytes": 682,
+      "sha256": "197adc395f2399b7c8220a0b523aab33948d8ef47cb65bbdaaf1b7d89a35432c"
+    },
+    "evaluations/milestone1_preflight/livemirror_compact_transport/chrome_replay.json": {
+      "bytes": 691,
+      "sha256": "5b3f7877a3e97f3c2df6d8e3a0ddec0f69bffc8c0648bca5c6f29c69c565a356"
     }
   }
 }

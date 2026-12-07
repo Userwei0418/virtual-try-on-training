@@ -1,0 +1,29 @@
+{
+  "576x320": {
+    "byte_identical_payloads": 180,
+    "latency_ms": {
+      "prior_path": {
+        "p50": 4.2465835576877,
+        "p95": 7.3538271710276595
+      },
+      "compact_path": {
+        "p50": 4.089062451384962,
+        "p95": 6.915447732899338
+      }
+    }
+  },
+  "384x576": {
+    "byte_identical_payloads": 180,
+    "latency_ms": {
+      "prior_path": {
+        "p50": 5.515312077477574,
+        "p95": 10.032846126705408
+      },
+      "compact_path": {
+        "p50": 5.350270541384816,
+        "p95": 10.174285306129597
+      }
+    }
+  },
+  "scope": "CPU tracking and wire parity with a fixed 90-frame replay and 5-frame crossfade. No Chrome FPS inference."
+}

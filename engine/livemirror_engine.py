@@ -368,7 +368,7 @@ class LiveMirror:
         score = cv2.mean(residual, mask=foreground)[0]
         return rgba, score, (x0, y0, x1, y1)
 
-    def render(self, rgb, parse, points=None, *, gray=None):
+    def render(self, rgb, parse, points=None, *, gray=None, compact=False):
         if self.current is None or self.current.alpha.shape != rgb.shape[:2]:
             return None
         start = perf_counter()
@@ -383,9 +383,9 @@ class LiveMirror:
             x0, y0, x1, y1 = min(x0, left), min(y0, top), max(x1, right), max(y1, bottom)
             region = np.s_[y0:y1, x0:x1]
             cv2.addWeighted(old_layer[region], 1 - amount, layer[region], amount, 0, dst=layer[region])
-        rgba = np.zeros((h, w, 4), dtype=np.uint8)
         if x0 == x1 or y0 == y1:
-            return rgba.tobytes(), (perf_counter() - start) * 1000
+            empty = (np.empty((0, 0, 4), dtype=np.uint8), 0, 0) if compact else bytes(h * w * 4)
+            return empty, (perf_counter() - start) * 1000
         identity = cv2.resize(np.maximum(parse[1], parse[3]), (w, h), interpolation=cv2.INTER_LINEAR)
         core = cv2.dilate((identity >= .50).astype(np.float32), np.ones((5, 5), dtype=np.uint8))
         protected = np.maximum(identity, core)
@@ -401,6 +401,11 @@ class LiveMirror:
         color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
         rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
         alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected[region]), alpha=255.)
+        if compact:
+            rgba = np.empty((y1 - y0, x1 - x0, 4), dtype=np.uint8)
+            cv2.mixChannels([rgb_patch, alpha_mask], [rgba], (0, 0, 1, 1, 2, 2, 3, 3))
+            return (rgba, x0, y0), (perf_counter() - start) * 1000
+        rgba = np.zeros((h, w, 4), dtype=np.uint8)
         cv2.mixChannels([rgb_patch, alpha_mask], [rgba[region]], (0, 0, 1, 1, 2, 2, 3, 3))
         return rgba.tobytes(), (perf_counter() - start) * 1000
 

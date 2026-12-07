@@ -1,0 +1,13 @@
+{
+  "source": "same real 1280×720 motion clip via Chrome virtual camera",
+  "lora": "verified selected trained adapter (step 1250, selected at end of original run)",
+  "lora_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "student": "pretrained initialization used only for preview warm start",
+  "outcome": "No steady measurement. Chrome saw 560 camera paints and 489 neural preview paints, but did not obtain 12 visible method-1 keyframe patches during readiness.",
+  "reported_steady_state_fps": null,
+  "approved_for_release": false,
+  "attention_query_tokens": 1152,
+  "projection_tokens": 768,
+  "projection_pause_seconds": 0.001,
+  "deployed": false
+}
