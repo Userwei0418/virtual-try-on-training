@@ -1,0 +1,16 @@
+{
+  "first_step": 1,
+  "last_step": 1800,
+  "successful_optimizer_updates": 1800,
+  "metrics_sha256": "ba3f0c52b8bc86371c1bf595e7ca2369a498707281dd5b295c3c0fb3953ce3aa",
+  "objective_observations": {
+    "reflow": {
+      "count": 1800,
+      "last_11_median": 0.0022901552729308605
+    },
+    "unrolled": {
+      "count": 450,
+      "last_11_median": 0.339628241956234
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "same_tensors": true,
+  "tensor_count": 208,
+  "same_metadata": true,
+  "compared_sha256": [
+    "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+    "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816"
+  ],
+  "visual_evidence": "artifacts_archive/v40/evaluations/milestone1_preflight/lora_final_selected_native/visual_review.json",
+  "motion_evidence": "artifacts_archive/v40/evaluations/milestone1_preflight/lora_final_selected_motion/visual_review.json"
+}

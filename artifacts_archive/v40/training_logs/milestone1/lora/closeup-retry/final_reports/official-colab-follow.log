@@ -1,0 +1,48 @@
+Stage 2 lora 1 Tesla T4 torch.float16
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796614470.463102    2347 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796614473.679471    2347 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+From https://github.com/fashn-AI/fashn-vton-1.5
+ * branch            7c0f10af3f91ad4048fe9729c470a13ef905d25a -> FETCH_HEAD
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth
+
+  0%|          | 0.00/233M [00:00<?, ?B/s]
+  9%|▉         | 21.4M/233M [00:00<00:00, 223MB/s]
+ 18%|█▊        | 43.0M/233M [00:00<00:00, 225MB/s]
+ 28%|██▊       | 64.5M/233M [00:00<00:00, 225MB/s]
+ 37%|███▋      | 86.0M/233M [00:00<00:00, 222MB/s]
+ 46%|████▌     | 107M/233M [00:00<00:00, 193MB/s] 
+ 54%|█████▍    | 126M/233M [00:00<00:00, 194MB/s]
+ 62%|██████▏   | 145M/233M [00:00<00:00, 173MB/s]
+ 70%|██████▉   | 162M/233M [00:00<00:00, 152MB/s]
+ 76%|███████▌  | 178M/233M [00:01<00:00, 148MB/s]
+ 82%|████████▏ | 192M/233M [00:01<00:00, 144MB/s]
+ 88%|████████▊ | 206M/233M [00:01<00:00, 143MB/s]
+ 94%|█████████▍| 220M/233M [00:01<00:00, 144MB/s]
+100%|██████████| 233M/233M [00:01<00:00, 167MB/s]
+Loading model from: /usr/local/lib/python3.13/dist-packages/lpips/weights/v0.1/alex.pth
+Fast-LoRA step 1550/1800 · loss=0.00275
+Archive FASHN Fast-LoRA step 1550/1800
+Fast-LoRA step 1600/1800 · loss=0.47375
+Archive FASHN Fast-LoRA step 1600/1800
+Fast-LoRA step 1650/1800 · loss=0.00462
+Archive FASHN Fast-LoRA step 1650/1800
+Fast-LoRA step 1700/1800 · loss=0.30337
+Archive FASHN Fast-LoRA step 1700/1800
+Fast-LoRA step 1750/1800 · loss=0.00298
+Archive FASHN Fast-LoRA step 1750/1800
+Fast-LoRA step 1800/1800 · loss=0.20546
+Archive FASHN Fast-LoRA step 1800/1800
+Archive completed Milestone 1 worker run
+{
+  "returncode": 0
+}
+

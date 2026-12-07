@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T05:40:21.446619+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "PROVIDER_MANIFEST.json": {
+      "bytes": 1055,
+      "sha256": "c72b5ea762beb3b5ce1ae6fafbbaebc87dae7d9adb629a929bd4a91f09923eb0"
+    },
+    "active-usage-before-lora-closeout.log": {
+      "bytes": 81,
+      "sha256": "0cffb6bec0bf10cf179d8e4b7043a83c2719d22316e7efbf7e96ecf050f103de"
+    },
+    "adapter_tensor_equivalence.json": {
+      "bytes": 496,
+      "sha256": "296247c62b577f4a187073f78bbcf0f06af10c334f36d26a5833609c25ca5bda"
+    },
+    "fast-lora-continuation-terminal-execution.ipynb": {
+      "bytes": 11171,
+      "sha256": "86c5d74b97fe00bdb687d6f7349c34394f4ce1ab02ae58ab08439290715d25e4"
+    },
+    "loss_curves.json": {
+      "bytes": 382,
+      "sha256": "070dbc03ee6378c00e7adfa5c7dff0d7bb60cb2ba89803dac5b8580202083799"
+    },
+    "loss_curves.png": {
+      "bytes": 211355,
+      "sha256": "d980dfa4877d7333dfb84cf1fcbd45d37b1b30e205663f958c6b9515cc5b8871"
+    },
+    "metrics_history.jsonl": {
+      "bytes": 256396,
+      "sha256": "ba3f0c52b8bc86371c1bf595e7ca2369a498707281dd5b295c3c0fb3953ce3aa"
+    },
+    "official-colab-follow.log": {
+      "bytes": 3226,
+      "sha256": "def71bc0ca5da55ca3a7202831208ddbe117f82180e4ea79788d7e160dcdc7e3"
+    },
+    "selected_adapter.json": {
+      "bytes": 551,
+      "sha256": "940b3a343b154fd2557eccaa46bbaf78451546f8f1ff5cab833f0115678fc5ed"
+    },
+    "validation.json": {
+      "bytes": 988,
+      "sha256": "3ed9022a92e0a033900d9d7e596d4b7c3bad082c4498f576efaa8ff780213643"
+    },
+    "worker_result.json": {
+      "bytes": 92,
+      "sha256": "1e3160bd194c698b929b705b3f5f6959847688c9cf3559b4c4b37c587116deab"
+    }
+  }
+}

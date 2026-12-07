@@ -1,0 +1,16 @@
+{
+  "training_attempts": 1800,
+  "selected_weight_step": 1250,
+  "selected_adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "prior_1250_adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "holdout_scores": {
+    "samples": 55,
+    "psnr": 28.64097567471591,
+    "ssim": 0.9468583464622498,
+    "lpips": 0.058276775479316714,
+    "steps": 4
+  },
+  "selected_adapter_quality_gate_passed": false,
+  "compute_precision": "native CUDA float16 with GradScaler",
+  "gpu": "Tesla T4"
+}
