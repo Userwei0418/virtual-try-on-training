@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T04:52:18.842429+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 2043,
+      "sha256": "724630e8a31d62d07bf4c2587b928d728a4bb88fd1710547d8f8190f6e4bfff7"
+    },
+    "checkpoint_chunks/MANIFEST.json": {
+      "bytes": 3129,
+      "sha256": "5dcdabc1f44e0a99d92025ddcbf90c2d73a30aa4d72b1261ed91f8c9393a7222"
+    },
+    "checkpoint_chunks/part-0000.zst": {
+      "bytes": 19519418,
+      "sha256": "b4c6277e112782ff40364064e1bf04078a9420c1ae07cdac20e95ce2840c043a"
+    },
+    "checkpoint_chunks/part-0001.zst": {
+      "bytes": 19643936,
+      "sha256": "b01f3eb08bd5c2e7b804e6615e715c16752d6e19ffb935ce05c1e4a0e002aa49"
+    },
+    "checkpoint_chunks/part-0002.zst": {
+      "bytes": 19614542,
+      "sha256": "f7b7afc7251a4434dbc8c03a9ad294a75150279b04e371ce04840cce28058f5d"
+    },
+    "checkpoint_chunks/part-0003.zst": {
+      "bytes": 19593696,
+      "sha256": "e992b20f8be42f1a8644e257144e8a32d793b42811032de8095007dbc81601dd"
+    },
+    "checkpoint_chunks/part-0004.zst": {
+      "bytes": 19665738,
+      "sha256": "56242f07d71384c7954db391ffcf4f67650bd7f64ae9a61c34e48eee72420267"
+    },
+    "checkpoint_chunks/part-0005.zst": {
+      "bytes": 19640293,
+      "sha256": "f78af1d842a0d21d53ffb9bc81f63bd2d15f4941e7fe8d644201f20e0626679e"
+    },
+    "checkpoint_chunks/part-0006.zst": {
+      "bytes": 19614121,
+      "sha256": "fab3ce8b497ca209bc394d23c9d2a6ecee55a8cde701bed5e769a8c6a55996e2"
+    },
+    "checkpoint_chunks/part-0007.zst": {
+      "bytes": 19460104,
+      "sha256": "44dbb4ce9549cd706e21d457173255ad1125b67d4401e760b84a89f7b27b7ba6"
+    },
+    "checkpoint_chunks/part-0008.zst": {
+      "bytes": 19050618,
+      "sha256": "acd90fcd82eb1fd4cd5e8d764092c7e3dbfed7fa8171ec01e43bb14e7752329d"
+    },
+    "checkpoint_chunks/part-0009.zst": {
+      "bytes": 19099924,
+      "sha256": "f62a378d1d146ecff9560b73be90e97378e62763b3de9eb02cde82e5deaf5998"
+    },
+    "checkpoint_chunks/part-0010.zst": {
+      "bytes": 19116389,
+      "sha256": "5acd05a8628a187afe1716119746ee53b6311f6932733084f28bec510dfdf88f"
+    },
+    "checkpoint_chunks/part-0011.zst": {
+      "bytes": 19154997,
+      "sha256": "225f019d8df409c88190206c8a93b8aa2b77cb7960208b0b64deccdaf85b98fa"
+    },
+    "checkpoint_chunks/part-0012.zst": {
+      "bytes": 19511573,
+      "sha256": "760b6aef7e241783c8360173bf14beb9867f8084bc69a9b835363587cc62f852"
+    },
+    "checkpoint_chunks/part-0013.zst": {
+      "bytes": 19659910,
+      "sha256": "627908c20cb7dea20d08cda00b0bede9ae7cdc60103ea262593b9c67e49d84ad"
+    },
+    "checkpoint_chunks/part-0014.zst": {
+      "bytes": 19220408,
+      "sha256": "e905a69bd527c7eeb51714f0eed5507cee24a7e0c1be5447f39aa098616821ed"
+    },
+    "checkpoint_chunks/part-0015.zst": {
+      "bytes": 12039093,
+      "sha256": "c6441118960da4d3c77132d3412f5cbe53dad8b8aba401000a86ccccd187ae87"
+    },
+    "checkpoints/student_v31_best.safetensors": {
+      "bytes": 90121264,
+      "sha256": "3d47821070a23998031071c145c994e917536273333ed227ddf23c79f9bc5858"
+    },
+    "checkpoints/student_v31_fused_fp16.safetensors": {
+      "bytes": 45008174,
+      "sha256": "54f22354ee907c9c49ab147ac9a84f7be279f683fd3236dde650e3cf4f38f399"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "evaluations/convergence_v31/epoch_010.jpg": {
+      "bytes": 133659,
+      "sha256": "448284db4891860687a5a0a845e9e75dab3836fda4fecd9f4001483e6913f29a"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1712,
+      "sha256": "dd0cea8bcf6cd4dd9ee4b562146f3f592550321ee085f8be8f1514ff07fc2730"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 432,
+      "sha256": "b9078d9a46eb0badfd5cf21afaf0693363effa0b84092e2a5fb399091cf27f37"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 1700481,
+      "sha256": "99568795d655747a114763f9c47db80716374f812aec5048fb471d341f2afddf"
+    }
+  }
+}
