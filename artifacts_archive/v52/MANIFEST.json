@@ -173,6 +173,10 @@
       "bytes": 102,
       "sha256": "f47984eae99316c8aa86452c1e36f6e2996f7a84dd676a9e70d02f2f2ea526cd"
     },
+    "training_logs/live-after-release.json": {
+      "bytes": 228,
+      "sha256": "d96c1d1eb29f77c7714dd1dbe067806efc59460b4b0ba26d20138f7c7c8e1ad0"
+    },
     "training_logs/live-worker-health.json": {
       "bytes": 228,
       "sha256": "d96c1d1eb29f77c7714dd1dbe067806efc59460b4b0ba26d20138f7c7c8e1ad0"
@@ -185,6 +189,10 @@
       "bytes": 12576,
       "sha256": "f8d5f977f1ae00334d451b40a9bb2fccb66cef892c0bfcc46b33feca75c0ed36"
     },
+    "training_logs/release.log": {
+      "bytes": 75,
+      "sha256": "d22c6bec4663a111d954a89cca4972011051c47034a091d6c13388ff10b8fcec"
+    },
     "training_logs/remote-evaluations.sha256": {
       "bytes": 3937,
       "sha256": "005c038a5293bb7adfa2c167d677aef32b9305cf1a39f17f43dfc2b7f8661183"
@@ -192,6 +200,14 @@
     "training_logs/request-L4.log": {
       "bytes": 70,
       "sha256": "c41de287f2d4b0a8b93d352db6597dd3d094a9acd2220ebe65d2e1ea01f23d67"
+    },
+    "training_logs/sessions-after.txt": {
+      "bytes": 108,
+      "sha256": "7efe5519b139f5b4d34572ce8a1ec65427acdfacd34335d2c3499462b2b9d528"
+    },
+    "training_logs/usage-after.txt": {
+      "bytes": 81,
+      "sha256": "152620a6aa86b9fc56a83f367bc8be0fc89dadc5b45a2791de6a9d1e6fc2afe5"
     },
     "training_logs/usage-before.txt": {
       "bytes": 81,
