@@ -1,0 +1,13 @@
+{
+  "native_gpu": "Tesla T4",
+  "precision": "native float16",
+  "intended_epochs": 45,
+  "kaggle_version_terminal_verified": true,
+  "submitted_to_colab": true,
+  "optimizer_verified": false,
+  "frozen_inputs": {
+    "shards": 67,
+    "input_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c"
+  },
+  "program_sha256": "2732488b78540aa0106ec37a3d20e5097313e00d92efb8c2ba97b5c775f47d2d"
+}

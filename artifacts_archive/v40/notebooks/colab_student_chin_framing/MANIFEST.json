@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T01:18:26.254846+00:00",
+  "created_utc": "2026-12-07T01:46:43.905738+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -9,17 +9,33 @@
   },
   "environment": null,
   "files": {
+    "allocation.json": {
+      "bytes": 115,
+      "sha256": "265450d0ca94645ee10608023b7692725066cc4d2fdbc54a8f4de524a9843dc5"
+    },
     "bootstrap-student.py": {
       "bytes": 1520,
       "sha256": "597945ed8150267d4eb6bc7278038ae3042b0116e67a74fbc8d24d8a090e6d6f"
+    },
+    "bootstrap_receipt.json": {
+      "bytes": 236,
+      "sha256": "019220b76dcda2efb39b76d95d927ad2ae456cb4b63c2ba665fe0b16666ba627"
     },
     "fetch-lfs-worker.py": {
       "bytes": 2590,
       "sha256": "75e039ce3e9ad3c72ceeefa57a000c46268f61f18f31856f9cdafbbb9a917e83"
     },
+    "input_readback.json": {
+      "bytes": 105,
+      "sha256": "847d998a031ce80010f72d32c3079324036321bc3e6dc2d34599e11a827438d4"
+    },
     "receipt.json": {
       "bytes": 1123,
       "sha256": "d119a787416ded9d99d04f19492b8a7b148b9fe40ab9f3d029d768ff654e3bcd"
+    },
+    "student_launch.json": {
+      "bytes": 413,
+      "sha256": "a334548a1012eb8e6ce1f23448d048015f40158e27a5cb8e5f12b5247a443d3e"
     },
     "training-program.zip": {
       "bytes": 161862,

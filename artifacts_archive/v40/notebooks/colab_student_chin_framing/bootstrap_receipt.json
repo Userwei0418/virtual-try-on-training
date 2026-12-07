@@ -1,0 +1,7 @@
+{
+  "verified_gpu": "Tesla T4",
+  "program_sha256": "2732488b78540aa0106ec37a3d20e5097313e00d92efb8c2ba97b5c775f47d2d",
+  "transfer_started": true,
+  "kaggle_terminal_confirmation_required": true,
+  "student_optimizer_started": false
+}
