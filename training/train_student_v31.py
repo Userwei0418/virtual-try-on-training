@@ -35,6 +35,7 @@ from training.train_student_v30 import phase_a, phase_b, supervised_warp
 
 MIN_REAL_TRAIN = 950
 BULKY_AUGMENTATION_PROBABILITY = .45
+LOGO_UV_ALIGNMENT_WEIGHT = .8
 CONFIG = {"backbone": "resnet34", "raft_scale": 1.0, "pretrained_correspondence": False}
 BEST = "student_v31_best.safetensors"
 FUSED = "student_v31_fused_fp16.safetensors"
@@ -174,7 +175,8 @@ def provenance(archive, config):
              "semantic_parser": {"sha256": parser_sha,
                                  "asset": "selfie_multiclass_256x256",
                                  "source": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"},
-             "pretrained_backbones": pretrained_flow, "pretrained_synthesis": True, "config": config}
+             "pretrained_backbones": pretrained_flow, "pretrained_synthesis": True, "config": config,
+             "logo_uv_alignment_weight": LOGO_UV_ALIGNMENT_WEIGHT}
     write_json(archive / "training_logs/model_provenance.json", facts)
     return facts
 
@@ -210,6 +212,25 @@ class StudentBatch(nn.Module):
 def finite_prediction(output):
     return torch.stack([torch.isfinite(output[name]).all() for name in
                         ("output_rgb", "sample_grid", "fg_occ_logits", "erase_logits")]).all().item()
+
+
+def logo_uv_bounds(logo):
+    height, width = logo.shape[-2:]
+    pixels = (logo[0, 0] > .5).nonzero().flip(1).float()
+    if not len(pixels):
+        raise ValueError("The canonical garment needs a nonempty logo mask")
+    uv = (pixels + .5) * pixels.new_tensor((2 / width, 2 / height)) - 1
+    return uv.amin(0), uv.amax(0)
+
+
+def logo_uv_alignment(grid, target, bounds):
+    lower, upper = bounds
+    grid = grid.float()
+    # Logo BCE has no grid gradient when the sample misses the ink entirely.
+    # Direct UV distance still attracts the grid before silhouette overlap.
+    outside = torch.maximum(lower - grid, grid - upper).clamp_min(0).sum(-1)
+    support = target[:, 0].float()
+    return (outside * support).sum() / support.sum().clamp_min(1.)
 
 
 @torch.inference_mode()
@@ -295,6 +316,7 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
                      if name.rsplit(".", 1)[-1] in {"running_mean", "running_var", "num_batches_tracked"}]
     scheduler = PhaseBCosineSchedule(optimizer, T_max=epochs, eta_min=1e-5)
     cloth, anchors, logo = garment_input("cuda")
+    ink_bounds = logo_uv_bounds(logo)
     forward = StudentBatch(net, cloth, anchors, amp_dtype)
     if torch.cuda.device_count() > 1:
         forward = nn.DataParallel(forward)
@@ -364,6 +386,8 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
                         if finite_prediction(out):
                             ink = supervised_warp(out, logo)
                             parts = phase_b(out, person, target, masks, ink, gradient, perceptual)
+                            parts["logo_uv_alignment"] = LOGO_UV_ALIGNMENT_WEIGHT * logo_uv_alignment(
+                                out["sample_grid"], masks[:, 4:5], ink_bounds)
                             warp_parts = phase_a(out, target, masks, ink)
                             loss = sum(parts.values()) + warp_weight * sum(warp_parts.values())
                             if torch.isfinite(loss).item():

@@ -1,0 +1,22 @@
+{
+  "conditions": "deterministic synthetic 576x320 operator compilation test; confirmed epoch-three EMA architecture",
+  "native_operator_path": {
+    "model_p50": 58.304645819589496,
+    "model_p95": 75.60799166094512,
+    "server_p95": 79.3086021556519
+  },
+  "full_model": {
+    "model_p50": 38.37395831942558,
+    "model_p95": 44.11268122494221,
+    "server_p95": 45.6258210237138,
+    "max_rgba_difference": 135,
+    "byte_equal": false
+  },
+  "synthesis": {
+    "model_p50": 48.302562441676855,
+    "model_p95": 70.59169367421418,
+    "server_p95": 71.73115651821718,
+    "max_rgba_difference": 2,
+    "byte_equal": false
+  }
+}

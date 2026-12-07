@@ -1,0 +1,6 @@
+{
+  "positive_grid_gradient_before": 0.0,
+  "positive_grid_gradient_after": 1.0,
+  "identity_penalty": 1.2672851656958528e-10,
+  "empty_target_penalty": 0
+}

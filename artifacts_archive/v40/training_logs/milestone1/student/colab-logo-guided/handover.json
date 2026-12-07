@@ -1,0 +1,13 @@
+{
+  "epoch": 7,
+  "resume_sha256": "c7dde8ad0f1f0a88fd812628ae0f0eda5a5e9c8b3f6d5329123bd87c4588fab4",
+  "provider_snapshot_manifest_sha256": "b93549ed93b6d96076055fa82894ba29c52e58e687bf50b43ad86efa2652484f",
+  "old_worker": "run-ygb3yaqm",
+  "source_sha256": {
+    "training/train_student_v31.py": "a23d937552b4eebb8ff357d3616625f89c18e115b146fc8f47c389650a70ebfd",
+    "training/pf_warp_tryon_v31.py": "8fff99966c5788703e11860f8fc5bbc533535caa3639b5567e1d10e3125ed2f8"
+  },
+  "logo_uv_alignment_weight": 0.8,
+  "retired": true,
+  "guided_worker": "run-bd_zg8m2"
+}

@@ -166,8 +166,9 @@ class PretrainedClothFlow(nn.Module):
 
     def forward(self, person, pose, semantic, garment, uv):
         h, w = person.shape[-2:]
-        ih = max(128, math.ceil(h * self.scale / 8) * 8)
-        iw = max(128, math.ceil(w * self.scale / 8) * 8)
+        # RAFT's stride-eight feature maps must divide evenly into the 4x4 MPS pool.
+        ih = max(128, math.ceil(h * self.scale / 32) * 32)
+        iw = max(128, math.ceil(w * self.scale / 32) * 32)
         initial = F.grid_sample(garment, uv.to(garment.dtype), align_corners=False)
         query_rgb = resize(person, (ih, iw)) * 2 - 1 if (ih, iw) != (h, w) else person * 2 - 1
         initial_rgb = resize(initial[:, :3], (ih, iw)) * 2 - 1 if (ih, iw) != (h, w) else initial[:, :3] * 2 - 1

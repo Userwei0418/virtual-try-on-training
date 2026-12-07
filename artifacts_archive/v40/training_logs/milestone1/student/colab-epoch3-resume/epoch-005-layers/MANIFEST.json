@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T04:31:09.060276+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "epoch_005.jpg": {
+      "bytes": 172106,
+      "sha256": "4f7804fa4cca59cc6f1f5ae51698e1c32e7d2fb909eda9b096bd8404268d8ce6"
+    },
+    "epoch_005.json": {
+      "bytes": 530,
+      "sha256": "1a2b35bb9630f7df31d8a46fe28d32c2574cf55a7f59619621a5339ba7f92444"
+    }
+  }
+}

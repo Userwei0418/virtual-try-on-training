@@ -1,0 +1,16 @@
+{
+  "portrait": {
+    "pairs": 55,
+    "empty_target_logo": 4,
+    "median_target_logo_pixels": 682.0,
+    "target_logo_pixels_median_fraction": 0.0030834056712962963,
+    "heldout_calibrated_prior_logo_iou": 0.1184919031813148
+  },
+  "closeup": {
+    "pairs": 55,
+    "empty_target_logo": 16,
+    "median_target_logo_pixels": 2624.0,
+    "target_logo_pixels_median_fraction": 0.01423611111111111,
+    "heldout_calibrated_prior_logo_iou": 0.11522051429704086
+  }
+}

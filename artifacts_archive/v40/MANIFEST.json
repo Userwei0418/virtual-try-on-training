@@ -4756,6 +4756,46 @@
     "training_logs/milestone1/lora/closeup-retry/snapshot-0002/checkpoints/fashn_v15_fast_lora.safetensors": {
       "bytes": 87839552,
       "sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/handover.json": {
+      "bytes": 567,
+      "sha256": "552bbab7a63f9d7385bb5b1dc44793bf323df73833813cd4fcaffaebebe416cd"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/logo_uv_gradient_regression.json": {
+      "bytes": 157,
+      "sha256": "9796f62876a4d3e99c7c00ae80257e1b8fa6a83aa4d290ef1e57ae5b87af3353"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/heldout_prior_logo_diagnostic.json": {
+      "bytes": 465,
+      "sha256": "7c06cee7be4a6e3f874ca4d2e5e69e28132b93eac368886c2a2250c46e44d948"
+    },
+    "evaluations/milestone1_preflight/m5_student_epoch3/timing.json": {
+      "bytes": 865,
+      "sha256": "7c25c999aa56d2b67cb5bb704b0cfccccbcee4edfc1d018fb2ba2fd046f5cc23"
+    },
+    "evaluations/milestone1_preflight/m5_student_epoch3/compile_parity_experiment.json": {
+      "bytes": 634,
+      "sha256": "2790fcc05d7dfdcf08c8fc2fd6a812d2f17a173298dac71219d8a1dff8634109"
+    },
+    "evaluations/milestone1_preflight/m5_student_epoch3/internal_feature_scale_sweep.json": {
+      "bytes": 6425,
+      "sha256": "3c0f7f1b5ac79918629b31743db1e6b37581f64470f4e0ab6652f8298a8f3c28"
+    },
+    "evaluations/milestone1_preflight/m5_student_epoch3/MANIFEST.json": {
+      "bytes": 866,
+      "sha256": "7831b519159045bebf5e97066390b40096b372cce040ddd6216e6126b18cdac3"
+    },
+    "training_logs/milestone1/student/colab-epoch3-resume/epoch-005-layers/MANIFEST.json": {
+      "bytes": 701,
+      "sha256": "318e64a073a04e24b8874b2c9dccb5bcce9d71751b10fecfaa15b1a33b83e44e"
+    },
+    "training_logs/milestone1/student/colab-epoch3-resume/epoch-005-layers/epoch_005.jpg": {
+      "bytes": 172106,
+      "sha256": "4f7804fa4cca59cc6f1f5ae51698e1c32e7d2fb909eda9b096bd8404268d8ce6"
+    },
+    "training_logs/milestone1/student/colab-epoch3-resume/epoch-005-layers/epoch_005.json": {
+      "bytes": 530,
+      "sha256": "1a2b35bb9630f7df31d8a46fe28d32c2574cf55a7f59619621a5339ba7f92444"
     }
   }
 }

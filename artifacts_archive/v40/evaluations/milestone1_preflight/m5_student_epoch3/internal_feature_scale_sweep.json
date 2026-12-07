@@ -1,0 +1,196 @@
+{
+  "weights_sha256": "69c3f09b0c65cf1a0c3379a8f61b8f802ebde19cc6c59c67832b167f65cb5544",
+  "scope": "8 frozen held-out portraits per aspect; intermediate epoch 3 only",
+  "full_resolution_output_shapes": [
+    [
+      576,
+      384
+    ],
+    [
+      320,
+      576
+    ]
+  ],
+  "results": {
+    "raft=1.00; synthesis=1.00": {
+      "portrait": {
+        "p50_ms": 69.34510415885597,
+        "p95_ms": 113.8523812987841,
+        "teacher_psnr": 17.46465301513672,
+        "teacher_ssim": 0.7700889706611633,
+        "teacher_lpips": 0.28243428468704224,
+        "full_scale_rgb_mae": 0.0
+      },
+      "landscape": {
+        "p50_ms": 73.01199994981289,
+        "p95_ms": 194.37120201764623,
+        "teacher_psnr": 16.230670928955078,
+        "teacher_ssim": 0.739512026309967,
+        "teacher_lpips": 0.39966046810150146,
+        "full_scale_rgb_mae": 0.0
+      }
+    },
+    "raft=0.75; synthesis=1.00": {
+      "portrait": {
+        "p50_ms": 57.98652081284672,
+        "p95_ms": 74.18558133067563,
+        "teacher_psnr": 17.421302795410156,
+        "teacher_ssim": 0.7682658433914185,
+        "teacher_lpips": 0.285541296005249,
+        "full_scale_rgb_mae": 0.005672335624694824
+      },
+      "landscape": {
+        "p50_ms": 50.8100000442937,
+        "p95_ms": 68.679693818558,
+        "teacher_psnr": 16.28017234802246,
+        "teacher_ssim": 0.741925060749054,
+        "teacher_lpips": 0.39700978994369507,
+        "full_scale_rgb_mae": 0.00883554294705391
+      }
+    },
+    "raft=0.60; synthesis=1.00": {
+      "portrait": {
+        "p50_ms": 47.304812469519675,
+        "p95_ms": 59.11926459521055,
+        "teacher_psnr": 17.374807357788086,
+        "teacher_ssim": 0.765681266784668,
+        "teacher_lpips": 0.289228618144989,
+        "full_scale_rgb_mae": 0.007857787422835827
+      },
+      "landscape": {
+        "p50_ms": 42.64020815026015,
+        "p95_ms": 49.35236878227442,
+        "teacher_psnr": 16.2818603515625,
+        "teacher_ssim": 0.7402024865150452,
+        "teacher_lpips": 0.39779454469680786,
+        "full_scale_rgb_mae": 0.01277208887040615
+      }
+    },
+    "raft=0.50; synthesis=1.00": {
+      "portrait": {
+        "p50_ms": 55.03856251016259,
+        "p95_ms": 81.69689780334008,
+        "teacher_psnr": 17.078468322753906,
+        "teacher_ssim": 0.7600551843643188,
+        "teacher_lpips": 0.29014313220977783,
+        "full_scale_rgb_mae": 0.013663784600794315
+      },
+      "landscape": {
+        "p50_ms": 49.52606256119907,
+        "p95_ms": 66.96450413437559,
+        "teacher_psnr": 16.136661529541016,
+        "teacher_ssim": 0.7331873774528503,
+        "teacher_lpips": 0.40539777278900146,
+        "full_scale_rgb_mae": 0.017196763306856155
+      }
+    },
+    "raft=1.00; synthesis=0.75": {
+      "portrait": {
+        "p50_ms": 75.5662500159815,
+        "p95_ms": 163.06561873061582,
+        "teacher_psnr": 17.49942398071289,
+        "teacher_ssim": 0.7698227763175964,
+        "teacher_lpips": 0.2819215953350067,
+        "full_scale_rgb_mae": 0.004116399213671684
+      },
+      "landscape": {
+        "p50_ms": 87.24618738051504,
+        "p95_ms": 117.45141446590422,
+        "teacher_psnr": 16.212631225585938,
+        "teacher_ssim": 0.7410874962806702,
+        "teacher_lpips": 0.3967292904853821,
+        "full_scale_rgb_mae": 0.0049807061441242695
+      }
+    },
+    "raft=0.75; synthesis=0.75": {
+      "portrait": {
+        "p50_ms": 52.80720838345587,
+        "p95_ms": 64.1209020745009,
+        "teacher_psnr": 17.452329635620117,
+        "teacher_ssim": 0.7681553363800049,
+        "teacher_lpips": 0.2850906252861023,
+        "full_scale_rgb_mae": 0.00818196777254343
+      },
+      "landscape": {
+        "p50_ms": 45.079541741870344,
+        "p95_ms": 54.960068757645786,
+        "teacher_psnr": 16.25871467590332,
+        "teacher_ssim": 0.7432394027709961,
+        "teacher_lpips": 0.3958658277988434,
+        "full_scale_rgb_mae": 0.011118742637336254
+      }
+    },
+    "raft=0.60; synthesis=0.75": {
+      "portrait": {
+        "p50_ms": 51.31700006313622,
+        "p95_ms": 60.603056405670934,
+        "teacher_psnr": 17.409191131591797,
+        "teacher_ssim": 0.76561439037323,
+        "teacher_lpips": 0.2884381115436554,
+        "full_scale_rgb_mae": 0.010129997506737709
+      },
+      "landscape": {
+        "p50_ms": 45.61979172285646,
+        "p95_ms": 57.070650125388035,
+        "teacher_psnr": 16.27581024169922,
+        "teacher_ssim": 0.7417046427726746,
+        "teacher_lpips": 0.39605897665023804,
+        "full_scale_rgb_mae": 0.014849810861051083
+      }
+    },
+    "raft=0.50; synthesis=0.75": {
+      "portrait": {
+        "p50_ms": 57.522645918652415,
+        "p95_ms": 76.16587498923762,
+        "teacher_psnr": 17.127277374267578,
+        "teacher_ssim": 0.7598590850830078,
+        "teacher_lpips": 0.28937089443206787,
+        "full_scale_rgb_mae": 0.015614359639585018
+      },
+      "landscape": {
+        "p50_ms": 32.24900003988296,
+        "p95_ms": 35.39708952885121,
+        "teacher_psnr": 16.130630493164062,
+        "teacher_ssim": 0.734553337097168,
+        "teacher_lpips": 0.40335366129875183,
+        "full_scale_rgb_mae": 0.01915733329951763
+      }
+    },
+    "raft=0.60; synthesis=0.60": {
+      "portrait": {
+        "p50_ms": 45.63754168339074,
+        "p95_ms": 177.7398250182159,
+        "teacher_psnr": 17.40522575378418,
+        "teacher_ssim": 0.7636080980300903,
+        "teacher_lpips": 0.2888598144054413,
+        "full_scale_rgb_mae": 0.012628596276044846
+      },
+      "landscape": {
+        "p50_ms": 40.309770847670734,
+        "p95_ms": 45.25938117876649,
+        "teacher_psnr": 16.311779022216797,
+        "teacher_ssim": 0.7449890375137329,
+        "teacher_lpips": 0.39036059379577637,
+        "full_scale_rgb_mae": 0.017578789964318275
+      }
+    },
+    "raft=0.50; synthesis=0.50": {
+      "portrait": {
+        "p50_ms": 56.738604325801134,
+        "p95_ms": 124.4555813493207,
+        "teacher_psnr": 17.138090133666992,
+        "teacher_ssim": 0.7576558589935303,
+        "teacher_lpips": 0.2900242507457733,
+        "full_scale_rgb_mae": 0.019038420170545578
+      },
+      "landscape": {
+        "p50_ms": 30.650250148028135,
+        "p95_ms": 35.835827130358666,
+        "teacher_psnr": 16.184789657592773,
+        "teacher_ssim": 0.7392870187759399,
+        "teacher_lpips": 0.39798346161842346,
+        "full_scale_rgb_mae": 0.022686347365379333
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "epoch": 5,
+  "checkpoint_sha256": "b951d1d7c6ae60cbea71aacc1a11bc00286553ea4fb5eae127f181ef955db80a",
+  "image_sha256": "4f7804fa4cca59cc6f1f5ae51698e1c32e7d2fb909eda9b096bd8404268d8ce6",
+  "device": "CPU float32 diagnostic of the T4 EMA",
+  "scenes": {
+    "portrait": {
+      "prior_logo_iou": 0.35599416494369507,
+      "trained_logo_iou": 0.0,
+      "face_core_alpha_max": 0.0
+    },
+    "closeup": {
+      "prior_logo_iou": 0.5535078048706055,
+      "trained_logo_iou": 0.0,
+      "face_core_alpha_max": 0.0
+    }
+  }
+}

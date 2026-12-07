@@ -1,0 +1,27 @@
+{
+  "training_checkpoint_sha256": "10e3376411b9f44f0ebc6b014c0a04dc91d1496301b729a1a4d5df7cf6d23d6d",
+  "completed_epochs": 3,
+  "sealed_model_sha256": "69c3f09b0c65cf1a0c3379a8f61b8f802ebde19cc6c59c67832b167f65cb5544",
+  "architecture_config": {
+    "raft_scale": 1.0,
+    "synthesis_scale": 1.0
+  },
+  "conditioning": "mps_inductor",
+  "dtype": "MPS FP16",
+  "clip_sha256": "c217041a86e231c628d4363102aad95f89c84606c8c42db355cbadbad21e69af",
+  "scope": "intermediate epoch-three EMA",
+  "results": {
+    "720p_live_roi_576x320": {
+      "frames": 90,
+      "model_p50_ms": 62.213083379901946,
+      "model_p95_ms": 77.60154178831726,
+      "server_p95_ms": 79.72971061244607
+    },
+    "portrait_384x576": {
+      "frames": 64,
+      "model_p50_ms": 69.64383320882916,
+      "model_p95_ms": 92.04585631377994,
+      "server_p95_ms": 93.45709179760887
+    }
+  }
+}
