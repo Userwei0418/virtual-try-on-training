@@ -1,0 +1,86 @@
+{
+  "pose raster": {
+    "p50_ms": 0.5037292139604688,
+    "p95_ms": 0.6099083693698049,
+    "samples": 20,
+    "events": 20
+  },
+  "pose UV prior": {
+    "p50_ms": null,
+    "p95_ms": null,
+    "samples": 0,
+    "events": 20
+  },
+  "flow feature encoder": {
+    "p50_ms": 3.0284791719168425,
+    "p95_ms": 3.2146979589015245,
+    "samples": 20,
+    "events": 20
+  },
+  "correlation pyramid": {
+    "p50_ms": 0.07237493991851807,
+    "p95_ms": 0.08751233108341694,
+    "samples": 20,
+    "events": 20
+  },
+  "flow context encoder": {
+    "p50_ms": 0.9463124442845583,
+    "p95_ms": 1.144899963401258,
+    "samples": 20,
+    "events": 20
+  },
+  "correlation index (each)": {
+    "p50_ms": 0.3324167337268591,
+    "p95_ms": 0.6252832477912309,
+    "samples": 92,
+    "events": 92
+  },
+  "flow recurrent update (each)": {
+    "p50_ms": 0.547979143448174,
+    "p95_ms": 0.7791833486407995,
+    "samples": 92,
+    "events": 92
+  },
+  "convex upsample": {
+    "p50_ms": 0.32072910107672215,
+    "p95_ms": 0.38862493820488453,
+    "samples": 20,
+    "events": 20
+  },
+  "flow total": {
+    "p50_ms": 9.97945829294622,
+    "p95_ms": 10.573075083084404,
+    "samples": 20,
+    "events": 20
+  },
+  "synthesis encoder": {
+    "p50_ms": 6.746812490746379,
+    "p95_ms": 7.835968665312976,
+    "samples": 20,
+    "events": 20
+  },
+  "full-res stem": {
+    "p50_ms": 0.34768739715218544,
+    "p95_ms": 0.408391677774489,
+    "samples": 20,
+    "events": 20
+  },
+  "synthesis total": {
+    "p50_ms": 8.28850013203919,
+    "p95_ms": 9.581237426027656,
+    "samples": 20,
+    "events": 20
+  },
+  "model forward": {
+    "p50_ms": 20.034270826727152,
+    "p95_ms": 22.13770009111613,
+    "samples": 20,
+    "events": 20
+  },
+  "model conditioning and forward": {
+    "p50_ms": 23.36472913157195,
+    "p95_ms": 25.87005423847586,
+    "samples": 20,
+    "events": 20
+  }
+}

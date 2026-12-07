@@ -1,0 +1,107 @@
+{
+  "epoch": 8,
+  "resume_sha256": "196da9bfb7490685935e19621e1d82acfa9692225019bdbbbe5184141f7c0926",
+  "metrics": {
+    "portrait": {
+      "0.0": {
+        "samples": 55,
+        "visible_ink": 51,
+        "psnr": 19.211885105479848,
+        "garment_psnr": 15.898556605252352,
+        "logo_iou": 0.12779171280928103,
+        "warped_garment_iou": 0.5656479965556752
+      },
+      "0.25": {
+        "samples": 55,
+        "visible_ink": 51,
+        "psnr": 19.37254994132302,
+        "garment_psnr": 15.821659868413752,
+        "logo_iou": 0.11990145104937255,
+        "warped_garment_iou": 0.6070574218576604
+      },
+      "0.5": {
+        "samples": 55,
+        "visible_ink": 51,
+        "psnr": 19.49232789819891,
+        "garment_psnr": 15.800615744157271,
+        "logo_iou": 0.07598964971953583,
+        "warped_garment_iou": 0.6414129972457886
+      },
+      "0.75": {
+        "samples": 55,
+        "visible_ink": 51,
+        "psnr": 19.64967647899281,
+        "garment_psnr": 16.004056913202458,
+        "logo_iou": 0.027726816949343272,
+        "warped_garment_iou": 0.6673637411811135
+      },
+      "1.0": {
+        "samples": 55,
+        "visible_ink": 51,
+        "psnr": 19.664936620538885,
+        "garment_psnr": 15.99660134748979,
+        "logo_iou": 0.0,
+        "warped_garment_iou": 0.6853464359586889
+      },
+      "print_guard": {
+        "samples": 55,
+        "visible_ink": 51,
+        "psnr": 19.50147481398149,
+        "garment_psnr": 15.686730818314986,
+        "logo_iou": 0.117841892987581,
+        "warped_garment_iou": 0.6846738137982108
+      }
+    },
+    "closeup": {
+      "0.0": {
+        "samples": 55,
+        "visible_ink": 39,
+        "psnr": 17.2929011778398,
+        "garment_psnr": 16.24162145094438,
+        "logo_iou": 0.16249196477628386,
+        "warped_garment_iou": 0.6428454531864687
+      },
+      "0.25": {
+        "samples": 55,
+        "visible_ink": 39,
+        "psnr": 17.405553991144355,
+        "garment_psnr": 16.10670941092751,
+        "logo_iou": 0.12356605982551208,
+        "warped_garment_iou": 0.684564484520392
+      },
+      "0.5": {
+        "samples": 55,
+        "visible_ink": 39,
+        "psnr": 17.679968521811745,
+        "garment_psnr": 16.25933723449707,
+        "logo_iou": 0.0990727245897198,
+        "warped_garment_iou": 0.7250118285417557
+      },
+      "0.75": {
+        "samples": 55,
+        "visible_ink": 39,
+        "psnr": 17.93389765999534,
+        "garment_psnr": 16.558531882546166,
+        "logo_iou": 0.03635892351396764,
+        "warped_garment_iou": 0.7511835520917719
+      },
+      "1.0": {
+        "samples": 55,
+        "visible_ink": 39,
+        "psnr": 18.033301630887117,
+        "garment_psnr": 16.60451538779519,
+        "logo_iou": 0.0028898184447406004,
+        "warped_garment_iou": 0.765012049945918
+      },
+      "print_guard": {
+        "samples": 55,
+        "visible_ink": 39,
+        "psnr": 17.8747445193204,
+        "garment_psnr": 16.381562198292126,
+        "logo_iou": 0.14342650367567936,
+        "warped_garment_iou": 0.7624047008427707
+      }
+    }
+  },
+  "scope": "Holdout-only diagnostic; no changes applied to training or deployed weights."
+}

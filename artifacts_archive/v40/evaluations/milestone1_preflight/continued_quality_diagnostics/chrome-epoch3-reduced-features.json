@@ -1,0 +1,58 @@
+{
+  "input": "virtual_camera_replay",
+  "renderer": "neural",
+  "browser": "Chrome/158.0.8127.108",
+  "resolution": [
+    1280,
+    720
+  ],
+  "startup_timeout_seconds": 35,
+  "seconds": 75,
+  "observed_seconds": 75.00409999990464,
+  "display_frames": 2250,
+  "browser_display_fps": 29.99836008968657,
+  "display_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 29.8,
+    "min_window_start_seconds": 0.010399999856948852,
+    "longest_gap_ms": 66.80000019073486
+  },
+  "neural_painted_frames": 1933,
+  "browser_e2e_fps": 25.771924468161842,
+  "e2e_p50_ms": 84.70000004768372,
+  "e2e_p95_ms": 134.54000011444077,
+  "browser_model_p95_ms": 48.25127487182617,
+  "server_p50_ms": 59.6436653137207,
+  "server_p95_ms": 92.74340057373038,
+  "active_ui": "神经推理 33.5 ms · 本机往返 100.0 ms",
+  "socket": [
+    {
+      "status": "open",
+      "protocol": "pfwarp-v31"
+    }
+  ],
+  "last_outbound_packet": {
+    "bytes": 553512,
+    "nonfinite": 0,
+    "max": 2.3590002059936523
+  },
+  "capture": {
+    "sent": 1934,
+    "webcodecs": 1934
+  },
+  "update_cadence": {
+    "window_seconds": 5,
+    "min_window_fps": 19.0,
+    "min_window_start_seconds": 15.543099999904632,
+    "longest_gap_ms": 134.0
+  },
+  "clip_sha256": "a3a09b575552ceb3e055118ed09b0a115aa418faa5101838f8a8c6919004eed5",
+  "checkpoint_state": "intermediate",
+  "background_throttling_disabled": true,
+  "student_sha256": "69c3f09b0c65cf1a0c3379a8f61b8f802ebde19cc6c59c67832b167f65cb5544",
+  "lora_sha256": null,
+  "pretrained_feature_scales": {
+    "raft_scale": 0.5,
+    "synthesis_scale": 0.5
+  }
+}

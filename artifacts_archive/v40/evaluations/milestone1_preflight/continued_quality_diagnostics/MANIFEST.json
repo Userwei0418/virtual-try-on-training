@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T04:58:26.992694+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "chrome-epoch3-interactive-qos.json": {
+      "bytes": 1579,
+      "sha256": "78d04ca9ac770b47ddf2749d2dc4c708f5a1ff22df78f18d9aa22393f5ffd35e"
+    },
+    "chrome-epoch3-reduced-features.json": {
+      "bytes": 1581,
+      "sha256": "88aea672bf6c0b11afee9df3c76a1b52aee60138de8e4980d8afabfba62da8ba"
+    },
+    "mps-epoch3-native-profile.json": {
+      "bytes": 1849,
+      "sha256": "d923e9c49ceaf15da39985960ec37c964d229fecc90bd26b71b43036ac60e23c"
+    },
+    "mps-epoch3-reduced-features-profile.json": {
+      "bytes": 1852,
+      "sha256": "d21e2be139c0fec26ad06aae564d9d9a1a024c42b21874eb8ce3b1cba7b16e5e"
+    },
+    "student-residual-epoch8.jpg": {
+      "bytes": 215223,
+      "sha256": "5c2a850eedf0b868324c5cfb0b10019e71e2c630c3335740083c3e708df8567b"
+    },
+    "student-residual-epoch8.json": {
+      "bytes": 3177,
+      "sha256": "2bfd34c66d87a6df44e50d980cb76a00a553a6d33f6915dab738384047cb1354"
+    },
+    "temporal-dis-metrics.json": {
+      "bytes": 513,
+      "sha256": "5f98218ff69bbc696fedfe061d44ebe68ebc7bbf7f49cf33854de45a6d5523b1"
+    },
+    "temporal-dis-overview.jpg": {
+      "bytes": 310395,
+      "sha256": "073c53956b116ac2d8dcd70e48924d1fbd207bd26d53c26a263c25e4acdd9425"
+    },
+    "visual_review.json": {
+      "bytes": 787,
+      "sha256": "58204b53575f75e9b28de7c85300b0169b5ca6843621d680732624976486815d"
+    }
+  }
+}

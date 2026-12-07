@@ -1,0 +1,13 @@
+{
+  "student_residual": {
+    "approved": false,
+    "summary": "The learned residual improved cloth silhouette overlap while erasing nearly all chest ink. The spatial print guard restored some ink at the cost of PSNR and produced duplicate orange lines on the close crop.",
+    "training_or_deployment_changed": false
+  },
+  "live_mirror_flow": {
+    "approved": false,
+    "summary": "Both initial-flow alternatives improve the raised fingers at frame 45 and retain stale sleeve and bare-forearm fragments at frames 71, 80 and 90. Only the fixed first trained keyframe was used for this control.",
+    "training_or_deployment_changed": false
+  },
+  "performance_scope": "Intermediate checkpoints and local virtual-camera playback. Full browser and visual release gates are pending."
+}
