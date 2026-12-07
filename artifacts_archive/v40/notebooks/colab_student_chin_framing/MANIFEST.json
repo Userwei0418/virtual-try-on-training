@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T01:18:26.254846+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "bootstrap-student.py": {
+      "bytes": 1520,
+      "sha256": "597945ed8150267d4eb6bc7278038ae3042b0116e67a74fbc8d24d8a090e6d6f"
+    },
+    "fetch-lfs-worker.py": {
+      "bytes": 2590,
+      "sha256": "75e039ce3e9ad3c72ceeefa57a000c46268f61f18f31856f9cdafbbb9a917e83"
+    },
+    "receipt.json": {
+      "bytes": 1123,
+      "sha256": "d119a787416ded9d99d04f19492b8a7b148b9fe40ab9f3d029d768ff654e3bcd"
+    },
+    "training-program.zip": {
+      "bytes": 161862,
+      "sha256": "2732488b78540aa0106ec37a3d20e5097313e00d92efb8c2ba97b5c775f47d2d"
+    }
+  }
+}

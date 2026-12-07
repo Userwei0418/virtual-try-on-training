@@ -1,0 +1,64 @@
+{
+  "frozen_inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "real_training_rows": 998,
+  "epochs": {
+    "queued": {
+      "1": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 265,
+        "style0_with_nose_at_or_below_top": 177
+      },
+      "15": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 299,
+        "style0_with_nose_at_or_below_top": 145
+      },
+      "30": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 280,
+        "style0_with_nose_at_or_below_top": 157
+      },
+      "45": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 266,
+        "style0_with_nose_at_or_below_top": 175
+      }
+    },
+    "proposed": {
+      "1": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 434,
+        "style0_with_nose_at_or_below_top": 14
+      },
+      "15": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 440,
+        "style0_with_nose_at_or_below_top": 9
+      },
+      "30": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 437,
+        "style0_with_nose_at_or_below_top": 10
+      },
+      "45": {
+        "rows": 998,
+        "style0": 449,
+        "nose_above_top_and_both_shoulders_in_span": 437,
+        "style0_with_nose_at_or_below_top": 11
+      }
+    }
+  },
+  "shape": [
+    320,
+    576
+  ],
+  "method": "Use the exact frozen real-person subset. Exclude unseen Flow framing from the count. A chin-only crop requires the source nose above the transformed frame top, two visible shoulders and horizontal shoulder fraction in 0.42–0.86.",
+  "proposed_transform_in_production": false
+}

@@ -1,0 +1,28 @@
+{
+  "adapter_sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643",
+  "selected_weight_step": 1250,
+  "frozen_holdout_size": 55,
+  "identical_pairs": true,
+  "guidance": 1.0,
+  "stock_shift": 1.5,
+  "experimental_shift": 1.8,
+  "stock": {
+    "samples": 55,
+    "psnr": 28.646065694635563,
+    "ssim": 0.9468749761581421,
+    "lpips": 0.058256882496855476,
+    "steps": 4,
+    "elapsed_seconds": 755.9324100830127
+  },
+  "experimental": {
+    "samples": 55,
+    "psnr": 29.03922084461559,
+    "ssim": 0.948651134967804,
+    "lpips": 0.05653501569547437,
+    "steps": 4,
+    "elapsed_seconds": 758.5618337090127
+  },
+  "lpips_gate": 0.055,
+  "passed": false,
+  "deployed": false
+}

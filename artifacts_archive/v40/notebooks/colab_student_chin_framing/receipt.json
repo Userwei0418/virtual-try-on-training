@@ -1,0 +1,20 @@
+{
+  "stage": "student_fallback_prepared_locally",
+  "remote_session_created": false,
+  "remote_training_started": false,
+  "frozen_inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "training_program_sha256": "2732488b78540aa0106ec37a3d20e5097313e00d92efb8c2ba97b5c775f47d2d",
+  "bootstrap_sha256": "597945ed8150267d4eb6bc7278038ae3042b0116e67a74fbc8d24d8a090e6d6f",
+  "epochs": 45,
+  "cuda_precision": "native auto",
+  "run_only_after_existing_student_job_is_terminal": true,
+  "includes_portable_zstandard_fix": true,
+  "transfer_program_sha256": "75e039ce3e9ad3c72ceeefa57a000c46268f61f18f31856f9cdafbbb9a917e83",
+  "includes_verified_chin_only_framing": true,
+  "framing_receipt_sha256": "750ab9fed37d1fee1fc08c2d785a49ab4155c46c4ace2442aad2ff5510b286ec",
+  "previous_program_sha256": "e0acb51066750d194a580438f69237861ee3a04be28a662361ee55c58130a0dd",
+  "updated_source": {
+    "training/dataset_v30.py": "d4963b74371a30feea83cb3db9f5e1435e3a847d45bff1c8a80de2902badc89d",
+    "training/train_student_v31.py": "66464db9fc01561eb2a40ead48daadc579f2793e303d6cb8f3eb330d5e0aeb3b"
+  }
+}

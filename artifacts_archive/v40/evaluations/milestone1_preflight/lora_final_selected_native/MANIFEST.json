@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T00:50:22.445784+00:00",
+  "created_utc": "2026-12-07T01:18:26.244401+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -48,6 +48,10 @@
     "fashn-step1500-wide_outerwear.png": {
       "bytes": 518271,
       "sha256": "27be7533c28c1c48e747f791707305073f578a3d5d9896696e4dd7efea73978a"
+    },
+    "logo_quality_diagnostic.json": {
+      "bytes": 3419,
+      "sha256": "05aaf0d4af72f8c23c22a7a71d976f52feab2b8f5cac5eb96c01218ca0fb7447"
     },
     "preview_metrics.json": {
       "bytes": 2956,

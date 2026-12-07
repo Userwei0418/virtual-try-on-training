@@ -1,0 +1,31 @@
+{
+  "frozen_inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "real_pairs": 998,
+  "rescued_flow_pairs": 178,
+  "eligible_pairs": 1144,
+  "verified_epochs": {
+    "1": {
+      "rows": 1176,
+      "closeup": 529,
+      "verified_closeup": 529
+    },
+    "15": {
+      "rows": 1176,
+      "closeup": 529,
+      "verified_closeup": 529
+    },
+    "30": {
+      "rows": 1176,
+      "closeup": 529,
+      "verified_closeup": 529
+    },
+    "45": {
+      "rows": 1176,
+      "closeup": 529,
+      "verified_closeup": 529
+    }
+  },
+  "landscape_standard_and_portrait_validation_paths_match_previous": true,
+  "dataset_item_rgb_and_parse_alignment_path_exercised": true,
+  "requires_new_cloud_submission": true
+}

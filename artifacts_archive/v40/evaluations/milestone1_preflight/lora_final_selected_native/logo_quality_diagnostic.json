@@ -1,0 +1,108 @@
+{
+  "method": "Project Teacher orange-ink mask extraction applied to both outputs at native image size using the fixed source pose.",
+  "scope": "Scores support visual analysis of print fidelity and are not release thresholds.",
+  "cases": {
+    "front": {
+      "teacher_ink_pixels": 2721,
+      "trained_ink_pixels": 1814,
+      "ink_area_ratio": 0.6666666666666666,
+      "logo_mask_iou": 0.26853146853146853,
+      "teacher_bbox_size": [
+        109,
+        52
+      ],
+      "trained_bbox_size": [
+        89,
+        47
+      ],
+      "bbox_width_ratio": 0.8165137614678899,
+      "teacher_sha256": "16db8919b015759e53baaa049b603cdcce7724f7153a59073cb52f32f8653d86",
+      "candidate_sha256": "cc13a593b6fdb9e2d0407e65d12873b74d48196d43048629f59930a7518aecd8"
+    },
+    "side": {
+      "teacher_ink_pixels": 1672,
+      "trained_ink_pixels": 1118,
+      "ink_area_ratio": 0.6686602870813397,
+      "logo_mask_iou": 0.1737484223811527,
+      "teacher_bbox_size": [
+        61,
+        57
+      ],
+      "trained_bbox_size": [
+        50,
+        43
+      ],
+      "bbox_width_ratio": 0.819672131147541,
+      "teacher_sha256": "c2bc8380904765807bd4c830f9097d5a6c42e28b06c22688f29a0dfe9a9a70fd",
+      "candidate_sha256": "a66ca3b19b2b9e0e53642da1a22510bd9646fe2b161c018045856c8c86ea5baf"
+    },
+    "arm": {
+      "teacher_ink_pixels": 639,
+      "trained_ink_pixels": 508,
+      "ink_area_ratio": 0.7949921752738655,
+      "logo_mask_iou": 0.29021372328458944,
+      "teacher_bbox_size": [
+        51,
+        28
+      ],
+      "trained_bbox_size": [
+        39,
+        31
+      ],
+      "bbox_width_ratio": 0.7647058823529411,
+      "teacher_sha256": "e7a39dc6ad1c8adb588a3c3792b823f9c12fd0c5ef4d12a57d287ab68444dd58",
+      "candidate_sha256": "9db5fade965d74515ccb90f499909534f5e95b0901c25d89a2e9646a7b80a927"
+    },
+    "contrast": {
+      "teacher_ink_pixels": 7515,
+      "trained_ink_pixels": 7391,
+      "ink_area_ratio": 0.9834996673320027,
+      "logo_mask_iou": 0.540671834625323,
+      "teacher_bbox_size": [
+        175,
+        89
+      ],
+      "trained_bbox_size": [
+        168,
+        87
+      ],
+      "bbox_width_ratio": 0.96,
+      "teacher_sha256": "0fca37c2420584c6ea95f01b2da54d6958500250467d6994af36f9ff2c76862f",
+      "candidate_sha256": "630ed4918fa6ebee73d375c4e1ec61b7f74adb3dfbe3bcddd9a32ff54768f30f"
+    },
+    "turn40": {
+      "teacher_ink_pixels": 3472,
+      "trained_ink_pixels": 2341,
+      "ink_area_ratio": 0.6742511520737328,
+      "logo_mask_iou": 0.5261223418220006,
+      "teacher_bbox_size": [
+        79,
+        79
+      ],
+      "trained_bbox_size": [
+        73,
+        57
+      ],
+      "bbox_width_ratio": 0.9240506329113924,
+      "teacher_sha256": "96ef96fb1d82243512dd97f4737fe83b1caab9dc926c1578a95e587004d7f3eb",
+      "candidate_sha256": "5160fc2ed3b7b7b8ab61326be15954871fed1651bee862fc68cc9f507584d022"
+    },
+    "crossed": {
+      "teacher_ink_pixels": 3830,
+      "trained_ink_pixels": 6918,
+      "ink_area_ratio": 1.806266318537859,
+      "logo_mask_iou": 0.01693632320938594,
+      "teacher_bbox_size": [
+        147,
+        57
+      ],
+      "trained_bbox_size": [
+        158,
+        88
+      ],
+      "bbox_width_ratio": 1.0748299319727892,
+      "teacher_sha256": "efb46ee5cbfde180ce3e0d2f6438fffa10faca7b15a4a937b2b0c5cfc5a6baab",
+      "candidate_sha256": "f51704bc0e6382123fabafea3e21f9a3d6daac4f225d25828660fee749ccbb54"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-12-07T00:57:07.807544+00:00",
+  "created_utc": "2026-12-07T01:18:28.185333+00:00",
   "seed": 20261205,
   "notebooks": {
     "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
@@ -269,9 +269,13 @@
       "bytes": 872,
       "sha256": "bc374114aaf454fcb2bd1d539d41f64d2aaaba9ec58bbbee3ec80bb97793c7b0"
     },
+    "lora_final_selected_mps_schedule_comparison.json": {
+      "bytes": 702,
+      "sha256": "74e82435ffef02b55651b28ce86f1de50525c13827cdf2873d525cfc52754a6f"
+    },
     "lora_final_selected_native/MANIFEST.json": {
-      "bytes": 2196,
-      "sha256": "97c2823a22c7a0c4f27a110494cf6189e8534b42e953a5f6f80fce24d8d17dbc"
+      "bytes": 2345,
+      "sha256": "c06da58f6e6f2887266ccd11090ff422f7e3164596f4b09653df8f5a5a6211fe"
     },
     "lora_final_selected_native/blind_overview.jpg": {
       "bytes": 267627,
@@ -313,6 +317,10 @@
       "bytes": 518271,
       "sha256": "27be7533c28c1c48e747f791707305073f578a3d5d9896696e4dd7efea73978a"
     },
+    "lora_final_selected_native/logo_quality_diagnostic.json": {
+      "bytes": 3419,
+      "sha256": "05aaf0d4af72f8c23c22a7a71d976f52feab2b8f5cac5eb96c01218ca0fb7447"
+    },
     "lora_final_selected_native/preview_metrics.json": {
       "bytes": 2956,
       "sha256": "7f72168aa7508f3b1decff2285c53f1cd45078ef1977e5fd75dbaec6fed0512c"
@@ -320,6 +328,14 @@
     "lora_final_selected_native/visual_review.json": {
       "bytes": 2008,
       "sha256": "bd48b320382557cb7dfa2939a495093806893ed88551bd931f5ce9ca074b4072"
+    },
+    "lora_final_selected_shift_1p8_holdout.json": {
+      "bytes": 4430,
+      "sha256": "5dd15e3633f06fd184e9389b08fac0874757f4536038b66bbf0000e9791b3930"
+    },
+    "lora_final_selected_stock_mps_holdout.json": {
+      "bytes": 4433,
+      "sha256": "f33a4ab8308d95c18bc93e0eba39185978a62e2fd41ca031327fb01b31f88ec3"
     },
     "lora_loss_through_0450.json": {
       "bytes": 381,

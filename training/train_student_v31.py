@@ -19,7 +19,7 @@ from torch.utils.data import DataLoader
 from training.archive import SEED, read_lines, sha256, write_json
 from training.calibrate_uv_prior_v30 import PARAMETERS, garment_input, mask_iou, preview
 from training.dataset_v30 import (FramingBatches, LANDSCAPE, PORTRAIT, TeacherPairsV30,
-                                  add_bulk, camera_frame, tensors)
+                                  add_bulk, camera_frame, chin_only_window, tensors)
 from training.hardware import cuda_amp_dtype
 from training.pf_warp_tryon_model import fuse_student_for_inference
 from training.pf_warp_tryon_v31 import (BACKBONES, FLOW_WEIGHTS, PFWarpTryOnV31, RESNET34_CARD,
@@ -34,6 +34,7 @@ from training.train_student_v30 import phase_a, phase_b, supervised_warp
 
 
 MIN_REAL_TRAIN = 950
+BULKY_AUGMENTATION_PROBABILITY = .45
 CONFIG = {"backbone": "resnet34", "raft_scale": 1.0, "pretrained_correspondence": False}
 BEST = "student_v31_best.safetensors"
 FUSED = "student_v31_fused_fp16.safetensors"
@@ -61,7 +62,21 @@ class V31Pairs(TeacherPairsV30):
         flow = read_lines(archive / "datasets/v31_flow_supplement.jsonl") if self.training else []
         if flow:
             self.rows = self.rows + [row for row in flow if row["accepted"] and row["split"] == "train"]
+        self.closeup_eligible = None
+        if self.training and shape == LANDSCAPE:
+            self.closeup_eligible = set()
+            rng = random.Random(SEED)
+            for index, row in enumerate(self.rows):
+                folder = archive / row["pair"]
+                points = np.load(folder / "pose33.npy", allow_pickle=False)
+                with Image.open(folder / row["person_name"]) as image:
+                    source_shape = (image.height, image.width)
+                if chin_only_window(points, source_shape, rng) is not None:
+                    self.closeup_eligible.add(index)
         self.parser = None
+
+    def frame_transform(self, source, points, style, seed):
+        return camera_frame(source, points, self.shape, style, random.Random(seed), chin_only=self.training)
 
     def __getitem__(self, index):
         sample_id = index[0] if isinstance(index, tuple) else index
@@ -82,8 +97,8 @@ class V31Pairs(TeacherPairsV30):
             style = 0 if self.style is None else self.style
             seed = int.from_bytes(stable, "big") ^ SEED
         landmarks = np.load(folder / "pose33.npy", allow_pickle=False)
-        inv, _ = camera_frame(np.broadcast_to(np.zeros((1, 1, 3), dtype=np.uint8), (source_h, source_w, 3)),
-                              landmarks, self.shape, style, random.Random(seed))
+        source_canvas = np.broadcast_to(np.zeros((1, 1, 3), dtype=np.uint8), (source_h, source_w, 3))
+        inv, _ = self.frame_transform(source_canvas, landmarks, style, seed)
         h, w = self.shape
         ph, pw = ((96, 172) if w > h else (144, 96))
         source_scale = np.array((raw.shape[2] / source_w, raw.shape[1] / source_h))
@@ -153,6 +168,9 @@ def provenance(archive, config):
     }
     facts = {"architecture": "PFWarpTryOnV31", "torchvision": torchvision.__version__,
              "synthesis": synthesis, "correspondence": correspondence,
+             "training_framing": {"landscape_extreme": "nose_above_frame_with_two_visible_shoulders",
+                                  "extreme_horizontal_shoulder_span": [.42, .86],
+                                  "bulky_augmentation_probability": BULKY_AUGMENTATION_PROBABILITY},
              "semantic_parser": {"sha256": parser_sha,
                                  "asset": "selfie_multiclass_256x256",
                                  "source": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"},
@@ -288,8 +306,12 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
     for epoch in range(start, last_epoch + 1):
         t0 = perf_counter()
         net.train()
-        loaders = [DataLoader(data[shape], batch_sampler=FramingBatches(data[shape], batch_size, SEED, epoch, "A"),
-                              num_workers=workers, pin_memory=True) for shape in range(2)]
+        loaders = [
+            DataLoader(dataset, batch_sampler=FramingBatches(
+                dataset, batch_size, SEED, epoch, "A", extreme_eligible=dataset.closeup_eligible),
+                num_workers=workers, pin_memory=True)
+            for dataset in data
+        ]
         losses = []
         with history.open("a", encoding="utf-8", buffering=1) as stream:
             for pair in zip(*loaders, strict=True):
@@ -298,7 +320,8 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
                     person, target, points, masks = (batch[key] for key in ("person", "target", "points", "mask"))
                     semantic = batch["semantic"].float() / 255
                     terms = camera_conditions_v30(points, anchors, *person.shape[-2:], net.uv_coefficients)
-                    person, erase = add_bulk(person, points, masks, terms[0], probability=.35)
+                    person, erase = add_bulk(person, points, masks, terms[0],
+                                             probability=BULKY_AUGMENTATION_PROBABILITY)
                     synthetic_clothes = resize_semantic_erase(erase, masks[:, 3:4], semantic)
                     masks[:, 3:4] = erase
                     optimizer.zero_grad(set_to_none=True)

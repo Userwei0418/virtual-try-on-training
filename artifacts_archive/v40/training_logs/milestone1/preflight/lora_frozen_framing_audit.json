@@ -1,0 +1,35 @@
+{
+  "frozen_inputs_sha256": "d0f2f68f8a0bcf45ac019351a4420787d7284fbfc5182ffae3f038bef133f90c",
+  "framing_definition": "Horizontal shoulder span from the stored 33 landmarks, on the deterministic Fast-LoRA base image; large 0.42–0.86 and nose either outside the frame or visibility below 0.25.",
+  "scope": "Distribution audit of frozen real-person Fast-LoRA labels. Student online augmentation uses different framing and this does not count it.",
+  "base_framing": {
+    "train": {
+      "count": 998,
+      "frames": {
+        "nose_outside_or_low_confidence": 0,
+        "large_shoulder_span": 472,
+        "large_shoulder_span_with_nose_outside": 0,
+        "source_teacher_ink_detected": 969
+      },
+      "shoulder_x_span_percentiles_10_50_90": [
+        0.2503494143486023,
+        0.4225717782974243,
+        0.7457682013511658
+      ]
+    },
+    "val": {
+      "count": 55,
+      "frames": {
+        "nose_outside_or_low_confidence": 1,
+        "large_shoulder_span": 18,
+        "large_shoulder_span_with_nose_outside": 1,
+        "source_teacher_ink_detected": 52
+      },
+      "shoulder_x_span_percentiles_10_50_90": [
+        0.22425658106803895,
+        0.35996463894844055,
+        0.6517404913902284
+      ]
+    }
+  }
+}

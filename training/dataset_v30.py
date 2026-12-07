@@ -61,10 +61,58 @@ def choose_window(points, source_shape, shape, style, rng):
     return left, top, cw, ch
 
 
-def camera_frame(image, points, shape, style, rng):
+def chin_only_window(points, source_shape, rng):
+    """Place the upper frame edge below the nose and retain both shoulders."""
+    height, width = source_shape
+    shoulders = points[11:13, :2] * (width, height)
+    span = float(np.ptp(shoulders[:, 0]))
+    nose = points[0]
+    if span < 1 or points[11:13, 3].min() < .35 or nose[3] < .25 or not 0 <= nose[1] <= 1:
+        return None
+
+    nose_y = float(nose[1] * height)
+    shoulder_top, shoulder_bottom = sorted(shoulders[:, 1])
+    mouth = points[9:11]
+    visible_mouth = (mouth[:, 3] >= .25) & (mouth[:, 1] > nose[1]) & (mouth[:, 1] <= 1)
+    hips = points[23:25]
+    visible_hips = (hips[:, 3] >= .35) & (hips[:, 1] >= 0) & (hips[:, 1] <= 1)
+
+    # Each bound gives the allowed crop-top coordinate as a function of crop height.
+    lower = ((nose_y, .012), (shoulder_bottom, -.94))
+    upper = [(nose_y, .12), (shoulder_top, -.04)]
+    if visible_mouth.any():
+        mouth_y = float(mouth[visible_mouth, 1].mean() * height)
+        upper.append((mouth_y, .018))
+    bounds = [upper]
+    if visible_hips.any():
+        hip_y = float(hips[visible_hips, 1].min() * height)
+        bounds.insert(0, [*upper, (hip_y, -1.025)])
+
+    aspect = LANDSCAPE[0] / LANDSCAPE[1]
+    for maxima in bounds:
+        minimum, maximum = span * aspect / .854, span * aspect / .423
+        for origin, rate in lower:
+            for upper_origin, upper_rate in maxima:
+                rate_difference = rate - upper_rate
+                if rate_difference > 0:
+                    maximum = min(maximum, (upper_origin - origin) / rate_difference)
+                elif rate_difference < 0:
+                    minimum = max(minimum, (upper_origin - origin) / rate_difference)
+        if minimum <= maximum:
+            crop_height = rng.uniform(minimum, maximum)
+            crop_width = crop_height / aspect
+            top = rng.uniform(max(origin + rate * crop_height for origin, rate in lower),
+                              min(origin + rate * crop_height for origin, rate in maxima))
+            center = shoulders[:, 0].mean() + rng.uniform(-.05, .05) * crop_width
+            return center - crop_width / 2, top, crop_width, crop_height
+    return None
+
+
+def camera_frame(image, points, shape, style, rng, *, chin_only=False):
     h, w = image.shape[:2]
     height, width = shape
-    left, top, cw, ch = choose_window(points, (h, w), shape, style, rng)
+    crop = chin_only_window(points, (h, w), rng) if chin_only and style == 0 and shape == LANDSCAPE else None
+    left, top, cw, ch = crop if crop is not None else choose_window(points, (h, w), shape, style, rng)
     sx, sy = cw / width, ch / height
     inv = np.array([[sx, 0, left + (sx - 1) / 2], [0, sy, top + (sy - 1) / 2]], np.float32)
     normalized = points.copy()
@@ -120,13 +168,16 @@ class TeacherPairsV30(Dataset):
     def __len__(self):
         return len(self.rows)
 
+    def frame_transform(self, source, points, style, seed):
+        return camera_frame(source, points, self.shape, style, random.Random(seed))
+
     def frame(self, index, style, seed):
         row = self.rows[index]
         folder = self.archive / row["pair"]
         points = np.load(folder / "pose33.npy", allow_pickle=False)
         source = photograph(folder / row["person_name"])
         target = photograph(folder / "teacher.png")
-        inv, points = camera_frame(source, points, self.shape, style, random.Random(seed))
+        inv, points = self.frame_transform(source, points, style, seed)
         source, target = (warp_image(image, inv, self.shape) for image in (source, target))
         return source, target, points, inv, folder
 
@@ -151,9 +202,10 @@ class TeacherPairsV30(Dataset):
 
 
 class FramingBatches:
-    def __init__(self, data, batch_size, seed, epoch, phase):
+    def __init__(self, data, batch_size, seed, epoch, phase, *, extreme_eligible=None):
         self.data, self.batch_size = data, batch_size
         self.seed, self.epoch, self.phase = seed, epoch, phase
+        self.extreme_eligible = extreme_eligible
 
     def __len__(self):
         return math.ceil(len(self.data) / self.batch_size)
@@ -166,6 +218,13 @@ class FramingBatches:
         extreme, standard = round(n * .45), round(n * .35)
         styles = [0] * extreme + [1] * standard + [2] * (n - extreme - standard)
         rng.shuffle(styles)
+        if self.extreme_eligible is not None:
+            invalid = [i for i, index in enumerate(indices) if styles[i] == 0 and index not in self.extreme_eligible]
+            available = [i for i, index in enumerate(indices) if styles[i] != 0 and index in self.extreme_eligible]
+            if len(available) < len(invalid):
+                raise ValueError("The training data cannot meet the chin-only crop quota")
+            for missing, replacement in zip(invalid, available):
+                styles[missing], styles[replacement] = styles[replacement], styles[missing]
         for start in range(0, n, self.batch_size):
             temporal = self.phase == "B" and (start // self.batch_size) % 5 == 0
             yield [(indices[i], styles[i], rng.randrange(2**30), temporal)
