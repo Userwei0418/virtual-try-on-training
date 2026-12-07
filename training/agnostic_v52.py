@@ -52,7 +52,16 @@ def body_landmarks(dwpose_dict, points33):
     return points
 
 
-def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source):
+def identity_keepout_v52(hair, skin, face, clothes, dwpose_dict, shoulder_y, span):
+    height, width = clothes.shape
+    identity = cv2.dilate(((hair >= .38) | (face >= .38)).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    identity |= hull_mask(dwpose_dict.get("faces", []), height, width)
+    y = np.arange(height)[:, None]
+    identity |= (skin >= .55) & (clothes < .20) & (y < shoulder_y - .22 * span)
+    return identity
+
+
+def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, identity_keepout=identity_keepout_v52):
     """Return gray RGB, the exact erased mask, and the identity/lower-body keepout."""
     height, width = rgb.shape[:2]
     background, hair, skin, face, clothes, _ = sized_maps(parse, (width, height)).transpose(2, 0, 1)
@@ -79,9 +88,7 @@ def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source):
         cv2.fillConvexPoly(corridors, polygon, 1)
     base = ((clothes >= .35) & (y <= hip_y + .10 * span)) | (corridors.astype(bool) & (background <= .70))
 
-    identity = cv2.dilate(((hair >= .38) | (face >= .38)).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
-    identity |= hull_mask(dwpose_dict.get("faces", []), height, width)
-    identity |= (skin >= .55) & (clothes < .20) & (y < shoulder_y - .22 * span)
+    identity = identity_keepout(hair, skin, face, clothes, dwpose_dict, shoulder_y, span)
     hands = np.asarray(dwpose_dict.get("hands", []), dtype=np.float32).reshape(-1, 21, 2)
     hand_keepout = np.zeros_like(base)
     # DWpose orders left then right; MediaPipe wrist and finger IDs alternate sides.

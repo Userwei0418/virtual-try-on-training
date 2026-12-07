@@ -15,3 +15,6 @@ artifacts_archive/v51/**/*.npy filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v52/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v52/**/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v52/**/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v53/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v53/**/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v53/**/*.tar.gz filter=lfs diff=lfs merge=lfs -text

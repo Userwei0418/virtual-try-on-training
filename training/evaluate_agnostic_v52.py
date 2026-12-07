@@ -32,7 +32,8 @@ def crop_points(points, box, width, height):
     return local
 
 
-def prepare(rgb, parser, pose_reader, runtime, source):
+def prepare(rgb, parser, pose_reader, runtime, source, *, select_roi=visible_roi,
+            make_agnostic=apache2_clothing_agnostic):
     height, width = rgb.shape[:2]
     old_parse = parser(rgb)
     points = restore_pose(rgb, pose_reader)
@@ -41,7 +42,7 @@ def prepare(rgb, parser, pose_reader, runtime, source):
         if estimated is not None:
             points = estimated if points is None else points.copy()
             points[11:13] = estimated[11:13]
-    box = visible_roi(old_parse, points, width, height)
+    box = select_roi(old_parse, points, width, height)
     x0, y0, x1, y1 = box
     region = rgb[y0:y1, x0:x1]
     keypoints = runtime.detector(region[..., ::-1].copy())
@@ -49,7 +50,7 @@ def prepare(rgb, parser, pose_reader, runtime, source):
     landmarks = body_landmarks(keypoints, landmarks)
     old_maps = sized_maps(old_parse, (width, height))
     region_parse = old_maps[y0:y1, x0:x1].transpose(2, 0, 1)
-    agnostic, mask, identity, exclusion = apache2_clothing_agnostic(
+    agnostic, mask, identity, exclusion = make_agnostic(
         region, region_parse, keypoints, landmarks, source=source)
     pixels, hint, active_box = runtime.zero_padded_condition(agnostic, keypoints)
     preview = rgb.copy()
@@ -57,7 +58,7 @@ def prepare(rgb, parser, pose_reader, runtime, source):
     cv2.rectangle(preview, (x0, y0), (x1 - 1, y1 - 1), (115, 190, 240), 2)
     return {"rgb": rgb, "old_parse": old_parse, "old_maps": old_maps, "roi": box, "pixels": pixels,
             "hint": hint, "active_box": active_box, "mask": mask, "identity": identity, "preview": preview,
-            "exclusion": exclusion, "dwpose": keypoints}
+            "exclusion": exclusion, "dwpose": keypoints, "roi_landmarks": landmarks}
 
 
 def compose(case, generated, parser):
@@ -123,7 +124,7 @@ def generate(runtime, cases, rows, archive, parser, *, mode, steps, guidance, ba
             print(f"V5.2 {mode} {row['id']} {json.dumps(report)}", flush=True)
 
 
-def make_sheet(archive, cases, rows):
+def make_sheet(archive, cases, rows, *, lora_steps=4):
     width, height, header = 350, 197, 30
     sheet = Image.new("RGB", (width * 4, (height + header) * len(rows)), "#121722")
     draw = ImageDraw.Draw(sheet)
@@ -131,7 +132,7 @@ def make_sheet(archive, cases, rows):
         y = index * (height + header)
         titles = [row["id"], "Visible ROI + 127-gray condition"]
         images = [Image.fromarray(case["rgb"]), Image.fromarray(case["preview"])]
-        for mode, title in (("teacher", "20-step Base Teacher"), ("lora", "4-step LoRA · Step 1250")):
+        for mode, title in (("teacher", "20-step Base Teacher"), ("lora", f"{lora_steps}-step LoRA · Step 1250")):
             result = row[mode]
             score, retained = result["background_psnr_db"], result["retained_original_clothes_ratio"]
             subtitles = f"{score:.2f} dB" if score is not None else "scene unavailable"
