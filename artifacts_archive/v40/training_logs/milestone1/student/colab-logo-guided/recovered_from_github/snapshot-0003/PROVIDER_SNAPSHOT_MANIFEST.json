@@ -1,0 +1,53 @@
+{
+  "message": "Archive V3.1 pretrained fine-tuning epoch 10/45",
+  "files": {
+    "checkpoints/v31_epoch_010.pt": {
+      "bytes": 360714581,
+      "sha256": "2ed04301342c1123fb512ce66da5279713bed81da8459273d6806894b8e94cf0"
+    },
+    "checkpoints/student_v31_fused_fp16.safetensors": {
+      "bytes": 45008174,
+      "sha256": "54f22354ee907c9c49ab147ac9a84f7be279f683fd3236dde650e3cf4f38f399"
+    },
+    "checkpoints/v31_resume.pt": {
+      "bytes": 360709856,
+      "sha256": "d7d9e5bc9f4febed171aeb0e9ebed387279fa008110d95a2a3805b6320fce2d4"
+    },
+    "checkpoints/student_v31_best.safetensors": {
+      "bytes": 90121264,
+      "sha256": "3d47821070a23998031071c145c994e917536273333ed227ddf23c79f9bc5858"
+    },
+    "training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/v31_metrics_history.jsonl": {
+      "bytes": 1700481,
+      "sha256": "99568795d655747a114763f9c47db80716374f812aec5048fb471d341f2afddf"
+    },
+    "training_logs/v31_best_validation.json": {
+      "bytes": 432,
+      "sha256": "b9078d9a46eb0badfd5cf21afaf0693363effa0b84092e2a5fb399091cf27f37"
+    },
+    "training_logs/model_provenance.json": {
+      "bytes": 1712,
+      "sha256": "dd0cea8bcf6cd4dd9ee4b562146f3f592550321ee085f8be8f1514ff07fc2730"
+    },
+    "evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "evaluations/convergence_v31/epoch_010.jpg": {
+      "bytes": 133659,
+      "sha256": "448284db4891860687a5a0a845e9e75dab3836fda4fecd9f4001483e6913f29a"
+    },
+    "evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
+      "bytes": 291627,
+      "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "evaluations/preflight/uv_prior_calibration_v31.json": {
+      "bytes": 1475,
+      "sha256": "f817b28a3bf223a5616d074266123fd57b0ebf537225665a46a7cdf479d63bbf"
+    }
+  }
+}
