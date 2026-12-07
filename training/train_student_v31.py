@@ -36,6 +36,8 @@ from training.train_student_v30 import phase_a, phase_b, supervised_warp
 MIN_REAL_TRAIN = 950
 BULKY_AUGMENTATION_PROBABILITY = .45
 LOGO_UV_ALIGNMENT_WEIGHT = .8
+MASK_POSITIVE_WEIGHT = .28
+VISIBLE_FABRIC_WEIGHT = .35
 CONFIG = {"backbone": "resnet34", "raft_scale": 1.0, "pretrained_correspondence": False}
 BEST = "student_v31_best.safetensors"
 FUSED = "student_v31_fused_fp16.safetensors"
@@ -176,7 +178,8 @@ def provenance(archive, config):
                                  "asset": "selfie_multiclass_256x256",
                                  "source": "https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter"},
              "pretrained_backbones": pretrained_flow, "pretrained_synthesis": True, "config": config,
-             "logo_uv_alignment_weight": LOGO_UV_ALIGNMENT_WEIGHT}
+             "logo_uv_alignment_weight": LOGO_UV_ALIGNMENT_WEIGHT,
+             "mask_positive_weight": MASK_POSITIVE_WEIGHT, "visible_fabric_weight": VISIBLE_FABRIC_WEIGHT}
     write_json(archive / "training_logs/model_provenance.json", facts)
     return facts
 
@@ -231,6 +234,23 @@ def logo_uv_alignment(grid, target, bounds):
     outside = torch.maximum(lower - grid, grid - upper).clamp_min(0).sum(-1)
     support = target[:, 0].float()
     return (outside * support).sum() / support.sum().clamp_min(1.)
+
+
+def focused_mask_loss(out, masks):
+    fabric, _, forearm, erase, _ = masks.split(1, 1)
+
+    def positive_cross_entropy(logits, target):
+        target = target.float()
+        return (F.softplus(-logits.float()) * target).sum() / target.sum().clamp_min(1.)
+
+    # Leave the full-frame negative term in Phase B. Sleeve and forearm positives
+    # otherwise have very little weight relative to the untouched room.
+    positive = positive_cross_entropy(out["erase_logits"], erase)
+    positive = positive + positive_cross_entropy(out["fg_occ_logits"], forearm)
+    support = torch.maximum(fabric, torch.maximum(erase, forearm)).float()
+    fabric_error = (out["cloth_mask"].float() - fabric).abs()
+    coverage = (fabric_error * support).sum() / support.sum().clamp_min(1.)
+    return MASK_POSITIVE_WEIGHT * positive + VISIBLE_FABRIC_WEIGHT * coverage
 
 
 @torch.inference_mode()
@@ -388,6 +408,7 @@ def train(archive, publisher, epochs=60, batch_size=3, workers=4, until_epoch=No
                             parts = phase_b(out, person, target, masks, ink, gradient, perceptual)
                             parts["logo_uv_alignment"] = LOGO_UV_ALIGNMENT_WEIGHT * logo_uv_alignment(
                                 out["sample_grid"], masks[:, 4:5], ink_bounds)
+                            parts["focused_masks"] = focused_mask_loss(out, masks)
                             warp_parts = phase_a(out, target, masks, ink)
                             loss = sum(parts.values()) + warp_weight * sum(warp_parts.values())
                             if torch.isfinite(loss).item():

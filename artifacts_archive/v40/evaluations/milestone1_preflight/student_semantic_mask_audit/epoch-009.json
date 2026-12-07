@@ -1,0 +1,58 @@
+{
+  "weights_sha256": "debdbe679c13398a087e53886b10ec28fc6033d1befb6f12f5cd0c01f38d2f69",
+  "epoch": 9,
+  "results": {
+    "portrait": {
+      "erase_positive_fraction": {
+        "mean": 0.03145287510521886,
+        "samples": 55
+      },
+      "erase_positive_recall": {
+        "mean": 0.08743580518163402,
+        "samples": 55
+      },
+      "erase_probability_on_positive": {
+        "mean": 0.09734811941267583,
+        "samples": 55
+      },
+      "forearm_positive_fraction": {
+        "mean": 0.0025393091066919196,
+        "samples": 55
+      },
+      "forearm_positive_recall": {
+        "mean": 0.043071781256003305,
+        "samples": 48
+      },
+      "forearm_probability_on_positive": {
+        "mean": 0.11938402413701017,
+        "samples": 48
+      }
+    },
+    "closeup": {
+      "erase_positive_fraction": {
+        "mean": 0.04027915877525251,
+        "samples": 55
+      },
+      "erase_positive_recall": {
+        "mean": 0.029341669770474255,
+        "samples": 48
+      },
+      "erase_probability_on_positive": {
+        "mean": 0.05588135062786629,
+        "samples": 48
+      },
+      "forearm_positive_fraction": {
+        "mean": 0.004318379103535353,
+        "samples": 55
+      },
+      "forearm_positive_recall": {
+        "mean": 0.005272012147601814,
+        "samples": 31
+      },
+      "forearm_probability_on_positive": {
+        "mean": 0.07021780097256264,
+        "samples": 31
+      }
+    }
+  }
+}

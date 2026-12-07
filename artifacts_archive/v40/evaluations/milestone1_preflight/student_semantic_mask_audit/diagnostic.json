@@ -1,0 +1,15 @@
+{
+  "student_mask_training": {
+    "hypothesis": "Whole-image mask supervision underweights old sleeve removal and forearm positives.",
+    "planned_continuation_after_epoch": 15,
+    "status": "gradient_validated_pending_training_results",
+    "positive_mask_loss_weight": 0.28,
+    "visible_fabric_loss_weight": 0.35,
+    "retains_existing_full_frame_phase_b_penalty": true,
+    "synthetic_erase_positive_gradient_l1_before": 0.015070022083818913,
+    "synthetic_erase_positive_gradient_l1_after": 0.2817908227443695,
+    "train_source_sha256": "88d0bc1a4a65c1f0402dc194556b51515bad6cb1a8c78761039d5d1bdba2ef92"
+  },
+  "browser_worker_split": "Rejected on the 75-second replay. Separate pose processing reduced fresh neural paint cadence.",
+  "stacked_raft_coordinate_index": "Rejected. All tested RGBA bytes matched and model median time increased."
+}

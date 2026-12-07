@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-07T05:14:34.586969+00:00",
+  "seed": 20261205,
+  "notebooks": {
+    "occlusion": "https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8",
+    "fashn_l4": "https://colab.research.google.com/drive/1sh93C-MBvR3K_chZUiWumJG6NF6IdIAk",
+    "student": "https://colab.research.google.com/drive/1t-o3onurVg_ulkz2Fhpb-0R5oaLa2ybs"
+  },
+  "environment": null,
+  "files": {
+    "chrome-serial-pose.json": {
+      "bytes": 1560,
+      "sha256": "414ceeea0dd9d77c0f932d116dc03b4ec42fda9f8fa99214780732b0d89f210b"
+    },
+    "chrome-split-pose.json": {
+      "bytes": 1577,
+      "sha256": "05510744c9794504e7e4c7bb41d54a22fe59bc74519048df82181a6627a4c9eb"
+    },
+    "diagnostic.json": {
+      "bytes": 855,
+      "sha256": "67ed8a9c8b68aba786e020476ee81823e8e2c90b030f50883950a36175fd2386"
+    },
+    "epoch-009.jpg": {
+      "bytes": 131209,
+      "sha256": "759179a6b0995aeae68aa847da9ecec36a3ffa66fcbd7f70987fc33e98722dc4"
+    },
+    "epoch-009.json": {
+      "bytes": 1441,
+      "sha256": "293979ba05a5cfb20765458b4e5e92e8a212b2869343e15fec38f03bd1ab13bd"
+    },
+    "mps-stacked-raft-index.json": {
+      "bytes": 597,
+      "sha256": "e050937dc94f57ebd1dbf0343319a9df181a599f748c5137629f59a9a1f9aae5"
+    }
+  }
+}

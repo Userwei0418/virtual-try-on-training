@@ -1,0 +1,19 @@
+{
+  "frames": 45,
+  "changed_rgba_bytes": 0,
+  "max_rgba_difference": 0,
+  "model_weight_sha256": "69c3f09b0c65cf1a0c3379a8f61b8f802ebde19cc6c59c67832b167f65cb5544",
+  "input_sha256": "c217041a86e231c628d4363102aad95f89c84606c8c42db355cbadbad21e69af",
+  "native": {
+    "model_ms_p50": 69.8149164672941,
+    "model_ms_p95": 103.64404181018472,
+    "wall_ms_p50": 72.4028751719743,
+    "wall_ms_p95": 106.53700004331768
+  },
+  "stacked": {
+    "model_ms_p50": 73.8735415507108,
+    "model_ms_p95": 99.90733349695802,
+    "wall_ms_p50": 76.46487490274012,
+    "wall_ms_p95": 102.5267499499023
+  }
+}
