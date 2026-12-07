@@ -5120,6 +5120,46 @@
     "training_logs/milestone1/student/colab-logo-guided/recovered_from_github/snapshot-0002/evaluations/convergence_v31/epoch_005.jpg": {
       "bytes": 132996,
       "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/checkpoint_saved_locally.json": {
+      "bytes": 674,
+      "sha256": "3ce60ba6bbb2a73c9ed13259213c4cae3ea58d06f72b6f831f8c6c05d8d5e132"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/MANIFEST.json": {
+      "bytes": 1875,
+      "sha256": "e290a944e22ce1a063dffc2f1fb6eea9958a5cfd4438a917fe4124cd48351bc4"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/RESUME_MANIFEST.json": {
+      "bytes": 1724,
+      "sha256": "ea87bdba7f12cf4c2b5827e742e5a5bd6d7428ca62a7c18fc25ec7a2cb386cc2"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/training_logs/v31_metrics_history.jsonl": {
+      "bytes": 1529335,
+      "sha256": "d754a753280431e782745864e2f90a03bc9f913a5acd4685582667eaa836dd83"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/training_logs/m1_training_environment.json": {
+      "bytes": 414,
+      "sha256": "5db1ec11ef2855d5e7730df3d42fe0548c1d08deb50d0ee31a70ef77aac5ed04"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/training_logs/v31_best_validation.json": {
+      "bytes": 412,
+      "sha256": "458cddc59a18cd62184b9cd634f0cc327fb111fa1f543fe23aa9cc727aa21355"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/training_logs/model_provenance.json": {
+      "bytes": 1712,
+      "sha256": "dd0cea8bcf6cd4dd9ee4b562146f3f592550321ee085f8be8f1514ff07fc2730"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/evaluations/convergence_v31/epoch_005.jpg": {
+      "bytes": 132996,
+      "sha256": "ab57edef7ba014b4085bfb354044ddd156e97fa3c57186a1bef47189d42837ae"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/evaluations/preflight/uv_prior_calibration_v31.json": {
+      "bytes": 1475,
+      "sha256": "f817b28a3bf223a5616d074266123fd57b0ebf537225665a46a7cdf479d63bbf"
+    },
+    "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
+      "bytes": 291627,
+      "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
     }
   }
 }
