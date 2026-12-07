@@ -5160,6 +5160,42 @@
     "training_logs/milestone1/student/colab-logo-guided/snapshot-0002/evaluations/preflight/uv_prior_calibration_check_v31.jpg": {
       "bytes": 291627,
       "sha256": "f2b196fff260886d810afd454588140fe8142b675dbf5829a624ee952f7e9203"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/checkpoint_saved_locally.json": {
+      "bytes": 354,
+      "sha256": "b94a7426226b381a0cc1de566620788df43c21c27e8becaa632f5b2cba05c1d6"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/PROVIDER_SNAPSHOT_MANIFEST.json": {
+      "bytes": 899,
+      "sha256": "d184caf79099633efb6dc11b5edaf4bfc8413d5f3e7db6299df14e4addde948b"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/GITHUB_READBACK.json": {
+      "bytes": 469,
+      "sha256": "93cbd6ccd5af7f1d26fb378caff8e8d1a924e719f8f1e751d31b2582456d85fa"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/MANIFEST.json": {
+      "bytes": 1673,
+      "sha256": "2fbc396da9a716f6ae2d321edfe58bfde59024790e49751734e58b653cb9d2b3"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/RESUME_MANIFEST.json": {
+      "bytes": 1546,
+      "sha256": "81d794cb32f76a3a4a6e940087e21b4eba069a88c127b90faa65286cd4e3ab7b"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/training_logs/fashn_fast_lora_validation.json": {
+      "bytes": 617,
+      "sha256": "13b25b985582948e438519b59a6fbd2b63ef515995a940e39d9516462147628a"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/training_logs/fashn_fast_lora_metrics.jsonl": {
+      "bytes": 249257,
+      "sha256": "b9f434b0baf2de3c1a77ac0d809668e38d93fb62a0f3bc8fad3ba11fb4d66ed1"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/training_logs/m1_training_environment.json": {
+      "bytes": 448,
+      "sha256": "c23c6bfb215560b6ec976a1198b42066b676232e448d2560f13ca5ac5ce70753"
+    },
+    "training_logs/milestone1/lora/closeup-retry/recovered_from_github/snapshot-0005/checkpoints/fashn_v15_fast_lora.safetensors": {
+      "bytes": 87839552,
+      "sha256": "481852c8abb8c2b7c99b798222739d6793793ce7645260fc751e5258f308c643"
     }
   }
 }
