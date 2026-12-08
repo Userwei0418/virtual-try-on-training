@@ -1,0 +1,25 @@
+{
+  "primary_pairs": 6,
+  "visual_structure_passes": {
+    "raw": 1,
+    "composite": 1
+  },
+  "passes": [
+    "35"
+  ],
+  "sleeve_not_visible": [
+    "50"
+  ],
+  "supported_framing": 5,
+  "zero_face_alpha": 6,
+  "zero_top_black_wedge": 6,
+  "median_model_seconds": 131.61996939522214,
+  "contour_erasure_cases": [
+    "52"
+  ],
+  "experiment_only": true,
+  "micro_training_cases": [
+    "35"
+  ],
+  "release_calibrated": false
+}

@@ -1,0 +1,25 @@
+{
+  "mode": "velocity",
+  "device": "Apple M5 MLX",
+  "dtype": "bfloat16",
+  "initial_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "rank": 32,
+  "checkpoint_blocks": true,
+  "updates": [
+    {
+      "index": 1,
+      "source": "35",
+      "shape_hw": [
+        576,
+        384
+      ],
+      "loss": 0.05475381761789322,
+      "gradient_norm": 0.19096337258815765,
+      "forward_backward_seconds": 8.44194387504831,
+      "optimizer_seconds": 0.13496216712519526,
+      "update_seconds": 8.576906042173505,
+      "memory_baseline_bytes": 2059351248,
+      "memory_peak_bytes": 3173523902
+    }
+  ]
+}

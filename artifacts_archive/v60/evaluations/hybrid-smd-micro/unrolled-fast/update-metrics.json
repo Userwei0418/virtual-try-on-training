@@ -1,0 +1,66 @@
+{
+  "mode": "unrolled",
+  "updates_planned": 2,
+  "device": "Apple M5 MPS",
+  "dtype": "bfloat16",
+  "initial_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "rank": 32,
+  "checkpoint_blocks": true,
+  "shape_schedule": "fast",
+  "updates": [
+    {
+      "index": 1,
+      "source": "35",
+      "shape_hw": [
+        576,
+        384
+      ],
+      "loss": 2.982930898666382,
+      "teacher_velocity_loss": null,
+      "student_interval": null,
+      "teacher_query_time": null,
+      "gradient_norm": 4.79036808013916,
+      "forward_seconds": 14.212520166765898,
+      "backward_seconds": 36.07675866736099,
+      "optimizer_seconds": 0.07845820765942335,
+      "update_seconds": 50.36773704178631,
+      "memory_baseline": {
+        "mps_live_bytes": 2116418816,
+        "mps_driver_bytes": 2260402176,
+        "process_rss_high_water_bytes": 1306968064
+      },
+      "memory_sampled_peak": {
+        "mps_live_bytes": 3766028032,
+        "mps_driver_bytes": 5717803008,
+        "process_rss_high_water_bytes": 1306968064
+      }
+    },
+    {
+      "index": 2,
+      "source": "35",
+      "shape_hw": [
+        576,
+        384
+      ],
+      "loss": 2.5723726749420166,
+      "teacher_velocity_loss": null,
+      "student_interval": null,
+      "teacher_query_time": null,
+      "gradient_norm": 3.6310088634490967,
+      "forward_seconds": 11.000744291115552,
+      "backward_seconds": 38.358883833978325,
+      "optimizer_seconds": 0.1687945411540568,
+      "update_seconds": 49.528422666247934,
+      "memory_baseline": {
+        "mps_live_bytes": 2298674432,
+        "mps_driver_bytes": 4593483776,
+        "process_rss_high_water_bytes": 1306968064
+      },
+      "memory_sampled_peak": {
+        "mps_live_bytes": 3946055424,
+        "mps_driver_bytes": 5717803008,
+        "process_rss_high_water_bytes": 1306968064
+      }
+    }
+  ]
+}

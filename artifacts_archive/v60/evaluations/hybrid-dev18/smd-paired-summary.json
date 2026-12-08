@@ -1,0 +1,67 @@
+{
+  "case_count": 18,
+  "source": "35",
+  "matched_updates_per_arm": 2,
+  "rank": 32,
+  "variants": {
+    "student3": {
+      "p50_model_seconds": 10.60114285396412,
+      "p50_teacher_comparison": {
+        "psnr_db_raw_roi": 23.588365701827634,
+        "ssim_raw_roi": 0.8513457644292028,
+        "lpips_raw_roi": 0.1567671149969101
+      }
+    },
+    "unrolled": {
+      "p50_model_seconds": 12.548935520928353,
+      "p50_teacher_comparison": {
+        "psnr_db_raw_roi": 23.469160255743898,
+        "ssim_raw_roi": 0.8475365922566336,
+        "lpips_raw_roi": 0.1636114940047264
+      },
+      "updates_seconds": [
+        50.36773704178631,
+        49.528422666247934
+      ],
+      "peak_gib": 5.3251190185546875
+    },
+    "smd": {
+      "p50_model_seconds": 11.921477854251862,
+      "p50_teacher_comparison": {
+        "psnr_db_raw_roi": 23.4726094068264,
+        "ssim_raw_roi": 0.8479557709528223,
+        "lpips_raw_roi": 0.1634884774684906
+      },
+      "updates_seconds": [
+        50.985361917410046,
+        53.31281308317557
+      ],
+      "peak_gib": 5.3251495361328125
+    }
+  },
+  "smd_minus_unrolled": {
+    "psnr_db_raw_roi": 0.0012019840742905075,
+    "ssim_raw_roi": 1.643655241567732e-05,
+    "lpips_raw_roi": -5.5208802223205566e-05
+  },
+  "smd_lower_lpips_cases": 13,
+  "smd_higher_psnr_cases": 11,
+  "velocity_probe": {
+    "fast": {
+      "seconds": 8.576906042173505,
+      "peak_gib": 2.9555744510143995,
+      "shape_hw": [
+        576,
+        384
+      ]
+    },
+    "native": {
+      "seconds": 26.040944084059447,
+      "peak_gib": 3.775287365540862,
+      "shape_hw": [
+        864,
+        576
+      ]
+    }
+  }
+}

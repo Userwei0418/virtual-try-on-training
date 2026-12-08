@@ -1,0 +1,969 @@
+{
+  "rendered_images": 100,
+  "variants": {
+    "R1": {
+      "rendered": 20,
+      "primary_16": {
+        "raw": {
+          "structure_correct": 3,
+          "both_parts_visible": 11,
+          "parts": {
+            "neckline": {
+              "fail": 7,
+              "partial": 3,
+              "pass": 6
+            },
+            "sleeve": {
+              "not_visible": 5,
+              "partial": 4,
+              "fail": 3,
+              "pass": 4
+            },
+            "silhouette": {
+              "partial": 10,
+              "pass": 4,
+              "fail": 2
+            },
+            "print": {
+              "not_applicable": 6,
+              "partial": 5,
+              "not_visible": 2,
+              "pass": 3
+            },
+            "old_clothing_residue": {
+              "pass": 10,
+              "partial": 5,
+              "fail": 1
+            },
+            "face_change": {
+              "partial": 14,
+              "pass": 1,
+              "not_visible": 1
+            },
+            "body_change": {
+              "pass": 4,
+              "partial": 11,
+              "fail": 1
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 3,
+          "both_parts_visible": 11,
+          "parts": {
+            "neckline": {
+              "fail": 7,
+              "partial": 3,
+              "pass": 6
+            },
+            "sleeve": {
+              "not_visible": 5,
+              "partial": 4,
+              "fail": 3,
+              "pass": 4
+            },
+            "silhouette": {
+              "partial": 10,
+              "pass": 4,
+              "fail": 2
+            },
+            "print": {
+              "not_applicable": 6,
+              "partial": 5,
+              "not_visible": 2,
+              "pass": 3
+            },
+            "old_clothing_residue": {
+              "pass": 10,
+              "partial": 5,
+              "fail": 1
+            },
+            "face_change": {
+              "pass": 15,
+              "not_visible": 1
+            },
+            "body_change": {
+              "pass": 3,
+              "partial": 13
+            }
+          }
+        }
+      },
+      "additional_controls_4": {
+        "raw": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 1,
+              "fail": 1
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "partial": 4
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 1,
+              "fail": 1
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "pass": 4
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        }
+      },
+      "median_seconds": 288.94228224945255,
+      "median_model_and_preprocess_seconds": 276.5922295625787,
+      "first_case_seconds": 329.0925040827133,
+      "dtype": [
+        "torch.bfloat16"
+      ],
+      "device": [
+        "mps"
+      ],
+      "median_raw_background_psnr_db": 16.70629893291337,
+      "median_composite_background_psnr_db": 72.48103351707512,
+      "raw_background_35_db": 0,
+      "composite_face_touched": 0
+    },
+    "R2": {
+      "rendered": 20,
+      "primary_16": {
+        "raw": {
+          "structure_correct": 2,
+          "both_parts_visible": 11,
+          "parts": {
+            "neckline": {
+              "fail": 7,
+              "partial": 5,
+              "pass": 4
+            },
+            "sleeve": {
+              "not_visible": 5,
+              "fail": 7,
+              "partial": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "fail": 8,
+              "partial": 6,
+              "pass": 2
+            },
+            "print": {
+              "partial": 5,
+              "not_visible": 2,
+              "not_applicable": 5,
+              "pass": 4
+            },
+            "old_clothing_residue": {
+              "pass": 13,
+              "partial": 2,
+              "fail": 1
+            },
+            "face_change": {
+              "partial": 15,
+              "not_visible": 1
+            },
+            "body_change": {
+              "partial": 11,
+              "pass": 2,
+              "fail": 3
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 2,
+          "both_parts_visible": 11,
+          "parts": {
+            "neckline": {
+              "fail": 7,
+              "partial": 5,
+              "pass": 4
+            },
+            "sleeve": {
+              "not_visible": 5,
+              "fail": 7,
+              "partial": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "fail": 8,
+              "partial": 6,
+              "pass": 2
+            },
+            "print": {
+              "partial": 5,
+              "not_visible": 2,
+              "not_applicable": 5,
+              "pass": 4
+            },
+            "old_clothing_residue": {
+              "pass": 11,
+              "partial": 4,
+              "fail": 1
+            },
+            "face_change": {
+              "pass": 15,
+              "not_visible": 1
+            },
+            "body_change": {
+              "partial": 14,
+              "pass": 2
+            }
+          }
+        }
+      },
+      "additional_controls_4": {
+        "raw": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 1,
+              "fail": 1
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "partial": 4
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 1,
+              "fail": 1
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "pass": 4
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        }
+      },
+      "median_seconds": 237.21616460429505,
+      "median_model_and_preprocess_seconds": 232.16100343759172,
+      "first_case_seconds": 235.7890683747828,
+      "dtype": [
+        "torch.bfloat16"
+      ],
+      "device": [
+        "mps"
+      ],
+      "median_raw_background_psnr_db": 25.235263542369445,
+      "median_composite_background_psnr_db": 100.0,
+      "raw_background_35_db": 3,
+      "composite_face_touched": 0
+    },
+    "R3": {
+      "rendered": 20,
+      "primary_16": {
+        "raw": {
+          "structure_correct": 3,
+          "both_parts_visible": 8,
+          "parts": {
+            "neckline": {
+              "fail": 6,
+              "partial": 5,
+              "pass": 5
+            },
+            "sleeve": {
+              "not_visible": 8,
+              "fail": 4,
+              "pass": 4
+            },
+            "silhouette": {
+              "partial": 8,
+              "fail": 6,
+              "pass": 2
+            },
+            "print": {
+              "partial": 6,
+              "fail": 2,
+              "not_applicable": 6,
+              "pass": 2
+            },
+            "old_clothing_residue": {
+              "pass": 12,
+              "partial": 3,
+              "fail": 1
+            },
+            "face_change": {
+              "partial": 16
+            },
+            "body_change": {
+              "partial": 12,
+              "fail": 4
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 3,
+          "both_parts_visible": 8,
+          "parts": {
+            "neckline": {
+              "fail": 7,
+              "partial": 5,
+              "pass": 4
+            },
+            "sleeve": {
+              "not_visible": 8,
+              "fail": 4,
+              "pass": 4
+            },
+            "silhouette": {
+              "partial": 9,
+              "fail": 5,
+              "pass": 2
+            },
+            "print": {
+              "partial": 6,
+              "fail": 2,
+              "not_applicable": 6,
+              "pass": 2
+            },
+            "old_clothing_residue": {
+              "pass": 11,
+              "partial": 3,
+              "fail": 2
+            },
+            "face_change": {
+              "pass": 16
+            },
+            "body_change": {
+              "pass": 1,
+              "partial": 11,
+              "fail": 4
+            }
+          }
+        }
+      },
+      "additional_controls_4": {
+        "raw": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 2
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 4
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "partial": 4
+            },
+            "body_change": {
+              "fail": 2,
+              "partial": 2
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 2
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 4
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "pass": 4
+            },
+            "body_change": {
+              "fail": 2,
+              "partial": 2
+            }
+          }
+        }
+      },
+      "median_seconds": 186.22652958333492,
+      "median_model_and_preprocess_seconds": 178.08488279138692,
+      "first_case_seconds": 202.55270450003445,
+      "dtype": [
+        "torch.bfloat16"
+      ],
+      "device": [
+        "mps"
+      ],
+      "median_raw_background_psnr_db": 15.672540513701719,
+      "median_composite_background_psnr_db": 100.0,
+      "raw_background_35_db": 0,
+      "composite_face_touched": 0
+    },
+    "R4": {
+      "rendered": 20,
+      "primary_16": {
+        "raw": {
+          "structure_correct": 2,
+          "both_parts_visible": 9,
+          "parts": {
+            "neckline": {
+              "fail": 6,
+              "partial": 6,
+              "pass": 4
+            },
+            "sleeve": {
+              "not_visible": 7,
+              "fail": 4,
+              "pass": 5
+            },
+            "silhouette": {
+              "partial": 13,
+              "fail": 3
+            },
+            "print": {
+              "fail": 3,
+              "not_applicable": 6,
+              "partial": 6,
+              "pass": 1
+            },
+            "old_clothing_residue": {
+              "pass": 14,
+              "partial": 2
+            },
+            "face_change": {
+              "pass": 7,
+              "partial": 7,
+              "fail": 1,
+              "not_visible": 1
+            },
+            "body_change": {
+              "partial": 9,
+              "fail": 7
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 2,
+          "both_parts_visible": 9,
+          "parts": {
+            "neckline": {
+              "fail": 6,
+              "partial": 6,
+              "pass": 4
+            },
+            "sleeve": {
+              "not_visible": 7,
+              "fail": 4,
+              "pass": 5
+            },
+            "silhouette": {
+              "partial": 13,
+              "fail": 3
+            },
+            "print": {
+              "fail": 3,
+              "not_applicable": 6,
+              "partial": 6,
+              "pass": 1
+            },
+            "old_clothing_residue": {
+              "pass": 13,
+              "partial": 3
+            },
+            "face_change": {
+              "pass": 15,
+              "not_visible": 1
+            },
+            "body_change": {
+              "partial": 9,
+              "fail": 7
+            }
+          }
+        }
+      },
+      "additional_controls_4": {
+        "raw": {
+          "structure_correct": 1,
+          "both_parts_visible": 3,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "fail": 2
+            },
+            "sleeve": {
+              "not_visible": 1,
+              "pass": 2,
+              "fail": 1
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 3,
+              "fail": 1
+            },
+            "face_change": {
+              "pass": 3,
+              "partial": 1
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 1,
+          "both_parts_visible": 3,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "fail": 2
+            },
+            "sleeve": {
+              "not_visible": 1,
+              "pass": 2,
+              "fail": 1
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 3,
+              "fail": 1
+            },
+            "face_change": {
+              "pass": 4
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        }
+      },
+      "median_seconds": 128.29251975007355,
+      "median_model_and_preprocess_seconds": 126.03455687500536,
+      "first_case_seconds": 127.74810625007376,
+      "dtype": [
+        "fp16"
+      ],
+      "device": [
+        "mlx"
+      ],
+      "median_raw_background_psnr_db": 53.11941743230922,
+      "median_composite_background_psnr_db": 100.0,
+      "raw_background_35_db": 20,
+      "composite_face_touched": 0
+    },
+    "R5": {
+      "rendered": 20,
+      "primary_16": {
+        "raw": {
+          "structure_correct": 3,
+          "both_parts_visible": 11,
+          "parts": {
+            "neckline": {
+              "fail": 7,
+              "partial": 3,
+              "pass": 6
+            },
+            "sleeve": {
+              "not_visible": 5,
+              "partial": 4,
+              "fail": 3,
+              "pass": 4
+            },
+            "silhouette": {
+              "partial": 10,
+              "pass": 4,
+              "fail": 2
+            },
+            "print": {
+              "not_applicable": 6,
+              "partial": 5,
+              "not_visible": 2,
+              "pass": 3
+            },
+            "old_clothing_residue": {
+              "pass": 10,
+              "partial": 5,
+              "fail": 1
+            },
+            "face_change": {
+              "partial": 14,
+              "pass": 1,
+              "not_visible": 1
+            },
+            "body_change": {
+              "partial": 12,
+              "pass": 3,
+              "fail": 1
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 3,
+          "both_parts_visible": 11,
+          "parts": {
+            "neckline": {
+              "fail": 7,
+              "partial": 3,
+              "pass": 6
+            },
+            "sleeve": {
+              "not_visible": 5,
+              "partial": 4,
+              "fail": 3,
+              "pass": 4
+            },
+            "silhouette": {
+              "partial": 10,
+              "pass": 4,
+              "fail": 2
+            },
+            "print": {
+              "not_applicable": 6,
+              "partial": 5,
+              "not_visible": 2,
+              "pass": 3
+            },
+            "old_clothing_residue": {
+              "pass": 10,
+              "partial": 5,
+              "fail": 1
+            },
+            "face_change": {
+              "pass": 15,
+              "not_visible": 1
+            },
+            "body_change": {
+              "pass": 3,
+              "partial": 13
+            }
+          }
+        }
+      },
+      "additional_controls_4": {
+        "raw": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 1,
+              "fail": 1
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "partial": 4
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 1,
+          "both_parts_visible": 2,
+          "parts": {
+            "neckline": {
+              "pass": 2,
+              "partial": 1,
+              "fail": 1
+            },
+            "sleeve": {
+              "not_visible": 2,
+              "pass": 2
+            },
+            "silhouette": {
+              "partial": 3,
+              "fail": 1
+            },
+            "print": {
+              "partial": 2,
+              "not_applicable": 2
+            },
+            "old_clothing_residue": {
+              "pass": 4
+            },
+            "face_change": {
+              "pass": 4
+            },
+            "body_change": {
+              "fail": 1,
+              "partial": 3
+            }
+          }
+        }
+      },
+      "median_seconds": 296.03534120786935,
+      "median_model_and_preprocess_seconds": 279.13881916645914,
+      "first_case_seconds": 235.9096982497722,
+      "dtype": [
+        "fp16"
+      ],
+      "device": [
+        "mlx"
+      ],
+      "median_raw_background_psnr_db": 15.633807792892116,
+      "median_composite_background_psnr_db": 72.92557799609185,
+      "raw_background_35_db": 0,
+      "composite_face_touched": 0
+    }
+  },
+  "R1_R5_native_same_start_noise": {
+    "cases": [
+      {
+        "case": 4,
+        "psnr_db": 51.204952239990234,
+        "ssim": 0.9970844432334541,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 7,
+        "psnr_db": 46.71909713745117,
+        "ssim": 0.9970483002052163,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 8,
+        "psnr_db": 47.94767761230469,
+        "ssim": 0.9963579831714618,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 19,
+        "psnr_db": 48.362709045410156,
+        "ssim": 0.9976833578950196,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 23,
+        "psnr_db": 35.300235748291016,
+        "ssim": 0.9769296857730406,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 32,
+        "psnr_db": 40.83452606201172,
+        "ssim": 0.995088384198135,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 35,
+        "psnr_db": 48.970489501953125,
+        "ssim": 0.9947366408739172,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 38,
+        "psnr_db": 47.327354431152344,
+        "ssim": 0.9965148936040787,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 50,
+        "psnr_db": 21.922273635864258,
+        "ssim": 0.882655658671681,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 56,
+        "psnr_db": 46.990169525146484,
+        "ssim": 0.9961894122065743,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 59,
+        "psnr_db": 44.447025299072266,
+        "ssim": 0.9944096922945951,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 63,
+        "psnr_db": 42.24344253540039,
+        "ssim": 0.9896567977858748,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 18,
+        "psnr_db": 47.80089569091797,
+        "ssim": 0.9968752861865063,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 29,
+        "psnr_db": 48.486297607421875,
+        "ssim": 0.9963244553878065,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 46,
+        "psnr_db": 46.16432189941406,
+        "ssim": 0.9962899244870819,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 52,
+        "psnr_db": 35.720191955566406,
+        "ssim": 0.9890199465861601,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 3,
+        "psnr_db": 40.992374420166016,
+        "ssim": 0.9943291425074201,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 12,
+        "psnr_db": 40.6214714050293,
+        "ssim": 0.9875349417615306,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 24,
+        "psnr_db": 47.28583526611328,
+        "ssim": 0.9966832408237344,
+        "structure_agrees_raw": true
+      },
+      {
+        "case": 27,
+        "psnr_db": 48.37268829345703,
+        "ssim": 0.996063336869084,
+        "structure_agrees_raw": true
+      }
+    ],
+    "median_raw_psnr_db": 46.85463333129883,
+    "median_raw_ssim": 0.9961263745378292,
+    "structure_agrees_raw_pairs": 20
+  }
+}

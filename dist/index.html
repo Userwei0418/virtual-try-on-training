@@ -3,26 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: ws://127.0.0.1:8769; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: ws://127.0.0.1:8769 http://127.0.0.1:8769; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="dark">
   <title>实时试衣镜</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body data-neural-version="v43" data-neural-port="8769">
   <main class="studio">
     <header class="heading">
       <div>
         <h1>实时试衣镜</h1>
         <p>让示例上衣随身体移动，抬手横过胸前查看遮挡。</p>
       </div>
-      <span class="privacy">摄像头画面仅在本机处理</span>
+      <span class="privacy">高画质模式通过本机试衣服务生成关键帧</span>
     </header>
     <div class="layout">
       <section class="monitor" aria-label="试衣画面">
         <div class="viewport">
+          <video id="video" muted playsinline hidden aria-label="摄像头实时画面"></video>
           <canvas id="stage" width="1280" height="720" aria-label="试衣实时合成画面"></canvas>
+          <canvas id="neural-overlay" width="576" height="320" hidden aria-hidden="true"></canvas>
           <div class="view-status"><span id="source-dot"></span><span id="source-status">示范</span></div>
-          <div id="guide" class="view-guide" hidden>请让头部和双肩入镜</div>
+          <div id="guide" class="view-guide" hidden>请让双肩入镜</div>
         </div>
         <div class="monitor-bar">
           <p id="status" role="status" aria-live="polite">正在加载试衣模型…</p>
@@ -35,6 +37,7 @@
           <div class="product"><img id="sample-garment" src="./assets/field-tee-photo.png" alt="石墨灰针织棉短袖，胸口有暖橙色山形印花"></div>
           <div class="garment-label"><h2>石墨灰短袖</h2><span>示例上衣</span></div>
         </div>
+        <div id="garment-picker" class="garment-picker" aria-label="样衣库预览" hidden></div>
         <div class="source-controls">
           <button id="camera" class="primary" type="button" disabled>打开摄像头</button>
           <button id="demo" class="secondary" type="button" disabled>查看示范动作</button>
@@ -44,7 +47,7 @@
           <select id="render-mode">
             <option value="raw">原画面</option>
             <option value="mesh">旧版 2D 网格</option>
-            <option value="neural" selected>神经实时试衣（PF-WarpTryOn-Lite V2）</option>
+            <option value="fashn_livemirror" selected>高画质实时试衣（FASHN 1.5 + 光流追帧）</option>
           </select>
         </label>
         <label class="switch-row">
@@ -62,7 +65,6 @@
         </div>
       </aside>
     </div>
-    <video id="video" muted playsinline hidden></video>
   </main>
   <script type="module" src="./app.js"></script>
 </body>

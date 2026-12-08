@@ -1,0 +1,134 @@
+{
+  "4": {
+    "raw": {
+      "neckline": "fail",
+      "sleeve": "fail",
+      "silhouette": "partial",
+      "print": "partial",
+      "old_clothing_residue": "partial",
+      "face_change": "partial",
+      "body_change": "fail",
+      "notes": "Wider frame shows both arms. The hood becomes a mock neck and visible sleeve ends stop above the elbow. The hand interaction and chest mark shift."
+    },
+    "composite": {
+      "neckline": "fail",
+      "sleeve": "fail",
+      "silhouette": "partial",
+      "print": "partial",
+      "old_clothing_residue": "partial",
+      "face_change": "pass",
+      "body_change": "partial",
+      "notes": "Identity and most hand pixels return. The target hood and long sleeves are still absent; no obvious top-edge black wedge."
+    }
+  },
+  "35": {
+    "raw": {
+      "neckline": "pass",
+      "sleeve": "pass",
+      "silhouette": "pass",
+      "print": "not_applicable",
+      "old_clothing_residue": "partial",
+      "face_change": "partial",
+      "body_change": "partial",
+      "notes": "Recovered the dark crew neckline and both sleeves reach the wrists. The blue Polo and white collar are largely replaced, with a small blue trace at the lower edge. Shadows and several background shapes shift."
+    },
+    "composite": {
+      "neckline": "pass",
+      "sleeve": "pass",
+      "silhouette": "pass",
+      "print": "not_applicable",
+      "old_clothing_residue": "partial",
+      "face_change": "pass",
+      "body_change": "pass",
+      "notes": "Original face, room and hands are retained. Both wrist-length sleeves and the crew neck are clear. A narrow blue lower trace remains."
+    }
+  },
+  "50": {
+    "raw": {
+      "neckline": "pass",
+      "sleeve": "not_visible",
+      "silhouette": "pass",
+      "print": "partial",
+      "old_clothing_residue": "pass",
+      "face_change": "partial",
+      "body_change": "partial",
+      "notes": "The wider frame recovers a credible gray zip hoodie, with visible hood folds around the shoulders and zipper and drawstrings. Sleeve coverage reaches the image bottom, so cuffs remain unobservable. The small lettering is approximate."
+    },
+    "composite": {
+      "neckline": "pass",
+      "sleeve": "not_visible",
+      "silhouette": "partial",
+      "print": "partial",
+      "old_clothing_residue": "partial",
+      "face_change": "pass",
+      "body_change": "pass",
+      "notes": "The face and hood neckline both survive. Pink-red disocclusion halos persist beyond the gray shoulders despite a low same-color residue measurement. Cuffs are still out of frame."
+    }
+  },
+  "56": {
+    "raw": {
+      "neckline": "fail",
+      "sleeve": "fail",
+      "silhouette": "fail",
+      "print": "not_applicable",
+      "old_clothing_residue": "pass",
+      "face_change": "partial",
+      "body_change": "fail",
+      "notes": "The original is visibly short-sleeved, so the long-sleeve-to-sleeveless erasure did not fire. The square tank becomes a large rounded-neck garment with panels hanging down the arms despite the wider context."
+    },
+    "composite": {
+      "neckline": "fail",
+      "sleeve": "fail",
+      "silhouette": "fail",
+      "print": "not_applicable",
+      "old_clothing_residue": "pass",
+      "face_change": "pass",
+      "body_change": "fail",
+      "notes": "Preserves face and background but still covers the bare arms with dark fabric. Original yellow disappears, which makes color-only old-clothes QC pass the wrong output."
+    }
+  },
+  "52": {
+    "raw": {
+      "neckline": "fail",
+      "sleeve": "fail",
+      "silhouette": "fail",
+      "print": "partial",
+      "old_clothing_residue": "pass",
+      "face_change": "partial",
+      "body_change": "fail",
+      "notes": "The original blazer triggers contour erasure. Gray mask covers the podium edge. The target camisole becomes a long-sleeve floral blouse, covering part of that foreground object."
+    },
+    "composite": {
+      "neckline": "fail",
+      "sleeve": "fail",
+      "silhouette": "fail",
+      "print": "partial",
+      "old_clothing_residue": "pass",
+      "face_change": "pass",
+      "body_change": "fail",
+      "notes": "The face is restored and original jacket removed. The floral sleeves still cover most of the podium inside the permitted edit and end at a rectangular edge."
+    }
+  },
+  "63": {
+    "raw": {
+      "neckline": "partial",
+      "sleeve": "pass",
+      "silhouette": "partial",
+      "print": "partial",
+      "old_clothing_residue": "partial",
+      "face_change": "partial",
+      "body_change": "fail",
+      "notes": "Both sleeves reach the wrists and the wider frame keeps the lower torso. The jacket partly recovers its hood and blue lining, with an incorrect inner neckline and transformed hand-held equipment."
+    },
+    "composite": {
+      "neckline": "partial",
+      "sleeve": "pass",
+      "silhouette": "partial",
+      "print": "partial",
+      "old_clothing_residue": "partial",
+      "face_change": "pass",
+      "body_change": "fail",
+      "notes": "The face returns and the former lower black rectangle is gone. The handheld item remains partly regenerated and the original green throat-layer shape is visible."
+    }
+  }
+}

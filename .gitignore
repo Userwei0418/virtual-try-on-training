@@ -2,6 +2,17 @@
 .cache/
 __pycache__/
 .DS_Store
+*.swp
+*.swo
+*.y4m
+**/browser-profile*/
+**/xwechat_files/
+**/wechat-replay*/
+**/wechat-frames*/
+**/private-replay*/
+**/private_replay*/
+**/user_webcam*
+artifacts_archive/v60/evaluations/glanceai*/
 artifacts_archive/datasets/teacher_pairs/
 artifacts_archive/datasets/rejected_qc/*/
 artifacts_archive/datasets/sources/cc0_frames/

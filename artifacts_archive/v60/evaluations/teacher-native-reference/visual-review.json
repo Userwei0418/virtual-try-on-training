@@ -1,0 +1,2212 @@
+{
+  "R1": {
+    "4": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "pass",
+        "notes": "The output covers the shoulders and the visible tops of both sleeves. The native crop does not show sleeve ends. The hood opening is replaced by a fitted stand collar with toggles. The original teal crew neck and chest graphic are gone. The small visible lower-face region is slightly altered in the raw output."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "pass",
+        "notes": "The same collar error remains. Original face pixels are restored and the room background stays fixed. The 4.51% same-color residue probe does not correspond to a clearly visible original teal collar or original print at sheet scale."
+      }
+    },
+    "7": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The white fabric covers the shoulders and the main print is recognizable. The polo collar becomes a flat crew edge with V-shaped graphic lower on the chest. Lettering duplicates; a dark arm edge remains. Forearm is resurfaced, but fingers and microphone stay recognizable."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The collar and sleeve problems persist. The mate adds a jagged shadow where the visible shoulder meets the orange stage background. Original face pixels remain protected."
+      }
+    },
+    "8": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The olive tank became a loose short-sleeved top. Upper shoulder coverage and armhole do not match. The neck roughly follows the requested opening. The target contrast band is beyond the crop. Old lapels and front lettering are removed. The wall has broad repainting."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The short sleeve and draped fabric survive composition. The brick wall is restored outside the edit. Sleeve type remains visibly wrong."
+      }
+    },
+    "19": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "Shoulders and the visible upper arms are covered. No high turtleneck is visible, and a small light area appears at a low collar. This is a genuinely near-black product, so dark cloth alone is not black spill. The source stripes are gone. Background visibly repainted behind the right shoulder."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "Background outside the edit is restored; there is a ragged gray edge on the viewer-right side. The high collar is still missing. Sleeve ends are outside the crop."
+      }
+    },
+    "23": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "Long sleeve coverage is restored on both arms, but the source blue zipped stand collar remains where the striped button-shirt collar should be. Fine stripes coil unnaturally over the upper arm. The raised wrist, blade and surrounding bench repaint severely."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The blade and most of the hands return. Warped stripes and the original collar/placket remain, with a dip in the seam near the right hand."
+      }
+    },
+    "32": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The replacement is a recognizable crew-neck short-sleeve tee. Original white baseball jersey lettering and maroon trim disappear. BICYCLES remains legible, with oversized lower artwork. A black artifact crosses the lowest visible part of the torso."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Round neck and short sleeve remain coherent. The diagram is stretched across the torso and the low black artifact remains. Original face is protected."
+      }
+    },
+    "35": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "partial",
+        "notes": "The dark crew neckline is plausible and replaces the old white stand collar. The crop shows shoulders but not enough sleeve length or the pale side-panel reference to check those details. Room edges and shadows are repainted."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "The new crew neckline and natural shoulder coverage remain. The original white collar is removed and the room is preserved outside the edit."
+      }
+    },
+    "38": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "fail",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The original tall white stand collar stays nearly intact. Beige fabric appears below it with rigid, overbuilt shoulders and incomplete visible short-sleeve contours. Top of head and far forearm are out of frame."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "fail",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Room detail returns. The bright white original collar stays visible next to the neck and the shoulder has a hard corner."
+      }
+    },
+    "50": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "Gray zip and the small dark emblem match. A bulky, high zip-and-toggle front climbs above the frame and hides the visible throat. Only the upper portion of the sleeves is visible."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "Throat pixels return, leaving a hard rim at the top of the generated zip. Original red hoodie and white underlayer disappear. The target logo is recognizable."
+      }
+    },
+    "56": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The dark top has a square opening, but reference straps turn into broad shoulder panels or short sleeves. The rendered fabric gathers across one shoulder. The original yellow fabric is removed."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Square opening remains and the room largely returns. Fabric still covers too much shoulder, with a small light edge on the right."
+      }
+    },
+    "59": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "partial",
+        "notes": "Shoulder coverage, shallow crew neckline and continuous stripes all return. The crop does not show enough of the cuff or upper arms to distinguish sleeve lengths reliably. The target gray-blue fabric is recognizable."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The striped chest and neckline stay correct. The identity protection transition leaves a visible horizontal shadow under the throat. Cuffs remain outside the visible crop."
+      }
+    },
+    "63": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The dark zip jacket with electric-blue panels is recognizable. The asymmetrically open collar exposes an invented high-neck gray inner shirt. Contrast-panelling and the blue zipper line are distorted. Dark drapery blankets the bottom of the crop."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Corrected room edges and untouched beard. The jacket opening, gray undershirt and dark lower band persist. Cuffs are outside the crop."
+      }
+    },
+    "18": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Recognizable crew neck, short sleeves and multicolor lettering. The old blazer no longer shows. A cyan lap region and different surrounding chair/light area are generated. The hand pose is close to the original."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Collar, sleeves and visible chest print remain coherent, and most of the restaurant setting is restored. Cyan color stays near the lower crop and hand/glass presentation still needs review."
+      }
+    },
+    "29": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Both short sleeves and the folded Polo collar and placket are restored. The front folds are plausible though there is a small colored artifact near the arm and neck. Some original arm details and stage lighting are shifted."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The short sleeve and Polo collar remain readable. There is a small red remnant under the chin after the original throat is composited. The background is retained."
+      }
+    },
+    "46": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The pale fitted high zip becomes a dark gray deep-V cardigan with a black undershirt. Sleeve endpoints are obscured by the table. The neck and apparent torso silhouette are changed."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The old tie is gone. The wrong deep V and dark cardigan remain, and the matte intrudes onto the placard and desk edge."
+      }
+    },
+    "52": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The floral print and light base are recognizable. Thin straps have turned into complete shoulders and a high crew neck. Flowers are enlarged and a tiny fragment of the red source collar remains near the hair. The microphone and wall are repainted."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The microphone and much of the room return. The wrong fully covered shoulders and high neckline remain, with traces of red near the back collar."
+      }
+    },
+    "3": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "fail",
+        "face_change": "partial",
+        "notes": "Crew neckline and dark knit with light stripes are recognizable, but stripe line weight changes. Sleeve ends are cropped. Much of the foreground orange object is removed."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "fail",
+        "face_change": "pass",
+        "notes": "Composite still paints stripes over the foreground orange prop in front of the torso. Garment outline is otherwise plausible; sleeve length is not observable."
+      }
+    },
+    "12": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The dark zip hoodie gains a long cuff that reaches the raised wrist. The neck opening reads as a high, shiny stand collar rather than the expected hood and zipper shape. The background becomes nearly black."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The outer room returns while dark leakage persists near the shoulder, microphone and right edge. The short white shirt is replaced. The sleeve ends near the expected wrist position."
+      }
+    },
+    "24": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The pale pullover hoodie turns into an opened stand-collar jacket with a ribbed inner placket. The garment logo becomes an invented line drawing. Hands survive with slightly modified fingers. The sleeve endpoints cannot be seen."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Hand and room protection improves. The tall collar, invented inner placket and wrong front structure remain."
+      }
+    },
+    "27": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The Polo collar, narrow placket and short sleeves are present, although the fabric renders nearly black. The old white drape is removed. Wrists and clasped hands change shape, and background objects shift."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Neckline and short sleeves remain clear. There are irregular matte edges beside the right shoulder and on the hands. The original white drape is not visible."
+      }
+    }
+  },
+  "R2": {
+    "4": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The official masked mode generates a skin-tight gray-green mock neck up to the chin. It omits the target loose hood and drape. The small emblem is faint; sleeve endpoints are cropped."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Strict identity protection restores the original lower face and throat. The wrong seam structure, texture and fitted shape remain. No broad black region is visible."
+      }
+    },
+    "7": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Masked output becomes a sleeveless white top. The V-shaped Polo graphic is present at the chest but the folded collar is missing. Dark fabric traces remain on the raised forearm."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The shirt remains sleeveless and the collar remains flat. The mic and face are preserved; the dark forearm residue is still visible."
+      }
+    },
+    "8": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The olive sleeveless target turns into a broad short-sleeved shape; its hem stripe is out of frame. Large near-black torso region hides fabric texture. Original lapels and letters are gone."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The room is mostly restored, but the black lower block and wrong sleeve coverage remain."
+      }
+    },
+    "19": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "partial",
+        "notes": "Visible upper arms are covered in black fabric, but the high turtleneck is replaced by a low open front with a small light accent. The original gray stripes are removed. The garment is legitimately nearly black."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "The low neck still fails the high-collar reference. Masked generation introduces less visible scene repaint than R1 in this crop."
+      }
+    },
+    "23": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "fail",
+        "face_change": "partial",
+        "notes": "The shirt collar is restructured into torn folded drapery or an upper diagonal arm shape. Front sleeve bunches up far above the expected cuff. Fine stripes bend sharply; the source garment remains visible. Background, blade and arm outlines shift."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Blade and some background return. The disjoint sleeve/neck shape and warped stripes remain, leaving the front cuff and button collar incorrect."
+      }
+    },
+    "32": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The crew neckline and central bicycle artwork match. Normal tee sleeves are reduced to cap tips that leave the upper arms bare. The original bat and jersey trim are largely removed."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The bat partially returns beside the new garment. Cap sleeves remain too short. The lower body handling is plausible and the print stays legible."
+      }
+    },
+    "35": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "partial",
+        "notes": "The original white collar is replaced by a round neckline and covered shoulders. The dark garment is visibly flatter than the target fabric; its side panel and cuff length are off-frame. A gray stripe appears in the room."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "The round neck survives and the outer room is restored. The cropped arm framing still prevents a sleeve-length verdict."
+      }
+    },
+    "38": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "fail",
+        "face_change": "partial",
+        "notes": "A nearly black block replaces the light olive short-sleeve garment. A detached flap rises behind the neck, the shoulder contours harden, and the neck/upper chest is artificially relit."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Most of the room comes back. The dark torso block and detached collar flap remain. The original white collar color is gone, with no recognizable replacement neckline."
+      }
+    },
+    "50": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "The central zipper and small dark logo match. Rather stiff shoulders and an invented dark strap at the throat weaken hoodie construction. Cuffs and full hood are outside the crop."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "partial",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "Logo and zip are preserved. Part of the old red outer shoulder becomes a faint pink rim over the white background. The neckline has a sharp seam."
+      }
+    },
+    "56": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The opening has some square shape, but nearly black fabric covers the shoulder edges far wider than the reference straps. The dark blue fabric loses most of its texture."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The old yellow tee is removed, but the near-black broad shoulder panels remain. The intended strap geometry has not been restored."
+      }
+    },
+    "59": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The design returns in blue-gray stripes. The neckline is too flat and high versus the crew-opening reference, and the two shoulder corners are abrupt. Cuffs are off-frame."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The throat is protected but a dark horizontal cut appears across its base. Stripes and upper shoulders remain. Sleeve length remains outside the crop."
+      }
+    },
+    "63": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The blue lining appears but the neck opening exposes a newly invented gray inner shirt. The hood and sleeves shrink into a glossy shoulder wrap with a large near-black lower block."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The face and most of the room return. The partially bare shoulders, open wrap shape and dark block remain."
+      }
+    },
+    "18": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Crew neckline and short sleeves match. The multicolor print is recognizable with mildly enlarged letters. A broad dark region covers part of the chair and the lower left edge."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The matching neckline, sleeves and print survive. The bottom black region remains inside the allowed edit, while the background outside it is restored."
+      }
+    },
+    "29": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The folded dark Polo collar, button opening and cap-to-mid-upper-arm sleeves are present. Folds and blue stage light are plausible. Small apparent changes remain around the elbows and jaw."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The target cut is preserved. There is a small red remnant under the chin after identity restoration, and the stage surrounds are retained."
+      }
+    },
+    "46": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "fail",
+        "face_change": "partial",
+        "notes": "A metallic gray wide scoop and broad black chest block replace the pale high zip. Body shading and neckline are implausible. Cuff length cannot be judged below the desk."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The original face and most of the desk are retained. The wrong scoop neckline and black chest block remain."
+      }
+    },
+    "52": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "fail",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "A high floral edge is cut through by a broad section of the original dark blazer. The thin straps and symmetric sleeveless fit do not appear. The remaining flower shapes are recognizable."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "fail",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The old blazer still covers much of the frame, including one shoulder. Room and face repair cannot restore the garment silhouette."
+      }
+    },
+    "3": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "The knit crew neck is plausible, but the sleeve end is out of view and the horizontal pattern becomes wavy. The orange object is erased below the face."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The narrow crew opening survives and the original face pixels return. The blended torso still occludes the orange object. The sleeve endpoint cannot be inspected."
+      }
+    },
+    "12": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The jacket gets the expected long raised sleeve. A tall tilted collar and glossy lapels replace the target hood and zipper. Exposed forearm and microphone edges shift."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Composite restores the face and outer room. The incorrect upright collar persists; the hand and microphone remain imperfectly occluded."
+      }
+    },
+    "24": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The target pullover hood is rendered as a zipped stand collar, and the cuffs are out of frame. The logo narrows and becomes hard to read. Hand edges change."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Identity protection removes the top of the rendered collar, leaving a short angular tab under the chin. The garment still has the wrong neck construction and the hands retain edge discontinuities."
+      }
+    },
+    "27": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The new short sleeves and Polo opening are recognizable. The placket is wider and deeper, and the dark blue cloth differs from the reference charcoal. Clasped hands and chair texture change."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Face and background mostly recover. A dark detached patch appears beside the left shoulder at the chair edge. Polo collar and sleeve endpoints are still visible."
+      }
+    }
+  },
+  "R3": {
+    "4": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The teal T-shirt is replaced and shoulder coverage is restored. The pullover hood becomes a zip-up stand collar. The small graphic is displaced, and sleeve endpoints are cropped."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "pass",
+        "notes": "Face and visible body alignment recover. The centered zipper and upright neckline remain."
+      }
+    },
+    "7": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The chest lettering appears with a deep graphic cut instead of a real fold-over collar. The exposed raised arm has no correct short-sleeve cuff and the far shoulder shows a dark remnant."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The composited arm still looks sleeveless. A discontinuity in the far sleeve/arm boundary remains beside the background object. The polo collar never forms."
+      }
+    },
+    "8": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "Round opening approximates the target but the armhole becomes a dropped shoulder and sleeve. The two-tone hem is not reproduced. The covered arm turns bare below an invented cuff."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Face protection restores the chin boundary. The wrong short-sleeve shape and a background fragment beside the neck remain."
+      }
+    },
+    "19": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The tall turtleneck disappears into a low neck with a fabricated necklace. The torso renders near solid black, hiding the fabric structure. Sleeve ends are cropped."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Same low collar and black torso after compositing. A light jagged sliver remains at the right shoulder scene edge."
+      }
+    },
+    "23": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "fail",
+        "print": "fail",
+        "old_clothing_residue": "partial",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "Dressed cuff remains on the lower bent arm. Standing neck folds and a wide stripe drape replace the actual collar and seam direction. Stripes spill over the held prop and background."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "fail",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "Most outside scene returns. Large stripe folds and holes around the hand-held item remain inside the edit. The visible sleeve length survives."
+      }
+    },
+    "32": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "A white crew-neck T-shirt replaces the pinstriped sports jersey. The visible short cuff and large bicycle graphic are both recreated. The far arm and background are slightly changed."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The short cuff, neckline and bicycle graphic remain clear. The outline around the nearer forearm and far shoulder has a small blend discontinuity."
+      }
+    },
+    "35": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The blue shirt and its white collar are replaced by a dark plain crew. The person crop leaves both sleeve endpoints outside the frame; the shoulder line and room edges shift."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The neckline survives matte and there is no obvious white trim. The long sleeves cannot be established from the cropped shoulders."
+      }
+    },
+    "38": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "fail",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The old white standing collar remains above the olive crew opening. The cap-sleeve endpoint lies beyond the crop. Shoulders and room edges shift, with pink halo pixels."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "fail",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The bright old collar remains intact, and there is still a colored halo where the new olive shoulder meets the old silhouette."
+      }
+    },
+    "50": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The gray zip sweatshirt replaces the red hoodie and white underlayer. A tall featureless neck continues out of the crop; the hood opening is unclear, and the chest logo changes into an invented graphic."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The matte cuts an angular opening around the restored throat. Patches of the original red shoulder and raw texture remain beside the neck."
+      }
+    },
+    "56": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The opening becomes more square, but very wide shoulder panels and a draped right sleeve replace the narrow tank straps. The raw chest and shoulder geometry shift."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Face and room recover. The square opening remains too broad and the right shoulder has an angular sleeve and pale seam."
+      }
+    },
+    "59": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "Low crew neckline and horizontal stripes broadly follow the top. Stripe spacing and alignment change around the shoulder. The source crop truncates the sleeves before any cuff."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "A squared throat matte cuts across the round opening. The main stripes survive, with a visible break on the right shoulder and no inspectable sleeve ends."
+      }
+    },
+    "63": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "The jacket gets blue lining only on one side, and the neckline merges with the body. Black misshapen fabric fills the lower crop and covers arm boundaries. The small garment mark changes."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The face and outer room return. A lower black block remains over the torso and arms and the inner opening stays distorted."
+      }
+    },
+    "18": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "Crew neck, short sleeves and the colored WHATEVER wordmark read correctly. The seating and visible drinking glass change in the raw output."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The glass and face return and the print still reads clearly. There is a small discontinuity along the forearm and table contact."
+      }
+    },
+    "29": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The substitute has a turn-down collar, short placket and short sleeves. There is extra drape at the cuff and the arm contour changes slightly. The red Polo disappears."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The collar and short cuff lengths remain legible. Small irregular edge pixels appear at the raised sleeve and bare-arm boundary."
+      }
+    },
+    "46": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "White collared blouse becomes a loose gray deep-neck sweater. Sleeve cuffs are outside the view. The desk, placard and foreground cables are partly erased."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The face and part of the equipment return. The deep neckline and projected gray garment still cut into the foreground and hide the white blouse construction."
+      }
+    },
+    "52": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "The floral print is recognizable, but a round collar and gathered sleeves replace the actual spaghetti straps. The red original collar peeks from the back and the microphone vanishes."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "fail",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The matte keeps the face and part of the microphone. The puff-sleeve top still covers the original shoulders and the red collar remains above the new fabric."
+      }
+    },
+    "3": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "Dark crew sweater with recognizable stripe bands. The stripe geometry warps, both cuffs are cropped, and the raw result paints over much of the orange prop."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The face returns, while the sweater still paints over the lower part of the foreground object. The rounded collar is observable and sleeves end outside the view."
+      }
+    },
+    "12": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "The dark jacket reaches the raised wrist, but the hood edge becomes a very tall standing collar. Dark angular areas replace parts of the room and the microphone."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The face and some of the outer room return. Black leakage and a jagged piece beside the gripping hand persist."
+      }
+    },
+    "24": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "Drawstrings appear, but a central tab and tall top closure replace the pullover hood opening. Cuffs are out of shot. The small logo and fingers shift."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "A visible angular neck cut and center closure remain. The face is preserved; the garment has the correct general color but the hood construction is ambiguous."
+      }
+    },
+    "27": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The navy Polo has a visible fold-over collar and matching short sleeves. The original white drape is erased. The fit is tighter and the hands and room details move."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Collar and sleeves remain legible. There are dark patches near the chair and rough edges around the clasped fingers."
+      }
+    }
+  },
+  "R4": {
+    "4": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The pale hoodie becomes a deep, asymmetrical collar slit with no hood. Broad shoulder volume survives, and sleeve cuffs are cropped. The small graphic is absent."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The slit stays open below the throat; the pale hoodie silhouette is still incorrect. The original face is preserved."
+      }
+    },
+    "7": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The Polo becomes a nearly blank V-neck with capped shoulders. Neither the fold-over collar nor the chest lettering appears; the raised shoulder and arm seam are bulbous."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The old dark jacket is gone. The round-to-V opening, absent graphic, and wrong visible sleeve shape persist."
+      }
+    },
+    "8": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "One shoulder is bare and the raised side has a loose sleeve-like fold. The top twists asymmetrically and lacks the two-tone band. The lower arm boundary changes."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "fail",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The background and face return with a mask sliver near the tilted neck. The asymmetrical wrap and mismatched sleeve shapes remain."
+      }
+    },
+    "19": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "A black off-shoulder tube with a rectangular edge replaces the black turtleneck and long sleeves. Both shoulders become bare and the outline changes substantially."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The matte preserves the face and outer scene. The black block and exposed shoulders are unchanged, and a tiny original cuff or stripe peeks at the bottom."
+      }
+    },
+    "23": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "The striped shirt is present only with a visible cuff on the lower arm. The raised arm becomes bare beneath a band-like mark, and the collar is more of a pinched stand."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "Face and most of the background are retained. The raised arm remains bare and the upper sleeve of the requested long-sleeved shirt is missing."
+      }
+    },
+    "32": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "White short sleeves and crew opening are correct. The bicycle graphic is legible with changed scale and perspective. The bat is cut off and the wrists are erased."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The silhouette keeps a short cuff and crew neckline. The lower portion of the bat does not return, and the lettering and bike shape remain deformed."
+      }
+    },
+    "35": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "A simple dark crew replaces the bright original collar. Neither sleeve end is observable. Body shadow and the shape of the left shoulder change slightly."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The old white trim stays erased. Chin is retained, with modest shading discontinuity and insufficient sleeve visibility."
+      }
+    },
+    "38": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "face_change": "fail",
+        "body_change": "fail",
+        "notes": "The white and blue original are mostly erased. A warped draped collar and triangular fragment appear under the jaw with a fabricated elongated neck. Sleeve endpoints are cropped."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "Strict face masking restores facial pixels. The triangular neck remnant and cowl-like opening remain below it."
+      }
+    },
+    "50": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "The gray zipper and hood folds are discernible around the exposed chest. The hood rim flattens into a wide asymmetric lapel and outlined shoulders; cuffs and face are cropped."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "Visually close to the raw garment, preserving the pale scene. The joined zipper, marked edge and small changed chest graphic remain."
+      }
+    },
+    "56": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Both arms are sleeveless and the neckline is close to a square. Asymmetric wide shoulder panels replace the narrow straps and the arm contour shifts."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Bare arms remain distinct from the cloth and the old yellow sleeves are gone. One broad hatched shoulder instead of a narrow strap keeps the neckline construction from passing."
+      }
+    },
+    "59": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Crew closer to the target and no stray sleeve at the shoulder. The crop hides the cuffs and the thin stripes bend and separate at the right shoulder."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The stripe layout and neckline survive compositing, with the same warped spacing. Sleeve type remains unobservable."
+      }
+    },
+    "63": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The black jacket and cobalt lining are recognizable. The material gathers on one side of an uneven tall opening and the printed mark is stretched; the wrist cuffs are cropped."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The strict head boundary restores the face. The lining still collapses to one side and the neck opening narrows into a glossy flap."
+      }
+    },
+    "18": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The lettering and short sleeves are recognizable. The round target neckline becomes a pointed V with a folded collar. A dark pen-like mark appears near the forearm."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Good print and short cuffs survive. The pointed neckline and small forearm mark remain."
+      }
+    },
+    "29": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "The folded collar, short placket and two short sleeves match. The front is loosely wrinkled with a faint original red rim at the shoulder."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The Polo construction survives. A faint warm line above one shoulder and edge variation around the hands remain."
+      }
+    },
+    "46": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The blouse becomes a drooping beige-gray layer with a large brown square opening. Cuffs cannot be seen. Equipment and desk behind the generated drape are erased."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The wrong two-color opening stays, and pieces of the desk and cables remain covered by the garment."
+      }
+    },
+    "52": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "The two bare shoulders and narrow straps recover. The target neckline stretches into an uneven scoop with extra strap loops, print scale grows, and the skin/microphone edge distorts."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The bare shoulders and rose print remain visible. Extra strap geometry and irregular shoulder/microphone edges keep the correct sleeve result from being a full construction pass."
+      }
+    },
+    "3": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "Rounded knit neckline and stripes are present. The stripe bands curve upward onto the foreground orange object, and the crop hides the sleeve ends."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "fail",
+        "notes": "The prop remains cut by the wide shoulder blend. The old collar is erased and the knit opening is recognizable."
+      }
+    },
+    "12": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "Both visible arm sections have long sleeves, including a raised wrist cuff. The dark zip hoodie instead has a round neckline with a shiny loop and no hood."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The long sleeve is preserved around the wrist. A plain round collar and altered fingers remain under the restored face."
+      }
+    },
+    "24": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "fail",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The gray hoodie is open in front like a sleeveless overshirt, with the original teal layer visible underneath. Target hood and long sleeves are lost."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "fail",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Face and hands follow the original frame. The green underlayer and deep open cut stay visible."
+      }
+    },
+    "27": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "The navy Polo has a distinct fold-over collar and short sleeve ends. The white drape is erased, but the clasped hands and chair edges shift."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Polo shape carries through compositing. Soft shading and edge distortion remain around the hands and chair."
+      }
+    }
+  },
+  "R5": {
+    "4": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "partial",
+        "body_change": "partial",
+        "notes": "Both official-preprocessing backends make the pale hood into a buttoned standing collar. Sleeve ends are cropped. The raw throat shadow and small mark differ slightly from the source reference."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "face_change": "pass",
+        "body_change": "pass",
+        "notes": "Matches the official reference closely in the visible cloth. The erroneous central closure and upright collar remain below original face pixels."
+      }
+    },
+    "7": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "R1 versus R5 raw PSNR is 46.72 dB. Same flattened Polo collar and broad misshapen cap sleeve. The fragmented print reads similarly with small subtle texture differences."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The two pastes retain the wrong collar and the cutoff patch beside the far sleeve. The face is restored in both."
+      }
+    },
+    "8": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "A dropped shoulder and short arm panel replace the sleeveless cut, matching the reference error. Raw R1/R5 PSNR is 47.95 dB."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The strict matte produces the same sharp edges around the neck, with no repair of the wrong sleeve construction."
+      }
+    },
+    "19": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "The same deep neck with a false metallic detail and retained shoulder coverage as R1. Raw PSNR is 48.36 dB."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "The shoulder boundary with the outdoor scene shifts slightly, while the wrong collar and cropped sleeves agree with R1."
+      }
+    },
+    "23": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "partial",
+        "body_change": "fail",
+        "notes": "The striped shirt covers both visible sleeves with the same standing collar and a distorted foreground prop. Raw PSNR is 35.30 dB."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "face_change": "pass",
+        "body_change": "partial",
+        "notes": "Both crops keep the sleeve coverage after compositing. The hand-held object remains broken and the striping around it differs from the garment photo."
+      }
+    },
+    "32": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The same white crew-neck, short sleeves, bicycle print and spatial placement as R1, with minor edge and cloth changes. Pair PSNR 40.83 dB."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The face, bat and sleeve survive the same strict matte in both paths. The crew neckline and short sleeve count match."
+      }
+    },
+    "35": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "partial",
+        "notes": "The same simple crew neck with complete replacement of the blue Polo and white stand collar. Sleeve ends are outside the image. Raw ROI PSNR against R1 is 48.97 dB."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "not_visible",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "pass",
+        "notes": "Head protection and matte preserve the R1 outcome. The room has tiny differences at the far shoulder; sleeve length remains unobservable."
+      }
+    },
+    "38": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "fail",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Both engines retain the white stand collar above the olive garment and place the cap shoulder similarly. Raw ROI PSNR against R1 is 47.33 dB."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "fail",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The same white original collar remains visible with a lightly discolored fringe around the far shoulder."
+      }
+    },
+    "50": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "Both paths close the zipper high and retain the gray hoodie identity, with sleeve ends and face cropped. MLX moves the hood edge, zipper tag, and chest graphic. Raw ROI PSNR is 21.92 dB."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "face_change": "not_visible",
+        "body_change": "partial",
+        "notes": "A gray zipped collar still creates an angled cutout around the original neck. The horizontal seam and graphic shift relative to PyTorch, but both miss the same hood opening."
+      }
+    },
+    "56": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The raw images agree at 46.99 dB. Both reproduce an approximate square opening with wide draped shoulder panels instead of narrow tank straps."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "fail",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The face and a narrow exterior shoulder strip are protected. Both results retain the same incorrect sleeve-like panels."
+      }
+    },
+    "59": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "pass",
+        "face_change": "partial",
+        "notes": "The same thin horizontal stripes and low crew opening as R1. The cuffs lie below the crop. Raw ROI PSNR is 44.45 dB."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Both versions have the same square matte transition below the throat and a visible interruption in stripe direction on the right shoulder."
+      }
+    },
+    "63": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Matches the R1 black jacket with blue lining on one side, little visible sleeve context and near-black lower drape. Raw ROI PSNR is 42.24 dB."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "partial",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Face and some outer scene are restored. Both versions still cover the lower torso with irregular dark fabric."
+      }
+    },
+    "18": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Crew neckline, short sleeves and colored wordmark match R1. The raw hand still loses the original glass. Raw ROI PSNR is 47.80 dB."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "pass",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The pasted garment preserves the neckline and sleeve classification. The glass is protected with the same remaining pixels along the hand."
+      }
+    },
+    "29": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The same recognizable Polo collar and short cuffs fit the turned pose. A few wrinkle and scene pixels differ; raw ROI PSNR is 48.49 dB."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "pass",
+        "print": "not_applicable",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The dark green fabric and placket persist with a narrow original light trace under the neck in both versions."
+      }
+    },
+    "46": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The white blouse becomes a dark draped neckline and spurious inner layer in both paths; the source props remain partly erased. Raw ROI PSNR 46.16 dB."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Both composites restore the face, with the same blocked-out desk and deep neckline over the wrong silhouette."
+      }
+    },
+    "52": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "Both outputs retain the same basic floral pattern on the wrong long-shouldered crew silhouette, replacing narrow straps and deleting the microphone. Raw ROI PSNR 35.72 dB."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "fail",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "partial",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The strict boundary restores identity but leaves the same wrong neckline and puffed shoulder. The floral motif and throat remnant differ slightly from R1."
+      }
+    },
+    "3": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "fail",
+        "face_change": "partial",
+        "notes": "The same knit opening, horizontal band pattern and partial erasure of the orange object. Sleeve ends remain cropped. Raw ROI PSNR 40.99 dB."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "not_visible",
+        "silhouette": "partial",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "fail",
+        "face_change": "pass",
+        "notes": "The new garment continues to overlap the prop below the mouth in both backends. The collar rating is unchanged."
+      }
+    },
+    "12": {
+      "raw": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The same tall collar and visible long cuff as R1, with black background leakage around the microphone. Raw ROI PSNR 40.62 dB."
+      },
+      "composite": {
+        "neckline": "partial",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Both composites preserve the face and return part of the background. The cropped hoodie misreads as an upright collar with the same clear long wrist cuff."
+      }
+    },
+    "24": {
+      "raw": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The same invented standing collar and ribbed front replace the target pullover in both engines. Cuffs are outside the shot, raw ROI PSNR 47.29 dB."
+      },
+      "composite": {
+        "neckline": "fail",
+        "sleeve": "not_visible",
+        "silhouette": "fail",
+        "print": "partial",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "Both composites preserve the lower face and room. The wrong central insert and invented print stay visible."
+      }
+    },
+    "27": {
+      "raw": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "partial",
+        "notes": "The dark short-sleeve Polo and turn-down collar agree with R1; mostly fine changes in the hands, fabric shine, and chair. Raw ROI PSNR 48.37 dB."
+      },
+      "composite": {
+        "neckline": "pass",
+        "sleeve": "pass",
+        "silhouette": "partial",
+        "print": "not_applicable",
+        "old_clothing_residue": "pass",
+        "body_change": "partial",
+        "face_change": "pass",
+        "notes": "The collar and visible short sleeves still pass. The composite does not fully remove irregular chair edges and has the same hand boundary issues."
+      }
+    }
+  }
+}

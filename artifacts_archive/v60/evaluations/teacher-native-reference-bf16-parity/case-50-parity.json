@@ -1,0 +1,16 @@
+{
+  "case": 50,
+  "raw_roi_psnr_vs_pytorch_bf16": {
+    "MLX FP16": 21.922275191472067,
+    "MLX BF16": 22.58684068790355
+  },
+  "all_starting_noise_identical": true,
+  "seconds": {
+    "PyTorch BF16": 290.31724720913917,
+    "MLX FP16": 246.090283208061,
+    "MLX BF16": 237.89729741681367
+  },
+  "matching_geometry": "All three render the gray zip hoodie with the same partial neckline and unobservable sleeves. The collapsed top edge, zipper detail and graphic position still differ between PyTorch and both MLX runs.",
+  "structure_rating_matches": true,
+  "conclusion": "Using BF16 in both runtimes did not resolve the case-50 pixel-level discrepancy. Keep a local wider-frame visual check and PyTorch reference."
+}

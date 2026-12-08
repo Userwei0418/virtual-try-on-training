@@ -1,0 +1,34 @@
+{
+  "loopback_test_port": 8774,
+  "start_seconds": 58.078846499789506,
+  "service_health": {
+    "ready": true,
+    "device": "mps",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": null,
+    "keyframe_backend": null,
+    "keyframe_steps": null,
+    "keyframe_canvas_hw": null,
+    "keyframe_warming": false,
+    "garment_library_available": false,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "checkpoint_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "mode": "rollback_startup_health",
+  "neural_camera_replay_exercised": false
+}

@@ -2,14 +2,18 @@
 from __future__ import annotations
 
 import asyncio
+from collections import deque
+from concurrent.futures import CancelledError, ThreadPoolExecutor
 from dataclasses import dataclass, field
-from functools import lru_cache
+from functools import lru_cache, partial
 import logging
 import os
-import re
+import struct
+import sys
 from pathlib import Path
 import threading
 from time import perf_counter
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -21,6 +25,9 @@ from PIL import Image
 FLOW_SIZE = (320, 180)
 PARSE_FLOW_SIZE = (160, 90)
 FADE_FRAMES = 5
+MAX_RESIDUAL_PX = 8.
+ARM_REFRESH = .08
+AGNOSTIC_MEDIA = "application/x-virtual-try-on-v53"
 log = logging.getLogger(__name__)
 
 
@@ -33,6 +40,10 @@ class Keyframe:
     elapsed_ms: float
     ready_at: float
     generated: bool = True
+    pose_aligned: bool = False
+    points_k: np.ndarray | None = field(default=None, repr=False)
+    queued_at: float | None = None
+    sample_ms: float | None = None
     premultiplied_rgba: np.ndarray = field(init=False, repr=False)
     support: tuple[int, int, int, int] = field(init=False, repr=False)
 
@@ -67,6 +78,50 @@ def visible_roi(parse, points, width, height):
     l, t, r, b = (max(0, int(left - pad_x)), max(0, int(top - pad_y)),
                    min(width, int(np.ceil(right + pad_x))), min(height, int(np.ceil(bottom + pad_y))))
     return (l, t, r, b) if r - l >= width * .15 and b - t >= height * .15 else (0, 0, width, height)
+
+
+def in_frame_landmarks(points):
+    coords = points[:, :2]
+    return (points[:, 3] >= .35) & np.isfinite(coords).all(axis=1) & ((coords >= 0) & (coords <= 1)).all(axis=1)
+
+
+def body_context(points, width, height):
+    visible = in_frame_landmarks(points)
+    xy = points[:, :2] * (width, height)
+    span = float(np.linalg.norm(xy[11]-xy[12]))
+    shoulder_y = float(xy[11:13, 1].mean())
+    depth = float((height-shoulder_y) / max(span, 1))
+    elbows = int(visible[13:15].sum())
+    return {"shoulder_span_px": span, "shoulder_y_px": shoulder_y, "below_shoulder_spans": depth,
+            "visible_elbows": elbows, "half_body_supported": bool(visible[11:13].all() and span >= 20
+                                                                     and depth >= .85 and elbows >= 1)}
+
+
+def half_body_roi(parse, points, width, height, *, preserve_hem=False):
+    from training.agnostic_v53 import visible_roi_v53
+
+    left, top, right, bottom = visible_roi_v53(parse, points, width, height)
+    if points is None:
+        return left, top, right, bottom
+    context = body_context(points, width, height)
+    visible = in_frame_landmarks(points)
+    xy = points[:, :2] * (width, height)
+    span = context["shoulder_span_px"]
+    upper = xy[:17][visible[:17]]
+    if not len(upper) or not span:
+        return left, top, right, bottom
+    left = min(left, int(np.floor(upper[:, 0].min() - .09*span)))
+    right = max(right, int(np.ceil(upper[:, 0].max() + .09*span)))
+    top = min(top, int(np.floor(upper[:, 1].min() - .10*span)))
+    # Limit long full-body source files to the hips while preserving available elbow context.
+    torso_bottom = max(float(upper[:, 1].max()) + .12*span, context["shoulder_y_px"] + 1.55*span)
+    if visible[23:25].all():
+        torso_bottom = max(torso_bottom, float(xy[23:25, 1].max()) + .12*span)
+    if preserve_hem:
+        reliable_hips = visible[23:25].all() and points[23:25, 3].min() >= .65 and (
+            xy[23:25, 1].mean() - context["shoulder_y_px"] >= 1.05*span)
+        torso_bottom = max(torso_bottom, float(xy[23:25, 1].max()) + .29*span) if reliable_hips else height
+    return max(0, left), max(0, top), min(width, right), min(height, int(np.ceil(torso_bottom)))
 
 
 def semantic_pose(parse):
@@ -136,6 +191,109 @@ def edit_matte(old_rgb, new_rgb, old_parse, new_parse):
     return np.where(alpha < .016, 0, alpha).astype(np.float32)
 
 
+def extend_garment_edge(rgb, alpha, parse):
+    cloth = cv2.resize(parse[4], (alpha.shape[1], alpha.shape[0]))
+    garment = (cloth >= .50) & (alpha >= .88)
+    interior = cv2.erode(garment.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    count = cv2.boxFilter(interior.astype(np.float32), -1, (5, 5), normalize=False)
+    band = (alpha > 0) & ~garment & (cloth >= .15) & (count > 0)
+    if band.any():
+        rgb = rgb.copy()
+        neighbors = cv2.boxFilter(rgb.astype(np.float32) * interior[..., None], -1, (5, 5), normalize=False)
+        rgb[band] = np.rint(neighbors[band] / count[band, None]).astype(np.uint8)
+    return rgb
+
+
+def outside_person(parse):
+    """Clip the outer silhouette while keeping parser holes inside the torso filled."""
+    silhouette = (parse[0] < .55).astype(np.uint8)
+    if not silhouette.any():
+        return None
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    silhouette = cv2.morphologyEx(silhouette, cv2.MORPH_CLOSE, kernel)
+    contours, _ = cv2.findContours(silhouette, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    component = max(contours, key=cv2.contourArea)
+    if cv2.contourArea(component) < silhouette.size * .04:
+        return None
+    silhouette.fill(0)
+    cv2.drawContours(silhouette, [component], 0, 1, cv2.FILLED)
+    expanded = cv2.dilate(silhouette, kernel).astype(np.float32)
+    return 1. - cv2.GaussianBlur(expanded, (5, 5), 1.)
+
+
+def torso_transform(reference, live, width, height):
+    """Map the capture torso to the live torso, even when both hips are offscreen."""
+    identity = np.eye(2, 3, dtype=np.float32)
+    if reference is None or live is None or min(reference[11:13, 3].min(), live[11:13, 3].min()) < .35:
+        return identity, float("inf")
+    scale = np.array((width, height), np.float32)
+    old = reference[[11, 12], :2] * scale
+    new = live[[11, 12], :2] * scale
+    u, v = old[1] - old[0], new[1] - new[0]
+    span, live_span = np.linalg.norm(u), np.linalg.norm(v)
+    if min(span, live_span) < width * .06:
+        return identity, float("inf")
+    cosine = np.dot(u, v) / (span * live_span)
+    sine = (u[0] * v[1] - u[1] * v[0]) / (span * live_span)
+    if cosine < .50:
+        return identity, float("inf")
+    rotation = np.array(((cosine, -sine), (sine, cosine)), dtype=np.float32)
+    linear = rotation * np.clip(live_span / span, .45, 2.25)
+    old_center, new_center = old.mean(0), new.mean(0)
+    if min(reference[23:25, 3].min(), live[23:25, 3].min()) >= .50:
+        old_depth = reference[23:25, :2].mean(0) * scale - old_center
+        new_depth = live[23:25, :2].mean(0) * scale - new_center
+        if old_depth[1] > .30 * span and new_depth[1] > .30 * live_span:
+            old_basis = np.column_stack((u, old_depth))
+            if abs(np.linalg.det(old_basis)) > .20 * span**2:
+                affine = np.column_stack((v, new_depth)) @ np.linalg.inv(old_basis)
+                relative = np.linalg.solve(linear, affine)
+                if np.max(np.abs(relative - np.eye(2))) <= .24:
+                    linear = affine
+    transform = np.column_stack((linear, new_center - linear @ old_center))
+    motion = np.linalg.norm(new - old, axis=1).max() / live_span
+    return transform, motion
+
+
+def limbs_moved(reference, live, size):
+    if reference is None or live is None:
+        return False
+    old, new = reference[11:17], live[11:17]
+    valid = (new[:, 3] >= .40) & (old[:, 3] >= .40)
+    span = np.linalg.norm((new[0, :2] - new[1, :2]) * size)
+    distance = np.linalg.norm((new[:, :2] - old[:, :2]) * size, axis=1)
+    new_visible_arm = (new[2:, 3] >= .55) & (old[2:, 3] < .35)
+    return bool(span >= .06 * size[0] and (np.any(valid & (distance > ARM_REFRESH * span)) or new_visible_arm.any()))
+
+
+def blend_keyframes(previous, current, amount):
+    if amount >= 1.:
+        return current
+    blended = cv2.addWeighted(previous, 1 - amount, current, amount, 0)
+    # A newly generated print may still land a little differently even after
+    # torso alignment. Give both print footprints a single texture owner.
+    old_r, old_g, old_b, _ = cv2.split(previous)
+    new_r, new_g, new_b, _ = cv2.split(current)
+    old_chroma = cv2.max(cv2.max(old_r, old_g), old_b) - cv2.min(cv2.min(old_r, old_g), old_b)
+    new_chroma = cv2.max(cv2.max(new_r, new_g), new_b) - cv2.min(cv2.min(new_r, new_g), new_b)
+    print_changed = (np.maximum(old_chroma, new_chroma) > .23) & (np.abs(old_chroma - new_chroma) > .10)
+    if print_changed.any():
+        neighborhood = cv2.dilate(print_changed.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
+        owner = current if amount >= .5 else previous
+        blended[neighborhood] = owner[neighborhood]
+    return blended
+
+
+def keyframe_thread_qos():
+    if sys.platform == "darwin":
+        import ctypes
+
+        setter = ctypes.CDLL(None).pthread_set_qos_class_self_np
+        setter.argtypes = (ctypes.c_uint, ctypes.c_int)
+        setter.restype = ctypes.c_int
+        setter(0x11, 0)  # QOS_CLASS_UTILITY in the Darwin SDK.
+
+
 def small_gray(rgb):
     return cv2.cvtColor(cv2.resize(rgb, FLOW_SIZE, interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
 
@@ -176,7 +334,7 @@ class NativeParseSession:
         if self.task is None and now - self.last_submit >= 1. / 15:
             self.last_submit = now
             self.task = asyncio.create_task(asyncio.to_thread(self._parse, pixels, thumb, now))
-        if self.latest is None or now - self.last_result > .9 or now - self.captured > 1.8:
+        if self.latest is None or now - self.last_result > 3.5 or now - self.captured > 6.0:
             return None
         if cv2.absdiff(thumb, self.reference).mean() <= 1.5:
             return self.latest
@@ -198,85 +356,289 @@ class NativeParseSession:
             self.task.add_done_callback(_drain)
 
 
+class RemoteWorkerBusy(RuntimeError):
+    """Raised when the remote GPU worker is busy generating an in-flight keyframe (HTTP 429/503)."""
+
+
+def encode_agnostic_keyframe(rgb, erased, exclusion):
+    ok, image = cv2.imencode(".jpg", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92,
+                             cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
+    mask_ok, mask = cv2.imencode(".png", erased.astype(np.uint8) | (exclusion.astype(np.uint8) << 1))
+    if not ok or not mask_ok:
+        raise ValueError("Could not encode V5.3 keyframe")
+    return struct.pack("!I", image.nbytes) + image.tobytes() + mask.tobytes()
+
+
+def decode_agnostic_keyframe(packet, shape):
+    if len(packet) < 5:
+        raise ValueError("Incomplete V5.3 response")
+    length = struct.unpack_from("!I", packet)[0]
+    if not 0 < length < len(packet) - 4:
+        raise ValueError("Malformed V5.3 response length")
+    image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8, offset=4, count=length), cv2.IMREAD_COLOR)
+    bits = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8, offset=4 + length), cv2.IMREAD_GRAYSCALE)
+    if image is None or bits is None or image.shape != shape or bits.shape != shape[:2] or (bits > 3).any():
+        raise ValueError("Invalid V5.3 image or erase-mask shape")
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB), (bits & 1) != 0, (bits & 2) != 0
+
+
+def has_visible_torso(points, width, height):
+    if points is None or points[11:13, 3].min() < .35:
+        return False
+    shoulders = points[11:13, :2] * (width, height)
+    span = np.linalg.norm(shoulders[0] - shoulders[1])
+    return bool(span > 1 and height - shoulders[:, 1].mean() >= .45 * span)
+
+
 class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
-                 coreml_cache=Path(".cache/fashn-coreml")):
+                 coreml_cache=Path(".cache/fashn-coreml"), *, anchor_near_top=False, remote_timeout=None,
+                 native_webcam=False, agnostic_mode=None, steps=None, warm_on_start=False):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
+        self.native_webcam = native_webcam
+        self.agnostic_mode = agnostic_mode
+        self.steps = steps
+        self.warm_on_start = warm_on_start
+        if device == "mlx" and (shape != (576, 384) or native_webcam or agnostic_mode):
+            raise ValueError("MLX LiveMirror uses the 576×384 legacy Fast-LoRA canvas")
+        if agnostic_mode not in (None, "v53") or (agnostic_mode and (native_webcam or anchor_near_top)):
+            raise ValueError("V5.3 agnostic generation needs centered conditioning")
+        if native_webcam and (anchor_near_top or shape is not None or device == "coreml"):
+            raise ValueError("V5.0 webcam inference requires its native canvas and PyTorch backend")
         self.remote_url = remote_url
         self.coreml_cache = Path(coreml_cache)
+        self.anchor_near_top = anchor_near_top
+        self.remote_retry_at = 0.
+        self.remote_jpeg = True
+        self.last_backend = None
+        self.expected_lora_sha256 = None
+        self.remote_garments = set()
+        self.default_garment_image = None
+        self.default_garment_id = None
+        self.garment_conditioning = deque(maxlen=20)
         if remote_url:
             url = urlparse(remote_url)
             local = url.hostname in ("127.0.0.1", "localhost", "::1")
             if url.username or url.password or (url.scheme != "https" and not (url.scheme == "http" and local)):
                 raise ValueError("Keyframe worker URL must use HTTPS or local HTTP")
-            self.remote_timeout = 90 if local else 30
+            self.remote_timeout = remote_timeout if remote_timeout is not None else (90 if local else 30)
         self.net = None
         self.loaded_lora_sha256 = None
         self.semantic_parser = None
         self.lock = threading.Lock()
+        self.executor = None
+
+    def start(self):
+        if self.executor is None:
+            self.executor = ThreadPoolExecutor(max_workers=1, initializer=keyframe_thread_qos,
+                                               thread_name_prefix="fashn-keyframe")
+
+    def close(self):
+        if self.executor is not None:
+            self.executor.shutdown(wait=False, cancel_futures=True)
+            self.executor = None
 
     def ready(self):
         return bool(self.remote_url or (self.lora.is_file() and (self.base_weights / "model.safetensors").is_file()))
 
-    def sample(self, rgb, seed):
-        if self.remote_url:
-            ok, image = cv2.imencode(".png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+    def warm_local(self):
+        self.prepare()
+        if self.device == "mlx":
+            self.net.warm(self.steps or int(self.settings["steps"]))
+
+    def sample(self, rgb, seed, *, top_anchored=False, align_pose=False, garment=None, cancelled=None):
+        if cancelled is not None and cancelled():
+            raise CancelledError("The originating keyframe request ended")
+        if self.remote_url and perf_counter() >= self.remote_retry_at:
+            try:
+                result = self.sample_remote(rgb, seed, top_anchored, align_pose, garment=garment)
+                self.last_backend = "colab"
+                return result
+            except HTTPError as error:
+                code = error.code
+                error.close()
+                if code in (429, 503):
+                    raise RemoteWorkerBusy(f"Remote FASHN worker busy (HTTP {code})") from None
+                self.remote_retry_at = perf_counter() + 10
+                log.warning("Remote FASHN worker HTTP %s; using local M5", code)
+            except (OSError, ValueError, cv2.error) as error:
+                self.remote_retry_at = perf_counter() + 10
+                log.warning("Remote FASHN worker unavailable (%s); using local M5", type(error).__name__)
+
+        if cancelled is not None and cancelled():
+            raise CancelledError("The originating keyframe request ended")
+        self.prepare()
+        if garment is not None:
+            identifier, path = garment
+            if identifier != self.net.garment_sha256:
+                started = perf_counter()
+                with Image.open(path) as cloth:
+                    hit = self.net.set_garment(cloth)
+                if self.net.garment_sha256 != identifier:
+                    self.net.set_garment(self.default_garment_image)
+                    raise ValueError("Garment file changed during keyframe generation")
+                self.garment_conditioning.append({"garment_id": identifier, "cache_hit": hit,
+                                                  "conditioning_ms": (perf_counter() - started)*1000})
+        elif self.net.garment_sha256 != self.default_garment_id:
+            self.net.set_garment(self.default_garment_image)
+        steps = self.steps or int(self.settings["steps"])
+        if self.agnostic_mode == "v53":
+            self.last_backend = self.device
+            return self.net.generate_agnostic(rgb, seed, steps, cancelled=cancelled)
+        result, _ = self.net.generate([rgb], [seed], steps, guidance=1.,
+                                      top_anchored=[top_anchored], align_pose=[align_pose], cancelled=cancelled)
+        self.last_backend = self.device
+        return np.asarray(result[0])
+
+    def sample_remote(self, rgb, seed, top_anchored, align_pose, *, garment=None):
+        from training.archive import sha256
+
+        token = os.environ.get("VTON_REMOTE_GPU_TOKEN")
+        headers = {"X-VTON-Seed": str(seed),
+                   "X-VTON-Top-Anchor": "1" if top_anchored else "0",
+                   "X-VTON-Align-Pose": "1" if align_pose else "0"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        garment_id = None
+        if garment is not None:
+            garment_id, path = garment
+            headers["X-VTON-Garment-ID"] = garment_id
+            if garment_id not in self.remote_garments:
+                upload = Request(self.remote_url.rsplit("/", 1)[0] + "/garments", data=Path(path).read_bytes(),
+                                 headers={"Authorization": headers.get("Authorization", ""), "Content-Type": "image/png",
+                                          "X-VTON-Garment-ID": garment_id})
+                with urlopen(upload, timeout=self.remote_timeout) as response:
+                    if response.headers.get("X-VTON-Garment-ID") != garment_id:
+                        raise ValueError("Remote worker did not register the selected garment")
+                self.remote_garments.add(garment_id)
+        bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+        while True:
+            if self.remote_jpeg:
+                headers["Content-Type"] = "image/jpeg"
+                ok, image = cv2.imencode(".jpg", bgr, [cv2.IMWRITE_JPEG_QUALITY, 92,
+                                         cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
+            else:
+                headers["Content-Type"] = "image/png"
+                ok, image = cv2.imencode(".png", bgr)
             if not ok:
                 raise ValueError("Could not encode keyframe")
-            token = os.environ.get("VTON_REMOTE_GPU_TOKEN")
-            headers = {"Content-Type": "image/png", "X-VTON-Seed": str(seed)}
-            if token:
-                headers["Authorization"] = f"Bearer {token}"
             request = Request(self.remote_url, data=image.tobytes(), headers=headers)
-            # The first Core ML prediction can compile kernels on a cold worker.
-            # The independent display loop keeps using the latest available layer.
-            with urlopen(request, timeout=self.remote_timeout) as response:
-                packet = response.read(8 << 20)
-                digest = response.headers.get("X-VTON-LoRA-SHA256", "")
-                self.loaded_lora_sha256 = digest if re.fullmatch(r"[0-9a-f]{64}", digest) else None
-            image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8), cv2.IMREAD_COLOR)
-            if image is None or image.shape != rgb.shape:
-                raise ValueError("Remote worker returned an invalid RGB shape")
-            return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
-        self.prepare()
-        result, _ = self.net.generate([rgb], [seed], int(self.settings["steps"]), guidance=1.)
-        return np.asarray(result[0])
+            try:
+                with urlopen(request, timeout=self.remote_timeout) as response:
+                    packet = response.read((8 << 20) + 1)
+                    digest = response.headers.get("X-VTON-LoRA-SHA256")
+                    media = response.headers.get_content_type()
+                    if garment_id is not None and response.headers.get("X-VTON-Garment-ID") != garment_id:
+                        raise ValueError("Remote worker rendered a different garment")
+                break
+            except HTTPError as error:
+                if error.code == 404 and garment_id is not None:
+                    self.remote_garments.discard(garment_id)
+                if error.code != 415 or not self.remote_jpeg:
+                    raise
+                error.close()
+                self.remote_jpeg = False
+        if self.expected_lora_sha256 is None:
+            self.expected_lora_sha256 = sha256(self.lora)
+        if digest != self.expected_lora_sha256:
+            raise ValueError("Remote worker returned a different LoRA checkpoint")
+        if len(packet) > 8 << 20:
+            raise ValueError("Remote worker keyframe exceeds size limit")
+        if self.agnostic_mode == "v53":
+            if media != AGNOSTIC_MEDIA:
+                raise ValueError("Remote worker omitted its V5.3 agnostic mask")
+            self.loaded_lora_sha256 = digest
+            return decode_agnostic_keyframe(packet, rgb.shape)
+        image = cv2.imdecode(np.frombuffer(packet, dtype=np.uint8), cv2.IMREAD_COLOR)
+        if image is None or image.shape != rgb.shape:
+            raise ValueError("Remote worker returned an invalid RGB shape")
+        self.loaded_lora_sha256 = digest
+        return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
     def prepare(self):
         if self.net is not None:
             return
         from training.archive import sha256
-        from training.fashn_v15 import BASE_SHA256, NATIVE, FashnV15
+        from training.fashn_v15 import BASE_SHA256, GARMENT_SHAPE, NATIVE, WEBCAM_NATIVE, FashnV15
 
         weights = self.base_weights / "model.safetensors"
         if sha256(weights) != BASE_SHA256:
             raise ValueError("The local FASHN weights have the wrong SHA-256")
         with Image.open(self.garment) as base:
-            cloth = Image.new("RGB", base.size, "white")
-            cloth.paste(base, mask=base.getchannel("A"))
-        if self.device == "coreml":
+            if self.native_webcam or self.agnostic_mode == "v53":
+                cloth = base.convert("RGBA")
+            else:
+                cloth = Image.new("RGB", base.size, "white")
+                cloth.paste(base, mask=base.getchannel("A"))
+        if self.device == "mlx":
+            from engine.fashn_mlx import MlxFashn
+
+            net = MlxFashn(self.base_weights, cloth, self.source, lora=self.lora, cooperative=True)
+            self.settings, self.loaded_lora_sha256 = net.settings, sha256(self.lora)
+        elif self.device == "coreml":
             from engine.fashn_coreml import FashnCoreML
             net = FashnCoreML(self.base_weights, self.lora, cloth, self.shape or NATIVE,
-                              self.source, self.coreml_cache)
+                              self.source, self.coreml_cache, agnostic_mode=self.agnostic_mode)
             self.settings, self.loaded_lora_sha256 = net.settings, net.lora_sha256
         else:
             from training.distill_fashn_lora import load_lora
-            net = FashnV15(self.base_weights, cloth, self.device, self.shape or NATIVE,
-                          source=self.source, cooperative=True)
+            options = {}
+            shape = self.shape or NATIVE
+            if self.agnostic_mode == "v53":
+                from safetensors import safe_open
+
+                with safe_open(self.lora, framework="pt") as file:
+                    metadata = file.metadata() or {}
+                padding = metadata.get("pad_mode")
+                if ((metadata.get("agnostic_mode"), metadata.get("steps")) != ("v53", "3")
+                        or padding not in ("zero", "white_replicate")):
+                    raise ValueError("Adapter does not match V5.3 agnostic three-step conditioning")
+                options = dict(agnostic_mode="v53", pad_mode=padding, rope_scale=1.5 if shape == (576, 384) else 1.)
+            if self.native_webcam:
+                from safetensors import safe_open
+
+                with safe_open(self.lora, framework="pt") as file:
+                    metadata = file.metadata() or {}
+                if (metadata.get("native_shape") != "432,768" or metadata.get("garment_shape") != "576,384"
+                        or metadata.get("steps") != "3" or metadata.get("garment_dilation") not in ("3", "5")):
+                    raise ValueError("Adapter is not compatible with the native-pruned V5.0 runtime")
+                shape = WEBCAM_NATIVE
+                options = dict(garment_shape=GARMENT_SHAPE, prune_garment_bg=True,
+                               garment_dilation=int(metadata["garment_dilation"]))
+            net = FashnV15(self.base_weights, cloth, self.device, shape, source=self.source, cooperative=True, **options)
             self.settings = load_lora(net.core, self.lora, merge=True)
             self.loaded_lora_sha256 = sha256(self.lora)
         self.net = net
+        self.default_garment_image = cloth
+        self.default_garment_id = net.garment_sha256
 
-    def make(self, rgb, parse, points, seed, sequence):
+    def make(self, rgb, parse, points, seed, sequence, *, garment=None, cancelled=None):
         with self.lock:
             start = perf_counter()
             h, w = rgb.shape[:2]
-            x0, y0, x1, y1 = visible_roi(parse, points, w, h)
+            if self.agnostic_mode == "v53":
+                return self.make_agnostic(rgb, parse, points, seed, sequence, start, garment=garment, cancelled=cancelled)
+            if self.native_webcam and w >= h:
+                x0, y0, x1, y1 = 0, 0, w, h
+            elif garment is not None:
+                x0, y0, x1, y1 = half_body_roi(parse, points, w, h, preserve_hem=True)
+            else:
+                x0, y0, x1, y1 = visible_roi(parse, points, w, h)
             original = rgb[y0:y1, x0:x1]
-            changed = self.sample(original, seed)
+            top_anchored = self.anchor_near_top and y0 <= .04 * h
+            # A shoulder-only fallback has no arm context to preserve. The
+            # trusted-arm case can align its centered pose with the RGB crop.
+            align_pose = False
+            if top_anchored and points is not None:
+                arms = points[13:17]
+                inside_roi = ((arms[:, :2] >= 0) & (arms[:, :2] <= 1)).all(axis=1)
+                align_pose = bool(((arms[:, 3] >= .40) & inside_roi).any())
+            sample_start = perf_counter()
+            changed = self.sample(original, seed, top_anchored=top_anchored, align_pose=align_pose,
+                                  garment=garment, cancelled=cancelled)
+            sample_ms = (perf_counter() - sample_start) * 1000
             if self.semantic_parser is None:
                 from training.real_sources_v31 import SemanticParser
                 self.semantic_parser = SemanticParser()
@@ -285,37 +647,90 @@ class KeyframeRenderer:
             parsed = self.semantic_parser(full)
             alpha = edit_matte(rgb, full, parse, parsed)
             alpha[:y0], alpha[y1:], alpha[:, :x0], alpha[:, x1:] = 0, 0, 0, 0
-            shaded = full.astype(np.float32) * (alpha[..., None] / 255)
+            color = extend_garment_edge(full, alpha, parsed)
+            shaded = color.astype(np.float32) * (alpha[..., None] / 255)
             return Keyframe(small_gray(rgb), shaded, alpha, sequence,
-                            (perf_counter() - start) * 1000, perf_counter())
+                            (perf_counter() - start) * 1000, perf_counter(), pose_aligned=align_pose,
+                            points_k=points.copy() if points is not None else None, sample_ms=sample_ms)
+
+    def make_agnostic(self, rgb, parse, points, seed, sequence, start, *, garment=None, cancelled=None):
+        from training.agnostic_v53 import agnostic_edit_matte, visible_roi_v53
+        from training.real_sources_v31 import SemanticParser
+
+        height, width = rgb.shape[:2]
+        x0, y0, x1, y1 = visible_roi_v53(parse, points, width, height)
+        region = np.s_[y0:y1, x0:x1]
+        original = rgb[region]
+        sample_start = perf_counter()
+        changed, erased, excluded = self.sample(original, seed, garment=garment, cancelled=cancelled)
+        sample_ms = (perf_counter() - sample_start) * 1000
+        if self.semantic_parser is None:
+            self.semantic_parser = SemanticParser()
+        new_parse = self.semantic_parser(changed)
+        old_parse = sized_maps(parse, (width, height))[region].transpose(2, 0, 1)
+        alpha_roi, matched = agnostic_edit_matte(original, changed, old_parse, new_parse, erased, excluded, return_rgb=True)
+        alpha = np.zeros((height, width), dtype=np.float32)
+        premultiplied = np.zeros(rgb.shape, dtype=np.float32)
+        alpha[region] = alpha_roi
+        premultiplied[region] = matched * (alpha_roi[..., None] / 255.)
+        return Keyframe(small_gray(rgb), premultiplied, alpha, sequence, (perf_counter() - start) * 1000,
+                        perf_counter(), points_k=points.copy() if points is not None else None, sample_ms=sample_ms)
 
 
 class LiveMirror:
-    def __init__(self, renderer, seed):
+    def __init__(self, renderer, seed, *, garment=None):
         self.renderer = renderer
         self.seed = seed
+        self.garment = garment
+        self.cancel_keyframe = threading.Event()
         self.flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
+        self.reverse_flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
         self.previous = self.current = None
         self.task = None
         self.fade_frames = FADE_FRAMES
         self.min_interval = .12
         self.last_request = -float("inf")
         self.last_error = None
+        self.points = None
 
-    def prime(self, rgb, rgba, sequence):
+    def prime(self, rgb, rgba, sequence, points=None):
         pixels = np.frombuffer(rgba, dtype=np.uint8).reshape(*rgb.shape[:2], 4)
         alpha = pixels[..., 3].astype(np.float32) / 255
         premultiplied = (pixels[..., :3].astype(np.float32) / 255) * alpha[..., None]
-        self.current = Keyframe(small_gray(rgb), premultiplied, alpha, sequence, 0., perf_counter(), generated=False)
+        self.current = Keyframe(small_gray(rgb), premultiplied, alpha, sequence, 0., perf_counter(), generated=False,
+                                points_k=points.copy() if points is not None else None)
+
+    def update_pose(self, points, size):
+        if points is None:
+            self.points = None
+            return
+        current = points.copy()
+        if self.points is not None:
+            indices = slice(11, 25)
+            old, new = self.points[indices], current[indices]
+            visible = (old[:, 3] >= .35) & (new[:, 3] >= .35)
+            span = max(1., np.linalg.norm((current[11, :2] - current[12, :2]) * size))
+            distance = np.linalg.norm((new[:, :2] - old[:, :2]) * size, axis=1) / span
+            weight = np.clip(.40 + distance * 4., .40, .92)
+            new[visible, :2] = old[visible, :2] + weight[visible, None] * (new[visible, :2] - old[visible, :2])
+        self.points = current
 
     def submit(self, rgb, parse, points, sequence, *, gray=None):
         start = perf_counter()
+        h, w = rgb.shape[:2]
+        self.update_pose(points, (w, h))
+        if self.current is not None and self.current.alpha.shape != rgb.shape[:2]:
+            self.previous = self.current = None
         if self.task is not None and self.task.done():
             try:
                 newest = self.task.result()
-                self.previous, self.current = self.current, newest
-                self.fade_frames = 0 if self.previous is not None else FADE_FRAMES
+                if newest.alpha.shape == rgb.shape[:2]:
+                    newest.queued_at = self.last_request
+                    self.previous, self.current = self.current, newest
+                    self.fade_frames = 0
                 self.last_error = None
+            except RemoteWorkerBusy:
+                self.last_request = start + .13
             except Exception as error:
                 if self.last_error != str(error):
                     log.warning("Could not generate a FASHN keyframe (%s)", type(error).__name__)
@@ -324,89 +739,141 @@ class LiveMirror:
                 self.task = None
         if points is None or not self.renderer.ready() or self.task is not None or start - self.last_request < self.min_interval:
             return
+        if self.garment is not None and not body_context(points, w, h)["half_body_supported"]:
+            return
+        if getattr(self.renderer, "agnostic_mode", None) == "v53" and not has_visible_torso(points, w, h):
+            return
         if self.last_error and start - self.last_request < 2:
             return
-        if self.current is not None:
-            if self.current.alpha.shape != rgb.shape[:2]:
-                self.previous = self.current = None
-            elif self.current.generated:
-                frame_gray = small_gray(rgb) if gray is None else gray
-                delta = cv2.mean(cv2.absdiff(frame_gray, self.current.gray))[0]
-                if delta <= 3.5:
-                    return
+        if self.current is not None and self.current.generated:
+            frame_gray = small_gray(rgb) if gray is None else gray
+            delta = cv2.mean(cv2.absdiff(frame_gray, self.current.gray))[0]
+            if delta <= 3.5 and not limbs_moved(self.current.points_k, points, (w, h)):
+                return
         self.last_request = start
-        self.task = asyncio.create_task(asyncio.to_thread(self.renderer.make, rgb.copy(), parse.copy(),
-                                                        points.copy(), self.seed, sequence))
+        self.renderer.start()
+        capture = partial(self.renderer.make, rgb.copy(), parse.copy(), self.points.copy(), self.seed, sequence,
+                          garment=self.garment, cancelled=self.cancel_keyframe.is_set)
+        self.task = asyncio.get_running_loop().run_in_executor(self.renderer.executor, capture)
 
-    def warp(self, key, curr, width, height):
-        # remap expects destination-to-source coordinates. DIS therefore runs
-        # from the current camera frame back to the original keyframe.
-        flow = self.flow.calc(curr, key.gray, None)
-        moved = cv2.resize(flow, (width, height), interpolation=cv2.INTER_LINEAR)
-        xx, yy = map_coordinates(width, height)
-        left, top, right, bottom = key.support
-        min_x, max_x, _, _ = cv2.minMaxLoc(flow[..., 0])
-        min_y, max_y, _, _ = cv2.minMaxLoc(flow[..., 1])
-        # The extrema bound the bilinear flow field. Allow a two-pixel halo for remap interpolation.
-        x0 = max(0, min(width, left - int(np.ceil(max_x * width / FLOW_SIZE[0])) - 2))
-        x1 = max(x0, min(width, right - int(np.floor(min_x * width / FLOW_SIZE[0])) + 2))
-        y0 = max(0, min(height, top - int(np.ceil(max_y * height / FLOW_SIZE[1])) - 2))
-        y1 = max(y0, min(height, bottom - int(np.floor(min_y * height / FLOW_SIZE[1])) + 2))
-        region = np.s_[y0:y1, x0:x1]
-        rgba = np.zeros((height, width, 4), dtype=np.float32)
-        if x1 > x0 and y1 > y0:
-            mx = xx[region] + moved[region][..., 0] * width / FLOW_SIZE[0]
-            my = yy[region] + moved[region][..., 1] * height / FLOW_SIZE[1]
-            cv2.remap(key.premultiplied_rgba, mx, my, cv2.INTER_LINEAR, dst=rgba[region],
-                      borderMode=cv2.BORDER_CONSTANT)
+    def residual_flow(self, curr, aligned, motion, limit):
+        strength = max(0., 1. - motion / .12)
+        if strength == 0. or cv2.mean(cv2.absdiff(curr, aligned))[0] <= 1.0:
+            return None
         qx, qy = map_coordinates(*FLOW_SIZE)
-        aligned_gray = cv2.remap(key.gray, qx + flow[..., 0], qy + flow[..., 1], cv2.INTER_LINEAR,
-                                 borderMode=cv2.BORDER_REFLECT_101)
-        alpha = rgba[..., 3]
-        foreground = cv2.compare(cv2.resize(alpha, FLOW_SIZE, interpolation=cv2.INTER_AREA), .25, cv2.CMP_GT)
-        residual = cv2.absdiff(curr, aligned_gray)
-        score = cv2.mean(residual, mask=foreground)[0]
-        return rgba, score, (x0, y0, x1, y1)
+        backward = self.flow.calc(curr, aligned, None)
+        forward = self.reverse_flow.calc(aligned, curr, None)
+        sx, sy = qx + backward[..., 0], qy + backward[..., 1]
+        inverse = cv2.remap(forward, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        error = backward + inverse
+        consistent = cv2.magnitude(error[..., 0], error[..., 1]) <= 1.
+        consistent &= (sx >= 0) & (sy >= 0) & (sx < FLOW_SIZE[0] - 1) & (sy < FLOW_SIZE[1] - 1)
+        magnitude = cv2.magnitude(backward[..., 0], backward[..., 1])
+        factor = strength * consistent * np.minimum(1., limit / np.maximum(magnitude, 1e-6))
+        flow = cv2.GaussianBlur(backward * factor[..., None], (5, 5), 1.)
+        # Keep the residual map locally invertible so it cannot fold the print.
+        gradient = max(np.abs(np.diff(flow, axis=0)).max(), np.abs(np.diff(flow, axis=1)).max())
+        return flow * min(1., .42 / max(float(gradient), 1e-6))
 
-    def render(self, rgb, parse, points=None, *, gray=None):
+    def warp(self, key, curr, width, height, points):
+        transform, motion = torso_transform(key.points_k, points, width, height)
+        thumb_scale = np.array(FLOW_SIZE, np.float32) / np.array((width, height), np.float32)
+        flow = None
+        if motion < .12:
+            thumb_transform = transform.copy()
+            thumb_transform[:, :2] *= thumb_scale[:, None] / thumb_scale[None, :]
+            offset = (thumb_scale - 1.) * .5
+            thumb_transform[:, 2] = transform[:, 2] * thumb_scale + offset - thumb_transform[:, :2] @ offset
+            aligned = cv2.warpAffine(key.gray, thumb_transform, FLOW_SIZE, borderMode=cv2.BORDER_REFLECT_101)
+            limit = min(2.5, MAX_RESIDUAL_PX * min(thumb_scale))
+            flow = self.residual_flow(curr, aligned, motion, limit)
+        left, top, right, bottom = key.support
+        if left == right or top == bottom:
+            return np.empty((0, 0, 4), dtype=np.float32), (0, 0, 0, 0)
+        corners = np.float32([[left, top], [left, bottom], [right, top], [right, bottom]])
+        bounds = corners @ transform[:, :2].T + transform[:, 2]
+        pad = max(3, round(MAX_RESIDUAL_PX) + 2) if flow is not None else 3
+        x0, y0 = np.clip(np.floor(bounds.min(0)).astype(int) - pad, (0, 0), (width, height))
+        x1, y1 = np.clip(np.ceil(bounds.max(0)).astype(int) + pad, (0, 0), (width, height))
+        x0, y0, x1, y1 = map(int, (x0, y0, x1, y1))
+        size = (x1 - x0, y1 - y0)
+        if not all(size):
+            return np.empty((0, 0, 4), dtype=np.float32), (0, 0, 0, 0)
+        if flow is None:
+            cropped = transform.copy()
+            cropped[:, 2] -= (x0, y0)
+            layer = cv2.warpAffine(key.premultiplied_rgba, cropped, size)
+            return layer, (x0, y0, x1, y1)
+
+        xx, yy = map_coordinates(width, height)
+        region = np.s_[y0:y1, x0:x1]
+        moved = cv2.resize(flow, (width, height), interpolation=cv2.INTER_LINEAR)[region]
+        mx = xx[region] + moved[..., 0] / thumb_scale[0]
+        my = yy[region] + moved[..., 1] / thumb_scale[1]
+        # Compose the inverse maps and resample RGBA once to retain fine texture.
+        inverse = cv2.invertAffineTransform(transform).astype(np.float32)
+        rgba = cv2.remap(key.premultiplied_rgba, inverse[0, 0] * mx + inverse[0, 1] * my + inverse[0, 2],
+                         inverse[1, 0] * mx + inverse[1, 1] * my + inverse[1, 2], cv2.INTER_LINEAR)
+        return rgba, (x0, y0, x1, y1)
+
+    def render(self, rgb, parse, points=None, *, gray=None, compact=False):
         if self.current is None or self.current.alpha.shape != rgb.shape[:2]:
             return None
         start = perf_counter()
         h, w = rgb.shape[:2]
         if gray is None:
             gray = small_gray(rgb)
-        layer, residual, (x0, y0, x1, y1) = self.warp(self.current, gray, w, h)
-        if self.previous is not None and self.fade_frames < FADE_FRAMES:
-            old_layer, _, (left, top, right, bottom) = self.warp(self.previous, gray, w, h)
+        live_pose = self.points if self.points is not None else points
+        layer, (x0, y0, x1, y1) = self.warp(self.current, gray, w, h, live_pose)
+        opacity = 1.
+        if self.previous is None and self.fade_frames < FADE_FRAMES:
+            self.fade_frames += 1
+            opacity = self.fade_frames / FADE_FRAMES
+        elif self.previous is not None and self.fade_frames < FADE_FRAMES:
+            old_layer, (left, top, right, bottom) = self.warp(self.previous, gray, w, h, live_pose)
             self.fade_frames += 1
             amount = self.fade_frames / FADE_FRAMES
-            x0, y0, x1, y1 = min(x0, left), min(y0, top), max(x1, right), max(y1, bottom)
-            region = np.s_[y0:y1, x0:x1]
-            cv2.addWeighted(old_layer[region], 1 - amount, layer[region], amount, 0, dst=layer[region])
-        rgba = np.zeros((h, w, 4), dtype=np.uint8)
+            xmin, ymin, xmax, ymax = min(x0, left), min(y0, top), max(x1, right), max(y1, bottom)
+            extent = (ymax - ymin, xmax - xmin, 4)
+            if extent[0] and extent[1]:
+                old_box = np.zeros(extent, dtype=np.float32)
+                box = np.zeros_like(old_box)
+                old_box[top - ymin:bottom - ymin, left - xmin:right - xmin] = old_layer
+                box[y0 - ymin:y1 - ymin, x0 - xmin:x1 - xmin] = layer
+                layer = blend_keyframes(old_box, box, amount)
+            if self.fade_frames == FADE_FRAMES:
+                self.previous = None
+            x0, y0, x1, y1 = xmin, ymin, xmax, ymax
         if x0 == x1 or y0 == y1:
-            return rgba.tobytes(), (perf_counter() - start) * 1000
+            empty = (np.empty((0, 0, 4), dtype=np.uint8), 0, 0) if compact else bytes(h * w * 4)
+            return empty, (perf_counter() - start) * 1000
         identity = cv2.resize(np.maximum(parse[1], parse[3]), (w, h), interpolation=cv2.INTER_LINEAR)
         core = cv2.dilate((identity >= .50).astype(np.float32), np.ones((5, 5), dtype=np.uint8))
         protected = np.maximum(identity, core)
-        if residual >= 18.:
-            scene = cv2.resize(parse[0], (w, h), interpolation=cv2.INTER_LINEAR)
-            protected = np.maximum(protected, np.clip((scene - .79) / .16, 0, 1))
+        outside = outside_person(parse)
+        if outside is not None:
+            protected = np.maximum(protected, cv2.resize(outside, (w, h), interpolation=cv2.INTER_LINEAR))
         arms = forearm_keepout(parse, points, w, h)
         if arms is not None:
             protected = np.maximum(protected, arms)
         region = np.s_[y0:y1, x0:x1]
-        image, alpha = layer[region][..., :3], layer[region][..., 3]
+        image, alpha = layer[..., :3], layer[..., 3]
         denominator = cv2.max(alpha, 1e-5)
         color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
         rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
-        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected[region]), alpha=255.)
+        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected[region]), alpha=255. * opacity)
+        if compact:
+            rgba = np.empty((y1 - y0, x1 - x0, 4), dtype=np.uint8)
+            cv2.mixChannels([rgb_patch, alpha_mask], [rgba], (0, 0, 1, 1, 2, 2, 3, 3))
+            return (rgba, x0, y0), (perf_counter() - start) * 1000
+        rgba = np.zeros((h, w, 4), dtype=np.uint8)
         cv2.mixChannels([rgb_patch, alpha_mask], [rgba[region]], (0, 0, 1, 1, 2, 2, 3, 3))
         return rgba.tobytes(), (perf_counter() - start) * 1000
 
-    async def shutdown(self):
-        # A thread already inside diffusion must complete; do not block a
-        # disconnected browser tab or admit a second keyframe onto that GPU.
+    def shutdown(self):
+        # Cancel local diffusion at its next block boundary. The single worker
+        # remains responsible for a remote request until that request returns.
+        self.cancel_keyframe.set()
         if self.task is not None:
             self.task.add_done_callback(_drain)
 

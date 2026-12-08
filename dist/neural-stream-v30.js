@@ -2,41 +2,71 @@ const MAGIC = 0x56544f4e;
 const HEADER = 32;
 const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
+const LIVEMIRROR_IN_FLIGHT = 4;
+const LIVEMIRROR_CAPTURE_SLOTS = 2;
+const MAX_BUFFERED_BYTES = 1500000;
+const MAX_PREPARED_AGE_MS = 180;
+const MAX_QUEUED_PAINTS = 2;
+const MAX_QUEUED_PAINT_AGE_MS = 80;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
-  const semantic = document.body.dataset.neuralVersion === "v31";
+  const semantic = ["v31", "v41", "v43", "v50", "v51", "v60"].includes(document.body.dataset.neuralVersion);
   const version = semantic ? 4 : 3;
 
   const view = (overlay || stage).getContext("2d");
   const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
-  let stream, capture, latest, queued, ready, mirror, status, id = 0;
-  let preparing, prepared;
+  const workerInit = {init: true, semantic, nativeSemantic: document.body.dataset.semanticEngine !== "browser"};
+  const traceEnabled = new URLSearchParams(location.search).get("switchTrace") === "1";
+  let stream, capture, latest, ready, mirror, status, id = 0;
+  let warmedCapture;
+  let prepared, reconnectTimer;
+  let preparing = 0, newestPreparedId = 0;
+  let activeGarment = null;
+  let inFlightLimit = MAX_IN_FLIGHT, captureSlots = 1;
   let painted = 0;
   let overlayActive = false;
+  const queuedPaints = [];
   const pending = new Map();
 
   function stop() {
+    clearTimeout(reconnectTimer);
     const oldSocket = stream;
     stream = undefined;
     oldSocket?.close();
     capture?.terminate();
     capture = undefined;
+    warmedCapture?.worker.terminate();
+    warmedCapture = undefined;
     ready = false;
     latest?.bitmap?.close();
-    latest = queued = undefined;
+    latest = undefined;
+    queuedPaints.length = 0;
     if (overlayActive) view.clearRect(0, 0, view.canvas.width, view.canvas.height);
     overlayActive = false;
     prepared?.bitmap.close();
-    preparing = prepared = undefined;
+    preparing = 0;
+    prepared = undefined;
     pending.clear();
   }
 
+  function prewarm() {
+    if (capture || warmedCapture) return;
+    const warmed = {worker: new Worker(workerUrl), ready: false};
+    warmedCapture = warmed;
+    warmed.worker.onmessage = ({data}) => { if (data.ready) warmed.ready = true; };
+    warmed.worker.onerror = () => {
+      warmed.worker.terminate();
+      if (warmedCapture === warmed) warmedCapture = undefined;
+    };
+    warmed.worker.postMessage(workerInit);
+  }
+
   function sendPrepared() {
-    if (!prepared || pending.size >= MAX_IN_FLIGHT || !capture || stream?.readyState !== WebSocket.OPEN
-        || stream.bufferedAmount > 600000) return;
+    if (!prepared || pending.size >= inFlightLimit || !capture || stream?.readyState !== WebSocket.OPEN
+        || stream.bufferedAmount > MAX_BUFFERED_BYTES) return;
     const job = prepared;
     prepared = undefined;
-    if (job.mirror !== mirror || performance.now() - job.sent > 42) {
+    if (job.mirror !== mirror || performance.now() - job.sent > MAX_PREPARED_AGE_MS) {
       job.bitmap.close();
       return;
     }
@@ -45,23 +75,38 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     capture.postMessage(job, [bitmap]);
   }
 
-  function connect(mode = "neural") {
+  function connect(mode = "neural", garmentId = null) {
     const photoreal = mode === "fashn_livemirror";
     const protocol = photoreal ? "fashn-livemirror-v4" : (semantic ? "pfwarp-v31" : "pfwarp-v30");
+    const warmed = warmedCapture;
+    warmedCapture = undefined;
     stop();
-    onStatus("正在连接本机 M5 全画幅神经试衣");
+    inFlightLimit = photoreal ? LIVEMIRROR_IN_FLIGHT : MAX_IN_FLIGHT;
+    captureSlots = photoreal ? LIVEMIRROR_CAPTURE_SLOTS : 1;
+    onStatus("正在连接全画幅实时试衣");
     const socketPort = document.body.dataset.neuralPort || "8771";
-    const socket = new WebSocket(`ws://127.0.0.1:${socketPort}/ws`, protocol);
+    const target = new URL(`ws://127.0.0.1:${socketPort}/ws`);
+    if (photoreal && garmentId) target.searchParams.set("garment_id", garmentId);
+    const traceId = traceEnabled ? crypto.randomUUID().replaceAll("-", "") : null;
+    if (traceId) target.searchParams.set("trace_id", traceId);
+    const trace = (step, frameId) => {
+      if (traceId) stage.dispatchEvent(new CustomEvent("vton-switch-trace", {detail: {
+        step, frameId, traceId, garmentId, at: performance.now(),
+      }}));
+    };
+    trace("connect");
+    activeGarment = garmentId;
+    const socket = new WebSocket(target, protocol);
     stream = socket;
     socket.binaryType = "arraybuffer";
-    const worker = new Worker(workerUrl);
+    const worker = warmed?.worker ?? new Worker(workerUrl);
     capture = worker;
-    worker.postMessage({init: true, semantic,
-      nativeSemantic: document.body.dataset.semanticEngine !== "browser"});
+    ready = warmed?.ready ?? false;
     worker.onmessage = ({data}) => {
       if (capture !== worker) return;
       if (data.ready) {
         ready = true;
+        trace("workerReady");
         return;
       }
       if (data.error) {
@@ -86,13 +131,18 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       stop();
       onStatus("姿态追踪未能加载。");
     };
+    if (!warmed) worker.postMessage(workerInit);
     socket.onopen = () => {
-      if (stream === socket) onStatus("全画幅试衣已连接 · 保持双肩在画面内");
+      if (stream === socket) {
+        trace("socketOpen");
+        onStatus("全画幅试衣已连接 · 保持双肩在画面内");
+      }
     };
     socket.onclose = () => {
       if (stream !== socket) return;
       stop();
-      onStatus("本机 V3 神经试衣服务未连接。");
+      onStatus("正在重连本机试衣服务");
+      reconnectTimer = setTimeout(() => connect(mode, garmentId), 900);
     };
     socket.onmessage = async ({data}) => {
       if (stream !== socket || !(data instanceof ArrayBuffer) || data.byteLength <= HEADER) return;
@@ -111,8 +161,9 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       sendPrepared();
       const method = meta.getUint8(5);
       if (method === 3) {
-        if (status !== "正在寻找上半身") onStatus("正在寻找上半身");
-        status = "正在寻找上半身";
+        const hint = photoreal ? "原画面 · 正在生成试衣关键帧" : "正在寻找上半身";
+        if (status !== hint) onStatus(hint);
+        status = hint;
         return;
       }
       let left = 0, top = 0, patchWidth = width, patchHeight = height, offset = HEADER;
@@ -127,6 +178,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       if (!patchWidth || !patchHeight || left + patchWidth > width || top + patchHeight > height
           || data.byteLength !== offset + patchWidth * patchHeight * 4) return;
       try {
+        trace("decodeStart", frameId);
         const pixels = new ImageData(new Uint8ClampedArray(data, offset), patchWidth, patchHeight);
         const direct = overlay && width === view.canvas.width && height === view.canvas.height;
         const bitmap = direct ? null : await createImageBitmap(pixels);
@@ -137,14 +189,18 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
         latest?.bitmap?.close();
         const received = performance.now();
         const sent = meta.getFloat64(16, true);
-        // On the 1:1 overlay, keep the immediately preceding result for one display tick.
-        // This avoids dropping real updates when two replies arrive between animation frames.
-        queued = direct && latest?.pixels && latest.id > painted && latest.mirror === job.mirror
-          && sent - latest.sent <= 37 ? latest : undefined;
+        // Short server stalls can send several distinct patches back together.
+        // Keep the latest pending paints in order while they are still useful.
+        if (direct && latest?.pixels && latest.id > painted && latest.mirror === job.mirror
+            && sent - latest.sent <= 2 * MAX_QUEUED_PAINT_AGE_MS) {
+          queuedPaints.push(latest);
+          if (queuedPaints.length > MAX_QUEUED_PAINTS) queuedPaints.shift();
+        }
         latest = {id: frameId, bitmap, pixels: direct ? pixels : null, left, top,
           mirror: job.mirror, sent,
           modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
           method, received, bounds: [left / width, top / height, patchWidth / width, patchHeight / height]};
+        trace("decoded", frameId);
         const hints = {
           0: "全画幅神经试衣运行中", 1: "高画质 · 光流追帧",
           2: "极速预览 · 等待高画质关键帧",
@@ -161,8 +217,9 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   function draw(video, frame, mirrored, now) {
     mirror = mirrored;
     const width = view.canvas.width, height = view.canvas.height;
-    const visible = queued && queued.mirror === mirrored && now - queued.received < 33 ? queued : latest;
-    queued = undefined;
+    while (queuedPaints.length && (queuedPaints[0].id <= painted || queuedPaints[0].mirror !== mirrored
+        || now - queuedPaints[0].received >= MAX_QUEUED_PAINT_AGE_MS)) queuedPaints.shift();
+    const visible = queuedPaints.shift() || latest;
     const fresh = visible && visible.mirror === mirrored && now - visible.received < 180;
     if (overlay) {
       // Native video updates underneath the overlay without repainting its pixels.
@@ -186,37 +243,44 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
         painted = visible.id;
         onFrame(now - visible.sent, visible.modelMs, visible.serverMs, visible.method);
         stage.dispatchEvent(new CustomEvent("vton-neural-paint", {detail: {
-          id: painted, sent: visible.sent, model: visible.modelMs, server: visible.serverMs, method: visible.method,
+          id: painted, garmentId: activeGarment, sent: visible.sent, model: visible.modelMs,
+          server: visible.serverMs, method: visible.method,
         }}));
       }
     }
   }
 
   function submit(video, now, mirrored) {
-    if (!ready || !capture || preparing || stream?.readyState !== WebSocket.OPEN
-        || stream.bufferedAmount > 600000 || !video.videoWidth || !video.videoHeight) return false;
+    if (!ready || !capture || preparing >= captureSlots || stream?.readyState !== WebSocket.OPEN
+        || stream.bufferedAmount > MAX_BUFFERED_BYTES || !video.videoWidth || !video.videoHeight) return false;
     mirror = mirrored;
     const landscape = video.videoWidth >= video.videoHeight;
     const [width, height] = landscape ? [576, 320] : [384, 576];
     const worker = capture;
     const job = {id: ++id, width, height, mirror: mirrored, sent: now};
-    preparing = createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"});
-    preparing.then(bitmap => {
+    preparing++;
+    createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"}).then(bitmap => {
       if (worker !== capture) {
         bitmap.close();
         return;
       }
-      preparing = undefined;
+      preparing--;
+      // A slower resize can finish after the newer frame has already been sent.
+      if (job.id <= newestPreparedId) {
+        bitmap.close();
+        return;
+      }
+      newestPreparedId = job.id;
       prepared?.bitmap.close();
       prepared = {...job, bitmap};
       sendPrepared();
     }, () => {
-      if (worker === capture) preparing = undefined;
+      if (worker === capture) preparing--;
     });
     return true;
   }
 
-  return {start: connect, stop, draw, submit,
+  return {start: connect, stop, draw, submit, prewarm,
     hasPatch: () => Boolean(latest && latest.method !== 3),
     needsPaint: now => Boolean(latest && latest.method !== 3 && latest.id !== painted && now - latest.received < 180)};
 }

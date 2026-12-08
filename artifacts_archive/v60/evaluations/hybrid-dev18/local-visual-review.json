@@ -1,0 +1,639 @@
+{
+  "definition": "Compare visible garment construction with the flat-lay. Structure passes only when both neckline and sleeve pass. Record visible crop discontinuities and cloth residue separately.",
+  "reviewed_cases": {
+    "dev-01": {
+      "teacher": {
+        "raw": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "fail",
+          "notes": "White fold-over collar drops out and the source shirt survives at the chin and below the hem."
+        },
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "fail",
+          "notes": "White fold-over collar drops out and the source shirt survives at the chin and below the hem."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Both adapters omit the white Polo collar."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Both adapters omit the white Polo collar."
+        }
+      }
+    },
+    "dev-02": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "pass",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "The ringer tee keeps its crew and short sleeves, but the cuff trim is faint and a large piece of the black tunic remains below it."
+        },
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "pass",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "The ringer tee keeps its crew and short sleeves, but the cuff trim is faint and a large piece of the black tunic remains below it."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Both retain the short-sleeve structure. Three steps adds more ghosting by the elbow."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Both retain the short-sleeve structure. Three steps adds more ghosting by the elbow."
+        }
+      }
+    },
+    "dev-03": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "pass",
+          "notes": "The tan collar and two emblems are visible, while the target long sleeves become short sleeves."
+        },
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "pass",
+          "notes": "The tan collar and two emblems are visible, while the target long sleeves become short sleeves."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "notes": "Both retain the Polo collar and render short sleeves. The logos are softer at three steps."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "notes": "Both retain the Polo collar and render short sleeves. The logos are softer at three steps."
+        }
+      }
+    },
+    "dev-04": {
+      "teacher": {
+        "raw": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "fail",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "fail",
+          "notes": "The strapless piece becomes a sleeveless high-neck top and the edit stops at a horizontal mid-body boundary."
+        },
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "fail",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "fail",
+          "notes": "The strapless piece becomes a sleeveless high-neck top and the edit stops at a horizontal mid-body boundary."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Both create wide straps for the strapless garment."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Both create wide straps for the strapless garment."
+        }
+      }
+    },
+    "dev-05": {
+      "teacher": {
+        "raw": {
+          "neckline": "partial",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "The right arm is bare and the fabric has the right broad tones. The neckline changes shape and a horizontal edit edge exposes violet cloth."
+        },
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "The right arm is bare and the fabric has the right broad tones. The neckline changes shape and a horizontal edit edge exposes violet cloth."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "fail",
+          "notes": "Both add draped fabric onto the arm, which is bare in the Teacher."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "fail",
+          "notes": "Both add draped fabric onto the arm, which is bare in the Teacher."
+        }
+      }
+    },
+    "dev-06": {
+      "teacher": {
+        "raw": {
+          "neckline": "partial",
+          "sleeve": "pass",
+          "silhouette": "pass",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "partial",
+          "notes": "The knit and long sleeves match. The higher ribbed neck changes the cut, and the original belt region is partially replaced."
+        },
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "pass",
+          "silhouette": "pass",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "partial",
+          "notes": "The knit and long sleeves match. The higher ribbed neck changes the cut, and the original belt region is partially replaced."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "pass",
+          "notes": "Both retain long sleeves and ribbing. The visible neck and upper crop alignment remain broad."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "pass",
+          "notes": "Both retain long sleeves and ribbing. The visible neck and upper crop alignment remain broad."
+        }
+      }
+    },
+    "dev-07": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "not_visible",
+          "silhouette": "pass",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "pass",
+          "notes": "The quilted hooded jacket reads correctly. Cuffs are hidden by the pose and pockets."
+        },
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "not_visible",
+          "silhouette": "pass",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "pass",
+          "notes": "Restoring the source hair covers part of the generated hood. Sleeve ends remain occluded."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "not_visible",
+          "notes": "Hair restoration covers much of the hood and the cuffs are hidden. Three steps exposes a near-arm ghost."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "not_visible",
+          "notes": "Hair restoration covers much of the hood and the cuffs are hidden. Three steps exposes a near-arm ghost."
+        }
+      }
+    },
+    "dev-08": {
+      "teacher": {
+        "raw": {
+          "neckline": "partial",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "partial",
+          "notes": "The model keeps an olive laced top but changes the three-quarter gathered sleeves into dark short puff sleeves."
+        },
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "partial",
+          "notes": "The model keeps an olive laced top but changes the three-quarter gathered sleeves into dark short puff sleeves."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "fail",
+          "notes": "Both turn the gathered three-quarter sleeves into short puff sleeves, with softer gathers at three steps."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "partial",
+          "sleeve": "fail",
+          "notes": "Both turn the gathered three-quarter sleeves into short puff sleeves, with softer gathers at three steps."
+        }
+      }
+    },
+    "dev-09": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "partial",
+          "notes": "The shirt collar, wrist sleeves and blue plaid match. A foreground name card and table trim are replaced beneath the hands."
+        },
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "partial",
+          "notes": "The shirt collar, wrist sleeves and blue plaid match. A foreground name card and table trim are replaced beneath the hands."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Button collar and wrist coverage remain. The crosshatched lines soften at three steps."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Button collar and wrist coverage remain. The crosshatched lines soften at three steps."
+        }
+      }
+    },
+    "dev-10": {
+      "teacher": {
+        "raw": {
+          "neckline": "fail",
+          "sleeve": "partial",
+          "silhouette": "fail",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "fail",
+          "notes": "The hoodie loses the open zip front, covers the hand/torso and ends at an abrupt horizontal patch above the original lime clothing."
+        },
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "partial",
+          "silhouette": "fail",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "fail",
+          "notes": "The hoodie loses the open zip front, covers the hand/torso and ends at an abrupt horizontal patch above the original lime clothing."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "partial",
+          "notes": "The opening and hood form remain absent. Cloth cuts off across the body where the ROI ends."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "partial",
+          "notes": "The opening and hood form remain absent. Cloth cuts off across the body where the ROI ends."
+        }
+      }
+    },
+    "dev-11": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "Crew neck and short sleeve match. The graphic remains recognizable and the lettering deforms. Purple cloth survives below the horizontal ROI edge."
+        },
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "Crew neck and short sleeve match. The graphic remains recognizable and the lettering deforms. Purple cloth survives below the horizontal ROI edge."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Crew and short sleeve match but old violet cloth survives at the bottom. The print is softer at three steps."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Crew and short sleeve match but old violet cloth survives at the bottom. The print is softer at three steps."
+        }
+      }
+    },
+    "dev-12": {
+      "teacher": {
+        "raw": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "fail",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "The short shirt becomes a blue printed long-sleeve layer, but the hood is absent and the crop invents a dark rectangular torso over the padded input."
+        },
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "fail",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "fail",
+          "notes": "The short shirt becomes a blue printed long-sleeve layer, but the hood is absent and the crop invents a dark rectangular torso over the padded input."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Long sleeves and red zipper are visible. The hood geometry is missing and three steps softens the print."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Long sleeves and red zipper are visible. The hood geometry is missing and three steps softens the print."
+        }
+      }
+    },
+    "dev-13": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "partial",
+          "notes": "Boat neck remains plausible. One elbow sleeve is visible while the other arm stays bare. The microphone and background lettering also change."
+        },
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "partial",
+          "notes": "Boat neck remains plausible. One elbow sleeve is visible while the other arm stays bare. The microphone and background lettering also change."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "notes": "One arm stays bare and the other becomes a wider, longer sleeve than the sample."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "notes": "One arm stays bare and the other becomes a wider, longer sleeve than the sample."
+        }
+      }
+    },
+    "dev-14": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "partial",
+          "notes": "The frog artwork is recognizable. The asymmetric sleeve arrangement changes and the raised forearm and lower scene get recolored."
+        },
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "silhouette": "partial",
+          "print_or_trim": "partial",
+          "old_clothing_residue": "partial",
+          "notes": "The frog artwork is recognizable. The asymmetric sleeve arrangement changes and the raised forearm and lower scene get recolored."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "notes": "The frog print is recognizable with softer type in three steps. Both make the light undersleeve symmetrical."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "fail",
+          "notes": "The frog print is recognizable with softer type in three steps. Both make the light undersleeve symmetrical."
+        }
+      }
+    },
+    "dev-15": {
+      "teacher": {
+        "raw": {
+          "neckline": "fail",
+          "sleeve": "fail",
+          "silhouette": "fail",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "fail",
+          "notes": "The denim fold-over shirt becomes a dark closed blouse with long loose sleeves. The garment edge also touches the horse tack."
+        },
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "fail",
+          "silhouette": "fail",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "fail",
+          "notes": "The denim fold-over shirt becomes a dark closed blouse with long loose sleeves. The garment edge also touches the horse tack."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "fail",
+          "notes": "Both preserve the high closed dark collar and add long sleeves where the denim short cuffs should be."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "fail",
+          "notes": "Both preserve the high closed dark collar and add long sleeves where the denim short cuffs should be."
+        }
+      }
+    },
+    "dev-16": {
+      "teacher": {
+        "raw": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "fail",
+          "notes": "Sleeveless armhole and ribbing match and the logo is recognizable. The crop leaves part of the violet original shirt below the rectangular edge."
+        },
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "pass",
+          "old_clothing_residue": "fail",
+          "notes": "Sleeveless armhole and ribbing match and the logo is recognizable. The crop leaves part of the violet original shirt below the rectangular edge."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Both retain bare arms and the ribbed sample. Part of the original violet shirt survives below the crop."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "pass",
+          "sleeve": "pass",
+          "notes": "Both retain bare arms and the ribbed sample. Part of the original violet shirt survives below the crop."
+        }
+      }
+    },
+    "dev-17": {
+      "teacher": {
+        "raw": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "pass",
+          "notes": "Long orange cuffs and zipper remain visible. The hood and its drawstrings become a stand collar, and part of the safety harness goes missing."
+        },
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "pass",
+          "notes": "Long orange cuffs and zipper remain visible. The hood and its drawstrings become a stand collar, and part of the safety harness goes missing."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Both keep long sleeves and the orange zipper but omit the hood and cords."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "notes": "Both keep long sleeves and the orange zipper but omit the hood and cords."
+        }
+      }
+    },
+    "dev-18": {
+      "teacher": {
+        "raw": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "partial",
+          "notes": "Contour erasure exposes both arms. The low scoop neck becomes high, the pose overlaps the trousers, and some original green fabric survives."
+        },
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "pass",
+          "silhouette": "partial",
+          "print_or_trim": "not_applicable",
+          "old_clothing_residue": "partial",
+          "notes": "Contour erasure exposes both arms. The low scoop neck becomes high, the pose overlaps the trousers, and some original green fabric survives."
+        }
+      },
+      "student4": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "fail",
+          "notes": "Both build full gray sleeves over the visible arms and retain the high neckline."
+        }
+      },
+      "student3": {
+        "composite": {
+          "neckline": "fail",
+          "sleeve": "fail",
+          "notes": "Both build full gray sleeves over the visible arms and retain the high neckline."
+        }
+      }
+    }
+  },
+  "counts": {
+    "raw": {
+      "structure_correct": 4,
+      "passing_cases": [
+        "dev-02",
+        "dev-09",
+        "dev-11",
+        "dev-16"
+      ],
+      "sleeve_not_visible": 1
+    },
+    "composite": {
+      "structure_correct": 4,
+      "passing_cases": [
+        "dev-02",
+        "dev-09",
+        "dev-11",
+        "dev-16"
+      ],
+      "sleeve_not_visible": 1
+    }
+  }
+}

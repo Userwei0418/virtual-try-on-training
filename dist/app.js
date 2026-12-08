@@ -3,7 +3,7 @@ import { createDemo, createRenderer } from "./render.js";
 import { createNeuralStream } from "./neural-stream.js";
 import { createNeuralStreamV30 } from "./neural-stream-v30.js";
 
-const fullFrameNeural = ["v30", "v31"].includes(document.body.dataset.neuralVersion);
+const fullFrameNeural = ["v30", "v31", "v41", "v43", "v50", "v51", "v60"].includes(document.body.dataset.neuralVersion);
 
 const ui = Object.fromEntries([
   "stage", "video", "camera", "demo", "occlusion", "mirror", "source-dot", "source-status",
@@ -25,6 +25,7 @@ let maskBusy = false;
 let posePoints = null;
 let lastLandmarks = null;
 let rendering = document.getElementById("render-mode").value;
+let selectedGarment = null;
 const isNeural = () => rendering === "neural" || rendering === "fashn_livemirror";
 let skin = null;
 let skinPixels = null;
@@ -62,6 +63,29 @@ const neural = neuralFactory(ui.stage, showStatus, (e2e, model, server, method) 
     showStatus(`${processing} ${model.toFixed(1)} ms · 本机往返 ${e2e.toFixed(1)} ms`);
   }
 }, ui["neural-overlay"]);
+
+if (isNeural() && neural.prewarm) {
+  if (window.requestIdleCallback) requestIdleCallback(() => { if (isNeural()) neural.prewarm(); }, {timeout: 650});
+  else setTimeout(() => { if (isNeural()) neural.prewarm(); }, 0);
+}
+
+const garmentPicker = document.getElementById("garment-picker");
+const garmentPreview = document.body.dataset.garmentPicker === "enabled"
+  || new URLSearchParams(location.search).get("garments") === "preview";
+if (garmentPicker && garmentPreview) {
+  garmentPicker.hidden = false;
+  import("./garment-picker-v60.js").then(({ mountGarmentPicker }) => mountGarmentPicker(garmentPicker, {
+    port: document.body.dataset.neuralPort,
+    onStatus: showStatus,
+    onPending: () => { if (rendering === "fashn_livemirror") neural.stop(); },
+    onSelect: id => {
+      selectedGarment = id;
+      document.querySelector(".garment-card").hidden = Boolean(id);
+      if (stream && rendering === "fashn_livemirror") neural.start(rendering, selectedGarment);
+      else if (id) showStatus("已选样衣，打开摄像头即可试穿。");
+    },
+  })).catch(error => showStatus(error.message));
+}
 
 function countFrame(now) {
   frames++;
@@ -166,7 +190,7 @@ async function toggleCamera() {
       }, { once: true });
     }
     setMode("camera");
-    if (isNeural()) neural.start(rendering);
+    if (isNeural()) neural.start(rendering, selectedGarment);
     if (ui.video.requestVideoFrameCallback) countVideoFrames();
     fpsStarted = performance.now();
     frames = 0;
@@ -458,7 +482,7 @@ document.getElementById("render-mode").addEventListener("change", event => {
   if (mode !== "camera") return;
   if (isNeural()) {
     ui.stage.getContext("2d").clearRect(0, 0, width, height);
-    neural.start(rendering);
+    neural.start(rendering, selectedGarment);
   } else {
     showStatus(rendering === "raw" ? "正在查看原画面" : "正在使用旧版 2D 网格");
   }

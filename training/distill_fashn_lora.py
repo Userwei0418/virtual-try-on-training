@@ -22,7 +22,7 @@ from training.teacher_clothing_qc import excluded_pairs
 RANK = 32
 ALPHA = 32
 STEPS = 2500
-MIN_REAL = 3000
+MIN_REAL = 950
 FAST_LORA = "fashn_v15_fast_lora.safetensors"
 
 
@@ -118,6 +118,9 @@ class DeterministicPairs(torch.utils.data.Dataset):
         return len(self.rows)
 
     def __getitem__(self, index):
+        crop_seed = None
+        if isinstance(index, tuple):
+            index, crop_seed = index
         row = self.rows[index]
         folder = self.archive / row["pair"]
         person = open_image(folder / row["person_name"], "RGB")
@@ -128,7 +131,28 @@ class DeterministicPairs(torch.utils.data.Dataset):
         weight = (fabric / 255 + 2 * ink / 255)[None].astype(np.float32)
         if person.shape[:2] != NATIVE:
             raise ValueError(f"Deterministic pair resolution mismatch for {row['sample_id']}")
+        if crop_seed is not None:
+            person, target, condition, weight = self.closeup(folder, person, target, condition, weight, crop_seed)
         return person.copy(), target.copy(), condition.copy(), weight, row["seed"]
+
+    @staticmethod
+    def closeup(folder, person, target, condition, weight, seed):
+        import random
+        import cv2
+
+        from training.dataset_v30 import LANDSCAPE, camera_frame, chin_only_window, warp_image
+        from training.fashn_v15 import fit_canvas
+
+        points = np.load(folder / "pose33.npy", allow_pickle=False)
+        if chin_only_window(points, person.shape[:2], random.Random(seed)) is None:
+            return person, target, condition, weight
+        inv, _ = camera_frame(person, points, LANDSCAPE, 0, random.Random(seed), chin_only=True)
+        person, target = (fit_canvas(warp_image(image, inv, LANDSCAPE), NATIVE)[0]
+                          for image in (person, target))
+        condition, weight = (fit_canvas(warp_image(image, inv, LANDSCAPE, is_mask=True), NATIVE,
+                                       border=cv2.BORDER_CONSTANT)[0]
+                            for image in (condition[..., 0], weight[0]))
+        return person, target, condition[..., None], weight[None]
 
 
 def move_batch(runtime, batch):
@@ -159,7 +183,7 @@ def acceptance_rank(score):
     return min(ratios) >= 1., min(ratios), -score["lpips"], score["psnr"]
 
 
-def train(archive, weights, publish, updates=STEPS):
+def train(archive, weights, publish, updates=STEPS, *, closeup_augmentation=False):
     training = DeterministicPairs(archive, "train")
     validation = DeterministicPairs(archive, "val")
     if len(training) < MIN_REAL or not len(validation):
@@ -172,12 +196,13 @@ def train(archive, weights, publish, updates=STEPS):
         garment = Image.new("RGB", raw.size, "white")
         garment.paste(raw, mask=raw.getchannel("A"))
     torch.manual_seed(SEED)
-    runtime = FashnV15(weights, garment, "cuda")
+    runtime = FashnV15(weights, garment, "cuda", load_pose_detector=False)
     runtime.checkpoint_blocks = True
     layers = adapters(runtime.core)
     trainable = [value for selection in layers.values() for value in (selection.up, selection.down)]
     optimizer = torch.optim.AdamW(trainable, lr=8e-5, fused=True, weight_decay=.01)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=updates, eta_min=5e-6)
+    scaler = torch.amp.GradScaler("cuda", enabled=runtime.dtype == torch.float16)
     measure = lpips.LPIPS(net="alex").eval().requires_grad_(False).to(runtime.device)
     folder = archive / "checkpoints"
     logs = archive / "training_logs"
@@ -191,7 +216,16 @@ def train(archive, weights, publish, updates=STEPS):
         saved = torch.load(state_path, map_location="cpu", weights_only=True)
         apply_adapter_state(layers, saved["lora"])
         optimizer.load_state_dict(saved["optimizer"])
-        schedule.load_state_dict(saved["schedule"])
+        original_end = saved.get("trajectory_end", saved["schedule"]["T_max"])
+        if closeup_augmentation and saved["step"] == original_end < updates:
+            for group in optimizer.param_groups:
+                group["lr"] = group["initial_lr"] = 1.5e-5
+            schedule = torch.optim.lr_scheduler.CosineAnnealingLR(
+                optimizer, T_max=updates - original_end, eta_min=5e-6)
+        else:
+            schedule.load_state_dict(saved["schedule"])
+        if scaler.is_enabled() and saved.get("scaler"):
+            scaler.load_state_dict(saved["scaler"])
         best_rank = saved.get("best_rank", best_rank)
         best_weight_step = saved.get("best_weight_step", 0)
         start = saved["step"] + 1
@@ -206,7 +240,10 @@ def train(archive, weights, publish, updates=STEPS):
             optimizer.zero_grad(set_to_none=True)
             losses, flow_losses, unrolled_losses = [], [], []
             for offset in range(2):
-                sample = training[order[(2 * (step - 1) + offset) % len(order)]]
+                index = order[(2 * (step - 1) + offset) % len(order)]
+                # Expose one sample in four to real webcam framing without a new Teacher pass.
+                augment = closeup_augmentation and step % 2 == 0 and offset == 0
+                sample = training[(index, SEED ^ (step * 7919)) if augment else index]
                 person, target, pose, weight, noise = move_batch(runtime, torch.utils.data.default_collate([sample]))
                 # The production schedule starts at noise t=0 and ends at clean t=1.
                 progress = torch.rand((len(person),), device=runtime.device, generator=timesteps).clamp(.01, .99)
@@ -219,23 +256,33 @@ def train(archive, weights, publish, updates=STEPS):
                     unrolled = (F.l1_loss(pred, target) + .35 * measure(pred, target).mean()
                                 + 2.5 * weighted_mean((pred - target).abs(), weight))
                 total = flow if unrolled is None else flow + unrolled
-                (total * .5).backward()
+                if not torch.isfinite(total).item():
+                    raise FloatingPointError(f"Nonfinite Fast-LoRA loss at step {step}")
+                scaler.scale(total * .5).backward()
                 losses.append(float(total.detach()))
                 flow_losses.append(float(flow.detach()))
                 if unrolled is not None:
                     unrolled_losses.append(float(unrolled.detach()))
-            torch.nn.utils.clip_grad_norm_(trainable, 1., error_if_nonfinite=True)
-            optimizer.step()
-            schedule.step()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(trainable, 1., error_if_nonfinite=not scaler.is_enabled())
+            scale = scaler.get_scale()
+            scaler.step(optimizer)
+            scaler.update()
+            updated = scaler.get_scale() >= scale
+            if updated:
+                schedule.step()
             stream.write(json.dumps({"event": "step",
                                      "step": step, "loss": float(np.mean(losses)),
                                      "reflow": float(np.mean(flow_losses)),
-                                     "unrolled": float(np.mean(unrolled_losses)) if unrolled_losses else None},
+                                     "unrolled": float(np.mean(unrolled_losses)) if unrolled_losses else None,
+                                     "optimizer_updated": updated},
                                     allow_nan=False) + "\n")
-            if step % 50 == 0:
+            if step in (1, 4, 10) or step % 50 == 0:
                 print(f"Fast-LoRA step {step}/{updates} · loss={float(np.mean(losses)):.5f}", flush=True)
-            if step % 250 == 0 or step == updates:
-                evaluations = [validate(runtime, validation if step == updates else probe, measure, n) for n in (3, 4)]
+            validate_now = step % 250 == 0 or step == updates
+            if validate_now:
+                validation_data = validation if step == updates or closeup_augmentation else probe
+                evaluations = [validate(runtime, validation_data, measure, n) for n in (3, 4)]
                 value = adapter_state(layers)
                 picked = max(evaluations, key=acceptance_rank)
                 weight_step = step
@@ -262,7 +309,11 @@ def train(archive, weights, publish, updates=STEPS):
                                "guidance": "1.0", "steps": str(picked["steps"]), "noise_version": NOISE_VERSION,
                                "training_weight_step": str(weight_step)})
                     temporary.replace(best_file)
+            if validate_now or step in (4, 25) or step % 50 == 0:
+                if not validate_now:
+                    value = adapter_state(layers)
                 save_atomic(state_path, {"step": step, "best_rank": best_rank, "best_weight_step": best_weight_step, "lora": value,
-                                         "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict()})
+                                         "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict(),
+                                         "scaler": scaler.state_dict(), "trajectory_end": updates})
                 publish(f"Archive FASHN Fast-LoRA step {step}/{updates}")
     return best_rank

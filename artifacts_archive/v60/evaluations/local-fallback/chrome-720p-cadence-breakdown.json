@@ -1,0 +1,14 @@
+{
+  "worst_five_seconds": {
+    "start_ms": 890.5999999046326,
+    "camera_paints": 130,
+    "sent_frames": 91,
+    "distinct_tracking_replies": 88,
+    "tracking_paints": 87
+  },
+  "all_source_tracking_reply_count": 561,
+  "longest_reply_gap_ms": 1249.7000000476837,
+  "reported_tracking_frame_model_p95_ms": 59.08457069396971,
+  "reported_server_frame_p95_ms": 242.0106063842773,
+  "frame_median_waiting_for_server_or_tracking_ms": 46.042521238327026
+}

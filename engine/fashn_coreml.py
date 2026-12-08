@@ -1,4 +1,5 @@
 """FP16 FASHN Fast-LoRA on Core ML CPU/Neural Engine for the local keyframe worker."""
+from collections import OrderedDict
 import fcntl
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,7 +15,8 @@ from torch.nn import functional as F
 
 from training.archive import sha256, write_json
 from training.distill_fashn_lora import adapter_target
-from training.fashn_v15 import BASE_SHA256, NOISE_VERSION, FashnV15, fit_canvas, pack_noise, upstream
+from training.fashn_v15 import (BASE_SHA256, GARMENT_CACHE_SIZE, NOISE_VERSION, FashnV15, fit_canvas,
+                              check_keyframe_cancelled, garment_identity, native_rope_grid, pack_noise, upstream)
 
 HIDDEN, HEADS = 1280, 10
 FP16 = np.float16
@@ -106,9 +108,10 @@ def load_part(net, weights, prefix, adapters=None, rank=0, scale=1.):
     return net.eval().requires_grad_(False)
 
 
-def positions(modules, shape):
+def positions(modules, shape, rope_scale=1.):
     height, width = (size // 12 for size in shape)
     _, ids = modules.prepare(torch.empty((1, 1, height, width)))
+    ids = native_rope_grid(ids, shape, 12, rope_scale)
     embed = modules.EmbedND(128, 10000, (16, 56, 56))
     return embed(ids), embed(torch.cat((ids, ids), 1))
 
@@ -130,8 +133,8 @@ def convert_part(package, module, examples, inputs, outputs):
     print(f"Prepared FASHN Core ML {package.stem}", flush=True)
 
 
-def compile_segments(weights, lora, directory, modules, shape, count, rank, scale):
-    original, combined = positions(modules, shape)
+def compile_segments(weights, lora, directory, modules, shape, count, rank, scale, rope_scale=1.):
+    original, combined = positions(modules, shape, rope_scale)
     conditioning = torch.zeros((1, HIDDEN))
     patch = torch.zeros((1, count, HIDDEN))
     both = torch.zeros((1, 2 * count, HIDDEN))
@@ -161,19 +164,27 @@ def compile_segments(weights, lora, directory, modules, shape, count, rank, scal
 
 
 class FashnCoreML:
-    def __init__(self, weights, lora, garment, shape, source, cache):
+    def __init__(self, weights, lora, garment, shape, source, cache, *, agnostic_mode=None):
         modules, pose, self.utils = upstream(source)
-        self.shape = shape
+        self.modules, self.shape = modules, tuple(shape)
+        self.agnostic_mode = agnostic_mode
+        self.agnostic_parser = self.agnostic_poses = None
+        self.pad_mode = "zero" if agnostic_mode == "v53" else "legacy"
+        self.device, self.dtype = "cpu", torch.float16
+        rope_scale = 1.5 if agnostic_mode == "v53" and self.shape == (576, 384) else 1.
         self.count = (shape[0] // 12) * (shape[1] // 12)
         with safe_open(lora, framework="pt") as file:
             self.settings = file.metadata() or {}
         if (self.settings.get("base_sha256") != BASE_SHA256 or self.settings.get("noise_version") != NOISE_VERSION
                 or self.settings.get("guidance") != "1.0" or self.settings.get("steps") not in ("3", "4")):
             raise ValueError("Fast-LoRA must match the pinned FASHN base, portable seed and 3–4 step sampler")
+        if agnostic_mode and (self.settings.get("agnostic_mode"), self.settings.get("pad_mode")) != (agnostic_mode, "zero"):
+            raise ValueError("Core ML adapter does not match agnostic conditioning")
         self.steps = int(self.settings["steps"])
         self.schedule = self.utils.get_rf_schedule(num_steps=self.steps, mu=1.5)
         self.lora_sha256 = sha256(lora)
-        directory = cache / f"{self.lora_sha256}-{shape[0]}x{shape[1]}-v1"
+        suffix = "-agnostic" if agnostic_mode else ""
+        directory = cache / f"{self.lora_sha256}-{shape[0]}x{shape[1]}-v1{suffix}"
         directory.mkdir(parents=True, exist_ok=True)
         weights_file = weights / "model.safetensors"
         with (directory / ".lock").open("a+b") as lock:
@@ -184,7 +195,7 @@ class FashnCoreML:
             if not ready.is_file() or not all(package.is_dir() for package in packages):
                 rank = int(self.settings["rank"])
                 scale = float(self.settings["alpha"]) / rank
-                compile_segments(weights_file, lora, directory, modules, self.shape, self.count, rank, scale)
+                compile_segments(weights_file, lora, directory, modules, self.shape, self.count, rank, scale, rope_scale)
                 write_json(ready, {"lora_sha256": self.lora_sha256, "base_sha256": BASE_SHA256, "shape": list(shape)})
 
         self.detector = pose.DWposeDetector(checkpoints_dir=str(weights / "dwpose"), device="cpu")
@@ -194,15 +205,13 @@ class FashnCoreML:
             for first in range(0, depth, 2)] for category, depth in SUBSETS}
         with safe_open(weights_file, framework="pt", device="cpu") as file:
             self.x_embedder = load_part(modules.PatchEmbed(shape, 12, 7, HIDDEN, flatten=False), file, "x_embedder")
-            garment_embedder = load_part(modules.PatchEmbed(shape, 12, 4, HIDDEN, flatten=False), file, "garment_embedder")
+            self.garment_embedder = load_part(modules.PatchEmbed(shape, 12, 4, HIDDEN, flatten=False), file, "garment_embedder")
             embed_time = load_part(modules.TimestepEmbedder(HIDDEN), file, "t_embedder")
             self.final_layer = load_part(modules.LastLayer(HIDDEN, 432), file, "final_layer")
             tag = file.get_tensor("y_embedder.weight")[1:2].half()
+        self._garment_cache = OrderedDict()
+        self.set_garment(garment)
         with torch.inference_mode():
-            pixels, _ = fit_canvas(np.asarray(garment.convert("RGB")), shape, border=cv2.BORDER_REFLECT_101)
-            flat = self.tensor(pixels[None]).float()
-            flat_pose = torch.full((1, 1, *shape), -1.)
-            self.flat = garment_embedder(torch.cat((flat, flat_pose), 1)).flatten(2).transpose(1, 2).half().numpy()
             self.conditions = []
             for time in self.schedule[:-1]:
                 stamp = modules.timestep_embedding(torch.tensor([time], dtype=torch.float16), 256)
@@ -210,14 +219,39 @@ class FashnCoreML:
                 vector = embed_time.mlp.out_layer(F.silu(encoded).float()).half() + tag
                 self.conditions.append(vector.numpy())
 
+    @torch.inference_mode()
+    def set_garment(self, garment):
+        key = garment_identity(garment)
+        hit = key in self._garment_cache
+        if hit:
+            self._garment_cache.move_to_end(key)
+        else:
+            rgba = garment.convert("RGBA")
+            rgb = Image.new("RGB", rgba.size, "white")
+            rgb.paste(rgba, mask=rgba.getchannel("A"))
+            border = cv2.BORDER_CONSTANT if self.pad_mode == "zero" else cv2.BORDER_REFLECT_101
+            pixels, _ = fit_canvas(np.asarray(rgb), self.shape, border=border)
+            colors = self.tensor(pixels[None]).float()
+            pose = torch.full((1, 1, *self.shape), -1.)
+            tokens = self.garment_embedder(torch.cat((colors, pose), 1)).flatten(2).transpose(1, 2)
+            self._garment_cache[key] = tokens.half().numpy()
+            if len(self._garment_cache) > GARMENT_CACHE_SIZE:
+                self._garment_cache.popitem(last=False)
+        self.flat = self._garment_cache[key]
+        self.garment_sha256 = key
+        return hit
+
     @staticmethod
     def tensor(images):
-        return torch.from_numpy(images).permute(0, 3, 1, 2).float().div(127.5).sub(1).half()
+        return torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2).float().div(127.5).sub(1).half()
 
     @torch.inference_mode()
-    def euler(self, noise, person, pose):
+    def euler(self, noise, person, pose, steps=None, guidance=1., *, cancelled=None):
+        if steps not in (None, self.steps) or guidance != 1.:
+            raise ValueError("Core ML accepts only its configured CFG-free sampling schedule")
         value = noise
         for t, end, vector in zip(self.schedule[:-1], self.schedule[1:], self.conditions, strict=True):
+            check_keyframe_cancelled(cancelled)
             image = self.x_embedder(torch.cat((value, person, pose), 1).float()).flatten(2).transpose(1, 2).half().numpy()
             garment = self.flat
             for model in self.segments["x_patch_mixer"]:
@@ -235,10 +269,14 @@ class FashnCoreML:
             value = value + (end - t) * magnitude
         return value
 
-    def generate(self, images, seeds, steps, guidance=1.):
+    zero_padded_condition = FashnV15.zero_padded_condition
+    generate_agnostic = FashnV15.generate_agnostic
+    images = staticmethod(FashnV15.images)
+
+    def generate(self, images, seeds, steps, guidance=1., *, top_anchored=None, align_pose=None, cancelled=None):
         if len(images) != 1 or len(seeds) != 1 or steps != self.steps or guidance != 1.:
             raise ValueError("The Core ML worker expects one frame using the selected CFG-free schedule")
-        person, points, padding = FashnV15.condition_pixels(self, images)
+        person, points, padding = FashnV15.condition_pixels(self, images, top_anchored=top_anchored, align_pose=align_pose)
         noise = pack_noise(seeds, self.shape, "cpu", torch.float16)
-        value = self.euler(noise, self.tensor(person), self.tensor(points))
+        value = self.euler(noise, self.tensor(person), self.tensor(points), cancelled=cancelled)
         return FashnV15.images(value, padding, [images[0].shape[:2]]), points

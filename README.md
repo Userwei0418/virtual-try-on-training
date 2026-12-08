@@ -1,39 +1,47 @@
 # 实时试衣镜
 
-在 Chrome 打开本机地址 `http://127.0.0.1:8768/`。页面默认播放示范动作，点击「打开摄像头」后由 Chrome 请求设备权限。让双肩和腰部入镜，把手抬到胸前，再切换「手臂遮挡」对照。
+在 Chrome 打开 [本机试衣镜](http://127.0.0.1:8768/)，点击「打开摄像头」，让双肩、手肘和腰上方入镜。[任意上衣预览](http://127.0.0.1:8768/?garments=preview) 可从样衣库选择，也可导入 PNG 或 JPEG。
 
-## 重启本机预览
+## 当前架构
 
-在本目录运行 `python3 -m http.server 8768 --bind 127.0.0.1 --directory dist`。服务只监听本机。姿态和分割模型、上衣纹理、遮挡模型都由本机静态文件提供。摄像头只提供视频轨道，代码没有上传、录制或保存摄像头画面的路径。
+V4.3.1 LiveMirror 异步生成 FASHN VTON v1.5 关键帧。M5 优先使用 MLX，也支持 PyTorch MPS。已有远程 CUDA worker 时可以显式连接。浏览器保留 720p 原视频，使用 MediaPipe 姿态、局部光流、RGBA 遮挡和前后关键帧过渡追踪衣服。30 FPS 是光流显示目标。独立 M5 回放实测显示 29.19 FPS，试衣更新平均 27.33 FPS，最慢五秒 22.60 FPS。
 
-## 训练和实现
+V6.0 样衣接口按图片哈希缓存服饰条件。工作区候选版复用浏览器姿态 Worker，以服饰会话隔离旧帧。严格符合纯色棚拍条件的图片使用快速去背，复杂背景走本机 BiRefNet。独立五次切换回放测到零旧衣帧，两次超过该轮 9.12 秒的关键帧间隔。服务端及浏览器帧率以实际验收记录为准。 [本机回放](artifacts_archive/v60/evaluations/local-fallback/chrome-720p-final-replay.json) · [换衣回放](artifacts_archive/v60/evaluations/local-fallback/picker-halfbody-verified.json)
 
-- [Colab 训练笔记本](https://colab.research.google.com/drive/1nfjZpmQGlqPtUqgVkeDSX3v0lETrOa_8?hl=zh-cn)
-- `training/train_occlusion.py` 在 Colab CPU 训练一个 81 参数的前景手臂分类器，用 18,000 个合成手臂片段训练，5,000 个独立合成片段测试。测试集准确率 94.70%，F1 为 0.9361。这不是摄像头实景准确率。
-- `dist/assets/occlusion-model.json` 是 Colab 导出的模型，由前端直接做前向计算。MediaPipe 在后台线程提供人体姿态和裸露皮肤分割，WebGL 绘制服饰网格，Canvas 完成像素合成。跟踪器与分割来自 Google 的预训练模型。
-- 当前体验面向单人上半身、正面和小幅侧身。裸露的手臂和手部由分割辅助，长袖遮挡、快速转身和布料垂坠仍需实景验证。
-- 当前上衣是内置 ImageGen 生成的照片纹理，保留透明边缘。实拍模式从摄像头衣物区域提取褶皱的亮暗，并用分割蒙版柔化衣领、侧边和下摆。旧版纹理仍可通过 `training/draw_demo_garment.py` 重新生成。
+## M5 启动
 
-## 样衣贴图
+命令在仓库根目录运行。使用项目的 `.venv`，本机须备齐固定 FASHN v1.5 源码 `.cache/fashn-src/src/fashn_vton`、基础权重与 DWPose `.cache/v4-fashn-weights`、Step-1250 权重 `artifacts_archive/v40/checkpoints/fashn_v15_fast_lora.safetensors`、样衣库 `data/garments_v60` 和 BiRefNet 模型 `.cache/v60/birefnet-lite.onnx`。Git 里程碑保存代码与获准评测证据，运行资源按已有来源在本机准备。基础权重和适配器的 SHA-256 见 [V6.0 规范](ALGORITHM_SPEC_V6_0_ANY_GARMENT.md)。
 
-`dist/assets/field-tee-photo.png`，使用内置 ImageGen，以旧版上衣为参考。
+分别在终端执行以下命令，确认 8769 只运行一个 FASHN 进程。
 
-~~~text
-Use case: sketch-to-render. Edit target is the attached flat T-shirt diagram, used as the silhouette and graphic placement reference. Turn it into a premium, physically photographed flat-lay clothing cutout for a webcam try-on texture. Straight-on overhead, fully visible, centered, both sleeve cuffs and full hem visible, symmetrical geometry, preserve the broad sleeve angle, neckline and sides closely to the reference. Only one real graphite-charcoal heavy cotton crew-neck short-sleeved shirt, with visible cotton knit, genuine stitched seams and ribbed collar, subtle soft folds under sleeves and near the hem, restrained fabric sheen, and a small warm rust-orange twin mountain chest print. Use soft neutral diffuse studio lighting with detail across the dark fabric. Transparent background and true alpha, no drop shadow outside the edge, no hanger, no model, no hands, no other props, no watermark. Do not place any typography on the shirt. This is a physical product photograph with fine textile texture.
-~~~
+```sh
+.venv/bin/python -m http.server 8768 --bind 127.0.0.1 --directory dist
+```
 
-## PF-WarpTryOn-Lite 实时神经试衣
+```sh
+bash engine/run_local_tryon.sh serve 8769
+curl -fsS http://127.0.0.1:8769/health
+```
 
-[六姿态盲测页](http://127.0.0.1:8768/benchmark/neural.html)会根据落盘结果显示原图、旧版 2D 网格、学生模型和 FASHN Teacher。待训练或待生成图标识对应的空缺。原 FASHN 对照页仍可访问。
+恢复 V4.3.1 配置时，先结束该端口现有进程，再执行 `bash engine/run_local_tryon.sh rollback 8769`。已存在可访问的 CUDA worker 时，可用 `.venv/bin/python -m engine.realtime_v30 --port 8769 --livemirror-standalone --remote-gpu-url http://127.0.0.1:8781` 连接。此命令只连接已有 worker。
 
-训练入口位于 `training/colab_job.py`。[V1.1](ALGORITHM_SPEC_V1_1_PATCH.md) 先核对照片级源池、六张盲测隔离及实际 GPU，支持 H100、A100 和 L4。Stage 1 每批通过 Git LFS 保存配对和 QC，Stage 2 跑 15 轮稠密流预热和 60 轮联合训练，每 10 轮同步 Phase B 状态。训练结束后导出已融合 BatchNorm 的 MPS FP16 权重。
+## 本机回放与测试
 
-本机安装并登录官方 Colab CLI 后，可运行 `.venv/bin/python -m training.launch_colab`。运行记录写入 `runs/v11-*` 分支。本机 Colab Monitor 可用 `--log-dir .cache/colab-monitor-logs` 读取训练日志。
+上一轮留下了 1280×720 的本地 Y4M 样例 `.cache/v60/local-serving/half-body-flow-720p.y4m` 和棚拍上传图 `.cache/v60/upload-test.jpg`。使用原样例可比较同一相机流和同一商品的指标。运行回放前结束其他测试模型进程。
 
-本机服务入口是 `engine/realtime_server.py`，监听 `127.0.0.1:8769`。Chrome 只发送当前上半身裁切和姿态点，通过独立视图比较原画面、旧版网格、神经试衣。服务使用已导出的 `artifacts_archive/checkpoints/pf_warptryon_m5_fp16.safetensors` 作为默认权重。如果权重缺失，神经试衣会显示等待状态。正式权重进入本机后执行 `engine/evaluate_student.py` 生成静态和 90 帧验收产物，再实测 Chrome 摄像头端到端帧率。
+```sh
+.venv/bin/python -m engine.bench_garment_switch_v60 --headful \
+  --clip .cache/v60/local-serving/half-body-flow-720p.y4m \
+  --upload .cache/v60/upload-test.jpg --steady-seconds 40 \
+  --output .cache/v60/chrome-switch.json
+.venv/bin/python -m unittest engine.test_garments_v60 engine.test_livemirror_motion \
+  training.test_teacher_v60_qc training.test_agnostic_v53
+```
 
-V1.1 的六姿态页面和 90 帧指标可用 `.venv/bin/python -m engine.evaluate_student --clip artifacts_archive/datasets/sources/temporal_persp_90f --publish-dir dist/benchmark/v11` 生成。
+## V6.0 画质与训练证据
 
-训练素材来源、种子、笔记本、实际 GPU 预检和 SHA-256 清单见 `artifacts_archive/`。V1.1 使用照片级主池及透视 CG 补充，并保留六张独立盲测照。早期正交 CG 已在数据清单标记为 `deprecated_ortho_cg`。未训练骨架的参数布局和 WebSocket 性能测试单独保存。
+- 100 张原生 R1–R5 对照中，官方无灰遮罩改善 23 号袖型及 32 号印花。六张正常半身照上，官方配方通过 4/6，灰遮罩通过 3/6。Hybrid 默认 864×576、20 步、无灰遮罩，针对长袖外套换无袖启用轮廓擦除。MLX 对官方 PyTorch 的原始 ROI PSNR 中位数为 46.85 dB。宽画面难例仍只通过 1/6，批量打标仍受质量门限制。 [原生对照](artifacts_archive/v60/evaluations/teacher-native-reference/summary.json) · [难例](artifacts_archive/v60/evaluations/hybrid-official-wider/wider-comparison.jpg)
+- Step-1250 在 18 件开发样衣上，四步和三步各通过 4/18。相对同一 Teacher 的 LPIPS 中位数分别为 0.1313 和 0.1568，耗时分别为 14.41 和 10.60 秒。 [开发集对照](artifacts_archive/v60/evaluations/hybrid-dev18/teacher-student-overview.jpg)
+- M5 MLX BF16 的 rank-32 单次速度监督更新在 576×384 为 8.58 秒、2.96 GiB，在 864×576 为 26.04 秒、3.78 GiB。完整三步与感知损失的训练吞吐单独测量。 [训练实测](artifacts_archive/v60/evaluations/hybrid-dev18/smd-paired-summary.json)
 
-克隆仓库或切换到训练分支后，在仓库目录运行 `git lfs install --local` 和 `git lfs pull`。运行 `python3.12 -m training.archive --restore-sources` 恢复源帧并核对归档 SHA-256。带 Teacher 数据的训练分支可使用安装了 `zstandard` 的环境运行 `python -m training.repo_sync`，一并恢复 QC 前后的 Teacher 数据。
+早期 PF-WarpTryOn-Lite 和单件山峰 T 恤训练的设计与盲测入口见 [V1.1 规范](ALGORITHM_SPEC_V1_1_PATCH.md)。本机多衣训练的标签、上线与留出验收见 [V6.0 规范](ALGORITHM_SPEC_V6_0_ANY_GARMENT.md)。

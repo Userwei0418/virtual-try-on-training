@@ -65,3 +65,13 @@ button:disabled { cursor: wait; opacity: .55; }
   .source-controls { margin: 0; }
   .model-meta { grid-column: 1 / -1; }
 }
+
+.garment-picker:not([hidden]) { display: grid; gap: 12px; }
+.garment-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.garment-grid button { padding: 4px; background: #e5e5e7; border: 2px solid transparent; border-radius: 6px; aspect-ratio: 1; }
+.garment-grid button[aria-pressed="true"] { border-color: #f49b62; }
+.garment-swatch img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.garment-pages { display: flex; justify-content: space-between; gap: 8px; }
+.garment-upload { display: grid; gap: 5px; }
+.garment-upload input { min-width: 0; }
+.garment-card[hidden] { display: none; }

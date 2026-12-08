@@ -1,0 +1,471 @@
+{
+  "padding": "white_replicate",
+  "pairs_reviewed": 16,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "steps": 20,
+  "guidance": 1.5,
+  "summary_sha256": "a53119c6567eff0a92bd3b12298d01bb81ca7b74f7fbb2fa67150c75e52feeb6",
+  "controlled_followup_renders": 6,
+  "black_spill_cases": {
+    "A": 6,
+    "B": 2,
+    "C": 0,
+    "D": 6
+  },
+  "structure_visual_passes": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+  },
+  "unmasked_person_probe_background_psnr_db": {
+    "4": 10.142220960576864,
+    "59": 16.200236792727033
+  },
+  "padding_evidence_passed": true,
+  "garment_structure_gate_passed": false,
+  "native_teacher_calibrated": false,
+  "resume_ready": false,
+  "gate_reasons": [
+    "Only one of 16 pairs preserved both neckline and sleeves in the selected padding profile.",
+    "Disabling the gray agnostic mask in two probes restored shoulder coverage but failed raw background PSNR on both.",
+    "The native 864×576 corrected recipe still requires an approved calibration.",
+    "Wider Hybrid diagnostic passed 1/6 joint structure reviews, with unresolved sleeveless construction and occluder defects."
+  ],
+  "native_reference_status": {
+    "completed_modes": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "native_canvas_hw": [
+      864,
+      576
+    ],
+    "primary_structure_passes": {
+      "R1": 3,
+      "R2": 2,
+      "R3": 3,
+      "R4": 2,
+      "R5": 3
+    },
+    "control_structure_passes": {
+      "R1": 1,
+      "R2": 1,
+      "R3": 1,
+      "R4": 1,
+      "R5": 1
+    },
+    "both_raw_and_composite_same_count": true,
+    "minimum_to_select_official_recipe": 12,
+    "decision": "user selected native Hybrid Official Teacher for the wider follow-up; production dataset gate remains closed",
+    "review_path": "teacher-native-reference/visual-review.json",
+    "r5_primary_reviewed": 16,
+    "summary_path": "teacher-native-reference/summary.json",
+    "r1_r5_structure_matches": 20,
+    "r1_r5_raw_psnr_db_median": 46.85463333129883
+  },
+  "hybrid_profile": {
+    "canvas_hw": [
+      864,
+      576
+    ],
+    "teacher_steps": 20,
+    "guidance": 1.5,
+    "pose_input": "unmasked matched ROI",
+    "garment_photo_type": "flat-lay",
+    "default_person_condition": "maskless",
+    "narrower_target_exception": "contour erasure for sleeveless target over confirmed long sleeves or outerwear",
+    "wider_fixtures": [
+      4,
+      35,
+      50,
+      56,
+      52,
+      63
+    ],
+    "dev_garments": 18,
+    "release_calibrated": false,
+    "wider_gate_path": "hybrid-official-wider/gate-summary.json",
+    "wider_visual_structure_passes": 1,
+    "local_experiment": "selected by user for local development; not qualified for batch labels"
+  },
+  "paired_half_body_review": {
+    "case_ids": [
+      7,
+      18,
+      23,
+      27,
+      29,
+      32
+    ],
+    "variants": {
+      "R1": {
+        "raw": {
+          "structure_correct": 4,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "partial",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "fail",
+              "sleeve": "pass",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "partial"
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 4,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "partial",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "fail",
+              "sleeve": "pass",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "partial"
+            }
+          }
+        }
+      },
+      "R2": {
+        "raw": {
+          "structure_correct": 3,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "fail",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "fail",
+              "sleeve": "partial",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "fail",
+              "print": "pass"
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 3,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "fail",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "fail",
+              "sleeve": "partial",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "fail",
+              "print": "pass"
+            }
+          }
+        }
+      },
+      "R3": {
+        "raw": {
+          "structure_correct": 4,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "fail",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "partial",
+              "sleeve": "pass",
+              "print": "fail"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 4,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "fail",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "partial",
+              "sleeve": "pass",
+              "print": "fail"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            }
+          }
+        }
+      },
+      "R4": {
+        "raw": {
+          "structure_correct": 3,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "fail",
+              "print": "fail"
+            },
+            "18": {
+              "neckline": "fail",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "partial",
+              "sleeve": "fail",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "partial"
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 3,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "fail",
+              "print": "fail"
+            },
+            "18": {
+              "neckline": "fail",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "partial",
+              "sleeve": "fail",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "partial"
+            }
+          }
+        }
+      },
+      "R5": {
+        "raw": {
+          "structure_correct": 4,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "partial",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "fail",
+              "sleeve": "pass",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "partial"
+            }
+          }
+        },
+        "composite": {
+          "structure_correct": 4,
+          "ratings": {
+            "7": {
+              "neckline": "fail",
+              "sleeve": "partial",
+              "print": "partial"
+            },
+            "18": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "pass"
+            },
+            "23": {
+              "neckline": "fail",
+              "sleeve": "pass",
+              "print": "partial"
+            },
+            "27": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "29": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "not_applicable"
+            },
+            "32": {
+              "neckline": "pass",
+              "sleeve": "pass",
+              "print": "partial"
+            }
+          }
+        }
+      }
+    },
+    "recounts_full_sample": false
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "comparison": "Raw ROI metrics against the 20-step Teacher. Human visual scores use composited results and the original garment.",
+  "cases": 18,
+  "modes": {
+    "teacher": {
+      "p50_model_seconds": 163.34991579153575,
+      "structure_correct": 4,
+      "sleeve_unobservable": 1,
+      "matching_structure_cases": [
+        "dev-02",
+        "dev-09",
+        "dev-11",
+        "dev-16"
+      ]
+    },
+    "student4": {
+      "p50_model_seconds": 14.41423493786715,
+      "structure_correct": 4,
+      "sleeve_unobservable": 1,
+      "matching_structure_cases": [
+        "dev-02",
+        "dev-09",
+        "dev-11",
+        "dev-16"
+      ],
+      "psnr_db_raw_roi": 24.85310617921936,
+      "ssim_raw_roi": 0.8660782022962643,
+      "lpips_raw_roi": 0.1313118189573288
+    },
+    "student3": {
+      "p50_model_seconds": 10.60114285396412,
+      "structure_correct": 4,
+      "sleeve_unobservable": 1,
+      "matching_structure_cases": [
+        "dev-02",
+        "dev-09",
+        "dev-11",
+        "dev-16"
+      ],
+      "psnr_db_raw_roi": 23.588365701827634,
+      "ssim_raw_roi": 0.8513457644292028,
+      "lpips_raw_roi": 0.1567671149969101
+    }
+  },
+  "paired_student4_better_psnr_count": 16,
+  "paired_student4_better_lpips_count": 17
+}

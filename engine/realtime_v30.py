@@ -4,16 +4,20 @@ from __future__ import annotations
 import argparse
 import json
 import asyncio
+import logging
 from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from hashlib import sha256 as digest
 import os
 from pathlib import Path
 import struct
 import sys
 from time import perf_counter
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 import numpy as np
 from PIL import Image
 from safetensors import safe_open
@@ -77,13 +81,21 @@ def garment_grid(points, anchors, geometry, height, width, coefficients):
 
 
 def patch_payload(patch, width, height):
+    pixels = np.frombuffer(patch, dtype=np.uint8).reshape(height, width, 4)
+    return bounded_patch_payload(pixels, width, height, 0, 0)
+
+
+def bounded_patch_payload(pixels, width, height, offset_x, offset_y):
     import cv2
 
-    pixels = np.frombuffer(patch, dtype=np.uint8).reshape(height, width, 4)
+    if not pixels.size:
+        return PATCH_BOUNDS.pack(0, 0, 0, 0)
     x, y, w, h = cv2.boundingRect(pixels[..., 3])
-    if w * h * 4 + PATCH_BOUNDS.size >= len(patch):
-        return patch
-    return PATCH_BOUNDS.pack(x, y, w, h) + pixels[y:y + h, x:x + w].tobytes()
+    if not w or not h:
+        return PATCH_BOUNDS.pack(0, 0, 0, 0)
+    if w == width and h == height:
+        return pixels.tobytes()
+    return PATCH_BOUNDS.pack(x + offset_x, y + offset_y, w, h) + pixels[y:y + h, x:x + w].tobytes()
 
 
 class RealtimeEngineV30:
@@ -217,7 +229,11 @@ def decode_request(packet, protocol=PROTO):
     return w, h, frame_id, sent, pixels.copy(), coords.copy() if coords is not None else None, parse
 
 
-def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_scale=None, synthesis_scale=None):
+def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_scale=None, synthesis_scale=None,
+                   garment_library=None):
+    standalone = weights is None
+    if standalone and keyframe_renderer is None:
+        raise ValueError("Standalone LiveMirror needs FASHN weights or a keyframe worker")
     @asynccontextmanager
     async def lifespan(app):
         if keyframe_renderer:
@@ -228,26 +244,99 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             prioritize_live_tracking()
             asyncio.get_running_loop().set_default_executor(
                 ThreadPoolExecutor(max_workers=4, initializer=prioritize_live_tracking))
-        app.state.engine = await asyncio.to_thread(RealtimeEngineV30, weights, raft_scale=raft_scale,
-                                                   synthesis_scale=synthesis_scale)
-        if app.state.engine.semantic:
+        app.state.engine = None if standalone else await asyncio.to_thread(
+            RealtimeEngineV30, weights, raft_scale=raft_scale, synthesis_scale=synthesis_scale)
+        if standalone or app.state.engine.semantic:
             from training.real_sources_v31 import SemanticParser
             app.state.native_parser = await asyncio.to_thread(SemanticParser)
+            if keyframe_renderer is not None and keyframe_renderer.semantic_parser is None:
+                keyframe_renderer.semantic_parser = app.state.native_parser
         app.state.gpu = asyncio.Lock()
         app.state.times = defaultdict(lambda: deque(maxlen=600))
         app.state.keyframes = deque(maxlen=600)
-        yield
+        app.state.switch_trace = deque(maxlen=120)
+        app.state.switch_trace_progress = deque(maxlen=40)
+        app.state.keyframe_warmup = None
+        if keyframe_renderer:
+            keyframe_renderer.start()
+        try:
+            if getattr(keyframe_renderer, "warm_on_start", False):
+                warmup = asyncio.get_running_loop().run_in_executor(keyframe_renderer.executor, keyframe_renderer.warm_local)
+                app.state.keyframe_warmup = warmup
+                def check_warmup(task):
+                    if not task.cancelled() and (error := task.exception()) is not None:
+                        logging.getLogger(__name__).warning("Local keyframe warmup failed: %s", error)
+
+                warmup.add_done_callback(check_warmup)
+            yield
+        finally:
+            if keyframe_renderer:
+                keyframe_renderer.close()
 
     app = FastAPI(lifespan=lifespan)
+    if garment_library is not None:
+        from engine.garment_library import garment_bytes
+
+        app.add_middleware(CORSMiddleware, allow_origins=sorted(origins), allow_methods=["GET", "POST"],
+                           allow_headers=["Content-Type"])
+
+        @app.get("/garments")
+        async def garments():
+            return garment_library.list()
+
+        @app.get("/garments/{identifier}")
+        async def garment_preview(identifier: str):
+            try:
+                path = garment_library.path(identifier)
+            except KeyError as error:
+                raise HTTPException(404, "Unknown garment ID") from error
+            return FileResponse(path, media_type="image/png", headers={"Cache-Control": "private, max-age=86400"})
+
+        @app.post("/garments")
+        async def upload_garment(request: Request):
+            if request.headers.get("origin") not in origins:
+                raise HTTPException(403, "Unrecognized try-on frontend")
+            started = perf_counter()
+            payload = await garment_bytes(request)
+            received = perf_counter()
+            try:
+                identifier = await asyncio.to_thread(garment_library.upload, payload)
+            except ValueError as error:
+                raise HTTPException(422, str(error)) from error
+            return {"garment_id": identifier, "body_ms": (received-started)*1000,
+                    "matte_and_encode_ms": (perf_counter()-received)*1000}
+
+        @app.post("/garment/select")
+        async def select_garment(request: Request, selection: dict[str, str]):
+            if request.headers.get("origin") not in origins:
+                raise HTTPException(403, "Unrecognized try-on frontend")
+            identifier = selection.get("garment_id", "")
+            try:
+                garment_library.path(identifier)
+            except KeyError as error:
+                raise HTTPException(404, "Unknown garment ID") from error
+            return {"garment_id": identifier}
 
     @app.get("/health")
     async def health():
-        return {"ready": True, "device": "mps", "dtype": "float16",
-                "model_version": "v31" if app.state.engine.semantic else "v30",
-                "shapes": sorted(SHAPES), "conditioning": app.state.engine.condition_mode,
-                "pretrained_feature_scales": app.state.engine.scales,
-                "student_sha256": app.state.engine.weights_sha256,
+        engine = app.state.engine
+        live_version = "v50" if getattr(keyframe_renderer, "native_webcam", False) else "v43"
+        if getattr(keyframe_renderer, "agnostic_mode", None) == "v53":
+            live_version = "v53"
+        if garment_library is not None and getattr(keyframe_renderer, "device", None) != "mlx":
+            live_version = "v60"
+        return {"ready": True, "device": getattr(keyframe_renderer, "device", "mps") if standalone else "mps", "dtype": "float16",
+                "model_version": live_version if standalone else ("v31" if engine.semantic else "v30"),
+                "shapes": sorted(SHAPES), "conditioning": "semantic" if standalone else engine.condition_mode,
+                "pretrained_feature_scales": None if standalone else engine.scales,
+                "student_sha256": None if standalone else engine.weights_sha256,
                 "lora_sha256": getattr(keyframe_renderer, "loaded_lora_sha256", None),
+                "keyframe_backend": getattr(keyframe_renderer, "last_backend", None),
+                "keyframe_steps": getattr(keyframe_renderer, "steps", None),
+                "keyframe_canvas_hw": getattr(keyframe_renderer, "shape", None),
+                "keyframe_warming": app.state.keyframe_warmup is not None and not app.state.keyframe_warmup.done(),
+                "garment_library_available": garment_library is not None,
+                "remote_keyframes_configured": bool(getattr(keyframe_renderer, "remote_url", None)),
                 "live_mirror": keyframe_renderer.ready() if keyframe_renderer else False}
 
     @app.get("/metrics")
@@ -259,24 +348,51 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             keyframes = app.state.keyframes
             report["fashn_keyframes"] = {"count": len(keyframes),
                                          "latest_ms": keyframes[-1][1] if keyframes else None,
-                                         "seconds_since_last": perf_counter() - keyframes[-1][2] if keyframes else None}
+                                         "seconds_since_last": perf_counter() - keyframes[-1][2] if keyframes else None,
+                                         "ready_timestamps_s": [entry[2] for entry in keyframes]}
+            report["garment_conditioning"] = list(getattr(keyframe_renderer, "garment_conditioning", ()))
+            report["switch_trace"] = list(app.state.switch_trace)
+            report["switch_trace_progress"] = list(app.state.switch_trace_progress)
         return report
 
     @app.websocket("/ws")
     async def live(socket: WebSocket):
         engine = app.state.engine
-        allowed = (V31_PROTO, LIVEMIRROR_PROTO) if engine.semantic and keyframe_renderer else ((V31_PROTO,) if engine.semantic else (PROTO,))
+        semantic = standalone or engine.semantic
+        if standalone:
+            allowed = (LIVEMIRROR_PROTO,)
+        elif semantic:
+            allowed = (V31_PROTO, LIVEMIRROR_PROTO) if keyframe_renderer else (V31_PROTO,)
+        else:
+            allowed = (PROTO,)
         protocol = next((tag for tag in socket.scope.get("subprotocols", ()) if tag in allowed), None)
         if socket.headers.get("origin") not in origins or protocol is None:
             await socket.close(code=1008)
             return
         if protocol == LIVEMIRROR_PROTO:
             import secrets
-            from engine.livemirror_engine import LiveMirror, small_gray
-            mirror = LiveMirror(keyframe_renderer, secrets.randbits(62))
+            from engine.livemirror_engine import LiveMirror, body_context, small_gray
+            identifier = socket.query_params.get("garment_id")
+            garment = None
+            if identifier is not None:
+                try:
+                    if garment_library is None:
+                        raise KeyError(identifier)
+                    garment = identifier, garment_library.path(identifier)
+                except KeyError:
+                    await socket.close(code=1008)
+                    return
+            # Each garment selection opens a new stream with empty warp state.
+            mirror = LiveMirror(keyframe_renderer, secrets.randbits(62), garment=garment)
         else:
             mirror = None
-        if engine.semantic:
+        trace_id = socket.query_params.get("trace_id", "")
+        traced = mirror is not None and trace_id.isascii() and trace_id.isalnum() and len(trace_id) <= 32
+        opened_at = perf_counter()
+        if traced:
+            trace_progress = {"trace_id": trace_id, "garment_id": identifier, "received": 0, "replied": 0}
+            app.state.switch_trace_progress.append(trace_progress)
+        if semantic:
             from engine.livemirror_engine import NativeParseSession, semantic_pose
             parser = NativeParseSession(app.state.native_parser)
         else:
@@ -295,6 +411,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 except ValueError:
                     await socket.close(code=1007)
                     return
+                if traced:
+                    trace_progress["received"] += 1
+                    trace_progress.setdefault("socket_to_packet_ms", (begin-opened_at)*1000)
                 if frame[2] <= last:
                     await socket.close(code=1008)
                     return
@@ -303,6 +422,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
 
         async def reply():
             recorded_key = None
+            first_received = first_pose = None
+            traced_key = None
+            capture_hashes = {}
             while True:
                 (w, h, frame_id, sent, pixels, points, parse), begin = await pending.get()
                 tracked = None
@@ -310,17 +432,41 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                     parse = parser.submit(pixels)
                 if points is None and parse is not None:
                     points = semantic_pose(parse)
-                if mirror is not None and parse is not None and mirror.current is not None:
+                if traced:
+                    if first_received is None:
+                        first_received = begin
+                    if parse is not None:
+                        trace_progress.setdefault("socket_to_parse_ms", (perf_counter()-opened_at)*1000)
+                    if first_pose is None and points is not None:
+                        first_pose = perf_counter()
+                        trace_progress["socket_to_pose_ms"] = (first_pose-opened_at)*1000
+                    if points is not None and identifier is not None and "socket_to_half_body_ms" not in trace_progress:
+                        crop = body_context(points, w, h)
+                        trace_progress["latest_framing"] = crop
+                        if crop["half_body_supported"]:
+                            trace_progress["socket_to_half_body_ms"] = (perf_counter()-opened_at)*1000
+                if mirror is not None and parse is not None:
                     gray = small_gray(pixels)
+                    previous_task = mirror.task if traced else None
                     mirror.submit(pixels, parse, points, frame_id, gray=gray)
-                    tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray)
+                    if traced and mirror.task is not None and mirror.task is not previous_task:
+                        capture_hashes[frame_id] = digest(pixels.tobytes()).hexdigest()
+                        trace_progress.setdefault("socket_to_queue_ms", (perf_counter()-opened_at)*1000)
+                        trace_progress.setdefault("first_capture_id", frame_id)
+                        if len(capture_hashes) > 8:
+                            del capture_hashes[next(iter(capture_hashes))]
+                    if mirror.current is not None:
+                        tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray, compact=True)
                 if tracked is not None:
-                    patch, model_ms = tracked
+                    (layer, x, y), model_ms = tracked
+                    patch = bounded_patch_payload(layer, w, h, x, y)
                     method = 1 if mirror.current.generated else 2
-                elif points is None or (engine.semantic and parse is None):
+                elif mirror is not None:
+                    patch, model_ms, method = PATCH_BOUNDS.pack(0, 0, 0, 0), 0., 3
+                elif points is None or (semantic and parse is None):
                     patch, model_ms, method = bytes(w * h * 4), 0., 3
                 else:
-                    method = 2 if mirror is not None else 0
+                    method = 0
                     async with app.state.gpu:
                         job = asyncio.create_task(asyncio.to_thread(engine.infer, pixels, points, previous, parse))
                         try:
@@ -328,19 +474,28 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                         except asyncio.CancelledError:
                             await job
                             raise
-                    if mirror is not None:
-                        mirror.prime(pixels, patch, frame_id)
-                        mirror.submit(pixels, parse, points, frame_id)
                 server_ms = (perf_counter() - begin) * 1000
                 app.state.times[f"{w}x{h} method={method}"].append((model_ms, server_ms))
                 if (mirror is not None and mirror.current is not None and mirror.current.generated
                         and mirror.current.sequence != recorded_key):
                     recorded_key = mirror.current.sequence
                     app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at))
-                version = 4 if engine.semantic else VERSION
-                if protocol == LIVEMIRROR_PROTO:
-                    patch = PATCH_BOUNDS.pack(0, 0, 0, 0) if method == 3 else patch_payload(patch, w, h)
+                version = 4 if semantic else VERSION
                 await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
+                if traced:
+                    trace_progress["replied"] += 1
+                    trace_progress["last_reply_method"] = method
+                if traced and method == 1 and len(patch) > PATCH_BOUNDS.size and mirror.current.sequence != traced_key:
+                    key = mirror.current
+                    traced_key = key.sequence
+                    queue_ms = (key.ready_at-key.queued_at)*1000 - key.elapsed_ms
+                    app.state.switch_trace.append({"trace_id": trace_id, "garment_id": identifier,
+                        "capture_id": key.sequence, "input_rgb_sha256": capture_hashes.get(key.sequence), "reply_id": frame_id,
+                        "socket_to_packet_ms": (first_received-opened_at)*1000,
+                        "packet_to_pose_ms": (first_pose-first_received)*1000 if first_pose is not None else None,
+                        "socket_to_queue_ms": (key.queued_at-opened_at)*1000,
+                        "queue_ms": max(0., queue_ms), "make_keyframe_ms": key.elapsed_ms,
+                        "sample_ms": key.sample_ms, "ready_to_reply_ms": (perf_counter()-key.ready_at)*1000})
 
         tasks = [asyncio.create_task(coro()) for coro in (receive, reply)]
         try:
@@ -350,13 +505,17 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
         except WebSocketDisconnect:
             pass
         finally:
+            if traced:
+                trace_progress["socket_lifetime_ms"] = (perf_counter()-opened_at)*1000
+            if mirror is not None:
+                mirror.shutdown()
             for task in tasks:
                 task.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
-            if mirror is not None:
-                await mirror.shutdown()
-            if parser is not None:
-                parser.close()
+            try:
+                await asyncio.gather(*tasks, return_exceptions=True)
+            finally:
+                if parser is not None:
+                    parser.close()
 
     return app
 
@@ -366,21 +525,53 @@ if __name__ == "__main__":
     p.add_argument("--weights", type=Path, default=WEIGHTS)
     p.add_argument("--port", type=int, default=8771)
     p.add_argument("--livemirror", action="store_true")
+    p.add_argument("--livemirror-standalone", action="store_true")
+    p.add_argument("--remote-timeout", type=float)
     p.add_argument("--remote-gpu-url")
     p.add_argument("--fashn-base", type=Path, default=ROOT / ".cache/v4-fashn-weights")
     p.add_argument("--fashn-src", type=Path, default=ROOT / ".cache/fashn-src/src/fashn_vton")
-    p.add_argument("--lora", type=Path, default=ROOT / "artifacts_archive/v30/checkpoints/fashn_v15_fast_lora.safetensors")
+    p.add_argument("--lora", type=Path)
     p.add_argument("--fast-canvas", action="store_true", help="Opt into the smaller FASHN canvas after a quality check")
+    p.add_argument("--local-backend", choices=("mps", "mlx"), default="mps")
+    p.add_argument("--keyframe-steps", type=int, choices=(3, 4))
+    p.add_argument("--prepare-local-on-start", action="store_true")
+    p.add_argument("--native-webcam", action="store_true", help="Use the native V5.0 LiveMirror adapter")
+    p.add_argument("--agnostic-mode", choices=("v53",))
+    p.add_argument("--garment-library", type=Path)
+    p.add_argument("--garment-uploads", type=Path, default=Path(".cache/v60/user-garments"))
+    p.add_argument("--garment-matting", type=Path)
     p.add_argument("--raft-scale", type=float, choices=(.5, 1.))
     p.add_argument("--synthesis-scale", type=float, choices=(.5, 1.))
     args = p.parse_args()
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
         raise RuntimeError("Disable MPS CPU fallback for this service")
     renderer = None
-    if args.livemirror:
+    if args.livemirror or args.livemirror_standalone:
         from engine.livemirror_engine import KeyframeRenderer
-        renderer = KeyframeRenderer(args.fashn_base, args.lora, str(args.fashn_src), GARMENT,
-                                    remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None)
-    uvicorn.run(create_service(args.weights, keyframe_renderer=renderer,
-                               raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale), host="127.0.0.1", port=args.port,
+        timeout = args.remote_timeout
+        if timeout is None and args.livemirror_standalone:
+            timeout = 15.
+        version = "v40" if args.livemirror_standalone else "v30"
+        adapter = args.lora or ROOT / "artifacts_archive" / version / "checkpoints/fashn_v15_fast_lora.safetensors"
+        if args.native_webcam and (not args.livemirror_standalone or args.lora is None):
+            p.error("--native-webcam requires standalone mode with the explicit V5.0 --lora path")
+        if args.agnostic_mode and (not args.livemirror_standalone or args.lora is None):
+            p.error("--agnostic-mode requires standalone mode and an explicit V5.3 --lora")
+        renderer = KeyframeRenderer(args.fashn_base, adapter, str(args.fashn_src), GARMENT,
+                                    remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None,
+                                    device=args.local_backend, steps=args.keyframe_steps, warm_on_start=args.prepare_local_on_start,
+                                    anchor_near_top=False, remote_timeout=timeout, native_webcam=args.native_webcam,
+                                    agnostic_mode=args.agnostic_mode)
+    weights = None if args.livemirror_standalone else args.weights
+    library = None
+    if args.garment_library is not None:
+        if not args.livemirror_standalone:
+            p.error("--garment-library requires standalone LiveMirror mode")
+        from engine.garment_library import GarmentLibrary
+        from training.garments_v60 import GarmentMatting
+        matting = GarmentMatting(args.garment_matting) if args.garment_matting else None
+        library = GarmentLibrary(args.garment_library, args.garment_uploads, matting=matting)
+    uvicorn.run(create_service(weights, keyframe_renderer=renderer,
+                               raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale,
+                               garment_library=library), host="127.0.0.1", port=args.port,
                 ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False, ws="websockets-sansio")

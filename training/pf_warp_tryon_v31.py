@@ -166,8 +166,9 @@ class PretrainedClothFlow(nn.Module):
 
     def forward(self, person, pose, semantic, garment, uv):
         h, w = person.shape[-2:]
-        ih = max(128, math.ceil(h * self.scale / 8) * 8)
-        iw = max(128, math.ceil(w * self.scale / 8) * 8)
+        # RAFT's stride-eight feature maps must divide evenly into the 4x4 MPS pool.
+        ih = max(128, math.ceil(h * self.scale / 32) * 32)
+        iw = max(128, math.ceil(w * self.scale / 32) * 32)
         initial = F.grid_sample(garment, uv.to(garment.dtype), align_corners=False)
         query_rgb = resize(person, (ih, iw)) * 2 - 1 if (ih, iw) != (h, w) else person * 2 - 1
         initial_rgb = resize(initial[:, :3], (ih, iw)) * 2 - 1 if (ih, iw) != (h, w) else initial[:, :3] * 2 - 1
@@ -187,7 +188,13 @@ class PretrainedClothFlow(nn.Module):
         centers = torch.stack((xx, yy), 0).to(feat_cloth.dtype)[None]
         grid = torch.stack(((xx + .5) * (2 / fw) - 1, (yy + .5) * (2 / fh) - 1), -1)[None]
         feat_cloth = F.grid_sample(feat_cloth, (grid + shift).to(feat_cloth.dtype), align_corners=False)
-        self.raft.corr_block.build_pyramid(feat_body, feat_cloth)
+        if self.training and feat_body.device.type == "cuda" and feat_body.dtype == torch.float16:
+            # RAFT normalizes its pairwise dot products after the matmul, so
+            # float16 can overflow before the normalization takes effect.
+            with torch.autocast("cuda", enabled=False):
+                self.raft.corr_block.build_pyramid(feat_body.float(), feat_cloth.float())
+        else:
+            self.raft.corr_block.build_pyramid(feat_body, feat_cloth)
         context_input = self.context_adapter(torch.cat((pose, semantic), 1))
         if context_input.shape[-2:] != (ih, iw):
             context_input = resize(context_input, (ih, iw))
@@ -235,10 +242,25 @@ def uv_to_image_displacement(grid, offset):
     return torch.stack(((by * u - ay * v) / stable, (ax * v - bx * u) / stable), dim=-1)
 
 
+def dilate_mask(mask, radius):
+    size = 2 * radius + 1
+    if mask.device.type == "mps":
+        # A square maximum equals the consecutive horizontal and vertical maxima.
+        horizontal = F.max_pool2d(mask, (1, size), stride=1, padding=(0, radius))
+        return F.max_pool2d(horizontal, (size, 1), stride=1, padding=(radius, 0))
+    return F.max_pool2d(mask, size, stride=1, padding=radius)
+
+
 class PFWarpTryOnV31(nn.Module):
-    def __init__(self, backbone="resnet34", pretrained=True, raft_scale=1.0, synthesis_scale=1.0):
+    def __init__(self, backbone="resnet34", pretrained=True, raft_scale=1.0, synthesis_scale=1.0,
+                 pretrained_correspondence=True):
         super().__init__()
-        self.flow = PretrainedClothFlow(pretrained, raft_scale)
+        self.flow = PretrainedClothFlow(pretrained and pretrained_correspondence, raft_scale)
+        if pretrained and not pretrained_correspondence:
+            # Begin with the calibrated pose warp and learn the residual on our own pairs.
+            residual = self.flow.raft.update_block.flow_head.conv2
+            nn.init.zeros_(residual.weight)
+            nn.init.zeros_(residual.bias)
         self.synthesis = SemanticSynthesis(backbone, pretrained, synthesis_scale)
         self.register_buffer("uv_coefficients", torch.tensor(UV_PRIOR_V30))
 
@@ -257,7 +279,7 @@ class PFWarpTryOnV31(nn.Module):
         warp = F.grid_sample(garment, grid.to(garment.dtype), align_corners=False)
         rgb, alpha = warp[:, :3], warp[:, 3:]
         identity = (parse[:, 1:2] + parse[:, 3:4]).clamp(0, 1)
-        face_core = F.max_pool2d((identity >= .50).to(person.dtype), 5, stride=1, padding=2)
+        face_core = dilate_mask((identity >= .50).to(person.dtype), 2)
         head = torch.maximum(pose[:, 9:10], torch.maximum(identity, face_core))
         results = dict(coarse_warp=initial, flow=delta, sample_grid=grid, uv_prior=uv, warped_rgb=rgb,
                        warped_alpha=alpha, head_keepout=head, delta_tps_4x4=control, delta_local=local)
@@ -271,10 +293,14 @@ class PFWarpTryOnV31(nn.Module):
         shaded = (rgb * shading + .06 * raw[:, 3:6].tanh() * border).clamp(0, 1)
         fg_logits = raw[:, 6:7]
         foreground = fg_logits.sigmoid()
-        cloth_mask = alpha * (1 - foreground) * (1 - head)
+        old_clothes = dilate_mask(parse[:, 4:5], 5)
+        # The original clothes and the pose-anchored garment define where an edit
+        # can appear, even when the learned residual grid drifts into the room.
+        garment_support = (old_clothes > .15) | (initial[:, 3:4] >= .03)
+        editable = (1 - head) * garment_support
+        cloth_mask = alpha * (1 - foreground) * editable
         erase_logits = raw[:, 7:8] - 12 * head
-        dilated_clothes = F.max_pool2d(parse[:, 4:5], kernel_size=11, stride=1, padding=5).clamp(.15, 1.)
-        erase = erase_logits.sigmoid() * (1 - head) * dilated_clothes
+        erase = erase_logits.sigmoid() * editable * old_clothes.clamp(.15, 1.)
         visible_core = (alpha >= .985) & (foreground <= .5)
         erase = erase.masked_fill(visible_core, 0.)
         erased_person = torch.lerp(person, generated, erase)

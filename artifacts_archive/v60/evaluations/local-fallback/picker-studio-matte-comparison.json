@@ -1,0 +1,18 @@
+{
+  "old_neural_size": [
+    768,
+    702
+  ],
+  "new_studio_size": [
+    770,
+    701
+  ],
+  "alpha_iou": 0.9926683552962049,
+  "integer_alignment_dx_dy": [
+    -1,
+    1
+  ],
+  "matte_and_normalize_cpu_seconds": 1.0920251668430865,
+  "input": "upload-test.jpg",
+  "edge_color_extension": true
+}
