@@ -6,7 +6,7 @@
 
 V4.3.1 LiveMirror 异步生成 FASHN VTON v1.5 关键帧。M5 优先使用 MLX，也支持 PyTorch MPS。已有远程 CUDA worker 时可以显式连接。浏览器保留 720p 原视频，使用 MediaPipe 姿态、局部光流、RGBA 遮挡和前后关键帧过渡追踪衣服。30 FPS 是光流显示目标。独立 M5 回放实测显示 29.19 FPS，试衣更新平均 27.33 FPS，最慢五秒 22.60 FPS。
 
-V6.0 样衣接口按图片哈希缓存服饰条件。工作区候选版复用浏览器姿态 Worker，以服饰会话隔离旧帧。严格符合纯色棚拍条件的图片使用快速去背，复杂背景走本机 BiRefNet。独立五次切换回放测到零旧衣帧，两次超过该轮 9.12 秒的关键帧间隔。服务端及浏览器帧率以实际验收记录为准。 [本机回放](artifacts_archive/v60/evaluations/local-fallback/chrome-720p-final-replay.json) · [换衣回放](artifacts_archive/v60/evaluations/local-fallback/picker-halfbody-verified.json)
+V6.0 样衣接口按图片哈希缓存服饰条件。浏览器复用姿态 Worker，以服饰会话隔离旧帧。严格符合纯色棚拍条件的图片使用快速去背，复杂背景走本机 BiRefNet。保留 Step-1250 并重启本机端口后，前台 Chrome 720p 回放五次换衣耗时 7.13、5.24、4.85、4.77、5.54 秒，其中第一项为上传，旧衣帧 0。显示平均 29.58 FPS，最慢五秒 28.6 FPS。有效试衣更新最慢五秒 20.4 FPS。 [Chrome 实测](artifacts_archive/v60/m5-tops-overnight-20261208/release/step1250-chrome-five-switches.json)
 
 ## M5 启动
 
@@ -23,14 +23,14 @@ bash engine/run_local_tryon.sh serve 8769
 curl -fsS http://127.0.0.1:8769/health
 ```
 
-恢复 V4.3.1 配置时，先结束该端口现有进程，再执行 `bash engine/run_local_tryon.sh rollback 8769`。已存在可访问的 CUDA worker 时，可用 `.venv/bin/python -m engine.realtime_v30 --port 8769 --livemirror-standalone --remote-gpu-url http://127.0.0.1:8781` 连接。此命令只连接已有 worker。
+`serve` 使用本机 MLX、576×384、三步 Step-1250、Hybrid Official 条件和 512 MiB MLX 缓存上限。恢复 V4.3.1 配置时，先结束该端口现有进程，再执行 `bash engine/run_local_tryon.sh rollback 8769`。已存在可访问的 CUDA worker 时，可用 `.venv/bin/python -m engine.realtime_v30 --port 8769 --livemirror-standalone --remote-gpu-url http://127.0.0.1:8781` 连接。此命令只连接已有 worker。
 
 ## 本机回放与测试
 
 上一轮留下了 1280×720 的本地 Y4M 样例 `.cache/v60/local-serving/half-body-flow-720p.y4m` 和棚拍上传图 `.cache/v60/upload-test.jpg`。使用原样例可比较同一相机流和同一商品的指标。运行回放前结束其他测试模型进程。
 
 ```sh
-.venv/bin/python -m engine.bench_garment_switch_v60 --headful \
+.venv/bin/python -m engine.bench_garment_switch_v60 --headful --catalog-only-switches \
   --clip .cache/v60/local-serving/half-body-flow-720p.y4m \
   --upload .cache/v60/upload-test.jpg --steady-seconds 40 \
   --output .cache/v60/chrome-switch.json
@@ -40,7 +40,7 @@ curl -fsS http://127.0.0.1:8769/health
 
 ## V6.0 画质与训练证据
 
-- 100 张原生 R1–R5 对照中，官方无灰遮罩改善 23 号袖型及 32 号印花。六张正常半身照上，官方配方通过 4/6，灰遮罩通过 3/6。Hybrid 默认 864×576、20 步、无灰遮罩，针对长袖外套换无袖启用轮廓擦除。MLX 对官方 PyTorch 的原始 ROI PSNR 中位数为 46.85 dB。宽画面难例仍只通过 1/6，批量打标仍受质量门限制。 [原生对照](artifacts_archive/v60/evaluations/teacher-native-reference/summary.json) · [难例](artifacts_archive/v60/evaluations/hybrid-official-wider/wider-comparison.jpg)
+- 100 张原生 R1–R5 对照中，官方无灰遮罩改善 23 号袖型及 32 号印花。六张正常半身照上，官方配方通过 4/6，灰遮罩通过 3/6。Hybrid 默认 864×576、20 步、无灰遮罩，针对长袖外套换无袖启用轮廓擦除。MLX 对官方 PyTorch 的原始 ROI PSNR 中位数为 46.85 dB。最初的宽画面难例通过 1/6。夜间试验完成了 84 对逐样本质检，合格 25 对、拒绝 59 对。训练要求 50 对，实际更新 0 次。 [Teacher 汇总](artifacts_archive/v60/m5-tops-overnight-20261208/teacher-summary.json) [原生对照](artifacts_archive/v60/evaluations/teacher-native-reference/summary.json) · [难例](artifacts_archive/v60/evaluations/hybrid-official-wider/wider-comparison.jpg)
 - Step-1250 在 18 件开发样衣上，四步和三步各通过 4/18。相对同一 Teacher 的 LPIPS 中位数分别为 0.1313 和 0.1568，耗时分别为 14.41 和 10.60 秒。 [开发集对照](artifacts_archive/v60/evaluations/hybrid-dev18/teacher-student-overview.jpg)
 - M5 MLX BF16 的 rank-32 单次速度监督更新在 576×384 为 8.58 秒、2.96 GiB，在 864×576 为 26.04 秒、3.78 GiB。完整三步与感知损失的训练吞吐单独测量。 [训练实测](artifacts_archive/v60/evaluations/hybrid-dev18/smd-paired-summary.json)
 

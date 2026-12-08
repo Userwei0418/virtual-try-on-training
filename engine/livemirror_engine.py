@@ -393,7 +393,8 @@ def has_visible_torso(points, width, height):
 class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
                  coreml_cache=Path(".cache/fashn-coreml"), *, anchor_near_top=False, remote_timeout=None,
-                 native_webcam=False, agnostic_mode=None, steps=None, warm_on_start=False):
+                 native_webcam=False, agnostic_mode=None, steps=None, warm_on_start=False,
+                 hybrid_official=False, mlx_cache_limit_mib=None):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
@@ -401,6 +402,11 @@ class KeyframeRenderer:
         self.agnostic_mode = agnostic_mode
         self.steps = steps
         self.warm_on_start = warm_on_start
+        self.hybrid_official = hybrid_official
+        self.mlx_cache_limit_mib = mlx_cache_limit_mib
+        self.garment_category = None
+        if hybrid_official and (device != "mlx" or remote_url):
+            raise ValueError("Hybrid Official rendering uses the local MLX runtime")
         if device == "mlx" and (shape != (576, 384) or native_webcam or agnostic_mode):
             raise ValueError("MLX LiveMirror uses the 576×384 legacy Fast-LoRA canvas")
         if agnostic_mode not in (None, "v53") or (agnostic_mode and (native_webcam or anchor_near_top)):
@@ -469,6 +475,17 @@ class KeyframeRenderer:
 
         if cancelled is not None and cancelled():
             raise CancelledError("The originating keyframe request ended")
+        self.activate_garment(garment)
+        steps = self.steps or int(self.settings["steps"])
+        if self.agnostic_mode == "v53":
+            self.last_backend = self.device
+            return self.net.generate_agnostic(rgb, seed, steps, cancelled=cancelled)
+        result, _ = self.net.generate([rgb], [seed], steps, guidance=1.,
+                                      top_anchored=[top_anchored], align_pose=[align_pose], cancelled=cancelled)
+        self.last_backend = self.device
+        return np.asarray(result[0])
+
+    def activate_garment(self, garment):
         self.prepare()
         if garment is not None:
             identifier, path = garment
@@ -483,14 +500,6 @@ class KeyframeRenderer:
                                                   "conditioning_ms": (perf_counter() - started)*1000})
         elif self.net.garment_sha256 != self.default_garment_id:
             self.net.set_garment(self.default_garment_image)
-        steps = self.steps or int(self.settings["steps"])
-        if self.agnostic_mode == "v53":
-            self.last_backend = self.device
-            return self.net.generate_agnostic(rgb, seed, steps, cancelled=cancelled)
-        result, _ = self.net.generate([rgb], [seed], steps, guidance=1.,
-                                      top_anchored=[top_anchored], align_pose=[align_pose], cancelled=cancelled)
-        self.last_backend = self.device
-        return np.asarray(result[0])
 
     def sample_remote(self, rgb, seed, top_anchored, align_pose, *, garment=None):
         from training.archive import sha256
@@ -567,7 +576,7 @@ class KeyframeRenderer:
         if sha256(weights) != BASE_SHA256:
             raise ValueError("The local FASHN weights have the wrong SHA-256")
         with Image.open(self.garment) as base:
-            if self.native_webcam or self.agnostic_mode == "v53":
+            if self.native_webcam or self.agnostic_mode == "v53" or self.hybrid_official:
                 cloth = base.convert("RGBA")
             else:
                 cloth = Image.new("RGB", base.size, "white")
@@ -575,7 +584,8 @@ class KeyframeRenderer:
         if self.device == "mlx":
             from engine.fashn_mlx import MlxFashn
 
-            net = MlxFashn(self.base_weights, cloth, self.source, lora=self.lora, cooperative=True)
+            net = MlxFashn(self.base_weights, cloth, self.source, lora=self.lora, cooperative=True,
+                           hybrid_official=self.hybrid_official, cache_limit_mib=self.mlx_cache_limit_mib)
             self.settings, self.loaded_lora_sha256 = net.settings, sha256(self.lora)
         elif self.device == "coreml":
             from engine.fashn_coreml import FashnCoreML
@@ -618,6 +628,8 @@ class KeyframeRenderer:
         with self.lock:
             start = perf_counter()
             h, w = rgb.shape[:2]
+            if self.hybrid_official:
+                return self.make_hybrid(rgb, parse, points, seed, sequence, start, garment, cancelled)
             if self.agnostic_mode == "v53":
                 return self.make_agnostic(rgb, parse, points, seed, sequence, start, garment=garment, cancelled=cancelled)
             if self.native_webcam and w >= h:
@@ -652,6 +664,34 @@ class KeyframeRenderer:
             return Keyframe(small_gray(rgb), shaded, alpha, sequence,
                             (perf_counter() - start) * 1000, perf_counter(), pose_aligned=align_pose,
                             points_k=points.copy() if points is not None else None, sample_ms=sample_ms)
+
+    def make_hybrid(self, rgb, parse, points, seed, sequence, start, garment, cancelled):
+        from training.agnostic_v53 import agnostic_edit_matte
+        from training.fashn_v15 import check_keyframe_cancelled
+
+        check_keyframe_cancelled(cancelled)
+        self.activate_garment(garment)
+        category = self.garment_category(garment[0]) if garment is not None and self.garment_category else "tshirt"
+        case = self.net.hybrid.prepare(rgb, points, category, parse=parse, preserve_hem=True)
+        steps = self.steps or int(self.settings["steps"])
+        began = perf_counter()
+        edited = self.net.generate_hybrid(case, seed, steps, cancelled=cancelled)
+        self.last_backend = self.device
+        sample_ms = (perf_counter()-began)*1000
+        left, top, right, bottom = case["roi"]
+        region = np.s_[top:bottom, left:right]
+        old_crop = case["old_maps"][region].transpose(2, 0, 1)
+        new_parse = self.semantic_parser(edited)
+        target_cloth = sized_maps(new_parse, (right-left, bottom-top))[..., 4] >= .35
+        edit_mask = case["mask"] | (cv2.dilate(target_cloth.astype(np.uint8), np.ones((5, 5), np.uint8)) != 0)
+        patch, color = agnostic_edit_matte(rgb[region], edited, old_crop, new_parse, edit_mask,
+                                           case["exclusion"], return_rgb=True)
+        alpha = np.zeros(rgb.shape[:2], np.float32)
+        rgba = np.zeros(rgb.shape, np.float32)
+        alpha[region] = patch
+        rgba[region] = color * (patch[..., None]/255.)
+        return Keyframe(small_gray(rgb), rgba, alpha, sequence, (perf_counter()-start)*1000, perf_counter(),
+                        points_k=points.copy(), pose_aligned=True, sample_ms=sample_ms)
 
     def make_agnostic(self, rgb, parse, points, seed, sequence, start, *, garment=None, cancelled=None):
         from training.agnostic_v53 import agnostic_edit_matte, visible_roi_v53

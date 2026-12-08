@@ -1,0 +1,13 @@
+{
+  "phase": "teacher_pair_floor_missed",
+  "updated_utc": "2026-12-08T19:12:47.995551+00:00",
+  "accepted": 25,
+  "required": 50,
+  "teacher_candidates": 84,
+  "rejected": 59,
+  "pending_visual": 0,
+  "optimizer_updates": 0,
+  "opened_holdout_garments": 0,
+  "sealed_holdout_garments": 44,
+  "step1250_restored": true
+}

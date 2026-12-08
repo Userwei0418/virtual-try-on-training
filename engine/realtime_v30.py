@@ -234,6 +234,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
     standalone = weights is None
     if standalone and keyframe_renderer is None:
         raise ValueError("Standalone LiveMirror needs FASHN weights or a keyframe worker")
+    if garment_library is not None and getattr(keyframe_renderer, "hybrid_official", False):
+        keyframe_renderer.garment_category = garment_library.category
     @asynccontextmanager
     async def lifespan(app):
         if keyframe_renderer:
@@ -333,6 +335,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 "lora_sha256": getattr(keyframe_renderer, "loaded_lora_sha256", None),
                 "keyframe_backend": getattr(keyframe_renderer, "last_backend", None),
                 "keyframe_steps": getattr(keyframe_renderer, "steps", None),
+                "keyframe_recipe": "hybrid_official" if getattr(keyframe_renderer, "hybrid_official", False) else "legacy",
                 "keyframe_canvas_hw": getattr(keyframe_renderer, "shape", None),
                 "keyframe_warming": app.state.keyframe_warmup is not None and not app.state.keyframe_warmup.done(),
                 "garment_library_available": garment_library is not None,
@@ -351,6 +354,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                                          "seconds_since_last": perf_counter() - keyframes[-1][2] if keyframes else None,
                                          "ready_timestamps_s": [entry[2] for entry in keyframes]}
             report["garment_conditioning"] = list(getattr(keyframe_renderer, "garment_conditioning", ()))
+            if hasattr(getattr(keyframe_renderer, "net", None), "memory_report"):
+                report["keyframe_memory"] = keyframe_renderer.net.memory_report()
             report["switch_trace"] = list(app.state.switch_trace)
             report["switch_trace_progress"] = list(app.state.switch_trace_progress)
         return report
@@ -533,6 +538,8 @@ if __name__ == "__main__":
     p.add_argument("--lora", type=Path)
     p.add_argument("--fast-canvas", action="store_true", help="Opt into the smaller FASHN canvas after a quality check")
     p.add_argument("--local-backend", choices=("mps", "mlx"), default="mps")
+    p.add_argument("--hybrid-official", action="store_true")
+    p.add_argument("--mlx-cache-limit-mib", type=int)
     p.add_argument("--keyframe-steps", type=int, choices=(3, 4))
     p.add_argument("--prepare-local-on-start", action="store_true")
     p.add_argument("--native-webcam", action="store_true", help="Use the native V5.0 LiveMirror adapter")
@@ -543,6 +550,8 @@ if __name__ == "__main__":
     p.add_argument("--raft-scale", type=float, choices=(.5, 1.))
     p.add_argument("--synthesis-scale", type=float, choices=(.5, 1.))
     args = p.parse_args()
+    if args.mlx_cache_limit_mib is not None and args.mlx_cache_limit_mib <= 0:
+        p.error("--mlx-cache-limit-mib must be positive")
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
         raise RuntimeError("Disable MPS CPU fallback for this service")
     renderer = None
@@ -561,7 +570,8 @@ if __name__ == "__main__":
                                     remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None,
                                     device=args.local_backend, steps=args.keyframe_steps, warm_on_start=args.prepare_local_on_start,
                                     anchor_near_top=False, remote_timeout=timeout, native_webcam=args.native_webcam,
-                                    agnostic_mode=args.agnostic_mode)
+                                    agnostic_mode=args.agnostic_mode, hybrid_official=args.hybrid_official,
+                                    mlx_cache_limit_mib=args.mlx_cache_limit_mib)
     weights = None if args.livemirror_standalone else args.weights
     library = None
     if args.garment_library is not None:

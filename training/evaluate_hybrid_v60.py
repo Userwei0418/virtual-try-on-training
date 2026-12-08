@@ -25,15 +25,26 @@ from training.plan_pairs_v60 import PLAN
 from training.prepare_webcam_v50 import source_crops
 from training.real_sources_v31 import SemanticParser
 from training.teacher_factory import PoseReader
+from training.teacher_preprocessing_v60 import flat_lay
 
 
 WIDE_CASES = (4, 35, 50, 56, 52, 63)
+HARD_CORROBORATION = (52, 56, 4, 7)
 
 
 def fixtures(args, plan):
     if args.group == "wider":
         approved = {i: (row, person, cloth) for i, row, person, cloth in person_inputs(args.archive, args.people, args.garments)}
         return [(str(i), *approved[i]) for i in WIDE_CASES]
+    if args.group == "hard":
+        from copy import copy
+
+        dev_args = copy(args)
+        dev_args.group = "dev"
+        dev = [item for item in fixtures(dev_args, plan) if item[0] in ("dev-04", "dev-05")]
+        approved = {i: (row, person, cloth) for i, row, person, cloth in person_inputs(args.archive, args.people, args.garments)}
+        return [(str(i), *approved[i]) for i in HARD_CORROBORATION[:2]] + dev + [
+                (str(i), *approved[i]) for i in HARD_CORROBORATION[2:]]
     from training.resume_v60_inputs import make_plan, people_split
     from training.teacher_v60 import unseen_rows
     active = [row for row in active_catalog(args.garments) if row["split"] == "train"]
@@ -94,7 +105,7 @@ def stage(args, rows):
                    "parent_available": path != cropped, "source_framing": source_pose,
                    "previous_framing": body_context(old_pose, *narrow.size), "garment_id": row["garment_id"],
                    "garment_category": row["garment_category"], "seed": row["seed"], "split": row["split"],
-                   "known_old_outerwear": args.group == "wider" and name == "52"})
+                   "known_old_outerwear": name == "52"})
         print(f"Staged {name} {original.size} {source_pose}", flush=True)
     panel(args.output, [name for name, *_ in rows], "source-framing.jpg", (("Garment", "garment.png"),
           ("Previous crop", "original-crop.png"), ("Available wider source", "wider-source.png")))
@@ -129,14 +140,25 @@ def render(args, rows):
     parser = SemanticParser()
     prep = HybridConditioner(parser, local_pose_detector(pose, args.weights), str(args.source))
     default = open_image(rows[0][3], "RGBA")
-    runtime = MlxFashn(args.weights, default, str(args.source), lora=adapter, load_pose_detector=False, shape=NATIVE)
+    runtime = MlxFashn(args.weights, default, str(args.source), lora=adapter, load_pose_detector=False, shape=NATIVE,
+                       cache_limit_mib=768 if args.group == "hard" else None)
     adapter_hash = sha256(adapter) if adapter is not None else None
     summary = []
     for name, row, _, cloth_path in rows:
         folder = args.output / name
+        repair = args.group == "hard"
         if args.group == "wider" and args.mode == "teacher":
             previous = args.archive / "evaluations/teacher-native-reference" / f"case-{int(name):02d}" / "R3-composite.png"
             open_image(previous, "RGB").save(folder / "r3-old-crop.png")
+        if repair:
+            prior = args.archive / "evaluations"
+            if name.startswith("dev-"):
+                old = prior / "hybrid-dev18" / name / "teacher-composite.png"
+            elif name == "7":
+                old = prior / "teacher-native-reference/case-07/R3-composite.png"
+            else:
+                old = prior / "hybrid-official-wider" / name / "teacher-composite.png"
+            open_image(old, "RGB").save(folder / "baseline.png")
         inputs = json.loads((folder / "inputs.json").read_text())
         pose_path = folder / "source-pose33.npy"
         if not pose_path.is_file():
@@ -145,12 +167,20 @@ def render(args, rows):
         rgb = np.asarray(open_image(folder / "wider-source.png", "RGB"))
         cloth = open_image(cloth_path, "RGBA")
         points = np.load(pose_path, allow_pickle=False)
-        case = prep.prepare(rgb, points, row["garment_category"], known_outerwear=inputs["known_old_outerwear"])
+        scene_path = folder / "scene-keepout.png"
+        scene_keepout = np.asarray(open_image(scene_path, "L")) > 0 if scene_path.is_file() else None
+        case = prep.prepare(rgb, points, row["garment_category"], known_outerwear=inputs["known_old_outerwear"],
+                            preserve_hem=repair, repair_shape=repair,
+                            sleeveless=repair and name == "dev-04",
+                            erase_neckline=inputs.get("retry_neckline_erasure", False), scene_keepout=scene_keepout)
+        if inputs.get("retry_tight_garment", False):
+            cloth = flat_lay(cloth, tight=True)
         x0, y0, x1, y1 = case["roi"]
         crop_size = (x1-x0, y1-y0)
         scene, hint, cloth_image, cloth_hint, padding = prep.canvas(case, cloth, NATIVE)
         tokens = runtime.patch(runtime.pixels(np.concatenate((cloth_image, cloth_hint), -1)[None]), "garment_embedder")
-        baseline = args.archive / "evaluations/teacher-native-reference" / f"case-{int(name):02d}" / "R1-noise.npy" if args.group == "wider" else None
+        baseline = (args.archive / "evaluations/teacher-native-reference" / f"case-{int(name):02d}" / "R1-noise.npy"
+                    if name.isdecimal() else None)
         starting = (np.load(baseline, allow_pickle=False) if baseline is not None else
                     pack_noise([row["seed"]], NATIVE, "cpu", torch.float32).numpy())
         noise = mx.array(starting.transpose(0, 2, 3, 1), dtype=mx.float16)
@@ -225,6 +255,8 @@ def render(args, rows):
                                  "seed": row["seed"], "model_seconds": seconds, "roi_ltrb": case["roi"], "framing": case["framing"],
                                  "eligible_for_training": args.group == "wider" and row["split"] == "train" and case["framing"]["half_body_supported"],
                                  "contour_erasure": case["contour_erasure"], "source_forearm_clothes": case["source_forearm_clothes"],
+                                 "condition_erasure_pixels": case["condition_erasure_pixels"], "shape_repair": repair,
+                                 "retry_source": inputs.get("retry_source"), "protected_scene_pixels": int(scene_keepout.sum()) if scene_keepout is not None else 0,
                                  "adapter_sha256": adapter_hash, "conditioning_sha256": conditioning_sha256,
                                  "raw_sha256": sha256(folder / f"{version}-raw.png"),
                                  "composite_sha256": sha256(folder / f"{version}-composite.png"),
@@ -245,6 +277,10 @@ def render(args, rows):
             panel(args.output, names, "wider-comparison.jpg", (("Garment", "garment.png"), ("Previous crop", "original-crop.png"),
                   ("R3 composited", "r3-old-crop.png"), ("Wider parent", "wider-source.png"),
                   ("Hybrid raw", "teacher-raw.png"), ("Hybrid composited", "teacher-composite.png")))
+        if args.group == "hard":
+            panel(args.output, names, "hard-shape-comparison.jpg", (("Garment", "garment.png"), ("Wider source", "wider-source.png"),
+                  ("Prior Teacher", "baseline.png"), ("Targeted condition", "conditioned-roi.png"),
+                  ("New raw", "teacher-raw.png"), ("New composite", "teacher-composite.png")))
     elif args.mode == "student":
         panel(args.output, names, "teacher-student-overview.jpg", (("Garment", "garment.png"), ("Person", "wider-source.png"),
               ("Teacher", "teacher-composite.png"), ("4-step adapter", "student4-composite.png"), ("3-step adapter", "student3-composite.png")))
@@ -257,9 +293,10 @@ def render(args, rows):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--group", choices=("wider", "dev"), required=True)
+    cli.add_argument("--group", choices=("wider", "dev", "hard"), required=True)
     cli.add_argument("--mode", choices=("stage", "teacher", "student", "unrolled", "smd"), required=True)
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--cases", nargs="+", help="Run only these fixture names")
     for name, path in {"archive": "artifacts_archive/v60", "people": "artifacts_archive/v53", "garments": "data/garments_v60",
                        "weights": ".cache/v4-fashn-weights", "source": ".cache/fashn-src/src/fashn_vton",
                        "adapter": "artifacts_archive/v40/checkpoints/fashn_v15_fast_lora.safetensors"}.items():
@@ -268,6 +305,10 @@ if __name__ == "__main__":
     if args.mode != "stage" and sha256(args.weights / "model.safetensors") != BASE_SHA256:
         raise ValueError("Unexpected Base Teacher SHA-256")
     rows = fixtures(args, read_lines(args.archive / PLAN))
+    if args.cases:
+        rows = [row for row in rows if row[0] in args.cases]
+        if {row[0] for row in rows} != set(args.cases):
+            raise ValueError("Unrecognized fixture name")
     if args.mode == "stage":
         stage(args, rows)
     else:

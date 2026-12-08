@@ -1,0 +1,7 @@
+{
+  "adapter": "artifacts_archive/v40/checkpoints/fashn_v15_fast_lora.safetensors",
+  "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "promoted": false,
+  "foreground_gate_passed": true,
+  "attempt_failures": []
+}

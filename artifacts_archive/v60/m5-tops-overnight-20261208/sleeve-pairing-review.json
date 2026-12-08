@@ -1,0 +1,308 @@
+{
+  "prior_candidate_sha256": "832a5b86050f2801cb27b0bbc0f4752b38531aa49e98045970bb3a9292299753",
+  "cost_before": 50.2,
+  "cost_after": 0.16,
+  "moves": [
+    {
+      "name": "train-016",
+      "from": "oi-462590f62601a88c",
+      "to": "oi-67ef65e629f8aa56",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-018",
+      "from": "oi-5932ce064f641132",
+      "to": "oi-8a5fe511cbc1c3a6",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-019",
+      "from": "oi-170926848366ffb8",
+      "to": "oi-462590f62601a88c",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-020",
+      "from": "oi-67ef65e629f8aa56",
+      "to": "oi-170926848366ffb8",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-021",
+      "from": "oi-7368401832d772b7",
+      "to": "oi-41ff463f87bc1aaa",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-026",
+      "from": "oi-b4776e2511ae7156",
+      "to": "oi-9b18348746afdc4c",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-027",
+      "from": "oi-9b18348746afdc4c",
+      "to": "oi-5932ce064f641132",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-028",
+      "from": "oi-27a38c8d09145ce7",
+      "to": "oi-b4776e2511ae7156",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-029",
+      "from": "oi-cd2ab8122e1e1d55",
+      "to": "oi-d6bab2e11ce74ab2",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-031",
+      "from": "oi-d6bab2e11ce74ab2",
+      "to": "oi-cd2ab8122e1e1d55",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-032",
+      "from": "oi-24656f08cdaa4a59",
+      "to": "oi-15e477b7c5ed3a46",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-033",
+      "from": "oi-15e477b7c5ed3a46",
+      "to": "oi-693a240002d9f02a",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-034",
+      "from": "oi-693a240002d9f02a",
+      "to": "oi-24656f08cdaa4a59",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-035",
+      "from": "oi-42a482dae7518c5d",
+      "to": "oi-4578df876b2b46d3",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-036",
+      "from": "oi-4578df876b2b46d3",
+      "to": "oi-42a482dae7518c5d",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-037",
+      "from": "oi-60f46d5444ed693c",
+      "to": "oi-ee4496ab8a98f2d5",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-038",
+      "from": "oi-ee4496ab8a98f2d5",
+      "to": "oi-60f46d5444ed693c",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-039",
+      "from": "oi-e29b000e965a9304",
+      "to": "oi-22026776c2d1679c",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-041",
+      "from": "oi-22026776c2d1679c",
+      "to": "oi-0c03de190fab4379",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-042",
+      "from": "oi-0c03de190fab4379",
+      "to": "oi-e29b000e965a9304",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-043",
+      "from": "oi-f12587a834b22b46",
+      "to": "oi-4370eff3258bbf5f",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-044",
+      "from": "oi-c6d58411d47dfb26",
+      "to": "oi-2c534242f687a87d",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-045",
+      "from": "oi-4370eff3258bbf5f",
+      "to": "oi-f12587a834b22b46",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-047",
+      "from": "oi-6bb222d75cf18d8c",
+      "to": "oi-c5138b2f361f5760",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-048",
+      "from": "oi-44a6ab9940d9daab",
+      "to": "oi-ad42ebce8a58a135",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-049",
+      "from": "oi-2c534242f687a87d",
+      "to": "oi-6bb222d75cf18d8c",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-051",
+      "from": "oi-8a5fe511cbc1c3a6",
+      "to": "oi-82b3c47f1ddbefdd",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-057",
+      "from": "oi-ad42ebce8a58a135",
+      "to": "oi-1777dfdcdf3b4045",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-061",
+      "from": "oi-82b3c47f1ddbefdd",
+      "to": "oi-c6d58411d47dfb26",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-062",
+      "from": "oi-1777dfdcdf3b4045",
+      "to": "oi-caf9111a709c5d89",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-063",
+      "from": "oi-44167c4929b0d06a",
+      "to": "oi-f80461e7623b718c",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-065",
+      "from": "oi-caf9111a709c5d89",
+      "to": "oi-35924ef46568c7de",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-066",
+      "from": "oi-f80461e7623b718c",
+      "to": "oi-44a6ab9940d9daab",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-068",
+      "from": "oi-41ff463f87bc1aaa",
+      "to": "oi-8000c9bdfff5d2b2",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-070",
+      "from": "oi-35924ef46568c7de",
+      "to": "oi-5a5f0035426a1811",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-071",
+      "from": "oi-1c93f3ab8dea1050",
+      "to": "oi-7368401832d772b7",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-074",
+      "from": "oi-c5138b2f361f5760",
+      "to": "oi-44167c4929b0d06a",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-076",
+      "from": "oi-5a5f0035426a1811",
+      "to": "oi-27a38c8d09145ce7",
+      "source_coverage": "bare",
+      "target_coverage": "bare"
+    },
+    {
+      "name": "train-080",
+      "from": "oi-8000c9bdfff5d2b2",
+      "to": "oi-1c93f3ab8dea1050",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-081",
+      "from": "oi-c82f95cddccef16f",
+      "to": "oi-78925168d29d0ace",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-082",
+      "from": "oi-78925168d29d0ace",
+      "to": "oi-c82f95cddccef16f",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    },
+    {
+      "name": "train-083",
+      "from": "oi-81726d954b134684",
+      "to": "oi-a8ba8bb1c700dfdc",
+      "source_coverage": "long",
+      "target_coverage": "long"
+    },
+    {
+      "name": "train-084",
+      "from": "oi-a8ba8bb1c700dfdc",
+      "to": "oi-81726d954b134684",
+      "source_coverage": "short",
+      "target_coverage": "short"
+    }
+  ]
+}

@@ -233,9 +233,10 @@ async def run(args):
                     upload_garment = upload["response"]["garment_id"]
                     garment = upload_garment
                 else:
-                    category = "tshirt" if index % 2 else "upload"
+                    category = "tshirt" if args.catalog_only_switches or index % 2 else "upload"
                     await page.locator("#garment-picker select").select_option(category)
-                    choice = page.locator(".garment-swatch").first
+                    choices = page.locator(".garment-swatch")
+                    choice = choices.nth((index-1)%2) if args.catalog_only_switches else choices.first
                     if category == "upload":
                         choice = page.locator(f'.garment-swatch:has(img[src$="{upload_garment}"])')
                     info = await choice.locator("img").get_attribute("src")
@@ -278,6 +279,7 @@ async def run(args):
                                                      "recent_presentations": marker["video"][-5:]},
                                     "ready_intervals_seconds": intervals,
                                     "keyframe_interval_median_seconds": median(intervals) if intervals else None}
+                output["keyframe_memory"] = ready_t1.get("keyframe_memory")
             if args.preview:
                 await page.screenshot(path=args.preview, type="jpeg")
         finally:
@@ -301,6 +303,9 @@ async def run(args):
                                                                for row in output["chrome"]) and len(output["chrome"]) == 5)
                                                        if interval is not None else None,
         "display_at_least_28_fps": steady["display"]["fps"] >= 28 if steady else None,
+        "display_at_least_24_fps": steady["display"]["fps"] >= 24 if steady else None,
+        "cached_switches_at_most_9s": len(output["chrome"]) == 5 and
+                                     all(row.get("selection_to_paint_ms", float("inf")) <= 9000 for row in output["chrome"][1:]),
         "neural_min_5s_at_least_24_fps": steady["neural"]["min_window_fps"] >= 24 if steady and
                                        steady["neural"]["min_window_fps"] is not None else None,
     }
@@ -320,5 +325,6 @@ if __name__ == "__main__":
     cli.add_argument("--timeout", type=int, default=70)
     cli.add_argument("--steady-seconds", type=int, default=0)
     cli.add_argument("--headful", action="store_true")
+    cli.add_argument("--catalog-only-switches", action="store_true")
     cli.add_argument("--baseline-only", action="store_true")
     asyncio.run(run(cli.parse_args()))

@@ -84,6 +84,9 @@ class GarmentLibrary:
                     {"garment_id": file.stem, "category": "upload"} for file in sorted(self.upload_root.glob("*.png"))
                     if ID.fullmatch(file.stem) and file.stem not in self.catalog]
 
+    def category(self, identifier):
+        return self.catalog[identifier][0]["category"] if identifier in self.catalog else "tshirt"
+
     def upload(self, data, *, prepared=False, expected_id=None):
         key = (prepared, digest(data).digest())
         with self.upload_cache_lock:

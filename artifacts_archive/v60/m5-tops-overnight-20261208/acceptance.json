@@ -1,0 +1,21 @@
+{
+  "accepted": 25,
+  "reviewed": 84,
+  "candidates": 84,
+  "rejected": 59,
+  "pending_visual": 0,
+  "by_category": {
+    "long_sleeve_tee": 4,
+    "tshirt": 4,
+    "knitwear": 2,
+    "polo": 4,
+    "jacket_coat": 2,
+    "shirt_blouse": 6,
+    "hoodie_sweatshirt": 2,
+    "tank_top": 1
+  },
+  "ready_for_training": false,
+  "target_reached": false,
+  "min_train_pairs": 50,
+  "accepted_manifest_sha256": "03709e006b3227fc83a5c047afbceec917af017f3a2593179d166b3008ebd0ce"
+}

@@ -1,0 +1,1420 @@
+{
+  "created_utc": "2026-12-08T19:46:55.811086+00:00",
+  "teacher_pairs_archived": 84,
+  "teacher_receipts": [
+    {
+      "name": "train-001",
+      "person_id": "oi-99baa6740383bab7",
+      "garment_id": "117d70a4b5797327c1bf9f1beac9497c471e5e803be1fe6496410dfef5a9ab82",
+      "category": "tank_top",
+      "teacher_sha256": "494f0cf5415b84b13b77b7594b7ba1707513401fc29649db7a44d370fe5f9899",
+      "model_seconds": 134.51749758422375,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-002",
+      "person_id": "oi-9bd150e2ccda6c57",
+      "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+      "category": "tshirt",
+      "teacher_sha256": "befea7892c53948991d2c3109dbeb5c0f3e52e202a60e891c8a5cfa8e111ece2",
+      "model_seconds": 144.16950966697186,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-003",
+      "person_id": "oi-df60618211f8bdc8",
+      "garment_id": "1e4cee3595bbd280dc274173bbb1b6476dc9db13c253bdb37a15a974b0b3d534",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "7a2c7385cb9bac57c5469d1232e4174563cea7cc03d0496a501857bb2cd4c10e",
+      "model_seconds": 201.63882749993354,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-004",
+      "person_id": "oi-3f9b012936cc0cda",
+      "garment_id": "65366894e0c7c0ee5852d2d174a11881bee55e792a85b9bb6eb519c3c212c91d",
+      "category": "shirt_blouse",
+      "teacher_sha256": "e32f162b50a467afe282c1cda5c34022cacb0b63f5ac7ee9bec033a7628ba686",
+      "model_seconds": 177.03710608417168,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-005",
+      "person_id": "oi-5e7ad61ddad7844d",
+      "garment_id": "a7f44d9c6b53906c1a870782a8de8072a8967b15c107fa394dffc4b2264795e5",
+      "category": "polo",
+      "teacher_sha256": "ad0c82056e978854c8fdb5f80e035b92e3556b851a27181f8cc2d42ae875966f",
+      "model_seconds": 159.8555855420418,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-006",
+      "person_id": "oi-b0eee599415b9b53",
+      "garment_id": "485dd2338cd0996c5f83f275cc5c4283f3de46b8081460d8278becc269d3aff4",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "6cf1741a9a790938c52a3210691a080448b370b101cff9767f116a040a5dab17",
+      "model_seconds": 133.62227183301002,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-007",
+      "person_id": "oi-43ffca98cc58c86f",
+      "garment_id": "3cbb71870aa3b6a1b3292a1425110c37aec8c89bf479e0d64b4958abdcbc7da2",
+      "category": "knitwear",
+      "teacher_sha256": "15a4ea826b3ca98ac9fcc692c4c7d29c7d9f3033f0f7b5d89f8c9a76d77884c1",
+      "model_seconds": 142.91923899995163,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-008",
+      "person_id": "oi-bb74b42dde4157d4",
+      "garment_id": "148408e05553d573894a38f8676bce873deaa9b79bf8121afbab6feebe39961c",
+      "category": "jacket_coat",
+      "teacher_sha256": "513a1cec9aa2db8d57a5d27ca9611fcce1b877eebf6ebb0909232f6929b8af71",
+      "model_seconds": 143.49887670809403,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-009",
+      "person_id": "oi-760f8849e4f5f0e1",
+      "garment_id": "2cc6e09f4f4b2ee826dd3cb5100dd4dff3c8fcd9cdf47038ac625ef8fc2e79bf",
+      "category": "tank_top",
+      "teacher_sha256": "3a8feaa618864478ebe042fc2a378c7be9a0035a29727be8332904ad198bde51",
+      "model_seconds": 154.713810457848,
+      "rejections": [
+        "severe_structured_old_clothes",
+        "sleeve_type_mismatch"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-010",
+      "person_id": "oi-60d0e7bcf9260749",
+      "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+      "category": "tshirt",
+      "teacher_sha256": "b36b6b3a178355736fb2e740406462210e1c2d39d4db94009f3083b3fb97594e",
+      "model_seconds": 143.0123175419867,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-011",
+      "person_id": "oi-af6aca13fa5669ab",
+      "garment_id": "7b0215a5121dc53dd55f2e912ddc5878be0b94ef47a11818b056d8c741f57db6",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "98ed3916f4806c4e09d234b69395f8601ec4e36f6f0f033280235718340e5544",
+      "model_seconds": 137.6778970840387,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-012",
+      "person_id": "oi-6c3abe69835b34ba",
+      "garment_id": "d84d620cf6093747d3850b05bfbce75da94dd06a51d434230f27d195fdfbab5a",
+      "category": "shirt_blouse",
+      "teacher_sha256": "9c4b6c4bd2961bffdfa0ec1bfdae256a6d9797f478e5219786025aa42cecb58c",
+      "model_seconds": 196.45907566696405,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-013",
+      "person_id": "oi-a4c3a01fe94b06d7",
+      "garment_id": "70e343de2c951a3216fbef4a9f1f8babd8a47a7bba25c2d2dd472eda6a480366",
+      "category": "polo",
+      "teacher_sha256": "9ed32088d40ec3c106f12257c5889825188a9ffff0bb471e2a5b304a44dc85c1",
+      "model_seconds": 151.18429820798337,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-014",
+      "person_id": "oi-c8067add5d300d5a",
+      "garment_id": "4933951e247eb34d772c3d9cc9a1b1a87543ca01768c36f9f8ed1dc9086d018b",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "e3cefbdebf9c6ea4fad62870d438b56666e0e2cd12b4f720622d62f44593cf40",
+      "model_seconds": 143.09708425030112,
+      "rejections": [
+        "composited_background_psnr",
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-015",
+      "person_id": "oi-d4dffcaa7ad7308b",
+      "garment_id": "434272f52628498696ec5fbc47d9a134fe9c0851bf696851ce80427089ee1e95",
+      "category": "knitwear",
+      "teacher_sha256": "9e83d92dafa6a87b4d06de348a5375cd79b3856369854fa259a7139de7545236",
+      "model_seconds": 162.19428770942613,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-016",
+      "person_id": "oi-67ef65e629f8aa56",
+      "garment_id": "169f4c7f73365410d130129d966e3367762b229fb598cc93de6092890f5e2fd4",
+      "category": "jacket_coat",
+      "teacher_sha256": "db128800d599a1f10f2b330811dcc4746532208dfaa5553e95882547b6a64dd3",
+      "model_seconds": 148.23754741577432,
+      "rejections": [
+        "disocclusion_seam",
+        "sleeve_type_mismatch"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-017",
+      "person_id": "oi-2ea6f187300a16a1",
+      "garment_id": "2d6a7372afde382baf8bca9ae327ce5995cc7e1810d20b52d1ffeaff7a1e89fc",
+      "category": "tank_top",
+      "teacher_sha256": "0709afc12bed47d09c76a43c2e0715470e53268904abfa33baa745ada6fef1e3",
+      "model_seconds": 159.90754066687077,
+      "rejections": [
+        "severe_structured_old_clothes",
+        "sleeve_type_mismatch"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-018",
+      "person_id": "oi-8a5fe511cbc1c3a6",
+      "garment_id": "2b514347d522e71d5072a9c31502fa17ae2e08bb83084db459d04817afe8f001",
+      "category": "tshirt",
+      "teacher_sha256": "3ff1368c914e17b38645df9668b1f627693cced444ec98d4b4f5365f2e943687",
+      "model_seconds": 145.42264833301306,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-019",
+      "person_id": "oi-462590f62601a88c",
+      "garment_id": "e77e7b9d564ee4095da86445e507aa9586fd0f4820fae5d8296cabc403e93c34",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "377338c31f8deaf0f7d0a7cbb32d0ce4c1aa2b3ec858b87c043e26e84a7c5cda",
+      "model_seconds": 147.82229791674763,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-020",
+      "person_id": "oi-170926848366ffb8",
+      "garment_id": "54f0e54b316d13a79d85fb61873378b6463defb6a66617339f6014063f127de9",
+      "category": "shirt_blouse",
+      "teacher_sha256": "aecce5bc13d5ab306a6cc869e5989f213fff20a0be98ec8e8170014a3595361f",
+      "model_seconds": 142.5538616660051,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-021",
+      "person_id": "oi-41ff463f87bc1aaa",
+      "garment_id": "79e90421d0b703831fdd63a5dd30bde66b6444bb506b7d8f3e3da64f2c32cd96",
+      "category": "polo",
+      "teacher_sha256": "43d9c82836a772fb2ed0635447ef2509a96399a65203c6020997184266e7f6f9",
+      "model_seconds": 128.96167595824227,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-022",
+      "person_id": "oi-7ff1bdf52516327d",
+      "garment_id": "60ec886c4547d4fbda05e18686a031a85891a4b340202df1e26530df2904d7fd",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "361823797b2f61042467af6f860471737a7c96913220ba96221ba0313cd248d3",
+      "model_seconds": 156.385224792175,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-023",
+      "person_id": "oi-09101bfc3510e002",
+      "garment_id": "507fb97e6272c8406122d6061df10e68c2e21de248ac0d7e2e5566518f13e30a",
+      "category": "knitwear",
+      "teacher_sha256": "70accedbd6aa61fc3a7c841f490c7cecf0cfe632e98f7cb0e6c3af8b3ed42c67",
+      "model_seconds": 163.80820583272725,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-024",
+      "person_id": "oi-d5a68775d8dde186",
+      "garment_id": "2c5b49aa6dc9623d22750b0c6b1e30b6b670d5c72ef5c42b8af612cecfb9bcad",
+      "category": "jacket_coat",
+      "teacher_sha256": "e684f518227d707aa542de11b451a7938383638ead54711c0ab56f97e14040fb",
+      "model_seconds": 183.20815133396536,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-025",
+      "person_id": "oi-c141797d4f19c4d0",
+      "garment_id": "316277684e0f184f1fa4b4e3421595d5b1b1a307fc7278907cc60e6144868622",
+      "category": "tank_top",
+      "teacher_sha256": "395ca7a346f43fb9e4bf9723345ae2d03a1957efc628a05a8db1722b133c6dcb",
+      "model_seconds": 145.65303187491372,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-026",
+      "person_id": "oi-9b18348746afdc4c",
+      "garment_id": "4aa713b7ac838fcf5225c52d63d80e9d3470fe372661ca166e5aa663803f9380",
+      "category": "tshirt",
+      "teacher_sha256": "d0c606017016a4a9eee586da39ecfb8a2da73e87043f46b904319c1b1734a4c6",
+      "model_seconds": 137.4960197499022,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-027",
+      "person_id": "oi-5932ce064f641132",
+      "garment_id": "81edaad93b3f33b9594c79238c9dc9e9453575936ae3ea25af32700543c2fa30",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "6e13d52648800bd1b81cd961d559c317451511c7224a5812d85448a24f4dbde4",
+      "model_seconds": 149.4476325409487,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-028",
+      "person_id": "oi-b4776e2511ae7156",
+      "garment_id": "407221ecb3c0bc501b42662fa1dd3b0abd2dcfb3284a64d62479c3b0971c3a1a",
+      "category": "shirt_blouse",
+      "teacher_sha256": "4b1b59c88122705be4c1ec4d336c8a79759c3dce9c3e2e0d2313be15bc6c7494",
+      "model_seconds": 150.07226612512022,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-029",
+      "person_id": "oi-d6bab2e11ce74ab2",
+      "garment_id": "ab74a1108da2911c8b403a4b7c84565e6c18344bd31ac25f088a4a4fdcb761b1",
+      "category": "polo",
+      "teacher_sha256": "968e36719c9ed829a100c96616da68c68ec49049bf9ba70f0ccd83964acb486f",
+      "model_seconds": 142.91283279191703,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-030",
+      "person_id": "oi-d7a749d6cb1281a2",
+      "garment_id": "654a33e10b88b0dca59e290d4eee6917b25462aa55afeaac26e94dc3e754f8d2",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "e02d7527b52314b2aa148ae6b90ed22990feda66728b479318beb360c53f0496",
+      "model_seconds": 142.35521549964324,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-031",
+      "person_id": "oi-cd2ab8122e1e1d55",
+      "garment_id": "5ca0dec34fcd2c719862909ef1d7cff7cdb2bf6cffc1e54be5083c98e00c8787",
+      "category": "knitwear",
+      "teacher_sha256": "59450e9d163fbd4001f388384af178205d2a97c95e46d01e2c83ddf1d3ebb6c6",
+      "model_seconds": 134.54896275000647,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-032",
+      "person_id": "oi-15e477b7c5ed3a46",
+      "garment_id": "3861795d39776cc3507d620a0b7d013f5408a4ad2026f210a9cdc7e614153ff2",
+      "category": "jacket_coat",
+      "teacher_sha256": "db8b2723d1f8819c8deec89d8e66f55b9c62afe6c5a4f87893a275f91730a1e9",
+      "model_seconds": 134.27586541697383,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-033",
+      "person_id": "oi-693a240002d9f02a",
+      "garment_id": "34888a4db044bf72c7e3b0b9108e505ed45c703f84f21d1c4e76932c65e44760",
+      "category": "tank_top",
+      "teacher_sha256": "76706ddaa668c537e76657ca6ae939b40a398fb0dc1b8db5de9b4b5464923309",
+      "model_seconds": 132.34648104198277,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-034",
+      "person_id": "oi-24656f08cdaa4a59",
+      "garment_id": "ee9ffb6efb5d03aafbd8e5d9b3bd75d28d9ec761d684331c3c59079d003a4b36",
+      "category": "tshirt",
+      "teacher_sha256": "97299f150c0c710c00682bbab3b7ee7ba8222387ffd61fef760ea0c14809516a",
+      "model_seconds": 150.7944379169494,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-035",
+      "person_id": "oi-4578df876b2b46d3",
+      "garment_id": "53599496a3e8ed30eef9778c0ed8f28e077ab43818f63904feb68d2e309a1dde",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "c62ca86ff18b6c5a546914a329389f2b429391c4d70d60bc6b6b34bffff6035c",
+      "model_seconds": 141.84082354186103,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-036",
+      "person_id": "oi-42a482dae7518c5d",
+      "garment_id": "11221fdcf8f6cf5e68669b3917cb5d722911aa6fd2b8f8a8f4190d286cc5f022",
+      "category": "shirt_blouse",
+      "teacher_sha256": "aa55f145a6b096a70abd3a52ec5faced9626b8d0f9afda940959fe41a0cedb0c",
+      "model_seconds": 154.41329020820558,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-037",
+      "person_id": "oi-ee4496ab8a98f2d5",
+      "garment_id": "bd8a3642c8e2a6bee7c9f5e83495708c40b1d894af00c03c27559e00485dbaf9",
+      "category": "polo",
+      "teacher_sha256": "841190921d17b8647b1de6e5b7cacd341e169e1099fa1f936df452d673bb6ece",
+      "model_seconds": 152.52398695843294,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-038",
+      "person_id": "oi-60f46d5444ed693c",
+      "garment_id": "b1fb494f52dee58a931668c80bb032531e6d5a5993c7a807fd8191b694434be8",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "7815616d2bcc1aa6160aa333c55e070046a62b89e62a304a8085f546670c6a60",
+      "model_seconds": 166.37955887522548,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-039",
+      "person_id": "oi-22026776c2d1679c",
+      "garment_id": "6e64179c321c09ea0e38976382c78ac1e73d470d61bb57bbb25ffd8cad777bd6",
+      "category": "knitwear",
+      "teacher_sha256": "182eccd473c035e89ccd8d6236345d51415067fa3284a2fef9bde9d3414eadb3",
+      "model_seconds": 156.047817917075,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-040",
+      "person_id": "oi-198ee842291cb23b",
+      "garment_id": "38f57561b7de8789d76a974b091967f39a705ba5d5c7edaf70d7497ec0121edf",
+      "category": "jacket_coat",
+      "teacher_sha256": "0d1df1e67d9f53dae9f576ebf19ef0610146aea4a091a7f8f518fdafbc2fbbc5",
+      "model_seconds": 141.99034687504172,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-041",
+      "person_id": "oi-0c03de190fab4379",
+      "garment_id": "34a5b75a7945cc959f420f4c0669b483f0190f1402a287685cdd6fdcd4bb77cb",
+      "category": "tank_top",
+      "teacher_sha256": "6c99dc7e8c6c61c54fdf9f6717979dbf1f90f861ab8e135ab91a4bbec477d3b6",
+      "model_seconds": 143.72329841693863,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-042",
+      "person_id": "oi-e29b000e965a9304",
+      "garment_id": "983aa53a602971268558923262bdc15b7066f8c92ccd6998cb72e03b22e29120",
+      "category": "tshirt",
+      "teacher_sha256": "14b978d551c74713e0bef29298e801cee6a81c3066a891cadbb3765844e57f6a",
+      "model_seconds": 131.50145058287308,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-043",
+      "person_id": "oi-4370eff3258bbf5f",
+      "garment_id": "b75436644d32be8ae851bd5f0e77da6c485a09c021d317bc96fc898ad5e37aef",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "bc814162077cc41997d9f4dd5cefd71b64996c275502d9e095c00bd03323c56e",
+      "model_seconds": 152.6394825419411,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-044",
+      "person_id": "oi-2c534242f687a87d",
+      "garment_id": "c2859611a13003bf750d6550a07c620c9ce1da57877fddd6ab59875b3b6b6942",
+      "category": "shirt_blouse",
+      "teacher_sha256": "841a448a683a7cc915fe76740694b5429b30825d10ae8c61710db0af93d24ffe",
+      "model_seconds": 139.41351216705516,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-045",
+      "person_id": "oi-f12587a834b22b46",
+      "garment_id": "cf4eb65eabf62be2bfef7911972f7864acf9ee0d52006c89319e08b5930c372e",
+      "category": "polo",
+      "teacher_sha256": "9c06bce41459e24af8b9f9abbbc03149878b8f7ecf3356cd63dc4fcda2f760cc",
+      "model_seconds": 135.6585620418191,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-046",
+      "person_id": "oi-38fd5f5bc51840c1",
+      "garment_id": "d44a2ad9578a93e6d8876d238156c04c70d4ac046a72a0d52e964cd0a86f7f34",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "dd12ba522aeb6c47ed9bfcf26b2883b6a5a99d93f2ddca69fd7a7aba9215b2f8",
+      "model_seconds": 151.36189529206604,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-047",
+      "person_id": "oi-c5138b2f361f5760",
+      "garment_id": "7bbb1e0cbb7e2d22b5319efbef509e46334118e0d7156071aa6fcbc903806191",
+      "category": "knitwear",
+      "teacher_sha256": "cb566169a6c693e5b81f81bf4cd5d8c2ba8c5fac39c017c67fe00526fc39aa1a",
+      "model_seconds": 143.66158491605893,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-048",
+      "person_id": "oi-ad42ebce8a58a135",
+      "garment_id": "39213935d60034a855fce9fafa16f87cc16f026608ea6b4421a5b3e99f27004f",
+      "category": "jacket_coat",
+      "teacher_sha256": "f010edec7b6a43d202f87cb88c1edcdc7650e231c8d2ebd82f8205cb336a43e5",
+      "model_seconds": 141.3456680830568,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-049",
+      "person_id": "oi-6bb222d75cf18d8c",
+      "garment_id": "3c7b5695d334c103c76a8eb821adc3abd5ff9ae932be47e75a8af737c9b732e4",
+      "category": "tank_top",
+      "teacher_sha256": "b6925af5c1dc4dbcd3f9f31c052ee417c1b4d80ba90fd6cbdedce486c974bcab",
+      "model_seconds": 164.71376337483525,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-050",
+      "person_id": "oi-f0c55b69944cd1f8",
+      "garment_id": "1aa626ca096047560cd9977b6a3f45fb893c3a71add88683d2c3c70a8465fefe",
+      "category": "tshirt",
+      "teacher_sha256": "c0f8f2ad3d87ee947d8b52c0c0046e5390078db0d20cd772366d3a66e22c05c0",
+      "model_seconds": 182.3763022501953,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-051",
+      "person_id": "oi-82b3c47f1ddbefdd",
+      "garment_id": "7066ce3d20505021f7fa329eec5dfeddcfe8c037fdf77412207bddc2dbfb4d68",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "00780c2ed50106f33d5c9d99e806c420e12c828a88c20c62e6d95497ec1072cc",
+      "model_seconds": 139.2480420828797,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-052",
+      "person_id": "oi-a2fcd379b806ecd7",
+      "garment_id": "2c19d1b062354b28222f96e42ee0f644672ee1ebd57119b5787134b8e4dd8b0f",
+      "category": "shirt_blouse",
+      "teacher_sha256": "18e08fb4ed3d697eb256fe05d358a563c3240ed8f3be6064b2d86d9a6d8ce135",
+      "model_seconds": 154.73331458400935,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-053",
+      "person_id": "oi-243a02237019aa5c",
+      "garment_id": "d905575eeccc5bb67ef810a1be648bef50edfb47374f00d4d9ea3f711306ba0d",
+      "category": "polo",
+      "teacher_sha256": "d3b1588ada7557fbda774f4bd8bfb0fb1461c572ca5733c1ddefb0576bf6ad85",
+      "model_seconds": 155.40077575016767,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-054",
+      "person_id": "oi-c8c31ae4b3acaca3",
+      "garment_id": "db46cc8e8696015320f74543f9ba62300a7295e5074632d3ad8eac4d9c656de0",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "8bfda2efbd70bd6db9dab90269805c984c3d3389b405e75a89eaf3355ffdb9f7",
+      "model_seconds": 170.97281091706827,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-055",
+      "person_id": "oi-cfbe58648157aea9",
+      "garment_id": "8ffbbf5093d6c2b016a43164a77ae97d9ececf8ccc777eda12c04acc41a3ffc4",
+      "category": "knitwear",
+      "teacher_sha256": "0771438fa2b4dda45351e1d12ae7a19a496886d770cb09d0a067fc0abebc08c1",
+      "model_seconds": 199.17421591700986,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-056",
+      "person_id": "oi-7ad544270102e177",
+      "garment_id": "3c54110ecdb4212861d0fd68afe7d3b6c2f3a335017f8d45a6ebd17cb0854cea",
+      "category": "jacket_coat",
+      "teacher_sha256": "f028419dc315c08f631b2869cf0c2127089bd290d0875c4148c9e80528b2e430",
+      "model_seconds": 159.08322362508625,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-057",
+      "person_id": "oi-1777dfdcdf3b4045",
+      "garment_id": "5343ed63e1954b69ae5087a6c03e0f47d955f16fd41720f8ae3ffb16bc8f3cb3",
+      "category": "tank_top",
+      "teacher_sha256": "20cfccb58225ff8b7db905845e8191c2428481dd0a3afd2c5178f5b66f135538",
+      "model_seconds": 151.89726545894518,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-058",
+      "person_id": "oi-341243ddbc8da322",
+      "garment_id": "7ff2fce1b167ed52c628f36d9433f694e686e827d40001cdabea1a7ad528c0dd",
+      "category": "tshirt",
+      "teacher_sha256": "0330e4ea31c1d51e009722869713c26cb7fc50f5676e936d89fd877f5d58be42",
+      "model_seconds": 150.82247204193845,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-059",
+      "person_id": "oi-1dbae2b5d66a5b18",
+      "garment_id": "79439f48e471cbd970dcbbd20faf24bb4d9d4282d4d1a33b17c339e46b028845",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "112da58566c36db67d48a833d72ad998c398f2696b71da8ace67f2d3bfbf6620",
+      "model_seconds": 142.54052591696382,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-060",
+      "person_id": "oi-cc75d46994d575f9",
+      "garment_id": "53e4773bfef2ddad2ffc780b2adc498866b1e1d0c4972162b8c353a3528bdf41",
+      "category": "shirt_blouse",
+      "teacher_sha256": "836dc681edba556254a546d5d8d4c67b822c3407b10bf91f8c4ac76e03cd3a48",
+      "model_seconds": 141.4474634998478,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-061",
+      "person_id": "oi-c6d58411d47dfb26",
+      "garment_id": "2be37b7439beda2ed063aa8a75dc52e10512ab04da7cad3324416b885b9b8a4f",
+      "category": "polo",
+      "teacher_sha256": "a32974d97c5d7c812ad5a24bbcb37146220ad5ed0fbb260e62b0a83fbb7f1fd8",
+      "model_seconds": 136.11144041689113,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-062",
+      "person_id": "oi-caf9111a709c5d89",
+      "garment_id": "e002b026470524025a00bf4949fcff34e7a2c1ccfecee43c2efb2f379da54e1b",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "a6601ecbe7b7c702df47bb7d35ad68078bd65f35933fe828b0917d158f3ed16d",
+      "model_seconds": 139.20019583404064,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-063",
+      "person_id": "oi-f80461e7623b718c",
+      "garment_id": "95562a37720b5729d09eb613184e9bcd70e3010deab988cb02c9d0065905c472",
+      "category": "knitwear",
+      "teacher_sha256": "7d8be1e8c7a67db1b04b536b97a928a3fae38d53fc23506706d3531ffe8fb372",
+      "model_seconds": 140.215548875276,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-064",
+      "person_id": "oi-bc4a2c21df481f7a",
+      "garment_id": "471c26fc3adbd5b2399386763fd7162e10f56b39324c3d18df4f32ccc14cccc0",
+      "category": "jacket_coat",
+      "teacher_sha256": "45d26aeee28349aa9ca8f7009bc69d9ff2afd46c0750add185fa2da6ad8ad0fa",
+      "model_seconds": 140.9917578753084,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-065",
+      "person_id": "oi-35924ef46568c7de",
+      "garment_id": "5c82be38b2fc3a0e568f119c4328d3e0de195946ae7d6ed99776bb788455b9cb",
+      "category": "tank_top",
+      "teacher_sha256": "405db19fe3d6c9cc4326ca6007671cbc1ff36a5796868a645271c9b3b1c4edd5",
+      "model_seconds": 137.7408306254074,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-066",
+      "person_id": "oi-44a6ab9940d9daab",
+      "garment_id": "c86d6e5dbebe165d21c92a66c259949cb959fa4eb76221f7be1ebb5cf4fd90be",
+      "category": "tshirt",
+      "teacher_sha256": "3b5f7831f5a510c89c76ca7c8c1914ea296591f6174eb24f1a5928499e77e1cd",
+      "model_seconds": 148.09268941683695,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-067",
+      "person_id": "oi-d073e94b8c8cef66",
+      "garment_id": "b874d179ef3e8371089cf042cdef09cd63548b03859a4c975ba9c80b406e1f49",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "3987616fce573c7c0e1ea07e92d7dfd5d6aed84bc4af007841c46a43e35cc8cc",
+      "model_seconds": 139.23084766697139,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-068",
+      "person_id": "oi-8000c9bdfff5d2b2",
+      "garment_id": "1d6d43afb0c13b8bf35b9012d56f7bf3782d08c12a85db127185a24e0125841c",
+      "category": "shirt_blouse",
+      "teacher_sha256": "120330033d9d25bf2ee6ec78c209ae6aa30dc3d138961860d1f1c97a4f42065f",
+      "model_seconds": 139.64747224980965,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-069",
+      "person_id": "oi-41e42642d501701e",
+      "garment_id": "82e606556cd61f975ac985405a144144a16bd6a66f187282ae27cb62319a70ca",
+      "category": "polo",
+      "teacher_sha256": "8ab99fb3b8b56517e13ce032918410dad77b76ae5629c29a396662b73cc1db63",
+      "model_seconds": 157.0035212910734,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-070",
+      "person_id": "oi-5a5f0035426a1811",
+      "garment_id": "f2c042ab5d6a5da7c70d87a539553a487937c61dc2079d609bcf9c558b34f266",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "b1a3a0ac98d17d7989efaa6690b534eeda06b9fbe829c36e7cadc85340a5372c",
+      "model_seconds": 171.22866229200736,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-071",
+      "person_id": "oi-7368401832d772b7",
+      "garment_id": "5e1f0ca3212fe6330f930289c90abf7b2b8a25bad76f8fac7c443a4ab16d0d58",
+      "category": "tank_top",
+      "teacher_sha256": "7d056c0c6ce8a8b534edbddd042f537099a43b760318d1871c1de691ae47db01",
+      "model_seconds": 164.40276587521657,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-072",
+      "person_id": "oi-5f8ee04e2937934d",
+      "garment_id": "cf225a27865795ba1634d1115f7ba21728384450f852b452dd16642511c3395b",
+      "category": "tshirt",
+      "teacher_sha256": "515dd04265df4790bd8bd364aeef2a5cf977685ec0878a87c3ddf2091eca87aa",
+      "model_seconds": 128.04811070812866,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-073",
+      "person_id": "oi-8cdbb5c3366cdf74",
+      "garment_id": "e7a06037d46e659770e97ed97fb014ae72ecfbb75e09eadeba1eaaa4b0269857",
+      "category": "shirt_blouse",
+      "teacher_sha256": "2fa3c7a3c82efd32bc768c98a07ab49f432db59035a50bf9ffbf5d1447371fd3",
+      "model_seconds": 124.0671216249466,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-074",
+      "person_id": "oi-44167c4929b0d06a",
+      "garment_id": "5c9e875a81cde76c5fb2459e4050b09b8bdd30c8df2d91af65bb4be5dea48d2e",
+      "category": "polo",
+      "teacher_sha256": "6e60f1bd2d548c3f2921ea1942c0a9e8d32960341820a6ea01c928b1816007f3",
+      "model_seconds": 123.89350066706538,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-075",
+      "person_id": "oi-62f94bdfce21466a",
+      "garment_id": "f40a7d360e9105168bf4950700dddda478b3c285a0982633ebe78b6b779e0597",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "3080c4a8f5d6a96e8646fa31f21272a8bd071d203a95a81ec927638206e80d70",
+      "model_seconds": 127.12425462529063,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-076",
+      "person_id": "oi-27a38c8d09145ce7",
+      "garment_id": "698b0615a4c81e7f3a8be1a10b1afb86a12d79f5dbb5d44d24bda02da416d35b",
+      "category": "tank_top",
+      "teacher_sha256": "1e7d5dfdb718e18edfd5cbc9d359e8eed9e697f6ae015f9d99334388fd4a0714",
+      "model_seconds": 126.20615783380345,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-077",
+      "person_id": "oi-b136ed5cae047d44",
+      "garment_id": "8e2202cd7af9723ef490020f5227afe87e70eafd7ab9c1ea6f8bee813fc1d099",
+      "category": "tshirt",
+      "teacher_sha256": "1e117fc0054fb2fe924e69eca11f85ec815aa9237d8178569c2580f910f16d5c",
+      "model_seconds": 128.50625145900995,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-078",
+      "person_id": "oi-b8feb030f31d6703",
+      "garment_id": "e1ae9bcd4f4905a30fdc63537195350c1e759806d16f87f359a6ca2c2f612035",
+      "category": "shirt_blouse",
+      "teacher_sha256": "5d01eaf087b76e3a2e57c04b175eadf064be7419866172d87a6e986a4a71ee1a",
+      "model_seconds": 125.87238166620955,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-079",
+      "person_id": "oi-5888867958e39c38",
+      "garment_id": "a369d033693d8c6f23e4813fc9b23801cf16e2370609ad073f9187b0fd80c932",
+      "category": "polo",
+      "teacher_sha256": "1edb1d8a819f1ba75658583300178f557e286a131ed9022a356ae4c6b22f3859",
+      "model_seconds": 132.2754263333045,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-080",
+      "person_id": "oi-1c93f3ab8dea1050",
+      "garment_id": "6eb0a6a0d031737d3f897a2f7a80b4327f8d53a5b7417a8df3cf0905fe59a81f",
+      "category": "tshirt",
+      "teacher_sha256": "84cafb8bea213db1896d2f8be5b285c04bc902a2dc45b91e961bd1c5ee54a82c",
+      "model_seconds": 137.55818433267996,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-081",
+      "person_id": "oi-78925168d29d0ace",
+      "garment_id": "7c799682342af3764b8f2ba9df1fc2e739efb0d6d350d6b3cf12daad60d4a985",
+      "category": "shirt_blouse",
+      "teacher_sha256": "59c224e766d8beca6175af5b7317d9d457a1baeada031f4ee0efc003495aa647",
+      "model_seconds": 126.13523454219103,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-082",
+      "person_id": "oi-c82f95cddccef16f",
+      "garment_id": "5d2600149c822978f1f0a3ede21e2cc0934a85cad64e30b4e1b0e907c8265fba",
+      "category": "tshirt",
+      "teacher_sha256": "6d4354883bb00aebdef4c342a284418f0f7b86d39bcbcb969608eebeff5d5ca7",
+      "model_seconds": 119.52535366592929,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-083",
+      "person_id": "oi-a8ba8bb1c700dfdc",
+      "garment_id": "9530ca9fa4707d0e777ddeeae6fa0e5c1c3167530d301b3f5d0e5a9dcf159295",
+      "category": "shirt_blouse",
+      "teacher_sha256": "7430ba35bfd80891b969fbec0e444e96706a4baccc4e11fd5eb14d53e791a878",
+      "model_seconds": 117.09332545800135,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-084",
+      "person_id": "oi-81726d954b134684",
+      "garment_id": "be775609fc06a5c40a172cc6dbc277eabdd06eadc7ae1fbfd2a6300394db62dd",
+      "category": "tshirt",
+      "teacher_sha256": "ced58660e3b46f5a4fdf7a4187a37dc325d9af52b918398bd3db378cd31a1150",
+      "model_seconds": 120.80652633309364,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    }
+  ],
+  "teacher_bundles": {
+    "teacher-pairs-hoodie_sweatshirt.tar.zst": 10,
+    "teacher-pairs-jacket_coat.tar.zst": 8,
+    "teacher-pairs-knitwear.tar.zst": 8,
+    "teacher-pairs-long_sleeve_tee.tar.zst": 9,
+    "teacher-pairs-polo.tar.zst": 11,
+    "teacher-pairs-shirt_blouse.tar.zst": 13,
+    "teacher-pairs-tank_top.tar.zst": 11,
+    "teacher-pairs-tshirt.tar.zst": 14
+  },
+  "files": {
+    "acceptance.json": {
+      "sha256": "cf90f5e2ffa10bc2257973b570cb4658e6468d1d5dac95f37e8e801095e00ec8",
+      "bytes": 473
+    },
+    "accepted.jsonl": {
+      "sha256": "03709e006b3227fc83a5c047afbceec917af017f3a2593179d166b3008ebd0ce",
+      "bytes": 99125
+    },
+    "baseline/native/dev-01/result.json": {
+      "sha256": "916389e2c6b19ce89ee8169dca1ffbbc1e17e5ce2d353ea34cd6c26e1f5ed4ea",
+      "bytes": 821
+    },
+    "baseline/native/dev-01-06.jpg": {
+      "sha256": "3ed03848f69051183b1db9d1201b8a695923452b40a649878af3e116f0b7e524",
+      "bytes": 210122
+    },
+    "baseline/native/dev-02/result.json": {
+      "sha256": "b54b6af1206b6ffb4132a05d257ede3a28b7aa7d79625b168333f4ff0e4a6f71",
+      "bytes": 829
+    },
+    "baseline/native/dev-03/result.json": {
+      "sha256": "f2a6c16bfb6fc48ebd009dd9eba5c7a377e8c751e6b296ece0cecb446870d2d1",
+      "bytes": 829
+    },
+    "baseline/native/dev-04/result.json": {
+      "sha256": "7c94ca107f9959ae70bacb217a783546a04d468d59c452679d861bea1b868e36",
+      "bytes": 835
+    },
+    "baseline/native/dev-05/result.json": {
+      "sha256": "88b6af718017c6010ac3b78e332718ab4a5ced3d7e05c9be56242f47106c4a5e",
+      "bytes": 833
+    },
+    "baseline/native/dev-06/result.json": {
+      "sha256": "1d1dd2084b2bd0b6396207593ad505132576f55d944de540adbd2fdf15b6f2f0",
+      "bytes": 834
+    },
+    "baseline/native/dev-07/result.json": {
+      "sha256": "6e9d92bf6c21c002a4f9a2158c8cf764ab82c4d447bc3a69cfd11d4cf9b617c5",
+      "bytes": 834
+    },
+    "baseline/native/dev-07-12.jpg": {
+      "sha256": "e0f6456f1267b876c0980a357be7632d293e35980e885b083ccbdb4b2d8065cf",
+      "bytes": 200139
+    },
+    "baseline/native/dev-08/result.json": {
+      "sha256": "6844a7a99d307159355ed9cddd22545a4fea54934d0b63df4b40bc3b7ba25444",
+      "bytes": 833
+    },
+    "baseline/native/dev-09/result.json": {
+      "sha256": "117f3adebfad39496b1a98d337fa835159c98c011203352d27435f26741ed8ed",
+      "bytes": 835
+    },
+    "baseline/native/dev-10/result.json": {
+      "sha256": "a502028e3650a127e7f0ae2feefc18c5c6ab772585e7f5d1ddaa674f613bcda0",
+      "bytes": 836
+    },
+    "baseline/native/dev-11/result.json": {
+      "sha256": "90cbb8be2ad7d11955caa69028836c56c8c0b6c9cb6b9822a03f63564cc90854",
+      "bytes": 829
+    },
+    "baseline/native/dev-12/result.json": {
+      "sha256": "1c755c4ddc58fe33f4fbbc2e0f330f386dbc26a90a5aec004a4f012080466f74",
+      "bytes": 834
+    },
+    "baseline/native/dev-13/result.json": {
+      "sha256": "eae7b836f70dcfee5ec7d3afa5543512c53e2bf8967434528b8e57cad07d62c0",
+      "bytes": 840
+    },
+    "baseline/native/dev-13-18.jpg": {
+      "sha256": "d958c975716289787ffb8837280152688a45d3f28a744a18bd534677000c2fc6",
+      "bytes": 230415
+    },
+    "baseline/native/dev-14/result.json": {
+      "sha256": "42b215e527f729cdc16ced990e966a39da12c5f066b1e5807f0456d94a07f8d6",
+      "bytes": 837
+    },
+    "baseline/native/dev-15/result.json": {
+      "sha256": "0a2ae39c7760f6a7801e12473e697ed5d16ae79e2e3c3f4b9a674ce6647ea5ec",
+      "bytes": 836
+    },
+    "baseline/native/dev-16/result.json": {
+      "sha256": "717b779050c619d3bcc96cd0e59ad0ae20fefc01439bcbd06f38a1a423f2edf3",
+      "bytes": 830
+    },
+    "baseline/native/dev-17/result.json": {
+      "sha256": "84e7a6106c6ebf733072ce5202d6e2c77b3dcf2b5d253b43b30c32f62c4e67f8",
+      "bytes": 840
+    },
+    "baseline/native/dev-18/result.json": {
+      "sha256": "823152d36676ea799225ded86c2e942d43eb403af7ae2712bd3016f79b9f2091",
+      "bytes": 861
+    },
+    "baseline/native/metrics.json": {
+      "sha256": "871b28d089eca92bcf59a595ccce9627017c0084677b21f71414df8b8cc8b6b8",
+      "bytes": 17341
+    },
+    "candidate-summary.json": {
+      "sha256": "87491a0b312f0740be2ec5c250d14723087b52dcbc5bbae5ca0c63fe125c83e9",
+      "bytes": 1691
+    },
+    "candidates.jsonl": {
+      "sha256": "93645220ee58709eb5e21bd1f463e2de5122df3d8961afed782847c5b51850af",
+      "bytes": 275992
+    },
+    "environment.json": {
+      "sha256": "be02f88e73ad83753df0e617c30f9a578d8542f89085c0a512ba58b56c00d791",
+      "bytes": 519
+    },
+    "initial-candidates.jsonl": {
+      "sha256": "dbe19e8675b3768da3ff49761d2423b27d22d88308db4241c335a60b63ae6b89",
+      "bytes": 271617
+    },
+    "pending-visual.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "pipeline-status.json": {
+      "sha256": "c9de4dd630d2fa46adebe0b81229f68fbef98e5723de0eb49092d9076ec7ea23",
+      "bytes": 321
+    },
+    "portrait-replacement-review.json": {
+      "sha256": "28a02ff11f77dffbffc4881a1fd74d399013549dac8cbb847467f3bd665957ea",
+      "bytes": 9254
+    },
+    "pre-coverage-candidates.jsonl": {
+      "sha256": "832a5b86050f2801cb27b0bbc0f4752b38531aa49e98045970bb3a9292299753",
+      "bytes": 271329
+    },
+    "rejected.jsonl": {
+      "sha256": "59a9774f3edaf93e2cc7628b04c8069ef705198cda18e8294334870dc2c07dcd",
+      "bytes": 9611
+    },
+    "release/release.json": {
+      "sha256": "47a7f3dcd6691414d4843308757ee894a0bef928e48f4210c6280a7cb1dcf905",
+      "bytes": 254
+    },
+    "release/step1250-chrome-five-switches.json": {
+      "sha256": "e02f6fbaca62268834cc2b87cf4874608eefa064aadc83f0b191ef69d54d66cc",
+      "bytes": 35196
+    },
+    "release/step1250-health.json": {
+      "sha256": "115d6a59d7c070dfdd4e90916e8143b4e0fd5bd763d5e95846bcdc135f3e5d1c",
+      "bytes": 619
+    },
+    "review-hoodie_sweatshirt-01.jpg": {
+      "sha256": "038f96205299ef5ddbf40a49012aa886910677c1399c007622b73fdc43cd97c7",
+      "bytes": 245057
+    },
+    "review-hoodie_sweatshirt-02.jpg": {
+      "sha256": "c77576a451b4a367bb1d4d600965d99ae00be893600b085a409b0147c9495514",
+      "bytes": 56195
+    },
+    "review-jacket_coat-01.jpg": {
+      "sha256": "457ed9255cc03e06be752875f9fa463ec76f4ddf41ade4fbcde5bc4367ff5a84",
+      "bytes": 238257
+    },
+    "review-knitwear-01.jpg": {
+      "sha256": "a97e2bf0b260a8b64f73554dc8ded37ba0b627766c4504c81dfe1312071dc552",
+      "bytes": 247723
+    },
+    "review-long_sleeve_tee-01.jpg": {
+      "sha256": "1ec289b32ff65fdd72de4ddf14bff976459c83366473bf43b6f8bd6582119af2",
+      "bytes": 269163
+    },
+    "review-long_sleeve_tee-02.jpg": {
+      "sha256": "75672bc948f1a29397a65270360176a9737f8e3a66dd7a387056fe05d651b8a6",
+      "bytes": 29262
+    },
+    "review-polo-01.jpg": {
+      "sha256": "6fbc6473ddd28d1d6d1c3b7aad00867e3312d33d46fb49f062c07003c6057431",
+      "bytes": 253646
+    },
+    "review-polo-02.jpg": {
+      "sha256": "637704d890de82bf883a588e0b3a5ad8b875d35dbc2029d09f88d08e8fae0b0a",
+      "bytes": 88911
+    },
+    "review-shirt_blouse-01.jpg": {
+      "sha256": "f4272440a76dbb0b3d3443e8765328eb598b4745d9051c88626ff1b500753cde",
+      "bytes": 265268
+    },
+    "review-shirt_blouse-02.jpg": {
+      "sha256": "bae2a262443a2931335ecc02e8dda46e203f5c9973d7e94d64a330a343b2c38e",
+      "bytes": 168116
+    },
+    "review-tank_top-01.jpg": {
+      "sha256": "aafa6adc17c91bef3f0c961a5586087c7229794e9ed981dca4ab92c46d51ce98",
+      "bytes": 222247
+    },
+    "review-tank_top-02.jpg": {
+      "sha256": "50ad285af86cebce6e77bbf59ed44a7b366661617fdae828f2a36ca32ac1e97e",
+      "bytes": 97084
+    },
+    "review-tshirt-01.jpg": {
+      "sha256": "31f0d2f8db9df90ad0e04fa2f245ae91d552ad4cb0c305862dbc0a9cc9ddd023",
+      "bytes": 267937
+    },
+    "review-tshirt-02.jpg": {
+      "sha256": "ce397c4a9a7300e40fc2f15296f97d2715273f5fe564c0349b39223756400989",
+      "bytes": 194970
+    },
+    "sleeve-pairing-review.json": {
+      "sha256": "3d1cf4e09aa1ad2ebc589bdeee0c438285c60f8e585a68acb02c68e965b608bf",
+      "bytes": 7804
+    },
+    "teacher-pairs-hoodie_sweatshirt.tar.zst": {
+      "sha256": "761dd36d8391af7f00bcd0a1e1baa0501dcb99e66cdf676ede2f6a1740e7af47",
+      "bytes": 135710148
+    },
+    "teacher-pairs-jacket_coat.tar.zst": {
+      "sha256": "eabecada2b74ab92bfd090fd0bd899b0061c611db764a8d080f90012524463d9",
+      "bytes": 109778661
+    },
+    "teacher-pairs-knitwear.tar.zst": {
+      "sha256": "b00326795262a4062c9fcfce7178401ed85609c6b03a3e222d145527c94eea72",
+      "bytes": 109812745
+    },
+    "teacher-pairs-long_sleeve_tee.tar.zst": {
+      "sha256": "59faba8e7ac5cc9d6dcbedcc82e5049226f16de0bb389c513c9ae54dbc75f355",
+      "bytes": 122122766
+    },
+    "teacher-pairs-polo.tar.zst": {
+      "sha256": "275b22cd354c46dfa3ce9a73b18b592d498ac9183198b4862eac075f526666a7",
+      "bytes": 152876578
+    },
+    "teacher-pairs-shirt_blouse.tar.zst": {
+      "sha256": "ffebcb2c1574bd51edbe351b15bf3396040747b38aa9635fee352f97884e6828",
+      "bytes": 170173253
+    },
+    "teacher-pairs-tank_top.tar.zst": {
+      "sha256": "a0c7d460505e0bd97845e5948bf599b626b3d1f80376f3885699621c274a1108",
+      "bytes": 134426802
+    },
+    "teacher-pairs-tshirt.tar.zst": {
+      "sha256": "9d812a89c8c76c538c4c92425559a951fe6e207f2f16dc931b355e1f16968c16",
+      "bytes": 178585901
+    },
+    "teacher-progress.json": {
+      "sha256": "1f8ca3cacd3cf90c47766010422917f2d6316c76c45d969617c109eefc584daa",
+      "bytes": 131
+    },
+    "teacher-summary.json": {
+      "sha256": "fc0b4f212b593a0ce6a040e412fde7d0902187b18f31f5ed64187cb1f2cbf9b3",
+      "bytes": 760
+    },
+    "visual-review.jsonl": {
+      "sha256": "2a562c132cdc4c24533b9d7fd44720b938be61166904799c421555a898fde8c9",
+      "bytes": 32855
+    }
+  }
+}

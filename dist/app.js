@@ -34,6 +34,8 @@ let clothingPixels = null;
 let hasClothing = false;
 let videoTime = -1;
 let lastPoseAt = -Infinity;
+let lastVideoFrameAt = -Infinity;
+let lastClockFallbackAt = -Infinity;
 let lastMaskAt = -Infinity;
 let lastMaskRequest = -Infinity;
 let presentedFrame = 0;
@@ -77,7 +79,7 @@ if (garmentPicker && garmentPreview) {
   import("./garment-picker-v60.js").then(({ mountGarmentPicker }) => mountGarmentPicker(garmentPicker, {
     port: document.body.dataset.neuralPort,
     onStatus: showStatus,
-    onPending: () => { if (rendering === "fashn_livemirror") neural.stop(); },
+    onPending: () => { if (rendering === "fashn_livemirror") neural.stop({keepCapture: true}); },
     onSelect: id => {
       selectedGarment = id;
       document.querySelector(".garment-card").hidden = Boolean(id);
@@ -135,6 +137,8 @@ function stopCamera() {
   videoFrameCallback = null;
   presentedFrame = 0;
   drawnFrame = -1;
+  lastVideoFrameAt = -Infinity;
+  lastClockFallbackAt = -Infinity;
   stream?.getTracks().forEach(track => track.stop());
   stream = null;
   ui.video.srcObject = null;
@@ -150,9 +154,10 @@ function stopCamera() {
 function countVideoFrames() {
   if (mode !== "camera") return;
   videoFrameCallback = ui.video.requestVideoFrameCallback((now, metadata) => {
+    lastVideoFrameAt = now;
     presentedFrame = metadata.presentedFrames;
-    if (fullFrameNeural && isNeural()) neural.submit(ui.video, now, ui.mirror.checked);
     countVideoFrames();
+    if (fullFrameNeural && isNeural()) neural.submit(ui.video, now, ui.mirror.checked);
   });
 }
 
@@ -300,9 +305,13 @@ function onFrame(now) {
   requestAnimationFrame(onFrame);
   const live = mode === "camera" && ui.video.readyState >= 2 && ui.video.videoWidth > 0;
   if (live) {
-    const cameraFrameNumber = ui.video.requestVideoFrameCallback
-      ? presentedFrame
-      : Math.floor(ui.video.currentTime * 30);
+    const staleVideoClock = !ui.video.requestVideoFrameCallback || now-lastVideoFrameAt > 160;
+    if (staleVideoClock && now-lastClockFallbackAt >= 1000/30-2 && fullFrameNeural && isNeural()) {
+      if (neural.submit(ui.video, now, ui.mirror.checked)) lastClockFallbackAt = now;
+    }
+    const cameraFrameNumber = staleVideoClock
+      ? -(ui.video.getVideoPlaybackQuality?.().totalVideoFrames ?? Math.floor(ui.video.currentTime*30))-1
+      : presentedFrame;
     if (cameraFrameNumber === drawnFrame) {
       if (fullFrameNeural && isNeural() && neural.needsPaint(now)) {
         neural.draw(ui.video, null, ui.mirror.checked, now);
@@ -316,7 +325,6 @@ function onFrame(now) {
     neural.draw(ui.video, null, ui.mirror.checked, now);
     ui.stage.dispatchEvent(new CustomEvent("vton-camera-paint", {detail: {frame: drawnFrame}}));
     ui.guide.hidden = neural.hasPatch();
-    if (!ui.video.requestVideoFrameCallback) neural.submit(ui.video, now, ui.mirror.checked);
     countFrame(now);
     return;
   }

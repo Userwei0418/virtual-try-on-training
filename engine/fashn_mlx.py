@@ -45,21 +45,34 @@ class MlxFashn:
     zero_padded_condition = FashnV15.zero_padded_condition
 
     def __init__(self, weights, garment, source, *, lora=None, cooperative=False, load_pose_detector=True, shape=FAST,
-                 dtype=mx.float16):
+                 dtype=mx.float16, hybrid_official=False, cache_limit_mib=None, base_weights=None):
         if shape not in (FAST, NATIVE):
             raise ValueError(f"Unsupported FASHN canvas {shape}")
         self.shape = shape
         self.dtype = dtype
         self.cooperative = cooperative
         self.pad_mode = "legacy"
+        self.cache_limit = cache_limit_mib*(1 << 20) if cache_limit_mib else None
+        if self.cache_limit:
+            mx.set_cache_limit(self.cache_limit)
+        self.frames_since_trim = 0
         self.height, self.width = (size // PATCH for size in shape)
         modules, pose, self.utils = upstream(source)
         self.detector = local_pose_detector(pose, weights) if load_pose_detector else None
+        self.hybrid = None
+        if hybrid_official:
+            from training.hybrid_teacher_v60 import HybridConditioner
+
+            self.hybrid = HybridConditioner(None, self.detector, source)
         self.draw_pose = pose.draw_pose
         _, position_ids = modules.prepare(torch.zeros(1, 1, self.height, self.width))
         embedding = modules.EmbedND(dim=128, theta=10000, axes_dim=(16, 56, 56))
-        self.weights = mx.load(str(weights / "model.safetensors"))
-        self.weights = {name: data.astype(self.dtype) for name, data in self.weights.items()}
+        if base_weights is None:
+            self.weights = {name: data.astype(self.dtype) for name, data in mx.load(str(weights / "model.safetensors")).items()}
+        else:
+            if any(data.dtype != dtype for data in base_weights.values()):
+                raise ValueError("Shared FASHN weights must use the same dtype on both canvases")
+            self.weights = dict(base_weights)
         self.settings = self.merge_lora(lora) if lora is not None else None
         self.rope = mx.array(embedding(position_ids).numpy())
         self.both_positions = mx.concatenate((self.rope, self.rope), axis=2)
@@ -98,11 +111,18 @@ class MlxFashn:
         key = garment_identity(garment)
         hit = key in self.garments
         if not hit:
-            rgba = garment.convert("RGBA")
-            flat = Image.composite(rgba.convert("RGB"), Image.new("RGB", rgba.size, "white"), rgba.getchannel("A"))
-            canvas, _ = fit_canvas(np.asarray(flat), self.shape, border=cv2.BORDER_REFLECT_101)
-            self.garments[key] = self.garment_tokens(canvas)
+            if self.hybrid:
+                cloth, pose = self.hybrid.garment_canvas(garment, self.shape)
+                self.garments[key] = self.patch(self.pixels(np.concatenate((cloth, pose), -1)[None]),
+                                                "garment_embedder")
+            else:
+                rgba = garment.convert("RGBA")
+                flat = Image.composite(rgba.convert("RGB"), Image.new("RGB", rgba.size, "white"), rgba.getchannel("A"))
+                canvas, _ = fit_canvas(np.asarray(flat), self.shape, border=cv2.BORDER_REFLECT_101)
+                self.garments[key] = self.garment_tokens(canvas)
             mx.eval(self.garments[key])
+            if self.cache_limit:
+                mx.clear_cache()
         self.garments.move_to_end(key)
         if len(self.garments) > GARMENT_CACHE_SIZE:
             self.garments.popitem(last=False)
@@ -232,9 +252,26 @@ class MlxFashn:
     def render_canvas(self, person, pose, seed, steps, *, garment=None, label=1, guidance=1., cancelled=None):
         noise = pack_noise([seed], self.shape, "cpu", torch.float16).permute(0, 2, 3, 1).numpy()
         schedule = self.utils.get_rf_schedule(num_steps=steps, mu=1.5)
-        rgb = self.euler(mx.array(noise), self.pixels(person[None]), self.pixels(pose[None]), schedule,
-                         garment=garment, label=label, guidance=guidance, cancelled=cancelled)
-        return torch.from_numpy(np.array(rgb)).permute(0, 3, 1, 2)
+        try:
+            rgb = self.euler(mx.array(noise), self.pixels(person[None]), self.pixels(pose[None]), schedule,
+                             garment=garment, label=label, guidance=guidance, cancelled=cancelled)
+            return torch.from_numpy(np.array(rgb)).permute(0, 3, 1, 2)
+        finally:
+            self.frames_since_trim += 1
+            if self.cache_limit and (self.frames_since_trim >= 8 or mx.get_cache_memory() >= .75*self.cache_limit):
+                mx.clear_cache()
+                self.frames_since_trim = 0
+
+    def generate_hybrid(self, case, seed, steps, *, cancelled=None):
+        person, pose, padding = self.hybrid.scene_canvas(case, self.shape)
+        left, top, right, bottom = case["roi"]
+        value = self.render_canvas(person, pose, seed, steps, cancelled=cancelled)
+        image = self.utils.tensor_to_pil(value[0].float().clamp(-1, 1), unnormalize=True)
+        return np.asarray(padding.unpad(image).resize((right-left, bottom-top), Image.Resampling.BICUBIC))
+
+    def memory_report(self):
+        return {"active_bytes": mx.get_active_memory(), "cache_bytes": mx.get_cache_memory(),
+                "cache_limit_bytes": self.cache_limit, "peak_bytes": mx.get_peak_memory()}
 
     def generate(self, images, seeds, steps, guidance=1., *, top_anchored=None, align_pose=None, cancelled=None):
         if len(images) != 1 or len(seeds) != 1:

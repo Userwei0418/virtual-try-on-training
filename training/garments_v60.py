@@ -65,19 +65,23 @@ class GarmentMatting:
     """Local BiRefNet Lite inference for ordinary product photos."""
 
     def __init__(self, weights):
+        self.weights = Path(weights)
+        if not self.weights.is_file():
+            raise FileNotFoundError(self.weights)
+
+    def __call__(self, rgb):
         import onnxruntime as ort
 
         options = ort.SessionOptions()
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(str(weights), sess_options=options, providers=["CPUExecutionProvider"])
-
-    def __call__(self, rgb):
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        session = ort.InferenceSession(str(self.weights), sess_options=options, providers=["CPUExecutionProvider"])
         resized = cv2.resize(rgb, (512, 512), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.
         resized -= np.array((.485, .456, .406), dtype=np.float32)
         resized /= np.array((.229, .224, .225), dtype=np.float32)
         value = np.ascontiguousarray(resized.transpose(2, 0, 1)[None])
-        logits = self.session.run(None, {self.session.get_inputs()[0].name: value})[0][0, 0]
+        logits = session.run(None, {session.get_inputs()[0].name: value})[0][0, 0]
         alpha = 1 / (1 + np.exp(-np.clip(logits, -30, 30)))
         return np.rint(cv2.resize(alpha, rgb.shape[:2][::-1], interpolation=cv2.INTER_LINEAR) * 255).astype(np.uint8)
 

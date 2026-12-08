@@ -4,6 +4,7 @@ const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
 const LIVEMIRROR_IN_FLIGHT = 4;
 const LIVEMIRROR_CAPTURE_SLOTS = 2;
+const KEYFRAME_BOOT_CAPTURE_INTERVAL = 1000 / 8;
 const MAX_BUFFERED_BYTES = 1500000;
 const MAX_PREPARED_AGE_MS = 180;
 const MAX_QUEUED_PAINTS = 2;
@@ -22,21 +23,32 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   let prepared, reconnectTimer;
   let preparing = 0, newestPreparedId = 0;
   let activeGarment = null;
+  let awaitingKeyframe = false, lastSubmit = -Infinity;
   let inFlightLimit = MAX_IN_FLIGHT, captureSlots = 1;
   let painted = 0;
   let overlayActive = false;
   const queuedPaints = [];
   const pending = new Map();
 
-  function stop() {
+  function stop({keepCapture = false} = {}) {
     clearTimeout(reconnectTimer);
     const oldSocket = stream;
     stream = undefined;
     oldSocket?.close();
-    capture?.terminate();
+    if (keepCapture && capture) {
+      const warming = {worker: capture, ready};
+      warmedCapture = warming;
+      warming.worker.onmessage = ({data}) => { if (data.ready) warming.ready = true; };
+      warming.worker.onerror = () => {
+        warming.worker.terminate();
+        if (warmedCapture === warming) warmedCapture = undefined;
+      };
+    } else if (!keepCapture) {
+      capture?.terminate();
+      warmedCapture?.worker.terminate();
+      warmedCapture = undefined;
+    }
     capture = undefined;
-    warmedCapture?.worker.terminate();
-    warmedCapture = undefined;
     ready = false;
     latest?.bitmap?.close();
     latest = undefined;
@@ -78,9 +90,9 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   function connect(mode = "neural", garmentId = null) {
     const photoreal = mode === "fashn_livemirror";
     const protocol = photoreal ? "fashn-livemirror-v4" : (semantic ? "pfwarp-v31" : "pfwarp-v30");
+    stop({keepCapture: true});
     const warmed = warmedCapture;
     warmedCapture = undefined;
-    stop();
     inFlightLimit = photoreal ? LIVEMIRROR_IN_FLIGHT : MAX_IN_FLIGHT;
     captureSlots = photoreal ? LIVEMIRROR_CAPTURE_SLOTS : 1;
     onStatus("正在连接全画幅实时试衣");
@@ -96,26 +108,34 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     };
     trace("connect");
     activeGarment = garmentId;
+    awaitingKeyframe = photoreal;
+    lastSubmit = -Infinity;
     const socket = new WebSocket(target, protocol);
     stream = socket;
     socket.binaryType = "arraybuffer";
     const worker = warmed?.worker ?? new Worker(workerUrl);
     capture = worker;
     ready = warmed?.ready ?? false;
+    if (ready) trace("workerReady");
     worker.onmessage = ({data}) => {
-      if (capture !== worker) return;
+      if (capture !== worker || stream !== socket) return;
       if (data.ready) {
         ready = true;
         trace("workerReady");
         return;
       }
+      if (data.error && data.id === undefined) {
+        stop();
+        onStatus("姿态追踪未能加载。");
+        return;
+      }
+      if (!pending.has(data.id)) return;
       if (data.error) {
         pending.delete(data.id);
         sendPrepared();
         onStatus("全画幅试衣读取失败，可查看原画面或旧版 2D 网格。");
         return;
       }
-      if (!pending.has(data.id)) return;
       if (data.packet && socket.readyState === WebSocket.OPEN) socket.send(data.packet);
       else {
         pending.delete(data.id);
@@ -140,7 +160,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     };
     socket.onclose = () => {
       if (stream !== socket) return;
-      stop();
+      stop({keepCapture: true});
       onStatus("正在重连本机试衣服务");
       reconnectTimer = setTimeout(() => connect(mode, garmentId), 900);
     };
@@ -161,7 +181,8 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       sendPrepared();
       const method = meta.getUint8(5);
       if (method === 3) {
-        const hint = photoreal ? "原画面 · 正在生成试衣关键帧" : "正在寻找上半身";
+        const hint = garmentId ? "试衣准备中 · 请让双肩和一侧手肘入镜"
+          : photoreal ? "原画面 · 正在生成试衣关键帧" : "正在寻找上半身";
         if (status !== hint) onStatus(hint);
         status = hint;
         return;
@@ -200,6 +221,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
           mirror: job.mirror, sent,
           modelMs: meta.getFloat32(24, true), serverMs: meta.getFloat32(28, true),
           method, received, bounds: [left / width, top / height, patchWidth / width, patchHeight / height]};
+        if (method === 1) awaitingKeyframe = false;
         trace("decoded", frameId);
         const hints = {
           0: "全画幅神经试衣运行中", 1: "高画质 · 光流追帧",
@@ -253,14 +275,17 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   function submit(video, now, mirrored) {
     if (!ready || !capture || preparing >= captureSlots || stream?.readyState !== WebSocket.OPEN
         || stream.bufferedAmount > MAX_BUFFERED_BYTES || !video.videoWidth || !video.videoHeight) return false;
+    if (awaitingKeyframe && now - lastSubmit < KEYFRAME_BOOT_CAPTURE_INTERVAL) return false;
+    lastSubmit = now;
     mirror = mirrored;
     const landscape = video.videoWidth >= video.videoHeight;
     const [width, height] = landscape ? [576, 320] : [384, 576];
     const worker = capture;
+    const socket = stream;
     const job = {id: ++id, width, height, mirror: mirrored, sent: now};
     preparing++;
     createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"}).then(bitmap => {
-      if (worker !== capture) {
+      if (worker !== capture || socket !== stream) {
         bitmap.close();
         return;
       }
@@ -275,7 +300,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       prepared = {...job, bitmap};
       sendPrepared();
     }, () => {
-      if (worker === capture) preparing--;
+      if (worker === capture && socket === stream) preparing--;
     });
     return true;
   }

@@ -155,8 +155,9 @@ def approved_sources(args):
 
 
 class CheckpointedMlxFashn(MlxFashn):
-    def __init__(self, weights, garment, source, shape, dtype):
-        super().__init__(weights, garment, source, load_pose_detector=False, shape=shape, dtype=dtype)
+    def __init__(self, weights, garment, source, shape, dtype, *, base_weights=None):
+        super().__init__(weights, garment, source, load_pose_detector=False, shape=shape, dtype=dtype,
+                         base_weights=base_weights)
         self.adapters = {}
         self.blocks = {}
 

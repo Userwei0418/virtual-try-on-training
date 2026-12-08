@@ -1,0 +1,31 @@
+{
+  "attempted": 84,
+  "total_candidates": 84,
+  "accepted": 25,
+  "rejected": 59,
+  "pending_visual": 0,
+  "accepted_by_category": {
+    "long_sleeve_tee": 4,
+    "tshirt": 4,
+    "knitwear": 2,
+    "polo": 4,
+    "jacket_coat": 2,
+    "shirt_blouse": 6,
+    "hoodie_sweatshirt": 2,
+    "tank_top": 1
+  },
+  "rejection_reasons": {
+    "missing_teacher_trajectory": 3,
+    "visual_old_clothing_erased": 41,
+    "visual_identity_and_scene": 19,
+    "visual_sleeves": 10,
+    "visual_neckline": 13,
+    "visual_silhouette": 7,
+    "sleeve_type_mismatch": 3,
+    "visual_garment_detail": 10
+  },
+  "measured_model_seconds_total": 12337.696599965915,
+  "model_seconds_median": 143.0547008961439,
+  "zero_face_alpha_count": 84,
+  "zero_top_black_wedge_count": 84
+}

@@ -1,0 +1,236 @@
+{
+  "method": "visually screen exact input portraits with independently sourced alternatives",
+  "moves": [
+    {
+      "name": "train-018",
+      "removed_person_id": "oi-67dbfec931ec68fb",
+      "person_id": "oi-5932ce064f641132",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "2b514347d522e71d5072a9c31502fa17ae2e08bb83084db459d04817afe8f001"
+    },
+    {
+      "name": "train-024",
+      "removed_person_id": "oi-04a7212bc3857609",
+      "person_id": "oi-d5a68775d8dde186",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "2c5b49aa6dc9623d22750b0c6b1e30b6b670d5c72ef5c42b8af612cecfb9bcad"
+    },
+    {
+      "name": "train-035",
+      "removed_person_id": "oi-779bb81e671aad18",
+      "person_id": "oi-42a482dae7518c5d",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "53599496a3e8ed30eef9778c0ed8f28e077ab43818f63904feb68d2e309a1dde"
+    },
+    {
+      "name": "train-036",
+      "removed_person_id": "oi-92009290e093b59e",
+      "person_id": "oi-4578df876b2b46d3",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "11221fdcf8f6cf5e68669b3917cb5d722911aa6fd2b8f8a8f4190d286cc5f022"
+    },
+    {
+      "name": "train-037",
+      "removed_person_id": "oi-31ca3b3eae3a5ae0",
+      "person_id": "oi-60f46d5444ed693c",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "bd8a3642c8e2a6bee7c9f5e83495708c40b1d894af00c03c27559e00485dbaf9"
+    },
+    {
+      "name": "train-040",
+      "removed_person_id": "oi-a3de27d5c4239758",
+      "person_id": "oi-198ee842291cb23b",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "38f57561b7de8789d76a974b091967f39a705ba5d5c7edaf70d7497ec0121edf"
+    },
+    {
+      "name": "train-041",
+      "removed_person_id": "oi-9c1272b880e73d15",
+      "person_id": "oi-22026776c2d1679c",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "34a5b75a7945cc959f420f4c0669b483f0190f1402a287685cdd6fdcd4bb77cb"
+    },
+    {
+      "name": "train-043",
+      "removed_person_id": "oi-d7ae544b577c48d5",
+      "person_id": "oi-f12587a834b22b46",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "b75436644d32be8ae851bd5f0e77da6c485a09c021d317bc96fc898ad5e37aef"
+    },
+    {
+      "name": "train-044",
+      "removed_person_id": "oi-7dada59bde6b0c48",
+      "person_id": "oi-c6d58411d47dfb26",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "c2859611a13003bf750d6550a07c620c9ce1da57877fddd6ab59875b3b6b6942"
+    },
+    {
+      "name": "train-045",
+      "removed_person_id": "oi-53eda942ebb27479",
+      "person_id": "oi-4370eff3258bbf5f",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "cf4eb65eabf62be2bfef7911972f7864acf9ee0d52006c89319e08b5930c372e"
+    },
+    {
+      "name": "train-047",
+      "removed_person_id": "oi-a69d6673cbec4cf4",
+      "person_id": "oi-6bb222d75cf18d8c",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "7bbb1e0cbb7e2d22b5319efbef509e46334118e0d7156071aa6fcbc903806191"
+    },
+    {
+      "name": "train-048",
+      "removed_person_id": "oi-8d01ccce48dec3fa",
+      "person_id": "oi-44a6ab9940d9daab",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "39213935d60034a855fce9fafa16f87cc16f026608ea6b4421a5b3e99f27004f"
+    },
+    {
+      "name": "train-051",
+      "removed_person_id": "oi-5f830085c1314aa8",
+      "person_id": "oi-8a5fe511cbc1c3a6",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "7066ce3d20505021f7fa329eec5dfeddcfe8c037fdf77412207bddc2dbfb4d68"
+    },
+    {
+      "name": "train-053",
+      "removed_person_id": "oi-6f716cc40e03a407",
+      "person_id": "oi-243a02237019aa5c",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "d905575eeccc5bb67ef810a1be648bef50edfb47374f00d4d9ea3f711306ba0d"
+    },
+    {
+      "name": "train-054",
+      "removed_person_id": "oi-74636b34e4ad0238",
+      "person_id": "oi-c8c31ae4b3acaca3",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "db46cc8e8696015320f74543f9ba62300a7295e5074632d3ad8eac4d9c656de0"
+    },
+    {
+      "name": "train-055",
+      "removed_person_id": "oi-598eaf5a99d9921d",
+      "person_id": "oi-cfbe58648157aea9",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "8ffbbf5093d6c2b016a43164a77ae97d9ececf8ccc777eda12c04acc41a3ffc4"
+    },
+    {
+      "name": "train-056",
+      "removed_person_id": "oi-73070e04ab291eb4",
+      "person_id": "oi-7ad544270102e177",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "3c54110ecdb4212861d0fd68afe7d3b6c2f3a335017f8d45a6ebd17cb0854cea"
+    },
+    {
+      "name": "train-057",
+      "removed_person_id": "oi-46f2dcb2eb87e928",
+      "person_id": "oi-ad42ebce8a58a135",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "5343ed63e1954b69ae5087a6c03e0f47d955f16fd41720f8ae3ffb16bc8f3cb3"
+    },
+    {
+      "name": "train-060",
+      "removed_person_id": "oi-46bd1ddf19539365",
+      "person_id": "oi-cc75d46994d575f9",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "53e4773bfef2ddad2ffc780b2adc498866b1e1d0c4972162b8c353a3528bdf41"
+    },
+    {
+      "name": "train-061",
+      "removed_person_id": "oi-598b42dd574c47d0",
+      "person_id": "oi-82b3c47f1ddbefdd",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "2be37b7439beda2ed063aa8a75dc52e10512ab04da7cad3324416b885b9b8a4f"
+    },
+    {
+      "name": "train-062",
+      "removed_person_id": "oi-e0d90aaf751a9e18",
+      "person_id": "oi-1777dfdcdf3b4045",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "e002b026470524025a00bf4949fcff34e7a2c1ccfecee43c2efb2f379da54e1b"
+    },
+    {
+      "name": "train-063",
+      "removed_person_id": "oi-4ea4847c2fcd283d",
+      "person_id": "oi-44167c4929b0d06a",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "95562a37720b5729d09eb613184e9bcd70e3010deab988cb02c9d0065905c472"
+    },
+    {
+      "name": "train-064",
+      "removed_person_id": "oi-6c123af8ea6b3c54",
+      "person_id": "oi-bc4a2c21df481f7a",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "471c26fc3adbd5b2399386763fd7162e10f56b39324c3d18df4f32ccc14cccc0"
+    },
+    {
+      "name": "train-067",
+      "removed_person_id": "oi-f307e84e74e52536",
+      "person_id": "oi-d073e94b8c8cef66",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "b874d179ef3e8371089cf042cdef09cd63548b03859a4c975ba9c80b406e1f49"
+    },
+    {
+      "name": "train-068",
+      "removed_person_id": "oi-1b8b4b0520f2ed0b",
+      "person_id": "oi-41ff463f87bc1aaa",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "1d6d43afb0c13b8bf35b9012d56f7bf3782d08c12a85db127185a24e0125841c"
+    },
+    {
+      "name": "train-069",
+      "removed_person_id": "oi-dbacf908398461b4",
+      "person_id": "oi-41e42642d501701e",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "82e606556cd61f975ac985405a144144a16bd6a66f187282ae27cb62319a70ca"
+    },
+    {
+      "name": "train-070",
+      "removed_person_id": "oi-d957c1e3a23aa332",
+      "person_id": "oi-35924ef46568c7de",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "f2c042ab5d6a5da7c70d87a539553a487937c61dc2079d609bcf9c558b34f266"
+    },
+    {
+      "name": "train-073",
+      "removed_person_id": "oi-ad2b1a75ea78552e",
+      "person_id": "oi-8cdbb5c3366cdf74",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "e7a06037d46e659770e97ed97fb014ae72ecfbb75e09eadeba1eaaa4b0269857"
+    },
+    {
+      "name": "train-074",
+      "removed_person_id": "oi-3ebb37b967d01f15",
+      "person_id": "oi-c5138b2f361f5760",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "5c9e875a81cde76c5fb2459e4050b09b8bdd30c8df2d91af65bb4be5dea48d2e"
+    },
+    {
+      "name": "train-075",
+      "removed_person_id": "oi-e942989e9ac7e73e",
+      "person_id": "oi-62f94bdfce21466a",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "f40a7d360e9105168bf4950700dddda478b3c285a0982633ebe78b6b779e0597"
+    },
+    {
+      "name": "train-080",
+      "removed_person_id": "oi-ac081aa01574d3ae",
+      "person_id": "oi-8000c9bdfff5d2b2",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "6eb0a6a0d031737d3f897a2f7a80b4327f8d53a5b7417a8df3cf0905fe59a81f"
+    },
+    {
+      "name": "train-081",
+      "removed_person_id": "oi-42168129bed2787a",
+      "person_id": "oi-c82f95cddccef16f",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "7c799682342af3764b8f2ba9df1fc2e739efb0d6d350d6b3cf12daad60d4a985"
+    },
+    {
+      "name": "train-084",
+      "removed_person_id": "oi-b91519757e72f13d",
+      "person_id": "oi-a8ba8bb1c700dfdc",
+      "reason": "waist_up_and_obstruction_visual_review",
+      "garment_id": "be775609fc06a5c40a172cc6dbc277eabdd06eadc7ae1fbfd2a6300394db62dd"
+    }
+  ]
+}

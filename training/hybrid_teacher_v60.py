@@ -25,11 +25,15 @@ class HybridConditioner:
         self.transforms = module_from_spec(spec)
         spec.loader.exec_module(self.transforms)
 
-    def prepare(self, rgb, points, category, *, known_outerwear=False):
+    def prepare(self, rgb, points, category, *, known_outerwear=False, parse=None, preserve_hem=False,
+                repair_shape=False, sleeveless=False, erase_neckline=False, scene_keepout=None):
         height, width = rgb.shape[:2]
-        parse = self.parser(rgb)
+        if parse is None:
+            parse = self.parser(rgb)
         old_maps = sized_maps(parse, (width, height))
-        roi = half_body_roi(parse, points, width, height)
+        roi = half_body_roi(parse, points, width, height, preserve_hem=preserve_hem)
+        if repair_shape and category in ("hoodie_sweatshirt", "polo"):
+            roi = collar_context(roi, points, width, height)
         x0, y0, x1, y1 = roi
         rgb_roi = rgb[y0:y1, x0:x1]
         converter = self.transforms.AspectPreserveResize(target_size=(864, 864), mode="fit", backend="pil")
@@ -44,6 +48,19 @@ class HybridConditioner:
         region_maps = old_maps[y0:y1, x0:x1].transpose(2, 0, 1)
         maps = sized_maps(region_maps, (official.shape[1], official.shape[0])).transpose(2, 0, 1)
         changed, erased, identity, exclude = apache2_clothing_agnostic_v53(official, maps, dwpose, local, source=self.source)
+        if scene_keepout is not None:
+            visible_scene = cv2.resize(scene_keepout[y0:y1, x0:x1].astype(np.uint8),
+                                       official.shape[1::-1], interpolation=cv2.INTER_NEAREST) != 0
+            exclude |= visible_scene
+            erased &= ~visible_scene
+        erasure_pixels = int(erased.sum()) if erase else 0
+        if repair_shape and (category == "tank_top" or sleeveless):
+            contour = sleeveless_contour(maps, local, exclude, erase_neckline=erase_neckline)
+            changed = official.copy()
+            changed[contour] = 127
+            erased |= contour
+            erase = bool(contour.any())
+            erasure_pixels = int(contour.sum())
 
         def restore(mask):
             return cv2.resize(mask.astype(np.uint8), (x1-x0, y1-y0), interpolation=cv2.INTER_NEAREST) != 0
@@ -51,17 +68,76 @@ class HybridConditioner:
         case.update(official_rgb=official, conditioned_rgb=changed if erase else official,
                     person_pose=self.pose.draw_pose(dwpose, official.shape[0], official.shape[1], grayscale=True),
                     mask=restore(erased), identity=restore(identity), exclusion=restore(exclude),
-                    contour_erasure=erase, source_forearm_clothes=covered, known_outerwear=known_outerwear)
+                    contour_erasure=erase, condition_erasure_pixels=erasure_pixels,
+                    source_forearm_clothes=covered, known_outerwear=known_outerwear)
         return case
 
-    def canvas(self, case, cloth, shape):
+    def scene_canvas(self, case, shape):
+        height, width = shape
+        padding = self.transforms.ResizePad((width, height), backend="opencv")
+        scene = padding(case["conditioned_rgb"], mem_padding=True)
+        pose = padding(case["person_pose"], interpolation=cv2.INTER_NEAREST_EXACT)
+        return scene, pose[..., None], padding
+
+    def garment_canvas(self, cloth, shape):
         height, width = shape
         padding = self.transforms.ResizePad((width, height), backend="opencv")
         garment = np.asarray(self.transforms.AspectPreserveResize((864, 864), mode="fit", backend="pil")(
             flat_lay(cloth), allow_upsampling=False))
         garment_pose = self.pose.draw_pose(self.utils.get_dummy_dw_keypoints(), garment.shape[0], garment.shape[1], grayscale=True)
-        scene = padding(case["conditioned_rgb"], mem_padding=True)
-        pose = padding(case["person_pose"], interpolation=cv2.INTER_NEAREST_EXACT)
         cloth_pixels = padding(garment)
         cloth_pose = padding(garment_pose, interpolation=cv2.INTER_NEAREST_EXACT)
-        return scene, pose[..., None], cloth_pixels, cloth_pose[..., None], padding
+        return cloth_pixels, cloth_pose[..., None]
+
+    def canvas(self, case, cloth, shape):
+        scene, pose, padding = self.scene_canvas(case, shape)
+        cloth_pixels, cloth_pose = self.garment_canvas(cloth, shape)
+        return scene, pose, cloth_pixels, cloth_pose, padding
+
+
+def collar_context(roi, points, width, height):
+    context = body_context(points, width, height)
+    span = context["shoulder_span_px"]
+    if span < 20 or points[11:13, 3].min() < .35:
+        return roi
+    left, top, right, bottom = roi
+    shoulder_y = context["shoulder_y_px"]
+    margin = round(.105*span)
+    return (max(0, left-margin), max(0, min(top-margin, round(shoulder_y-1.15*span))),
+            min(width, right+margin), min(height, max(bottom, round(shoulder_y+1.68*span))))
+
+
+def sleeveless_contour(maps, points, keepout, *, erase_neckline=False):
+    """Erase source sleeve fabric along visible arms while retaining skin and torso context."""
+    background, _, skin, _, clothes, _ = maps
+    height, width = clothes.shape
+    coords = points[:, :2] * (width-1, height-1)
+    valid = (points[:, 3] >= .35) & np.isfinite(points[:, :2]).all(axis=1)
+    valid &= ((points[:, :2] >= 0) & (points[:, :2] <= 1)).all(axis=1)
+    if not valid[11:13].all():
+        return np.zeros((height, width), bool)
+    span = np.linalg.norm(coords[11]-coords[12])
+    arm = np.zeros_like(clothes, dtype=np.uint8)
+    for shoulder, elbow, wrist in ((11, 13, 15), (12, 14, 16)):
+        if valid[elbow]:
+            # Start near the outer shoulder seam and follow the actual arm angle.
+            start = coords[shoulder] + .10*(coords[elbow]-coords[shoulder])
+            cv2.line(arm, tuple(np.rint(start).astype(int)), tuple(np.rint(coords[elbow]).astype(int)),
+                     1, max(3, round(.36*span)))
+        if valid[elbow] and valid[wrist]:
+            cv2.line(arm, tuple(np.rint(coords[elbow]).astype(int)), tuple(np.rint(coords[wrist]).astype(int)),
+                     1, max(3, round(.28*span)))
+    sleeve = (arm != 0) & (clothes >= .28) & (background <= .42)
+    if erase_neckline:
+        # A strapless or thin-strap reference needs the old shoulder yoke and
+        # collar removed as one region. Retain original bare skin and occluders.
+        center = np.rint(coords[11:13].mean(axis=0)).astype(int)
+        yoke = np.zeros_like(arm)
+        cv2.ellipse(yoke, tuple(center), (max(1, round(.66*span)), max(1, round(.39*span))),
+                    0, 0, 360, 1, -1)
+        sleeve |= (yoke != 0) & (clothes >= .28) & (background <= .42)
+    rim = max(1, round(.022*span))
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*rim+1, 2*rim+1))
+    expanded = cv2.dilate(sleeve.astype(np.uint8), kernel) != 0
+    bare_skin = (skin >= .50) & (clothes < .24)
+    return expanded & ~bare_skin & ~keepout & (background <= .58)

@@ -103,20 +103,31 @@ export async function mountGarmentPicker(container, {port, onSelect, onStatus, o
     if (!file) return;
     const token = ++revision;
     upload.disabled = true;
+    onPending?.();
     onStatus("正在生成透明背景");
     try {
       const result = await request("garments", {method: "POST", headers: {"Content-Type": file.type}, body: file});
       if (revision !== token) return;
+      selected = result.garment_id;
+      onSelect(selected);
+    } catch (error) {
+      if (revision === token) {
+        onStatus(error.message);
+        onSelect(selected);
+      }
+      return;
+    } finally {
+      upload.disabled = false;
+      upload.value = "";
+    }
+    try {
       await refresh();
       if (revision !== token) return;
       categories.value = "upload";
       page = 0;
-      await selectGarment(result.garment_id);
+      render();
     } catch (error) {
       if (revision === token) onStatus(error.message);
-    } finally {
-      upload.disabled = false;
-      upload.value = "";
     }
   });
   await refresh();
