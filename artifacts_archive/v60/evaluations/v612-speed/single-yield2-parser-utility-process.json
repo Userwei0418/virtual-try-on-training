@@ -1,0 +1,580 @@
+{
+  "mode": "single",
+  "yield_blocks": 2,
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 2,
+      "layout": true,
+      "compile_ops": false,
+      "quantize": true,
+      "detector_compute": "gpu"
+    },
+    "fast_tracking": true,
+    "parser_utility": true,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "server": 60519,
+  "worker": null,
+  "vm_before": {
+    "page_bytes": 16384,
+    "Pageouts": 32190703,
+    "Swapins": 837812204,
+    "Swapouts": 885136984
+  },
+  "vm_after": {
+    "page_bytes": 16384,
+    "Pageouts": 32192402,
+    "Swapins": 837884781,
+    "Swapouts": 885170528
+  },
+  "metrics": {
+    "576x320 method=3": {
+      "count": 400,
+      "model_ms": {
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "reply_ms": {
+        "p50": 4.820416448637843,
+        "p95": 52.40394391585141
+      }
+    },
+    "576x320 method=1": {
+      "count": 600,
+      "model_ms": {
+        "p50": 16.53677085414529,
+        "p95": 87.1308607980609
+      },
+      "reply_ms": {
+        "p50": 159.19027058407664,
+        "p95": 302.6086565805598
+      }
+    },
+    "fashn_keyframes": {
+      "count": 12,
+      "latest_ms": 5728.3401670865715,
+      "seconds_since_last": 0.6130966250784695,
+      "ready_timestamps_s": [
+        2239032.97495375,
+        2239037.6525405,
+        2239047.135455041,
+        2239052.996315208,
+        2239058.493600041,
+        2239065.928507916,
+        2239073.64710025,
+        2239081.396970291,
+        2239089.554603916,
+        2239096.73939875,
+        2239104.162765916,
+        2239116.046666041
+      ],
+      "face_alpha_max": 0.0
+    },
+    "garment_conditioning": [
+      {
+        "garment_id": "8f116a04b7807908fdec03abfb04bf96390e7fb5690b938ce8579873e2f839dc",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 9.285500273108482
+      },
+      {
+        "garment_id": "1db5f2dd8ac5fe608c9df9c0872e12c936b4c2836c9c59074ab7428e668fafea",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 7.738958578556776
+      },
+      {
+        "garment_id": "730f2069634754797da095ce5ea15a47e4bf3f51e49f3d5363c9bd40c2444623",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 7.954291068017483
+      },
+      {
+        "garment_id": "497a456cbeedc0b3bdcc40aa4e0451eff3537ad39e9401fa13b8ccd163936bb3",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.020499859005213
+      },
+      {
+        "garment_id": "955da064d10d9841797f242a4579e3ddf2bc553d228ef8d58469b7d466160a67",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 7.4350000359117985
+      },
+      {
+        "garment_id": "47d08c4b3072c3162dd273f80f43624ffff4ed0822d34af462d6759d50e01564",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 5.735041107982397
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 40.670416317880154
+      },
+      {
+        "garment_id": "1c05d0063d2735b7c8bfb5c1a812286173a82ec19be5071bdc5dc41f3f081024",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 44.04829116538167
+      },
+      {
+        "garment_id": "654a33e10b88b0dca59e290d4eee6917b25462aa55afeaac26e94dc3e754f8d2",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 31.29370789974928
+      },
+      {
+        "garment_id": "a372c9a562a0baeab0f7c6d87f8c29693615a703b723ee85a781f03b1a99fafd",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 33.87966612353921
+      },
+      {
+        "garment_id": "a7f44d9c6b53906c1a870782a8de8072a8967b15c107fa394dffc4b2264795e5",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 37.27608406916261
+      },
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 41.85274988412857
+      },
+      {
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 143.262957688421
+      },
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 39.05770881101489
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 163.28691691160202
+      },
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 55.48474984243512
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 116.73233285546303
+      },
+      {
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 12.091833166778088
+      }
+    ],
+    "keyframe_transport": null,
+    "fast_tracking_stages_ms": {
+      "warp_and_fade": {
+        "p50": 4.984917119145393,
+        "p95": 34.57620453555135
+      },
+      "protection": {
+        "p50": 5.515832919627428,
+        "p95": 28.7563089514151
+      },
+      "encode": {
+        "p50": 2.956437412649393,
+        "p95": 16.59892552997917
+      }
+    },
+    "keyframe_memory": {
+      "active_bytes": 1077707982,
+      "cache_bytes": 1327104,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 1752025884
+    },
+    "switch_trace": [
+      {
+        "trace_id": "ad6f14d342d94109a0b11a489373a739",
+        "garment_id": null,
+        "capture_id": 1,
+        "input_rgb_sha256": "f066072f18bc93864ce0346f35275c698f64831ea92cac164737fda847298fdc",
+        "reply_id": 113,
+        "socket_to_packet_ms": 262.3155410401523,
+        "packet_to_pose_ms": 118.1445000693202,
+        "socket_to_queue_ms": 382.1406252682209,
+        "queue_ms": 156.16883290931582,
+        "make_keyframe_ms": 14584.182667080313,
+        "sample_ms": 7894.517625216395,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 58.63329069688916
+      },
+      {
+        "trace_id": "31d2db9df33d4c85934d2aa61831b0bf",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "capture_id": 115,
+        "input_rgb_sha256": "57e10025b13a0c91680962ed71b69633bef2a086ae7051606f045116e032f0a4",
+        "reply_id": 149,
+        "socket_to_packet_ms": 51.660374738276005,
+        "packet_to_pose_ms": 0.1988750882446766,
+        "socket_to_queue_ms": 54.093040991574526,
+        "queue_ms": 81.15570899099112,
+        "make_keyframe_ms": 4353.605624753982,
+        "sample_ms": 3821.975667029619,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 140.93420840799809
+      },
+      {
+        "trace_id": "0f3c00c38e934d62a767c31d8f4d07d4",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "capture_id": 176,
+        "input_rgb_sha256": "f066072f18bc93864ce0346f35275c698f64831ea92cac164737fda847298fdc",
+        "reply_id": 237,
+        "socket_to_packet_ms": 65.60737499967217,
+        "packet_to_pose_ms": 0.22333301603794098,
+        "socket_to_queue_ms": 67.5605833530426,
+        "queue_ms": 3.851458430290222,
+        "make_keyframe_ms": 8276.198041625321,
+        "sample_ms": 7673.332542181015,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 90.40874987840652
+      },
+      {
+        "trace_id": "4001942db1044b65a04e282fb6ba7a5d",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 259,
+        "input_rgb_sha256": "794942bb182e4f24f0358f3474a6659aa1f09508f80b1a6c5871147a2cda0c2f",
+        "reply_id": 296,
+        "socket_to_packet_ms": 102.31891693547368,
+        "packet_to_pose_ms": 66.41412479802966,
+        "socket_to_queue_ms": 170.5361669883132,
+        "queue_ms": 2.19524884596467,
+        "make_keyframe_ms": 4812.18658387661,
+        "sample_ms": 4260.433292016387,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 100.02266708761454
+      },
+      {
+        "trace_id": "1ca4bef0f09f4803a2756e825745bd3f",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "capture_id": 320,
+        "input_rgb_sha256": "1d188e99d98f7de864f4a584ff8bd6a94fc7c953c3503d8d68bc07524b4933dc",
+        "reply_id": 355,
+        "socket_to_packet_ms": 17.07549998536706,
+        "packet_to_pose_ms": 0.26579201221466064,
+        "socket_to_queue_ms": 20.541167352348566,
+        "queue_ms": 5.045666825026274,
+        "make_keyframe_ms": 4560.6016661040485,
+        "sample_ms": 3952.188165858388,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 134.6515417098999
+      },
+      {
+        "trace_id": "009e99a4b79c4a2aab9654488eece05b",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 372,
+        "input_rgb_sha256": "57e10025b13a0c91680962ed71b69633bef2a086ae7051606f045116e032f0a4",
+        "reply_id": 423,
+        "socket_to_packet_ms": 33.47929194569588,
+        "packet_to_pose_ms": 0.302125234156847,
+        "socket_to_queue_ms": 36.096333991736174,
+        "queue_ms": 278.70295848697424,
+        "make_keyframe_ms": 6426.797832828015,
+        "sample_ms": 5557.134250178933,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 100.64745880663395
+      },
+      {
+        "trace_id": "009e99a4b79c4a2aab9654488eece05b",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 423,
+        "input_rgb_sha256": "6565242f938aaac790b442bc84ed8a845730ac955db6ff181576a94eea95afa0",
+        "reply_id": 652,
+        "socket_to_packet_ms": 33.47929194569588,
+        "packet_to_pose_ms": 0.302125234156847,
+        "socket_to_queue_ms": 6833.855125121772,
+        "queue_ms": 3.3518760465085506,
+        "make_keyframe_ms": 7622.98245774582,
+        "sample_ms": 6865.845832973719,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 51.64333339780569
+      },
+      {
+        "trace_id": "009e99a4b79c4a2aab9654488eece05b",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 652,
+        "input_rgb_sha256": "1d188e99d98f7de864f4a584ff8bd6a94fc7c953c3503d8d68bc07524b4933dc",
+        "reply_id": 882,
+        "socket_to_packet_ms": 33.47929194569588,
+        "packet_to_pose_ms": 0.302125234156847,
+        "socket_to_queue_ms": 14497.94041691348,
+        "queue_ms": 1.9557084888219833,
+        "make_keyframe_ms": 7710.163374897093,
+        "sample_ms": 6699.880875181407,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 41.39974992722273
+      },
+      {
+        "trace_id": "009e99a4b79c4a2aab9654488eece05b",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 882,
+        "input_rgb_sha256": "1ce408c0037bfa7c256e8757d1b3f96ac597ea8b9b16e00d78361d003f4ebf72",
+        "reply_id": 1128,
+        "socket_to_packet_ms": 33.47929194569588,
+        "packet_to_pose_ms": 0.302125234156847,
+        "socket_to_queue_ms": 22230.25141702965,
+        "queue_ms": 8.561833295971155,
+        "make_keyframe_ms": 8128.879874944687,
+        "sample_ms": 7047.996959183365,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 38.13500003889203
+      },
+      {
+        "trace_id": "009e99a4b79c4a2aab9654488eece05b",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 1128,
+        "input_rgb_sha256": "f066072f18bc93864ce0346f35275c698f64831ea92cac164737fda847298fdc",
+        "reply_id": 1341,
+        "socket_to_packet_ms": 33.47929194569588,
+        "packet_to_pose_ms": 0.302125234156847,
+        "socket_to_queue_ms": 30392.142709344625,
+        "queue_ms": 4.140624776482582,
+        "make_keyframe_ms": 7156.204625032842,
+        "sample_ms": 6412.54345793277,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 32.74941584095359
+      },
+      {
+        "trace_id": "009e99a4b79c4a2aab9654488eece05b",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 1341,
+        "input_rgb_sha256": "efe27ebbf55ea090a7cc970d26b6ac47e6e290a581e511196f870e36418b3528",
+        "reply_id": 1561,
+        "socket_to_packet_ms": 33.47929194569588,
+        "packet_to_pose_ms": 0.302125234156847,
+        "socket_to_queue_ms": 37568.491084035486,
+        "queue_ms": 4.371124319732189,
+        "make_keyframe_ms": 7402.9929167591035,
+        "sample_ms": 6679.6172498725355,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 53.30974981188774
+      },
+      {
+        "trace_id": "70fb50bc65594f38a9921a8bba801c4e",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "capture_id": 1,
+        "input_rgb_sha256": "57e10025b13a0c91680962ed71b69633bef2a086ae7051606f045116e032f0a4",
+        "reply_id": 71,
+        "socket_to_packet_ms": 1.4373748563230038,
+        "packet_to_pose_ms": 46.81683285161853,
+        "socket_to_queue_ms": 50.10179057717323,
+        "queue_ms": 2.183833159506321,
+        "make_keyframe_ms": 5728.3401670865715,
+        "sample_ms": 5159.263040870428,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 10.14670915901661
+      }
+    ],
+    "switch_trace_progress": [
+      {
+        "trace_id": "ad6f14d342d94109a0b11a489373a739",
+        "garment_id": null,
+        "received": 114,
+        "replied": 114,
+        "superseded": 0,
+        "socket_to_packet_ms": 262.3155410401523,
+        "first_frame_id": 1,
+        "first_parse": "fresh",
+        "socket_to_parse_ms": 380.4592080414295,
+        "socket_to_pose_ms": 380.4600411094725,
+        "socket_to_queue_ms": 382.6452079229057,
+        "first_capture_id": 1,
+        "last_reply_method": 1,
+        "socket_lifetime_ms": 15228.85458311066
+      },
+      {
+        "trace_id": "31d2db9df33d4c85934d2aa61831b0bf",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "received": 59,
+        "replied": 55,
+        "superseded": 0,
+        "socket_to_packet_ms": 51.660374738276005,
+        "first_frame_id": 115,
+        "first_parse": "cached",
+        "socket_to_parse_ms": 51.85816576704383,
+        "socket_to_pose_ms": 51.85924982652068,
+        "latest_framing": {
+          "shoulder_span_px": 53.436152124431985,
+          "shoulder_y_px": 119.23954010009766,
+          "below_shoulder_spans": 3.7570156517334823,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 52.01495811343193,
+        "socket_to_queue_ms": 54.78183273226023,
+        "first_capture_id": 115,
+        "last_reply_method": 1,
+        "socket_lifetime_ms": 5558.395749889314
+      },
+      {
+        "trace_id": "0f3c00c38e934d62a767c31d8f4d07d4",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "received": 82,
+        "replied": 78,
+        "superseded": 0,
+        "socket_to_packet_ms": 65.60737499967217,
+        "first_frame_id": 176,
+        "first_parse": "cached",
+        "socket_to_parse_ms": 65.83029218018055,
+        "socket_to_pose_ms": 65.83070801571012,
+        "latest_framing": {
+          "shoulder_span_px": 60.90387689060772,
+          "shoulder_y_px": 118.3774471282959,
+          "below_shoulder_spans": 3.3105044073605976,
+          "visible_elbows": 2,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 65.9250421449542,
+        "socket_to_queue_ms": 68.16270807757974,
+        "first_capture_id": 176,
+        "last_reply_method": 1,
+        "socket_lifetime_ms": 9200.245000422
+      },
+      {
+        "trace_id": "4001942db1044b65a04e282fb6ba7a5d",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 60,
+        "replied": 56,
+        "superseded": 0,
+        "socket_to_packet_ms": 102.31891693547368,
+        "first_frame_id": 259,
+        "first_parse": "fresh",
+        "socket_to_parse_ms": 168.7318328768015,
+        "socket_to_pose_ms": 168.73304173350334,
+        "latest_framing": {
+          "shoulder_span_px": 50.47083995933892,
+          "shoulder_y_px": 119.77779388427734,
+          "below_shoulder_spans": 3.967086861978693,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 168.81245793774724,
+        "socket_to_queue_ms": 171.3072918355465,
+        "first_capture_id": 259,
+        "last_reply_method": 1,
+        "socket_lifetime_ms": 5860.675000119954
+      },
+      {
+        "trace_id": "1ca4bef0f09f4803a2756e825745bd3f",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "received": 52,
+        "replied": 51,
+        "superseded": 0,
+        "socket_to_packet_ms": 17.07549998536706,
+        "first_frame_id": 320,
+        "first_parse": "cached",
+        "socket_to_parse_ms": 17.34070898965001,
+        "socket_to_pose_ms": 17.34129199758172,
+        "latest_framing": {
+          "shoulder_span_px": 46.04889142594567,
+          "shoulder_y_px": 119.0071964263916,
+          "below_shoulder_spans": 4.3647696469922295,
+          "visible_elbows": 2,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 17.524625174701214,
+        "socket_to_queue_ms": 21.994000300765038,
+        "first_capture_id": 320,
+        "last_reply_method": 1,
+        "socket_lifetime_ms": 5271.773749962449
+      },
+      {
+        "trace_id": "009e99a4b79c4a2aab9654488eece05b",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 1121,
+        "replied": 1116,
+        "superseded": 0,
+        "socket_to_packet_ms": 33.47929194569588,
+        "first_frame_id": 372,
+        "first_parse": "cached",
+        "socket_to_parse_ms": 33.780625090003014,
+        "socket_to_pose_ms": 33.781417179852724,
+        "latest_framing": {
+          "shoulder_span_px": 52.63771900896044,
+          "shoulder_y_px": 119.46074485778809,
+          "below_shoulder_spans": 3.809801391813244,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 33.90270937234163,
+        "socket_to_queue_ms": 36.86550026759505,
+        "first_capture_id": 372,
+        "last_reply_method": 1,
+        "socket_lifetime_ms": 50721.874333918095
+      },
+      {
+        "trace_id": "70fb50bc65594f38a9921a8bba801c4e",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "received": 71,
+        "replied": 71,
+        "superseded": 0,
+        "socket_to_packet_ms": 1.4373748563230038,
+        "first_frame_id": 1,
+        "first_parse": "fresh",
+        "socket_to_parse_ms": 48.2530826702714,
+        "socket_to_pose_ms": 48.25420770794153,
+        "latest_framing": {
+          "shoulder_span_px": 53.436152124431985,
+          "shoulder_y_px": 119.23954010009766,
+          "below_shoulder_spans": 3.7570156517334823,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 48.37945802137256,
+        "socket_to_queue_ms": 50.76379096135497,
+        "first_capture_id": 1,
+        "last_reply_method": 1,
+        "socket_lifetime_ms": 5791.488124988973
+      }
+    ]
+  },
+  "model_owner_reaped": true
+}

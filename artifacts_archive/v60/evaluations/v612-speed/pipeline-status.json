@@ -1,0 +1,26 @@
+{
+  "combined_quality_passed": true,
+  "trials": [
+    {
+      "name": "single-yield4",
+      "green_absolute": false,
+      "neural_min_5s": 17.0
+    },
+    {
+      "name": "single-yield2",
+      "green_absolute": false,
+      "neural_min_5s": 21.8
+    },
+    {
+      "name": "child-yield4",
+      "green_absolute": false,
+      "neural_min_5s": 17.2
+    },
+    {
+      "name": "single-yield2-parser-utility",
+      "green_absolute": false,
+      "neural_min_5s": 19.6
+    }
+  ],
+  "production": "update-400-fp16"
+}

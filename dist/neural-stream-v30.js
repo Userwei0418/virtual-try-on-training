@@ -2,13 +2,14 @@ const MAGIC = 0x56544f4e;
 const HEADER = 32;
 const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
-const LIVEMIRROR_IN_FLIGHT = 4;
+const LIVEMIRROR_IN_FLIGHT = 6;
 const LIVEMIRROR_CAPTURE_SLOTS = 2;
 const KEYFRAME_BOOT_CAPTURE_INTERVAL = 1000 / 8;
 const MAX_BUFFERED_BYTES = 1500000;
 const MAX_PREPARED_AGE_MS = 180;
-const MAX_QUEUED_PAINTS = 2;
-const MAX_QUEUED_PAINT_AGE_MS = 80;
+const MAX_QUEUED_PAINTS = 4;
+const MAX_PATCH_AGE_MS = 240;
+const MAX_QUEUED_PAINT_AGE_MS = MAX_PATCH_AGE_MS;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   const semantic = ["v31", "v41", "v43", "v50", "v51", "v60"].includes(document.body.dataset.neuralVersion);
@@ -23,6 +24,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   let prepared, reconnectTimer;
   let preparing = 0, newestPreparedId = 0;
   let activeGarment = null;
+  let cameraSession = null;
   let awaitingKeyframe = false, lastSubmit = -Infinity;
   let inFlightLimit = MAX_IN_FLIGHT, captureSlots = 1;
   let painted = 0;
@@ -44,6 +46,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
         if (warmedCapture === warming) warmedCapture = undefined;
       };
     } else if (!keepCapture) {
+      cameraSession = null;
       capture?.terminate();
       warmedCapture?.worker.terminate();
       warmedCapture = undefined;
@@ -98,7 +101,11 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     onStatus("正在连接全画幅实时试衣");
     const socketPort = document.body.dataset.neuralPort || "8771";
     const target = new URL(`ws://127.0.0.1:${socketPort}/ws`);
-    if (photoreal && garmentId) target.searchParams.set("garment_id", garmentId);
+    if (photoreal) {
+      if (!cameraSession) cameraSession = crypto.randomUUID().replaceAll("-", "");
+      target.searchParams.set("camera_session", cameraSession);
+      if (garmentId) target.searchParams.set("garment_id", garmentId);
+    }
     const traceId = traceEnabled ? crypto.randomUUID().replaceAll("-", "") : null;
     if (traceId) target.searchParams.set("trace_id", traceId);
     const trace = (step, frameId) => {
@@ -243,7 +250,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     while (queuedPaints.length && (queuedPaints[0].id <= painted || queuedPaints[0].mirror !== mirrored
         || now - queuedPaints[0].received >= MAX_QUEUED_PAINT_AGE_MS)) queuedPaints.shift();
     const visible = queuedPaints.shift() || latest;
-    const fresh = visible && visible.mirror === mirrored && now - visible.received < 180;
+    const fresh = visible && visible.mirror === mirrored && now - visible.received < MAX_PATCH_AGE_MS;
     if (overlay) {
       // Native video updates underneath the overlay without repainting its pixels.
       if (overlayActive && fresh && visible.id === painted) return;
@@ -276,7 +283,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   function submit(video, now, mirrored) {
     if (!ready || !capture || preparing >= captureSlots || stream?.readyState !== WebSocket.OPEN
         || stream.bufferedAmount > MAX_BUFFERED_BYTES || !video.videoWidth || !video.videoHeight) return false;
-    if (awaitingKeyframe && now - lastSubmit < KEYFRAME_BOOT_CAPTURE_INTERVAL) return false;
+    if (awaitingKeyframe && lastSubmit !== -Infinity && now - lastSubmit < KEYFRAME_BOOT_CAPTURE_INTERVAL) return false;
     lastSubmit = now;
     mirror = mirrored;
     const landscape = video.videoWidth >= video.videoHeight;
@@ -308,5 +315,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
 
   return {start: connect, stop, draw, submit, prewarm,
     hasPatch: () => Boolean(latest && latest.method !== 3),
-    needsPaint: now => Boolean(latest && latest.method !== 3 && latest.id !== painted && now - latest.received < 180)};
+    needsPaint: now => queuedPaints.length > 0 || Boolean(
+      latest && latest.method !== 3 && latest.id !== painted && now - latest.received < MAX_PATCH_AGE_MS
+    )};
 }

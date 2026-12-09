@@ -164,7 +164,7 @@ def face_keepout(parse):
     return np.maximum(identity, dilated)
 
 
-def forearm_keepout(parse, points, width, height, *, skin_only=False):
+def forearm_keepout(parse, points, width, height, *, skin_only=False, bounds=None):
     """Protect visible live forearm skin that crosses a tracked garment patch."""
     if points is None or points[11:13, 3].min() < .35:
         return None
@@ -180,7 +180,7 @@ def forearm_keepout(parse, points, width, height, *, skin_only=False):
     if not corridor.any():
         return None
     skin = np.clip((skin_confidence - .57) / .28, 0, 1) * corridor
-    return cv2.resize(skin, (width, height), interpolation=cv2.INTER_LINEAR)
+    return resize_mask(skin, width, height, bounds)
 
 
 def edit_matte(old_rgb, new_rgb, old_parse, new_parse):
@@ -335,12 +335,29 @@ class ParseSnapshot:
     fallback_pose: np.ndarray | None = None
 
 
+@lru_cache(maxsize=8)
+def mask_resize_grid(width, height, source_width, source_height):
+    xx, yy = map_coordinates(width, height)
+    return ((xx + .5) * (source_width / width) - .5,
+            (yy + .5) * (source_height / height) - .5)
+
+
+def resize_mask(mask, width, height, bounds=None):
+    if bounds is None:
+        return cv2.resize(mask, (width, height), interpolation=cv2.INTER_LINEAR)
+    left, top, right, bottom = bounds
+    region = np.s_[top:bottom, left:right]
+    xx, yy = mask_resize_grid(width, height, mask.shape[1], mask.shape[0])
+    return cv2.remap(mask, xx[region], yy[region], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
 class NativeParseSession:
     """Keep one in-flight CPU segmentation and align its last complete result."""
 
-    def __init__(self, parser, *, fast_tracking=False):
+    def __init__(self, parser, *, fast_tracking=False, parse_executor=None):
         self.parser = parser
         self.fast_tracking = fast_tracking
+        self.parse_executor = parse_executor
         self.latest, self.task = None, None
         self.last_submit = self.last_result = -float("inf")
         self.input_shape = None
@@ -358,10 +375,21 @@ class NativeParseSession:
             self.task = None
         if self.task is None and now - self.last_submit >= 1. / 15:
             self.last_submit = now
-            self.task = asyncio.create_task(asyncio.to_thread(self._parse, pixels, now))
+            self.task = asyncio.get_running_loop().run_in_executor(self.parse_executor, self._parse, pixels, now)
         if self.latest is None or now - self.last_result > 3.5 or now - self.latest.captured > 6.0:
             return None
         return self.latest
+
+    async def bootstrap(self, pixels, cached=None):
+        """Make the first accepted frame eligible for a keyframe immediately."""
+        now = perf_counter()
+        self.input_shape = pixels.shape[:2]
+        if cached is None:
+            cached = await asyncio.to_thread(self._parse, pixels, now)
+        self.latest = cached
+        self.last_result = perf_counter()
+        self.last_submit = cached.captured
+        return self.snapshot(pixels)
 
     def submit(self, pixels):
         snapshot = self.snapshot(pixels)
@@ -388,13 +416,17 @@ class NativeParseSession:
             return snapshot.maps
         return self.align_channels(snapshot.maps.transpose(1, 2, 0), displacement).transpose(2, 0, 1)
 
-    def tracking_masks(self, snapshot, pixels):
+    def tracking_masks(self, snapshot, pixels, bounds=None):
         displacement = self.displacement(snapshot, pixels)
         if displacement is None:
-            return snapshot.static_protection, snapshot.maps[2]
+            protection = snapshot.static_protection
+            if bounds is not None:
+                left, top, right, bottom = bounds
+                protection = protection[top:bottom, left:right]
+            return protection, snapshot.maps[2]
         masks = self.align_channels(snapshot.masks, displacement)
         height, width = pixels.shape[:2]
-        protection = cv2.resize(masks[..., 0], (width, height), interpolation=cv2.INTER_LINEAR)
+        protection = resize_mask(masks[..., 0], width, height, bounds)
         # Keep the opaque part of the warped identity mask opaque.
         protection[protection >= .95] = 1.
         return protection, masks[..., 1]
@@ -995,20 +1027,22 @@ class LiveMirror:
             empty = (np.empty((0, 0, 4), dtype=np.uint8), 0, 0) if compact else bytes(h * w * 4)
             return empty, (perf_counter() - start) * 1000
         warped_at = perf_counter()
+        bounds = (x0, y0, x1, y1)
+        region = np.s_[y0:y1, x0:x1]
         if native is not None:
             parser, snapshot = native
-            scene_protection, skin = parser.tracking_masks(snapshot, rgb)
-            arms = forearm_keepout(skin, points, w, h, skin_only=True)
+            protected, skin = parser.tracking_masks(snapshot, rgb, bounds)
+            arms = forearm_keepout(skin, points, w, h, skin_only=True, bounds=bounds)
         else:
             if self.protected_parse is not parse or self.scene_protection.shape != (h, w):
                 self.scene_protection = base_protection(parse, w, h, outside_person(parse))
                 self.protected_parse = parse
-            scene_protection = self.scene_protection
-            arms = forearm_keepout(parse, points, w, h)
-        region = np.s_[y0:y1, x0:x1]
-        protected = scene_protection[region]
+            protected = self.scene_protection[region]
+            arms = forearm_keepout(parse, points, w, h, bounds=bounds if self.fast_tracking else None)
+            if arms is not None and not self.fast_tracking:
+                arms = arms[region]
         if arms is not None:
-            protected = np.maximum(protected, arms[region])
+            protected = np.maximum(protected, arms)
         protected_at = perf_counter()
         image, alpha = layer[..., :3], layer[..., 3]
         denominator = cv2.max(alpha, 1e-5)

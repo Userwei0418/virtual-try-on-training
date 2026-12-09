@@ -61,3 +61,9 @@ curl -fsS http://127.0.0.1:8769/health
 正式入口继续运行 Update-400 FP16。V6.1.1 的 CoreML GPU YOLOX 与完整 INT8 组合通过 dev-18。四轮前台 Chrome 720p 回放中，有效试衣最慢五秒最高为 12.8 FPS，最快样衣库换衣 4.07 秒，发布门槛仍有缺口。四轮合计 20 次换衣，旧衣帧 0，关键帧脸部 alpha 0。
 
 `engine/run_local_tryon.sh --v611-test` 是实验入口，使用共享内存、后台解析对齐、CoreML GPU YOLOX 和 INT8 组合。启动前先停止当前后端。可用 `--fp16` 恢复正式 Update-400。原生和回滚入口仍可用。[完整验收回执](artifacts_archive/v60/evaluations/v611-speed/release-decision.json)
+
+## V6.1.2 前台 Chrome 验收
+
+正式入口保留 Update-400 FP16。 V6.1.2 完成 20 次前台 720p 换衣。旧衣帧、脸部 alpha 和服务端主动淘汰帧均为 0。有效试衣最慢五秒最高 21.8 FPS，最快样衣库换衣 4.00 秒。关闭 MLX 编译后，Eager INT8 三步 MMDiT 在 dev-18 的中位数为 3.32 秒。
+
+使用 `--v612-test` 可以复现候选，先停止现有 :8769。通过 `VTON_MLX_YIELD_BLOCKS`、`VTON_KEYFRAME_PROCESS` 和 `VTON_PARSER_UTILITY` 可复现各组。正式 FP16、原生和回退入口为 `--fp16`、`--native` 和 `--rollback`。[完整验收](artifacts_archive/v60/evaluations/v612-speed/release-decision.json)

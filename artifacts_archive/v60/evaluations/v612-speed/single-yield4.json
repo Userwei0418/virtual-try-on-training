@@ -1,0 +1,986 @@
+{
+  "fixture": "half-body-flow-720p.y4m",
+  "uploaded_asset_sha256": "098d67aa62c6f3b73764e5fae32826031e1ba92ab6248d923102106a6bdf55bf",
+  "chrome": [
+    {
+      "index": 1,
+      "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+      "selected_at": 7774.700000286102,
+      "candidates": [
+        {
+          "id": "44d9f8d2f908457ab78e2f24fe9116c8",
+          "first_send": 7975,
+          "first_patch": {
+            "id": 96,
+            "at": 12965.60000038147
+          },
+          "replies": 49,
+          "patches": 12,
+          "closed": null,
+          "captured_packets": 50,
+          "events": [
+            {
+              "step": "connect",
+              "frameId": null,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 7920.60000038147
+            },
+            {
+              "step": "workerReady",
+              "frameId": null,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 7920.800000190735
+            },
+            {
+              "step": "socketOpen",
+              "frameId": null,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 7929.300000190735
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 96,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 12965.700000286102
+            },
+            {
+              "step": "decoded",
+              "frameId": 96,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 12965.700000286102
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 97,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 13031.60000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 97,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 13031.60000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 98,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 13044.10000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 98,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 13044.10000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 99,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 13070.400000095367
+            },
+            {
+              "step": "decoded",
+              "frameId": 99,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 13070.400000095367
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 100,
+              "traceId": "44d9f8d2f908457ab78e2f24fe9116c8",
+              "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+              "at": 13128.400000095367
+            }
+          ]
+        }
+      ],
+      "first_paint": {
+        "id": 96,
+        "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "sent": 12925.3,
+        "model": 9.773916244506836,
+        "server": 12.794625282287598,
+        "method": 1,
+        "at": 12967.400000095367
+      },
+      "stale_count": 0,
+      "status": "光流合成 6.1 ms · 本机往返 41.7 ms",
+      "server": [
+        {
+          "trace_id": "44d9f8d2f908457ab78e2f24fe9116c8",
+          "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+          "capture_id": 59,
+          "input_rgb_sha256": "efe27ebbf55ea090a7cc970d26b6ac47e6e290a581e511196f870e36418b3528",
+          "reply_id": 96,
+          "socket_to_packet_ms": 52.00795829296112,
+          "packet_to_pose_ms": 0.23970799520611763,
+          "socket_to_queue_ms": 54.13050018250942,
+          "queue_ms": 3.5019158385694027,
+          "make_keyframe_ms": 4853.964834008366,
+          "sample_ms": 4302.350000012666,
+          "face_alpha": 0.0,
+          "ready_to_reply_ms": 124.46466600522399
+        }
+      ],
+      "server_progress": [
+        {
+          "trace_id": "44d9f8d2f908457ab78e2f24fe9116c8",
+          "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+          "received": 49,
+          "replied": 49,
+          "superseded": 0,
+          "socket_to_packet_ms": 52.00795829296112,
+          "first_frame_id": 59,
+          "first_parse": "cached",
+          "socket_to_parse_ms": 52.24679131060839,
+          "socket_to_pose_ms": 52.24766628816724,
+          "latest_framing": {
+            "shoulder_span_px": 98.2449597582671,
+            "shoulder_y_px": 118.56863021850586,
+            "below_shoulder_spans": 2.0502972394422923,
+            "visible_elbows": 1,
+            "half_body_supported": true
+          },
+          "socket_to_half_body_ms": 52.439375314861536,
+          "socket_to_queue_ms": 54.71725016832352,
+          "first_capture_id": 59,
+          "last_reply_method": 1
+        }
+      ],
+      "input": {
+        "frame_id": 59,
+        "size": [
+          576,
+          320
+        ],
+        "rgb_sha256": "efe27ebbf55ea090a7cc970d26b6ac47e6e290a581e511196f870e36418b3528",
+        "conditioning_sha256": "9f19e5236adbc480b0f45b0be5c9fce485f9cd739b2452372f049763f043fda8"
+      },
+      "matched_server_capture_id": true,
+      "matched_server_rgb_sha256": true,
+      "selection_to_paint_ms": 5192.699999809265,
+      "browser_segment_ms": {
+        "selection_to_connect": 145.90000009536743,
+        "connect_to_first_encoded_packet": 54.39999961853027,
+        "network_and_server_to_first_response": 4990.60000038147,
+        "decode": 0.0,
+        "decoded_to_paint": 1.6999998092651367
+      }
+    },
+    {
+      "index": 2,
+      "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+      "selected_at": 13586.400000095367,
+      "candidates": [
+        {
+          "id": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+          "first_send": 13666,
+          "first_patch": {
+            "id": 153,
+            "at": 18834.5
+          },
+          "replies": 48,
+          "patches": 10,
+          "closed": null,
+          "captured_packets": 0,
+          "events": [
+            {
+              "step": "connect",
+              "frameId": null,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 13606.300000190735
+            },
+            {
+              "step": "workerReady",
+              "frameId": null,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 13606.5
+            },
+            {
+              "step": "socketOpen",
+              "frameId": null,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 13618.10000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 153,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18834.60000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 153,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18834.700000286102
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 154,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18879.900000095367
+            },
+            {
+              "step": "decoded",
+              "frameId": 154,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18880
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 155,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18939.10000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 155,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18939.10000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 156,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18948.200000286102
+            },
+            {
+              "step": "decoded",
+              "frameId": 156,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18948.300000190735
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 157,
+              "traceId": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 18981.5
+            }
+          ]
+        }
+      ],
+      "first_paint": {
+        "id": 153,
+        "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "sent": 18800.3,
+        "model": 5.173208236694336,
+        "server": 8.116832733154297,
+        "method": 1,
+        "at": 18842.400000095367
+      },
+      "stale_count": 0,
+      "status": "光流合成 10.3 ms · 本机往返 49.4 ms",
+      "server": [
+        {
+          "trace_id": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "capture_id": 115,
+          "input_rgb_sha256": "57e10025b13a0c91680962ed71b69633bef2a086ae7051606f045116e032f0a4",
+          "reply_id": 153,
+          "socket_to_packet_ms": 55.12904189527035,
+          "packet_to_pose_ms": 0.21033314988017082,
+          "socket_to_queue_ms": 58.2872498780489,
+          "queue_ms": 256.51237508282065,
+          "make_keyframe_ms": 4802.607291843742,
+          "sample_ms": 4136.9499997235835,
+          "face_alpha": 0.0,
+          "ready_to_reply_ms": 99.3407922796905
+        }
+      ],
+      "server_progress": [
+        {
+          "trace_id": "fa8d4b9fd5984e3a9e9ca7c3e998af58",
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "received": 50,
+          "replied": 48,
+          "superseded": 0,
+          "socket_to_packet_ms": 55.12904189527035,
+          "first_frame_id": 115,
+          "first_parse": "cached",
+          "socket_to_parse_ms": 55.33825000748038,
+          "socket_to_pose_ms": 55.33937504515052,
+          "latest_framing": {
+            "shoulder_span_px": 52.113674175476035,
+            "shoulder_y_px": 118.73873233795166,
+            "below_shoulder_spans": 3.861966573002812,
+            "visible_elbows": 1,
+            "half_body_supported": true
+          },
+          "socket_to_half_body_ms": 55.65987480804324,
+          "socket_to_queue_ms": 59.60633372887969,
+          "first_capture_id": 115,
+          "last_reply_method": 1
+        }
+      ],
+      "selection_to_paint_ms": 5256.0,
+      "browser_segment_ms": {
+        "selection_to_connect": 19.90000009536743,
+        "connect_to_first_encoded_packet": 59.69999980926514,
+        "network_and_server_to_first_response": 5168.5,
+        "decode": 0.09999990463256836,
+        "decoded_to_paint": 7.699999809265137
+      }
+    },
+    {
+      "index": 3,
+      "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+      "selected_at": 19675.10000038147,
+      "candidates": [
+        {
+          "id": "b9b03ca1f1964c9bb47e67e871584451",
+          "first_send": 19751.300000190735,
+          "first_patch": {
+            "id": 208,
+            "at": 23668.60000038147
+          },
+          "replies": 41,
+          "patches": 12,
+          "closed": null,
+          "captured_packets": 0,
+          "events": [
+            {
+              "step": "connect",
+              "frameId": null,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 19694.900000095367
+            },
+            {
+              "step": "workerReady",
+              "frameId": null,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 19695.10000038147
+            },
+            {
+              "step": "socketOpen",
+              "frameId": null,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 19698.900000095367
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 208,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23668.60000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 208,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23668.700000286102
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 209,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23733.10000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 209,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23733.10000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 210,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23750.700000286102
+            },
+            {
+              "step": "decoded",
+              "frameId": 210,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23750.700000286102
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 211,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23801.60000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 211,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23801.60000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 212,
+              "traceId": "b9b03ca1f1964c9bb47e67e871584451",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 23813.800000190735
+            }
+          ]
+        }
+      ],
+      "first_paint": {
+        "id": 208,
+        "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "sent": 23633.6,
+        "model": 5.4431657791137695,
+        "server": 8.080667495727539,
+        "method": 1,
+        "at": 23675.700000286102
+      },
+      "stale_count": 0,
+      "status": "光流合成 10.1 ms · 本机往返 115.9 ms",
+      "server": [
+        {
+          "trace_id": "b9b03ca1f1964c9bb47e67e871584451",
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "capture_id": 179,
+          "input_rgb_sha256": "7b0dd02d77d43da697aaad0692ea4b1e2616e4c69071e5b4fd683b1ae77542ef",
+          "reply_id": 208,
+          "socket_to_packet_ms": 88.62079167738557,
+          "packet_to_pose_ms": 160.63408320769668,
+          "socket_to_queue_ms": 251.0662078857422,
+          "queue_ms": 2.197499852627516,
+          "make_keyframe_ms": 3702.756625134498,
+          "sample_ms": 3254.9000419676304,
+          "face_alpha": 0.0,
+          "ready_to_reply_ms": 13.660416938364506
+        }
+      ],
+      "server_progress": [
+        {
+          "trace_id": "b9b03ca1f1964c9bb47e67e871584451",
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "received": 42,
+          "replied": 41,
+          "superseded": 0,
+          "socket_to_packet_ms": 88.62079167738557,
+          "first_frame_id": 179,
+          "first_parse": "fresh",
+          "socket_to_parse_ms": 249.25345787778497,
+          "socket_to_pose_ms": 249.25487488508224,
+          "latest_framing": {
+            "shoulder_span_px": 48.487233143599,
+            "shoulder_y_px": 119.05322074890137,
+            "below_shoulder_spans": 4.1443234893601355,
+            "visible_elbows": 1,
+            "half_body_supported": true
+          },
+          "socket_to_half_body_ms": 249.36579167842865,
+          "socket_to_queue_ms": 251.69995799660683,
+          "first_capture_id": 179,
+          "last_reply_method": 1
+        }
+      ],
+      "selection_to_paint_ms": 4000.5999999046326,
+      "browser_segment_ms": {
+        "selection_to_connect": 19.799999713897705,
+        "connect_to_first_encoded_packet": 56.40000009536743,
+        "network_and_server_to_first_response": 3917.300000190735,
+        "decode": 0.09999990463256836,
+        "decoded_to_paint": 7.0
+      }
+    },
+    {
+      "index": 4,
+      "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+      "selected_at": 24422.400000095367,
+      "candidates": [
+        {
+          "id": "f45660adc2d348a18d428ee928b250c6",
+          "first_send": 24448.700000286102,
+          "first_patch": {
+            "id": 266,
+            "at": 29202.900000095367
+          },
+          "replies": 41,
+          "patches": 6,
+          "closed": null,
+          "captured_packets": 0,
+          "events": [
+            {
+              "step": "connect",
+              "frameId": null,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 24428.300000190735
+            },
+            {
+              "step": "workerReady",
+              "frameId": null,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 24428.5
+            },
+            {
+              "step": "socketOpen",
+              "frameId": null,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 24432.10000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 266,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29202.900000095367
+            },
+            {
+              "step": "decoded",
+              "frameId": 266,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29203.10000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 267,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29424
+            },
+            {
+              "step": "decoded",
+              "frameId": 267,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29424
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 268,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29589.300000190735
+            },
+            {
+              "step": "decoded",
+              "frameId": 268,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29589.400000095367
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 269,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29613.60000038147
+            },
+            {
+              "step": "decoded",
+              "frameId": 269,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29613.60000038147
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 270,
+              "traceId": "f45660adc2d348a18d428ee928b250c6",
+              "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+              "at": 29631.700000286102
+            }
+          ]
+        }
+      ],
+      "first_paint": {
+        "id": 266,
+        "garmentId": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "sent": 29132.9,
+        "model": 11.217750549316406,
+        "server": 24.295541763305664,
+        "method": 1,
+        "at": 29209.10000038147
+      },
+      "stale_count": 0,
+      "status": "光流合成 140.4 ms · 本机往返 325.6 ms",
+      "server": [
+        {
+          "trace_id": "f45660adc2d348a18d428ee928b250c6",
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "capture_id": 231,
+          "input_rgb_sha256": "1d188e99d98f7de864f4a584ff8bd6a94fc7c953c3503d8d68bc07524b4933dc",
+          "reply_id": 266,
+          "socket_to_packet_ms": 25.79891588538885,
+          "packet_to_pose_ms": 0.3864997997879982,
+          "socket_to_queue_ms": 30.74549976736307,
+          "queue_ms": 143.5978738591075,
+          "make_keyframe_ms": 4448.427292052656,
+          "sample_ms": 3901.41912503168,
+          "face_alpha": 0.0,
+          "ready_to_reply_ms": 145.89716726914048
+        }
+      ],
+      "server_progress": [
+        {
+          "trace_id": "f45660adc2d348a18d428ee928b250c6",
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "received": 46,
+          "replied": 41,
+          "superseded": 0,
+          "socket_to_packet_ms": 25.79891588538885,
+          "first_frame_id": 231,
+          "first_parse": "cached",
+          "socket_to_parse_ms": 26.184749789536,
+          "socket_to_pose_ms": 26.18541568517685,
+          "latest_framing": {
+            "shoulder_span_px": 49.263386247415276,
+            "shoulder_y_px": 119.48799133300781,
+            "below_shoulder_spans": 4.070203531279025,
+            "visible_elbows": 2,
+            "half_body_supported": true
+          },
+          "socket_to_half_body_ms": 26.302332989871502,
+          "socket_to_queue_ms": 33.29370776191354,
+          "first_capture_id": 231,
+          "last_reply_method": 1
+        }
+      ],
+      "selection_to_paint_ms": 4786.700000286102,
+      "browser_segment_ms": {
+        "selection_to_connect": 5.900000095367432,
+        "connect_to_first_encoded_packet": 20.40000009536743,
+        "network_and_server_to_first_response": 4754.199999809265,
+        "decode": 0.20000028610229492,
+        "decoded_to_paint": 6.0
+      }
+    },
+    {
+      "index": 5,
+      "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+      "selected_at": 29908.400000095367,
+      "candidates": [
+        {
+          "id": "3f10cd0781bc4d3ba954d8753ac885ce",
+          "first_send": 29939.10000038147,
+          "first_patch": {
+            "id": 411,
+            "at": 47324.60000038147
+          },
+          "replies": 133,
+          "patches": 13,
+          "closed": null,
+          "captured_packets": 0,
+          "events": [
+            {
+              "step": "connect",
+              "frameId": null,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 29921.200000286102
+            },
+            {
+              "step": "workerReady",
+              "frameId": null,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 29921.5
+            },
+            {
+              "step": "socketOpen",
+              "frameId": null,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 29932.300000190735
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 411,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47324.7000002861
+            },
+            {
+              "step": "decoded",
+              "frameId": 411,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47324.800000190735
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 412,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47366
+            },
+            {
+              "step": "decoded",
+              "frameId": 412,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47366
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 413,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47465.5
+            },
+            {
+              "step": "decoded",
+              "frameId": 413,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47465.5
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 414,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47505.90000009537
+            },
+            {
+              "step": "decoded",
+              "frameId": 414,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47506
+            },
+            {
+              "step": "decodeStart",
+              "frameId": 415,
+              "traceId": "3f10cd0781bc4d3ba954d8753ac885ce",
+              "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+              "at": 47536.40000009537
+            }
+          ]
+        }
+      ],
+      "first_paint": {
+        "id": 411,
+        "garmentId": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "sent": 47279.4,
+        "model": 5.140625,
+        "server": 11.265542030334473,
+        "method": 1,
+        "at": 47329.7000002861
+      },
+      "stale_count": 0,
+      "status": "光流合成 26.3 ms · 本机往返 66.7 ms",
+      "server": [
+        {
+          "trace_id": "3f10cd0781bc4d3ba954d8753ac885ce",
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "capture_id": 288,
+          "input_rgb_sha256": "089067039117c52702d42d81c9a214826db4b4c08d2c85a2f05763006259c14e",
+          "reply_id": 411,
+          "socket_to_packet_ms": 15.225583221763372,
+          "packet_to_pose_ms": 0.9179580956697464,
+          "socket_to_queue_ms": 19.01925029233098,
+          "queue_ms": 266.5250403806567,
+          "make_keyframe_ms": 16971.598209347576,
+          "sample_ms": 15853.069458622485,
+          "face_alpha": 0.0,
+          "ready_to_reply_ms": 135.7046253979206
+        }
+      ],
+      "server_progress": [
+        {
+          "trace_id": "3f10cd0781bc4d3ba954d8753ac885ce",
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "received": 134,
+          "replied": 133,
+          "superseded": 0,
+          "socket_to_packet_ms": 15.225583221763372,
+          "first_frame_id": 288,
+          "first_parse": "cached",
+          "socket_to_parse_ms": 16.14287542179227,
+          "socket_to_pose_ms": 16.14354131743312,
+          "latest_framing": {
+            "shoulder_span_px": 76.87382294247399,
+            "shoulder_y_px": 118.59896183013916,
+            "below_shoulder_spans": 2.619891017005525,
+            "visible_elbows": 1,
+            "half_body_supported": true
+          },
+          "socket_to_half_body_ms": 16.28512516617775,
+          "socket_to_queue_ms": 19.90420836955309,
+          "first_capture_id": 288,
+          "last_reply_method": 1
+        }
+      ],
+      "selection_to_paint_ms": 17421.300000190735,
+      "browser_segment_ms": {
+        "selection_to_connect": 12.800000190734863,
+        "connect_to_first_encoded_packet": 17.90000009536743,
+        "network_and_server_to_first_response": 17385.5,
+        "decode": 0.09999990463256836,
+        "decoded_to_paint": 4.900000095367432
+      }
+    }
+  ],
+  "initial_keyframe_ms": 7125.699999809265,
+  "upload": {
+    "status": 200,
+    "response": {
+      "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+      "body_ms": 0.16537494957447052,
+      "matte_and_encode_ms": 130.23449992761016
+    },
+    "browser_ms": 153.19999980926514
+  },
+  "steady": {
+    "display": {
+      "seconds": 42.04,
+      "count": 1242,
+      "fps": 29.543292102759278,
+      "window_seconds": 5,
+      "min_window_fps": 28.4,
+      "min_window_start_seconds": 2.7865,
+      "p95_gap_ms": 42.5899999141693,
+      "longest_gap_ms": 108.59999990463257,
+      "longest_gap_start_seconds": 39.2612000002861
+    },
+    "neural": {
+      "seconds": 42.04,
+      "count": 919,
+      "fps": 21.860133206470028,
+      "window_seconds": 5,
+      "min_window_fps": 17.0,
+      "min_window_start_seconds": 19.16040000009537,
+      "p95_gap_ms": 133.21000027656555,
+      "longest_gap_ms": 431.40000009536743,
+      "longest_gap_start_seconds": 1.4704000000953674
+    },
+    "video_presentations": {
+      "seconds": 42.04,
+      "count": 1242,
+      "fps": 29.543292102759278,
+      "window_seconds": 5,
+      "min_window_fps": 28.6,
+      "min_window_start_seconds": 1.3851999999046312,
+      "p95_gap_ms": 42.099999999998545,
+      "longest_gap_ms": 108.30000000000291,
+      "longest_gap_start_seconds": 39.260599999904635
+    },
+    "video_status": {
+      "visibility": "visible",
+      "quality": {},
+      "focused": true,
+      "input": [
+        1280,
+        720
+      ],
+      "recent_presentations": [
+        [
+          89719.9,
+          2622,
+          89.11543
+        ],
+        [
+          89753.3,
+          2623,
+          89.149366
+        ],
+        [
+          89787.4,
+          2624,
+          89.182516
+        ],
+        [
+          89820.6,
+          2625,
+          89.216026
+        ],
+        [
+          89854,
+          2626,
+          89.247196
+        ]
+      ]
+    },
+    "ready_intervals_seconds": [
+      11.31107166595757,
+      7.738916334230453,
+      6.447999916039407,
+      6.611397749744356,
+      6.011469584424049
+    ],
+    "keyframe_interval_median_seconds": 6.611397749744356
+  },
+  "keyframe_memory": {
+    "active_bytes": 1673316080,
+    "cache_bytes": 208473676,
+    "cache_limit_bytes": 536870912,
+    "peak_bytes": 1807009520
+  },
+  "face_alpha_max": 0.0,
+  "superseded": 0,
+  "same_packet_direct_engine": {
+    "first_patch_seconds": 3.8319990411400795,
+    "reply_methods": {
+      "3": 57,
+      "1": 1
+    },
+    "server": {
+      "trace_id": "e7a81f7cf5df4c70a90859340aa3dbb8",
+      "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+      "capture_id": 1,
+      "input_rgb_sha256": "efe27ebbf55ea090a7cc970d26b6ac47e6e290a581e511196f870e36418b3528",
+      "reply_id": 58,
+      "socket_to_packet_ms": 1.5906249172985554,
+      "packet_to_pose_ms": 33.590458799153566,
+      "socket_to_queue_ms": 36.72112477943301,
+      "queue_ms": 1.6702916473150253,
+      "make_keyframe_ms": 3744.0086253918707,
+      "sample_ms": 3355.7281251996756,
+      "face_alpha": 0.0,
+      "ready_to_reply_ms": 44.02962513267994
+    },
+    "input": {
+      "frame_id": 59,
+      "size": [
+        576,
+        320
+      ],
+      "rgb_sha256": "efe27ebbf55ea090a7cc970d26b6ac47e6e290a581e511196f870e36418b3528",
+      "conditioning_sha256": "9f19e5236adbc480b0f45b0be5c9fce485f9cd739b2452372f049763f043fda8"
+    }
+  },
+  "consecutive_passed": 5,
+  "fixture_sha256": "7243f6314da988f830b6e00f234de358698c4edd6cd70bb8be1c452db57f6024",
+  "gates": {
+    "matched_direct_input": true,
+    "five_switches_without_stale_garment": true,
+    "every_switch_within_one_keyframe_interval": false,
+    "display_at_least_28_fps": true,
+    "display_at_least_24_fps": true,
+    "cached_switches_at_most_9s": false,
+    "neural_min_5s_at_least_24_fps": false
+  }
+}

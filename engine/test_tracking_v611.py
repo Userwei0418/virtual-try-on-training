@@ -7,9 +7,9 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 import numpy as np
 
-from engine.livemirror_engine import Keyframe, LiveMirror, NativeParseSession
+from engine.livemirror_engine import Keyframe, LiveMirror, NativeParseSession, resize_mask
 from engine.local_keyframe_worker import read_layer, write_layer
-from engine.realtime_v30 import LIVEMIRROR_PROTO, RESPONSE, create_service
+from engine.realtime_v30 import LIVEMIRROR_PROTO, REQUEST, RESPONSE, create_service, recent_parse, remember_parse
 from engine.test_garments_v60 import RendererStub, camera_request
 
 
@@ -71,7 +71,7 @@ class TrackingTests(unittest.TestCase):
         np.testing.assert_array_equal(old, new)
 
 
-    def test_superseded_frame_gets_ack_and_latest_frame_is_processed(self):
+    def test_live_window_replies_to_every_queued_frame(self):
         renderer = RendererStub()
         block, entered, release = Event(), Event(), Event()
         render = LiveMirror.render
@@ -100,15 +100,57 @@ class TrackingTests(unittest.TestCase):
                     block.set()
                     ws.send_bytes(camera_request(seq + 1))
                     self.assertTrue(entered.wait(5.))
-                    ws.send_bytes(camera_request(seq + 2))
-                    ws.send_bytes(camera_request(seq + 3))
-                    ws.send_bytes(camera_request(seq + 4))
-                    _, _, method, _, _, frame_id, *_ = RESPONSE.unpack_from(ws.receive_bytes())
-                    self.assertEqual((method, frame_id), (4, seq + 2))
+                    for offset in range(2, 7):
+                        ws.send_bytes(camera_request(seq + offset))
                     release.set()
-                    replies = [RESPONSE.unpack_from(ws.receive_bytes())[5] for _ in range(3)]
-                    self.assertEqual(replies, [seq + 1, seq + 3, seq + 4])
+                    replies = [RESPONSE.unpack_from(ws.receive_bytes()) for _ in range(6)]
+                    self.assertEqual([(reply[2], reply[5]) for reply in replies],
+                                     [(1, seq + step) for step in range(1, 7)])
                     ws.close()
                     sleep(.05)
                 finally:
                     release.set()
+
+    def test_crop_mask_uses_full_frame_pixel_centers(self):
+        field = np.linspace(0, 1, 80 * 144, dtype=np.float32).reshape(80, 144)
+        full = resize_mask(field, 576, 320)
+        crop = resize_mask(field, 576, 320, (71, 69, 435, 253))
+        np.testing.assert_allclose(crop, full[69:253, 71:435], atol=.0003)
+
+    def test_bootstrap_cache_has_camera_scope_resolution_and_expiry(self):
+        parser = NativeParseSession(lambda _: self.parse, fast_tracking=True)
+        snapshot = parser._parse(self.rgb, 10.)
+        cache = {}
+        key = ("http://127.0.0.1:8768", "a" * 32, 576, 320)
+        remember_parse(cache, key, snapshot, 10.1)
+        self.assertIs(recent_parse(cache, key, 10.5), snapshot)
+        self.assertIsNone(recent_parse(cache, (key[0], "b" * 32, *key[2:]), 10.5))
+        self.assertIsNone(recent_parse(cache, (key[0], key[1], 384, 576), 10.5))
+        self.assertIsNone(recent_parse(cache, key, 10.61))
+
+    def test_cold_and_warm_connections_queue_the_first_camera_frame(self):
+        def camera_packet(sequence):
+            payload = camera_request(sequence)
+            magic, version, _, width, height, seq, sent = REQUEST.unpack_from(payload)
+            return (REQUEST.pack(magic, version, 0, width, height, seq, sent)
+                    + payload[REQUEST.size:REQUEST.size + 33 * 4 * 4 + width * height * 3])
+
+        renderer = RendererStub()
+        app = create_service(None, keyframe_renderer=renderer, fast_tracking=True)
+        with (
+            patch("training.real_sources_v31.SemanticParser", return_value=lambda _: self.parse),
+            TestClient(app, headers={"Origin": "http://127.0.0.1:8768"}) as client,
+        ):
+            camera = "a" * 32
+            for seq, expected in ((1, "fresh"), (2, "cached")):
+                path = f"/ws?camera_session={camera}&trace_id=trace{seq}"
+                with client.websocket_connect(path, subprotocols=[LIVEMIRROR_PROTO]) as ws:
+                    ws.send_bytes(camera_packet(seq))
+                    ws.receive_bytes()
+                    ws.close()
+                    sleep(.03)
+                trace = client.get("/metrics").json()["switch_trace_progress"][-1]
+                self.assertEqual(trace["first_parse"], expected)
+                self.assertEqual(trace["first_frame_id"], seq)
+                self.assertEqual(trace["first_capture_id"], seq)
+                self.assertEqual(trace["superseded"], 0)

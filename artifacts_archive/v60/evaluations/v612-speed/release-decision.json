@@ -1,0 +1,575 @@
+{
+  "production": "update-400-fp16",
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": "mlx",
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 4,
+      "layout": false,
+      "compile_ops": false,
+      "quantize": false,
+      "detector_compute": "cpu2"
+    },
+    "fast_tracking": false,
+    "parser_utility": false,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "historical_release": {
+    "name": "正式 Update-400 FP16",
+    "report": "artifacts_archive/v60/evaluations/dual-adapters/release/candidate-chrome-five-switches.json",
+    "first_keyframe_s": 6.770300000190735,
+    "upload_switch_s": 5.670400000095367,
+    "catalog_switch_s": [
+      6.706400000095368,
+      5.719199999809265,
+      8.536199999809265,
+      7.094
+    ],
+    "stale_frames": 0,
+    "face_alpha_max": null,
+    "five_switches": true,
+    "display_fps": 29.125971212290732,
+    "neural_fps": 24.1884256163024,
+    "display_min_5s": 27.8,
+    "neural_min_5s": 21.6,
+    "neural_gap_p95_ms": null,
+    "neural_gap_max_ms": 224.40000009536743,
+    "keyframe_interval_s": 8.035426646005362,
+    "memory": {
+      "active_bytes": 2052731130,
+      "cache_bytes": 452267576,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 2697623270
+    },
+    "input_hw": null,
+    "document_focused": null
+  },
+  "chrome_trials": [
+    {
+      "trial": "single-yield4",
+      "name": "单进程 · 4 blocks",
+      "first_keyframe_s": 7.125699999809265,
+      "upload_switch_s": 5.192699999809265,
+      "catalog_switch_s": [
+        5.256,
+        4.000599999904632,
+        4.786700000286102,
+        17.421300000190733
+      ],
+      "switch_before_after_delta_s": [
+        0.47770000028610227,
+        1.4504000000953674,
+        1.718599999904633,
+        3.749499999523162,
+        -10.327300000190732
+      ],
+      "every_switch_faster_than_release": false,
+      "display_fps": 29.543292102759278,
+      "display_min_5s": 28.4,
+      "neural_fps": 21.860133206470028,
+      "neural_min_5s": 17.0,
+      "neural_gap_max_ms": 431.40000009536743,
+      "neural_gap_p95_ms": 133.21000027656555,
+      "input": [
+        1280,
+        720
+      ],
+      "focused": true,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "superseded": 0,
+      "model_owner_reaped": true,
+      "new_connection_queues": [
+        {
+          "ms": 54.13050018250942,
+          "first_parse": "cached",
+          "first_frame_id": 59,
+          "captured_frame_id": 59,
+          "sample_ms": 4302.350000012666
+        },
+        {
+          "ms": 58.2872498780489,
+          "first_parse": "cached",
+          "first_frame_id": 115,
+          "captured_frame_id": 115,
+          "sample_ms": 4136.9499997235835
+        },
+        {
+          "ms": 251.0662078857422,
+          "first_parse": "fresh",
+          "first_frame_id": 179,
+          "captured_frame_id": 179,
+          "sample_ms": 3254.9000419676304
+        },
+        {
+          "ms": 30.74549976736307,
+          "first_parse": "cached",
+          "first_frame_id": 231,
+          "captured_frame_id": 231,
+          "sample_ms": 3901.41912503168
+        },
+        {
+          "ms": 19.01925029233098,
+          "first_parse": "cached",
+          "first_frame_id": 288,
+          "captured_frame_id": 288,
+          "sample_ms": 15853.069458622485
+        }
+      ],
+      "swapouts_gib": 2.506011962890625,
+      "swapins_gib": 2.9559173583984375,
+      "runtime_memory": {
+        "active_bytes": 1077707982,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1807009520
+      },
+      "tracking_stages": {
+        "warp_and_fade": {
+          "p50": 3.4700206015259027,
+          "p95": 30.145435198210162
+        },
+        "protection": {
+          "p50": 5.749686853960156,
+          "p95": 35.187326464802005
+        },
+        "encode": {
+          "p50": 2.5715618394315243,
+          "p95": 13.574526528827844
+        }
+      },
+      "tracking_service_ms": {
+        "count": 600,
+        "model_ms": {
+          "p50": 14.652625191956758,
+          "p95": 79.95246676728125
+        },
+        "reply_ms": {
+          "p50": 152.82393735833466,
+          "p95": 395.2156437560915
+        }
+      },
+      "steady_keyframe_interval_s": 6.611397749744356
+    },
+    {
+      "trial": "single-yield2",
+      "name": "单进程 · 2 blocks",
+      "first_keyframe_s": 6.068699999809265,
+      "upload_switch_s": 6.522699999809265,
+      "catalog_switch_s": [
+        4.723800000190735,
+        6.666200000286103,
+        4.639300000190735,
+        4.443099999904633
+      ],
+      "switch_before_after_delta_s": [
+        -0.8522999997138978,
+        1.9825999999046324,
+        -0.9470000004768373,
+        3.8968999996185296,
+        2.6509000000953673
+      ],
+      "every_switch_faster_than_release": false,
+      "display_fps": 29.710294890598398,
+      "display_min_5s": 28.6,
+      "neural_fps": 25.42858706008782,
+      "neural_min_5s": 21.8,
+      "neural_gap_max_ms": 224.5,
+      "neural_gap_p95_ms": 115.82999994754789,
+      "input": [
+        1280,
+        720
+      ],
+      "focused": true,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "superseded": 0,
+      "model_owner_reaped": true,
+      "new_connection_queues": [
+        {
+          "ms": 64.09187521785498,
+          "first_parse": "cached",
+          "first_frame_id": 46,
+          "captured_frame_id": 46,
+          "sample_ms": 5395.165208727121
+        },
+        {
+          "ms": 70.83029206842184,
+          "first_parse": "cached",
+          "first_frame_id": 124,
+          "captured_frame_id": 124,
+          "sample_ms": 4022.396417334676
+        },
+        {
+          "ms": 203.21195758879185,
+          "first_parse": "fresh",
+          "first_frame_id": 234,
+          "captured_frame_id": 234,
+          "sample_ms": 4132.689957972616
+        },
+        {
+          "ms": 103.95008372142911,
+          "first_parse": "cached",
+          "first_frame_id": 326,
+          "captured_frame_id": 326,
+          "sample_ms": 3849.9719579704106
+        },
+        {
+          "ms": 106.74366727471352,
+          "first_parse": "cached",
+          "first_frame_id": 393,
+          "captured_frame_id": 393,
+          "sample_ms": 3607.6407497748733
+        }
+      ],
+      "swapouts_gib": 1.14453125,
+      "swapins_gib": 1.133880615234375,
+      "runtime_memory": {
+        "active_bytes": 1077707982,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1704763102
+      },
+      "tracking_stages": {
+        "warp_and_fade": {
+          "p50": 3.8143745623528957,
+          "p95": 30.775872338563158
+        },
+        "protection": {
+          "p50": 5.339645780622959,
+          "p95": 25.26073541957882
+        },
+        "encode": {
+          "p50": 2.618729369714856,
+          "p95": 14.249820308759789
+        }
+      },
+      "tracking_service_ms": {
+        "count": 600,
+        "model_ms": {
+          "p50": 13.952415902167559,
+          "p95": 87.81633151229471
+        },
+        "reply_ms": {
+          "p50": 120.14670856297016,
+          "p95": 286.4633836550637
+        }
+      },
+      "steady_keyframe_interval_s": 7.822764708194882
+    },
+    {
+      "trial": "child-yield4",
+      "name": "共享内存子进程 · 4 blocks",
+      "first_keyframe_s": 15.863099999904632,
+      "upload_switch_s": 8.769599999904633,
+      "catalog_switch_s": [
+        7.917099999904632,
+        12.068400000095368,
+        15.219,
+        5.040199999809265
+      ],
+      "switch_before_after_delta_s": [
+        -3.099199999809266,
+        -1.2106999998092647,
+        -6.349200000286102,
+        -6.682800000190735,
+        2.0538000001907353
+      ],
+      "every_switch_faster_than_release": false,
+      "display_fps": 29.756823915610966,
+      "display_min_5s": 28.8,
+      "neural_fps": 24.208539615807805,
+      "neural_min_5s": 17.2,
+      "neural_gap_max_ms": 334.0,
+      "neural_gap_p95_ms": 124.99500000476837,
+      "input": [
+        1280,
+        720
+      ],
+      "focused": true,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "superseded": 0,
+      "model_owner_reaped": true,
+      "new_connection_queues": [
+        {
+          "ms": 58.92833415418863,
+          "first_parse": "cached",
+          "first_frame_id": 124,
+          "captured_frame_id": 124,
+          "sample_ms": 7690.575583837926
+        },
+        {
+          "ms": 61.4207498729229,
+          "first_parse": "cached",
+          "first_frame_id": 204,
+          "captured_frame_id": 204,
+          "sample_ms": 6959.915250074118
+        },
+        {
+          "ms": 29.425375163555145,
+          "first_parse": "cached",
+          "first_frame_id": 281,
+          "captured_frame_id": 281,
+          "sample_ms": 10451.649500057101
+        },
+        {
+          "ms": 175.48295808956027,
+          "first_parse": "fresh",
+          "first_frame_id": 392,
+          "captured_frame_id": 392,
+          "sample_ms": 11930.836041923612
+        },
+        {
+          "ms": 26.225542183965445,
+          "first_parse": "cached",
+          "first_frame_id": 546,
+          "captured_frame_id": 546,
+          "sample_ms": 4056.351416744292
+        }
+      ],
+      "swapouts_gib": 1.4881591796875,
+      "swapins_gib": 0.95849609375,
+      "runtime_memory": {
+        "active_bytes": 1077707982,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1807009510
+      },
+      "tracking_stages": {
+        "warp_and_fade": {
+          "p50": 3.592811757698655,
+          "p95": 36.32825647946444
+        },
+        "protection": {
+          "p50": 5.372250219807029,
+          "p95": 30.824368214234678
+        },
+        "encode": {
+          "p50": 2.526000142097473,
+          "p95": 16.819187207147476
+        }
+      },
+      "tracking_service_ms": {
+        "count": 600,
+        "model_ms": {
+          "p50": 13.438000110909343,
+          "p95": 88.04154782555985
+        },
+        "reply_ms": {
+          "p50": 116.04933347553015,
+          "p95": 348.5644730506464
+        }
+      },
+      "steady_keyframe_interval_s": 6.62050314550288
+    },
+    {
+      "trial": "single-yield2-parser-utility",
+      "name": "单进程 · 2 blocks＋解析 Utility",
+      "first_keyframe_s": 15.578300000190735,
+      "upload_switch_s": 4.7180999999046325,
+      "catalog_switch_s": [
+        8.525700000286102,
+        5.111700000286103,
+        4.765799999713898,
+        6.853799999713898
+      ],
+      "switch_before_after_delta_s": [
+        0.9523000001907347,
+        -1.8193000001907347,
+        0.6074999995231627,
+        3.770400000095367,
+        0.24020000028610244
+      ],
+      "every_switch_faster_than_release": false,
+      "display_fps": 29.84040837246062,
+      "display_min_5s": 29.2,
+      "neural_fps": 24.3846898305958,
+      "neural_min_5s": 19.6,
+      "neural_gap_max_ms": 249.19999980926514,
+      "neural_gap_p95_ms": 116.69999980926514,
+      "input": [
+        1280,
+        720
+      ],
+      "focused": true,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "superseded": 0,
+      "model_owner_reaped": true,
+      "new_connection_queues": [
+        {
+          "ms": 54.093040991574526,
+          "first_parse": "cached",
+          "first_frame_id": 115,
+          "captured_frame_id": 115,
+          "sample_ms": 3821.975667029619
+        },
+        {
+          "ms": 67.5605833530426,
+          "first_parse": "cached",
+          "first_frame_id": 176,
+          "captured_frame_id": 176,
+          "sample_ms": 7673.332542181015
+        },
+        {
+          "ms": 170.5361669883132,
+          "first_parse": "fresh",
+          "first_frame_id": 259,
+          "captured_frame_id": 259,
+          "sample_ms": 4260.433292016387
+        },
+        {
+          "ms": 20.541167352348566,
+          "first_parse": "cached",
+          "first_frame_id": 320,
+          "captured_frame_id": 320,
+          "sample_ms": 3952.188165858388
+        },
+        {
+          "ms": 36.096333991736174,
+          "first_parse": "cached",
+          "first_frame_id": 372,
+          "captured_frame_id": 372,
+          "sample_ms": 5557.134250178933
+        }
+      ],
+      "swapouts_gib": 0.5118408203125,
+      "swapins_gib": 1.1074371337890625,
+      "runtime_memory": {
+        "active_bytes": 1077707982,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1752025884
+      },
+      "tracking_stages": {
+        "warp_and_fade": {
+          "p50": 4.984917119145393,
+          "p95": 34.57620453555135
+        },
+        "protection": {
+          "p50": 5.515832919627428,
+          "p95": 28.7563089514151
+        },
+        "encode": {
+          "p50": 2.956437412649393,
+          "p95": 16.59892552997917
+        }
+      },
+      "tracking_service_ms": {
+        "count": 600,
+        "model_ms": {
+          "p50": 16.53677085414529,
+          "p95": 87.1308607980609
+        },
+        "reply_ms": {
+          "p50": 159.19027058407664,
+          "p95": 302.6086565805598
+        }
+      },
+      "steady_keyframe_interval_s": 7.718592333607376
+    }
+  ],
+  "fastest_catalog_s": 4.000599999904632,
+  "best_effective_min_5s": 21.8,
+  "warm_socket_to_queue_ms": [
+    54.13050018250942,
+    58.2872498780489,
+    30.74549976736307,
+    19.01925029233098,
+    64.09187521785498,
+    70.83029206842184,
+    103.95008372142911,
+    106.74366727471352,
+    58.92833415418863,
+    61.4207498729229,
+    29.425375163555145,
+    26.225542183965445,
+    54.093040991574526,
+    67.5605833530426,
+    20.541167352348566,
+    36.096333991736174
+  ],
+  "cold_socket_to_queue_ms": [
+    251.0662078857422,
+    203.21195758879185,
+    175.48295808956027,
+    170.5361669883132
+  ],
+  "first_camera_frame_queued": 20,
+  "eager_dev_quality": {
+    "mmdit_euler_ms": {
+      "mean": 3670.4923193901777,
+      "median": 3315.034687984735,
+      "max": 7639.712166972458
+    },
+    "inference_ms": {
+      "mean": 3705.3775209157416,
+      "median": 3343.525145901367,
+      "max": 7712.284333072603
+    },
+    "keyframe_ms": {
+      "mean": 4543.155180730133,
+      "median": 4245.805813232437,
+      "max": 8865.791709162295
+    },
+    "garment_tokens": {
+      "mean": 1536.0,
+      "median": 1536.0,
+      "max": 1536
+    },
+    "paired_lpips": {
+      "mean": 0.0012513888856725923,
+      "median": 0.00044940266525372863,
+      "max": 0.007299333345144987
+    },
+    "paired_garment_delta_e00": {
+      "mean": 0.45064743906152166,
+      "median": 0.47160187031850714,
+      "max": 0.625157490352492
+    }
+  },
+  "eager_dev_memory": {
+    "active_bytes": 1077707982,
+    "cache_bytes": 1327104,
+    "cache_limit_bytes": 536870912,
+    "peak_bytes": 1835812592
+  },
+  "cloud_gpu_requests": 0,
+  "sealed_garment_image_reads": 0,
+  "unit_tests": 39,
+  "restored_fp16_smoke": {
+    "upload_switch_s": 18.243799999713897,
+    "stale_frames": 0,
+    "face_alpha": 0.0,
+    "report": "artifacts_archive/v60/evaluations/v612-speed/fp16-restore-smoke.json"
+  }
+}

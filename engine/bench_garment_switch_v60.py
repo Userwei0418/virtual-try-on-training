@@ -41,6 +41,7 @@ CAPTURE_SCRIPT = """() => {
         if (!(event.data instanceof ArrayBuffer) || event.data.byteLength < 32) return;
         row.replies++;
         const packet = new DataView(event.data);
+        if (packet.getUint8(5) === 4) row.superseded = (row.superseded ?? 0) + 1;
         if (packet.getUint8(5) === 1 && event.data.byteLength > 40) {
           row.patches++;
           row.firstPatch ??= {id: packet.getUint32(12, true), at: performance.now()};
@@ -283,6 +284,8 @@ async def run(args):
                                     "keyframe_interval_median_seconds": median(intervals) if intervals else None}
                 output["keyframe_memory"] = ready_t1.get("keyframe_memory")
                 output["face_alpha_max"] = ready_t1["fashn_keyframes"].get("face_alpha_max")
+                output["superseded"] = await page.evaluate(
+                    """() => Object.values(pickerBench.traces).reduce((total, row) => total + (row.superseded || 0), 0)""")
             if args.preview:
                 await page.screenshot(path=args.preview, type="jpeg")
         finally:
