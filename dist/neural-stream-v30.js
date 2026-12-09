@@ -2,13 +2,13 @@ const MAGIC = 0x56544f4e;
 const HEADER = 32;
 const BOUNDS = 8;
 const MAX_IN_FLIGHT = 2;
-const LIVEMIRROR_IN_FLIGHT = 6;
+const LIVEMIRROR_IN_FLIGHT = 5;
 const LIVEMIRROR_CAPTURE_SLOTS = 2;
 const KEYFRAME_BOOT_CAPTURE_INTERVAL = 1000 / 8;
 const MAX_BUFFERED_BYTES = 1500000;
 const MAX_PREPARED_AGE_MS = 180;
 const MAX_QUEUED_PAINTS = 4;
-const MAX_PATCH_AGE_MS = 240;
+const MAX_PATCH_AGE_MS = 320;
 const MAX_QUEUED_PAINT_AGE_MS = MAX_PATCH_AGE_MS;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {

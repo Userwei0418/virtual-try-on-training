@@ -67,3 +67,9 @@ curl -fsS http://127.0.0.1:8769/health
 正式入口保留 Update-400 FP16。 V6.1.2 完成 20 次前台 720p 换衣。旧衣帧、脸部 alpha 和服务端主动淘汰帧均为 0。有效试衣最慢五秒最高 21.8 FPS，最快样衣库换衣 4.00 秒。关闭 MLX 编译后，Eager INT8 三步 MMDiT 在 dev-18 的中位数为 3.32 秒。
 
 使用 `--v612-test` 可以复现候选，先停止现有 :8769。通过 `VTON_MLX_YIELD_BLOCKS`、`VTON_KEYFRAME_PROCESS` 和 `VTON_PARSER_UTILITY` 可复现各组。正式 FP16、原生和回退入口为 `--fp16`、`--native` 和 `--rollback`。[完整验收](artifacts_archive/v60/evaluations/v612-speed/release-decision.json)
+
+## V6.1.3 M5 前台 Chrome 验收
+
+复验后正式快速模式继续使用 Update-400 FP16。通过 `--v613-test` 可以复现单进程、4 blocks 候选。
+
+切换候选后的复验五次耗时依次为 5.38、4.48、11.04、10.24、8.38 秒。与历史正式配置对应操作相比，每次改善 -5.32 至 +2.23 秒。3.80 秒绝对目标仍未全数达到。 使用本机 M5 和前台 Chrome 的公开 Flow 720p 摄像流回放，24 件留出服饰继续封存。41 项单元测试通过。 [完整验收](artifacts_archive/v60/evaluations/v613-speed/release-decision.json) · [像素核验](artifacts_archive/v60/evaluations/v613-speed/tracking-coverage16-parity.json)

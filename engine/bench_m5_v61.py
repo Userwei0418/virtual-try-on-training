@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 from skimage.color import deltaE_ciede2000, rgb2lab
 import torch
 
-from engine.livemirror_engine import KeyframeRenderer, sized_maps
+from engine.livemirror_engine import KeyframeRenderer, encode_tracked_layer, sized_maps
 from engine.realtime_server import GARMENT
 from training.archive import write_json
 from training.fashn_v15 import FAST, garment_identity
@@ -40,6 +40,29 @@ def lpips_distance(metric, original, candidate):
     tensors = [torch.from_numpy(image.copy()).float().permute(2, 0, 1)[None] / 127.5 - 1
                for image in (original, candidate)]
     return float(metric(*tensors).item())
+
+
+def compact_tracking_quality(frame, source):
+    h, w = source.shape[:2]
+    mask = np.zeros((h, w), np.float32)
+    transforms = [(np.float32([[1, 0, dx], [0, 1, dy]]), opacity)
+                  for dx, dy, opacity in ((0., 0., 1.), (.5, -.75, 1.), (-.75, .5, .6))]
+
+    def evaluate():
+        images = []
+        for transform, opacity in transforms:
+            layer = frame.affine_layer(transform, (w, h))
+            rgb, alpha = encode_tracked_layer(layer, mask, opacity)
+            alpha = alpha[..., None].astype(np.float32) / 255.
+            images.append(np.rint(rgb * alpha + source * (1. - alpha)).astype(np.uint8))
+        return images
+
+    reference = evaluate()
+    frame.compact_for_tracking()
+    pairs = list(zip(reference, evaluate(), strict=True))
+    return {"minimum_psnr_db": min(float(cv2.PSNR(a, b)) for a, b in pairs),
+            "max_pixel_error": max(int(cv2.absdiff(a, b).max()) for a, b in pairs),
+            "rgba_bytes": frame.premultiplied_rgba.nbytes, "coverage_bytes": frame.tracking_alpha16.nbytes}
 
 
 def contact_sheet(rows, output, baseline):
@@ -73,9 +96,9 @@ def run(args):
     lp = lpips.LPIPS(net="alex", verbose=False).eval().requires_grad_(False)
     config = {name.replace("-", "_"): getattr(args, name.replace("-", "_")) for name in OPTIONS if name != "coreml-pose"}
     config.update(pose_provider="CoreMLExecutionProvider" if args.coreml_pose else "CPUExecutionProvider",
-                  yield_blocks=args.yield_blocks, detector_compute=args.detector_compute)
+                  yield_blocks=args.yield_blocks, detector_compute=args.detector_compute, yield_sleep_ms=args.yield_sleep_ms)
     renderer = KeyframeRenderer(".cache/v4-fashn-weights", FAST_ADAPTER, ".cache/fashn-src/src/fashn_vton", GARMENT,
-                                shape=FAST, steps=3, device="mlx", hybrid_official=True, mlx_cache_limit_mib=512,
+                                shape=FAST, steps=3, device="mlx", hybrid_official=True, mlx_cache_limit_mib=args.cache_mib,
                                 mlx_rope_scale=1.5, mlx_options=config)
     parse = renderer.semantic_parser = SemanticParser()
     began = perf_counter()
@@ -119,6 +142,8 @@ def run(args):
             mask = np.load(baseline / "garment-mask.npy", allow_pickle=False)
             row["paired_lpips"] = lpips_distance(lp, reference, composite)
             row["paired_garment_delta_e00"] = float(deltaE_ciede2000(rgb2lab(reference[mask]), rgb2lab(composite[mask])).mean()) if mask.any() else None
+        if args.tracking_parity:
+            row["tracking_parity"] = compact_tracking_quality(frame, rgb)
         rows.append(row)
         write_json(args.output / "progress.json", rows)
         print(name, f"keyframe={frame.elapsed_ms:.0f}ms model={frame.sample_ms:.0f}ms",
@@ -141,7 +166,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--reference", type=Path)
-    cli.add_argument("--yield-blocks", type=int, choices=(2, 4, 8), default=4)
+    cli.add_argument("--yield-blocks", type=int, choices=(2, 3, 4, 8), default=4)
+    cli.add_argument("--yield-sleep-ms", type=float, choices=(1., 2.))
+    cli.add_argument("--tracking-parity", action="store_true",
+                     help="Compare visible float32 and packed RGBA motion composites")
+    cli.add_argument("--cache-mib", type=int, default=512)
     cli.add_argument("--detector-compute", choices=("cpu2", "cpu4", "ane", "gpu"), default="cpu2")
     for option in OPTIONS:
         cli.add_argument("--" + option, action="store_true")

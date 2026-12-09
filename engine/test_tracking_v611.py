@@ -4,12 +4,13 @@ from threading import Event
 from time import sleep
 from unittest.mock import patch
 
+import cv2
 from fastapi.testclient import TestClient
 import numpy as np
 
-from engine.livemirror_engine import Keyframe, LiveMirror, NativeParseSession, resize_mask
+from engine.livemirror_engine import Keyframe, LiveMirror, NativeParseSession, encode_tracked_layer, resize_mask
 from engine.local_keyframe_worker import read_layer, write_layer
-from engine.realtime_v30 import LIVEMIRROR_PROTO, REQUEST, RESPONSE, create_service, recent_parse, remember_parse
+from engine.realtime_v30 import LIVEMIRROR_PROTO, PIXELS, REQUEST, RESPONSE, create_service, recent_parse, remember_parse
 from engine.test_garments_v60 import RendererStub, camera_request
 
 
@@ -126,7 +127,8 @@ class TrackingTests(unittest.TestCase):
         self.assertIs(recent_parse(cache, key, 10.5), snapshot)
         self.assertIsNone(recent_parse(cache, (key[0], "b" * 32, *key[2:]), 10.5))
         self.assertIsNone(recent_parse(cache, (key[0], key[1], 384, 576), 10.5))
-        self.assertIsNone(recent_parse(cache, key, 10.61))
+        self.assertIs(recent_parse(cache, key, 12.49), snapshot)
+        self.assertIsNone(recent_parse(cache, key, 12.5))
 
     def test_cold_and_warm_connections_queue_the_first_camera_frame(self):
         def camera_packet(sequence):
@@ -154,3 +156,74 @@ class TrackingTests(unittest.TestCase):
                 self.assertEqual(trace["first_frame_id"], seq)
                 self.assertEqual(trace["first_capture_id"], seq)
                 self.assertEqual(trace["superseded"], 0)
+
+
+    def test_compact_layer_preserves_visible_composite(self):
+        height, width = 192, 288
+        yy, xx = np.mgrid[:height, :width].astype(np.float32)
+        alpha = np.clip((1 - ((xx-144)/132)**2 - ((yy-96)/90)**2) * 3, 0, 1)
+        colors = np.stack((xx/width, yy/height, .4 + .2*np.sin(xx*.05)), axis=-1)
+        frame = Keyframe(self.key.gray, colors * alpha[..., None], alpha, 1, 0., 0.)
+        shift = np.float32([[1, 0, 1.25], [0, 1, -.5]])
+        reference = frame.affine_layer(shift, (width, height))
+        frame.compact_for_tracking()
+        self.assertEqual(frame.premultiplied_rgba.dtype, np.uint8)
+        self.assertEqual(frame.premultiplied_rgba.nbytes * 4, reference.nbytes)
+        self.assertLess(frame.tracking_alpha16.nbytes, width * height * 2)
+        xx, yy = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
+        moved = frame.affine_layer(shift, (width, height))
+        np.testing.assert_array_equal(frame.remap_layer(xx - 1.25, yy + .5), moved)
+        outputs = []
+        protected = np.clip((yy - 173) / 18, 0, 1)
+        for layer in (reference, moved):
+            rgb, mask = encode_tracked_layer(layer, protected, .8)
+            composite = (rgb.astype(np.float32) * mask[..., None] + 73. * (255 - mask[..., None])) / 255
+            outputs.append(np.rint(composite))
+        self.assertGreaterEqual(cv2.PSNR(*[img.astype(np.uint8) for img in outputs]), 48.)
+        self.assertLessEqual(np.abs(outputs[0] - outputs[1]).max(), 2.)
+
+    def test_depth_two_tracking_replies_in_frame_order(self):
+        renderer = RendererStub()
+        entered, second_ready, release = Event(), Event(), Event()
+        render = LiveMirror.render_frame
+
+        def delayed(mirror, job, rgb, *args, **kwargs):
+            marker = int(rgb[0, 0, 0])
+            if marker == 1:
+                entered.set()
+                if not release.wait(5.):
+                    raise TimeoutError("Test did not release the first render")
+            patch = render(mirror, job, rgb, *args, **kwargs)
+            if marker == 2:
+                second_ready.set()
+            return patch
+
+        def packet(seq, marker):
+            data = bytearray(camera_request(seq))
+            data[PIXELS] = marker
+            return bytes(data)
+
+        app = create_service(None, keyframe_renderer=renderer, fast_tracking=True, pipelined_tracking=True)
+        with (
+            patch.object(LiveMirror, "render_frame", delayed),
+            TestClient(app, headers={"Origin": "http://127.0.0.1:8768"}) as client,
+        ):
+            with client.websocket_connect("/ws", subprotocols=[LIVEMIRROR_PROTO]) as ws:
+                for seq in range(1, 20):
+                    ws.send_bytes(camera_request(seq))
+                    if RESPONSE.unpack_from(ws.receive_bytes())[2] == 1:
+                        break
+                    sleep(.01)
+                else:
+                    self.fail("The initial keyframe did not arrive")
+                try:
+                    ws.send_bytes(packet(seq + 1, 1))
+                    self.assertTrue(entered.wait(5.))
+                    ws.send_bytes(packet(seq + 2, 2))
+                    self.assertTrue(second_ready.wait(5.))
+                    release.set()
+                    self.assertEqual([RESPONSE.unpack_from(ws.receive_bytes())[5] for _ in range(2)], [seq + 1, seq + 2])
+                    ws.close()
+                    sleep(.05)
+                finally:
+                    release.set()

@@ -1,0 +1,24 @@
+{
+  "combined_quality_passed": true,
+  "compact_parity_passed": false,
+  "compact_min_psnr_db": 60.6240381841029,
+  "compact_max_pixel_error": 3,
+  "trials": [
+    {
+      "name": "single-yield2",
+      "green_absolute": false,
+      "neural_min_5s": 22.0
+    },
+    {
+      "name": "single-yield3",
+      "green_absolute": false,
+      "neural_min_5s": 20.0
+    },
+    {
+      "name": "single-yield4",
+      "green_absolute": false,
+      "neural_min_5s": 25.8
+    }
+  ],
+  "production": "update-400-fp16"
+}

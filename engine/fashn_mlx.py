@@ -67,7 +67,7 @@ class MlxFashn:
                  dtype=mx.float16, hybrid_official=False, cache_limit_mib=None, base_weights=None, rope_scale=1.,
                  yield_blocks=4, layout=False, compile_ops=False, prune_garment=False, quantize=False,
                  direct_pose=False, pose_provider="CPUExecutionProvider", garment_cache_dir=None,
-                 detector_compute="cpu2"):
+                 detector_compute="cpu2", yield_sleep_ms=None):
         if shape not in (FAST, NATIVE):
             raise ValueError(f"Unsupported FASHN canvas {shape}")
         self.shape = shape
@@ -75,6 +75,7 @@ class MlxFashn:
         self.dtype = dtype
         self.cooperative = cooperative
         self.yield_blocks = yield_blocks
+        self.yield_sleep = yield_sleep_ms / 1000. if yield_sleep_ms is not None else (.001 if yield_blocks == 8 else .002)
         self.prune_garment = prune_garment
         self.garment_cache_dir = Path(garment_cache_dir) if garment_cache_dir else None
         if self.garment_cache_dir is not None:
@@ -338,7 +339,7 @@ class MlxFashn:
         check_keyframe_cancelled(cancelled)
         if self.cooperative and (end_of_stage or (index + 1) % self.yield_blocks == 0):
             mx.eval(*arrays)
-            sleep(.001 if self.yield_blocks == 8 else .002)
+            sleep(self.yield_sleep)
 
     def velocity(self, x, t, person, pose, cloth, labels, cancelled):
         a = self.patch(mx.concatenate((x, person, pose), axis=-1), "x_embedder")
@@ -350,22 +351,22 @@ class MlxFashn:
                 self.yield_gpu(index, cancelled, a, end_of_stage=index == 3)
             for index in range(8):
                 a, cloth = self.double(a, cloth, context, f"double_blocks.{index}")
-                self.yield_gpu(index, cancelled, a, cloth)
+                self.yield_gpu(index, cancelled, a, cloth, end_of_stage=index == 7)
             combined = mx.concatenate((cloth, a), 1)
             for index in range(16):
                 combined = self.single(combined, context, self.both_positions, f"single_blocks.{index}")
-                self.yield_gpu(index, cancelled, combined)
+                self.yield_gpu(index, cancelled, combined, end_of_stage=index == 15)
         else:
             for index, compute in self.compiled_blocks["x_patch_mixer"]:
                 a = compute(a, context, self.rope)
                 self.yield_gpu(index, cancelled, a, end_of_stage=index == 3)
             for index, compute in self.compiled_blocks["double_blocks"]:
                 a, cloth = compute(a, cloth, context, self.both_positions)
-                self.yield_gpu(index, cancelled, a, cloth)
+                self.yield_gpu(index, cancelled, a, cloth, end_of_stage=index == 7)
             combined = mx.concatenate((cloth, a), 1)
             for index, compute in self.compiled_blocks["single_blocks"]:
                 combined = compute(combined, context, self.both_positions)
-                self.yield_gpu(index, cancelled, combined)
+                self.yield_gpu(index, cancelled, combined, end_of_stage=index == 15)
         before = combined[:, cloth.shape[1]:]
         shift, scale = mx.split(self.linear(context, "final_layer.adaLN_modulation.1")[:, None], 2, -1)
         value = self.linear(self.normed(before, scale, shift), "final_layer.linear")

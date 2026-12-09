@@ -8,6 +8,7 @@ import logging
 from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
+from functools import partial
 from hashlib import sha256 as digest
 import os
 from pathlib import Path
@@ -229,7 +230,7 @@ def decode_request(packet, protocol=PROTO, *, copy_pixels=True):
     return w, h, frame_id, sent, pixels.copy() if copy_pixels else pixels, coords.copy() if coords is not None else None, parse
 
 
-PARSE_REUSE_SECONDS = .6
+PARSE_REUSE_SECONDS = 2.5
 PARSE_REUSE_LIMIT = 8
 
 
@@ -251,6 +252,7 @@ def remember_parse(cache, key, snapshot, now):
 
 
 def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tracking=False, parser_utility=False,
+                   pipelined_tracking=False,
                    raft_scale=None, synthesis_scale=None,
                    garment_library=None):
     standalone = weights is None
@@ -290,6 +292,10 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
         app.state.keyframe_warmup = None
         app.state.recent_parses = {}
         app.state.parse_executor = None
+        app.state.render_executor = None
+        if pipelined_tracking:
+            app.state.render_executor = ThreadPoolExecutor(max_workers=2, initializer=prioritize_live_tracking,
+                                                            thread_name_prefix="live-render")
         if parser_utility:
             from engine.livemirror_engine import keyframe_thread_qos
             app.state.parse_executor = ThreadPoolExecutor(max_workers=1, initializer=keyframe_thread_qos,
@@ -311,6 +317,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 keyframe_renderer.close()
             if app.state.parse_executor:
                 app.state.parse_executor.shutdown(wait=True, cancel_futures=True)
+            if app.state.render_executor:
+                app.state.render_executor.shutdown(wait=True, cancel_futures=True)
 
     app = FastAPI(lifespan=lifespan)
     if garment_library is not None:
@@ -375,8 +383,10 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 "keyframe_recipe": "hybrid_official" if getattr(keyframe_renderer, "hybrid_official", False) else "legacy",
                 "keyframe_worker_pid": getattr(getattr(keyframe_renderer, "worker", None), "pid", None),
                 "keyframe_mlx_options": {key: value for key, value in getattr(keyframe_renderer, "mlx_options", {}).items()
-                                         if key in ("yield_blocks", "layout", "compile_ops", "quantize", "detector_compute")},
+                                         if key in ("yield_blocks", "layout", "compile_ops", "quantize", "detector_compute", "yield_sleep_ms")
+                                         and value is not None},
                 "fast_tracking": fast_tracking,
+                "pipelined_tracking": pipelined_tracking,
                 "parser_utility": parser_utility,
                 "keyframe_canvas_hw": getattr(keyframe_renderer, "shape", None),
                 "keyframe_mlx_rope_scale": getattr(keyframe_renderer, "mlx_rope_scale", None)
@@ -445,7 +455,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     await socket.close(code=1008)
                     return
             # Each garment selection opens a new stream with empty warp state.
-            mirror = LiveMirror(keyframe_renderer, secrets.randbits(62), garment=garment, fast_tracking=fast_tracking)
+            mirror = LiveMirror(keyframe_renderer, secrets.randbits(62), garment=garment,
+                                fast_tracking=fast_tracking, pipelined=pipelined_tracking)
         else:
             mirror = None
         trace_id = socket.query_params.get("trace_id", "")
@@ -489,107 +500,150 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 last = frame[2]
                 await pending.put((frame, begin))
 
-        async def reply():
-            recorded_key = None
-            first_received = first_pose = None
-            traced_key = None
-            capture_hashes = {}
-            first_native = True
-            while True:
-                (w, h, frame_id, sent, pixels, points, parse), begin = await pending.get()
-                tracked = None
-                native = None
-                if parser is not None and parse is None:
-                    if fast_mirror:
-                        cache_key = (socket.headers["origin"], camera_session, w, h)
-                        if first_native:
-                            first_native = False
-                            cached = recent_parse(app.state.recent_parses, cache_key, perf_counter()) if camera_session else None
-                            snapshot = await parser.bootstrap(pixels, cached)
-                            if traced:
-                                trace_progress["first_parse"] = "cached" if cached is not None else "fresh"
-                        else:
-                            snapshot = parser.snapshot(pixels)
-                        if snapshot is not None:
-                            if camera_session:
-                                remember_parse(app.state.recent_parses, cache_key, snapshot, perf_counter())
-                            native = parser, snapshot
-                            parse = snapshot.maps
-                    else:
-                        parse = parser.submit(pixels)
-                if points is None and parse is not None:
-                    points = native[1].fallback_pose if native is not None else semantic_pose(parse)
-                if traced:
-                    if first_received is None:
-                        first_received = begin
-                    if parse is not None:
-                        trace_progress.setdefault("socket_to_parse_ms", (perf_counter()-opened_at)*1000)
-                    if first_pose is None and points is not None:
-                        first_pose = perf_counter()
-                        trace_progress["socket_to_pose_ms"] = (first_pose-opened_at)*1000
-                    if points is not None and identifier is not None and "socket_to_half_body_ms" not in trace_progress:
-                        crop = body_context(points, w, h)
-                        trace_progress["latest_framing"] = crop
-                        if crop["half_body_supported"]:
-                            trace_progress["socket_to_half_body_ms"] = (perf_counter()-opened_at)*1000
-                if mirror is not None and parse is not None:
-                    gray = small_gray(pixels)
-                    previous_task = mirror.task if traced else None
-                    mirror.submit(pixels, parse, points, frame_id, gray=gray, native=native)
-                    if traced and mirror.task is not None and mirror.task is not previous_task:
-                        capture_hashes[frame_id] = digest(memoryview(pixels)).hexdigest()
-                        trace_progress.setdefault("socket_to_queue_ms", (perf_counter()-opened_at)*1000)
-                        trace_progress.setdefault("first_capture_id", frame_id)
-                        if len(capture_hashes) > 8:
-                            del capture_hashes[next(iter(capture_hashes))]
-                    if mirror.current is not None:
-                        tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray,
-                                                          compact=True, native=native)
-                if tracked is not None:
-                    (layer, x, y), model_ms = tracked
-                    patch = bounded_patch_payload(layer, w, h, x, y)
-                    method = 1 if mirror.current.generated else 2
-                    if fast_mirror and mirror.last_tracking_stages is not None:
-                        app.state.tracking_stages.append(mirror.last_tracking_stages)
-                elif mirror is not None:
-                    patch, model_ms, method = PATCH_BOUNDS.pack(0, 0, 0, 0), 0., 3
-                elif points is None or (semantic and parse is None):
-                    patch, model_ms, method = bytes(w * h * 4), 0., 3
-                else:
-                    method = 0
-                    async with app.state.gpu:
-                        job = asyncio.create_task(asyncio.to_thread(engine.infer, pixels, points, previous, parse))
-                        try:
-                            patch, model_ms, _ = await asyncio.shield(job)
-                        except asyncio.CancelledError:
-                            await job
-                            raise
-                server_ms = (perf_counter() - begin) * 1000
-                app.state.times[f"{w}x{h} method={method}"].append((model_ms, server_ms))
-                if (mirror is not None and mirror.current is not None and mirror.current.generated
-                        and mirror.current.sequence != recorded_key):
-                    recorded_key = mirror.current.sequence
-                    app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at,
-                                                mirror.current.face_alpha))
-                version = 4 if semantic else VERSION
-                await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
-                if traced:
-                    trace_progress["replied"] += 1
-                    trace_progress["last_reply_method"] = method
-                if traced and method == 1 and len(patch) > PATCH_BOUNDS.size and mirror.current.sequence != traced_key:
-                    key = mirror.current
-                    traced_key = key.sequence
-                    queue_ms = (key.ready_at-key.queued_at)*1000 - key.elapsed_ms
-                    app.state.switch_trace.append({"trace_id": trace_id, "garment_id": identifier,
-                        "capture_id": key.sequence, "input_rgb_sha256": capture_hashes.get(key.sequence), "reply_id": frame_id,
-                        "socket_to_packet_ms": (first_received-opened_at)*1000,
-                        "packet_to_pose_ms": (first_pose-first_received)*1000 if first_pose is not None else None,
-                        "socket_to_queue_ms": (key.queued_at-opened_at)*1000,
-                        "queue_ms": max(0., queue_ms), "make_keyframe_ms": key.elapsed_ms,
-                        "sample_ms": key.sample_ms, "face_alpha": key.face_alpha,
-                        "ready_to_reply_ms": (perf_counter()-key.ready_at)*1000})
+        recorded_key = traced_key = None
+        first_received = first_pose = None
+        capture_hashes = {}
+        first_native = True
 
-        tasks = [asyncio.create_task(coro()) for coro in (receive, reply)]
+        async def prepare_frame():
+            nonlocal first_received, first_pose, first_native
+            gray = None
+            frame, begin = await pending.get()
+            w, h, frame_id, sent, pixels, points, parse = frame
+            native = None
+            if parser is not None and parse is None:
+                if fast_mirror:
+                    cache_key = (socket.headers["origin"], camera_session, w, h)
+                    if first_native:
+                        first_native = False
+                        cached = recent_parse(app.state.recent_parses, cache_key, perf_counter()) if camera_session else None
+                        snapshot = await parser.bootstrap(pixels, cached)
+                        if traced:
+                            trace_progress["first_parse"] = "cached" if cached is not None else "fresh"
+                    else:
+                        snapshot = parser.snapshot(pixels)
+                    if snapshot is not None:
+                        if camera_session:
+                            remember_parse(app.state.recent_parses, cache_key, snapshot, perf_counter())
+                        native = parser, snapshot
+                        parse = snapshot.maps
+                else:
+                    parse = parser.submit(pixels)
+            if points is None and parse is not None:
+                points = native[1].fallback_pose if native is not None else semantic_pose(parse)
+            if traced:
+                if first_received is None:
+                    first_received = begin
+                if parse is not None:
+                    trace_progress.setdefault("socket_to_parse_ms", (perf_counter()-opened_at)*1000)
+                if first_pose is None and points is not None:
+                    first_pose = perf_counter()
+                    trace_progress["socket_to_pose_ms"] = (first_pose-opened_at)*1000
+                if points is not None and identifier is not None and "socket_to_half_body_ms" not in trace_progress:
+                    crop = body_context(points, w, h)
+                    trace_progress["latest_framing"] = crop
+                    if crop["half_body_supported"]:
+                        trace_progress["socket_to_half_body_ms"] = (perf_counter()-opened_at)*1000
+            if mirror is not None and parse is not None:
+                gray = small_gray(pixels)
+                previous_task = mirror.task if traced else None
+                mirror.submit(pixels, parse, points, frame_id, gray=gray, native=native)
+                if traced and mirror.task is not None and mirror.task is not previous_task:
+                    capture_hashes[frame_id] = digest(memoryview(pixels)).hexdigest()
+                    trace_progress.setdefault("socket_to_queue_ms", (perf_counter()-opened_at)*1000)
+                    trace_progress.setdefault("first_capture_id", frame_id)
+                    if len(capture_hashes) > 8:
+                        del capture_hashes[next(iter(capture_hashes))]
+            return (w, h, frame_id, sent, pixels, points, parse), begin, gray, native
+
+        async def send_frame(frame, begin, key, tracked, stages):
+            nonlocal recorded_key, traced_key
+            w, h, frame_id, sent, pixels, points, parse = frame
+            if tracked is not None:
+                (layer, x, y), model_ms = tracked
+                patch = bounded_patch_payload(layer, w, h, x, y)
+                method = 1 if key.generated else 2
+                if fast_mirror and stages is not None:
+                    app.state.tracking_stages.append(stages)
+            elif mirror is not None:
+                patch, model_ms, method = PATCH_BOUNDS.pack(0, 0, 0, 0), 0., 3
+            elif points is None or (semantic and parse is None):
+                patch, model_ms, method = bytes(w * h * 4), 0., 3
+            else:
+                method = 0
+                async with app.state.gpu:
+                    job = asyncio.create_task(asyncio.to_thread(engine.infer, pixels, points, previous, parse))
+                    try:
+                        patch, model_ms, _ = await asyncio.shield(job)
+                    except asyncio.CancelledError:
+                        await job
+                        raise
+            server_ms = (perf_counter() - begin) * 1000
+            app.state.times[f"{w}x{h} method={method}"].append((model_ms, server_ms))
+            if key is not None and key.generated and key.sequence != recorded_key:
+                recorded_key = key.sequence
+                app.state.keyframes.append((recorded_key, key.elapsed_ms, key.ready_at, key.face_alpha))
+            version = 4 if semantic else VERSION
+            await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
+            if traced:
+                trace_progress["replied"] += 1
+                trace_progress["last_reply_method"] = method
+            if traced and method == 1 and len(patch) > PATCH_BOUNDS.size and key.sequence != traced_key:
+                traced_key = key.sequence
+                queue_ms = (key.ready_at-key.queued_at)*1000 - key.elapsed_ms
+                app.state.switch_trace.append({"trace_id": trace_id, "garment_id": identifier,
+                    "capture_id": key.sequence, "input_rgb_sha256": capture_hashes.get(key.sequence), "reply_id": frame_id,
+                    "socket_to_packet_ms": (first_received-opened_at)*1000,
+                    "packet_to_pose_ms": (first_pose-first_received)*1000 if first_pose is not None else None,
+                    "socket_to_queue_ms": (key.queued_at-opened_at)*1000,
+                    "queue_ms": max(0., queue_ms), "make_keyframe_ms": key.elapsed_ms,
+                    "sample_ms": key.sample_ms, "face_alpha": key.face_alpha,
+                    "ready_to_reply_ms": (perf_counter()-key.ready_at)*1000})
+
+        async def reply():
+            while True:
+                frame, begin, gray, native = await prepare_frame()
+                tracked = stages = key = None
+                if mirror is not None and mirror.current is not None and frame[6] is not None:
+                    key = mirror.current
+                    tracked = await asyncio.to_thread(mirror.render, frame[4], frame[6], frame[5],
+                                                      gray=gray, compact=True, native=native)
+                    stages = mirror.last_tracking_stages
+                await send_frame(frame, begin, key, tracked, stages)
+
+        renders = set()
+        if mirror is not None and pipelined_tracking:
+            slots = asyncio.Semaphore(2)
+            ordered = asyncio.Queue(maxsize=2)
+
+            async def render_ahead():
+                loop = asyncio.get_running_loop()
+                while True:
+                    await slots.acquire()
+                    frame, begin, gray, native = await prepare_frame()
+                    job = mirror.prepare_render(frame[4].shape[:2], frame[5]) if frame[6] is not None else None
+                    task = None
+                    if job is not None:
+                        task = loop.run_in_executor(app.state.render_executor, partial(
+                            mirror.render_frame, job, frame[4], frame[6], frame[5],
+                            gray=gray, compact=True, native=native))
+                        renders.add(task)
+                    ordered.put_nowait((frame, begin, job, task))
+
+            async def send_in_order():
+                while True:
+                    frame, begin, job, task = await ordered.get()
+                    tracked = stages = None
+                    if task is not None:
+                        patch, elapsed, stages = await asyncio.shield(task)
+                        tracked = (patch, elapsed)
+                        renders.remove(task)
+                    await send_frame(frame, begin, job.key if job is not None else None, tracked, stages)
+                    slots.release()
+
+            tasks = [asyncio.create_task(coro()) for coro in (receive, render_ahead, send_in_order)]
+        else:
+            tasks = [asyncio.create_task(coro()) for coro in (receive, reply)]
         try:
             done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
             for task in done:
@@ -605,6 +659,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 task.cancel()
             try:
                 await asyncio.gather(*tasks, return_exceptions=True)
+                if renders:
+                    await asyncio.gather(*renders, return_exceptions=True)
             finally:
                 if parser is not None:
                     parser.close()
@@ -630,8 +686,10 @@ if __name__ == "__main__":
     p.add_argument("--mlx-rope-scale", type=float, choices=(1., 1.5), default=1.)
     p.add_argument("--parser-utility", action="store_true", help="Run periodic native segmentation at utility priority")
     p.add_argument("--fast-tracking", action="store_true", help="Align cached protection and prioritize the newest camera frame")
+    p.add_argument("--pipelined-tracking", action="store_true", help="Use two ordered CPU tracking workers with 8-bit layers")
     p.add_argument("--keyframe-process", action="store_true", help="Isolate the single local MLX model in a child process")
-    p.add_argument("--mlx-yield-blocks", type=int, choices=(2, 4, 8), default=4)
+    p.add_argument("--mlx-yield-blocks", type=int, choices=(2, 3, 4, 8), default=4)
+    p.add_argument("--mlx-yield-sleep-ms", type=float, choices=(1., 2.))
     p.add_argument("--mlx-detector-compute", choices=("cpu2", "cpu4", "ane", "gpu"), default="cpu2")
     p.add_argument("--mlx-layout", action="store_true")
     p.add_argument("--mlx-compile", action="store_true")
@@ -650,6 +708,8 @@ if __name__ == "__main__":
     p.add_argument("--raft-scale", type=float, choices=(.5, 1.))
     p.add_argument("--synthesis-scale", type=float, choices=(.5, 1.))
     args = p.parse_args()
+    if args.pipelined_tracking and (not args.fast_tracking or args.keyframe_process or args.local_backend != "mlx"):
+        p.error("--pipelined-tracking requires single-process MLX with --fast-tracking")
     if args.mlx_cache_limit_mib is not None and args.mlx_cache_limit_mib <= 0:
         p.error("--mlx-cache-limit-mib must be positive")
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
@@ -672,7 +732,8 @@ if __name__ == "__main__":
         mlx_options = dict(yield_blocks=args.mlx_yield_blocks, layout=args.mlx_layout, compile_ops=args.mlx_compile,
             prune_garment=args.mlx_prune_garment, quantize=args.mlx_int8, direct_pose=args.mlx_direct_pose,
             pose_provider="CoreMLExecutionProvider" if args.mlx_coreml_pose else "CPUExecutionProvider",
-            garment_cache_dir=args.mlx_garment_cache, detector_compute=args.mlx_detector_compute)
+            garment_cache_dir=args.mlx_garment_cache, detector_compute=args.mlx_detector_compute,
+            yield_sleep_ms=args.mlx_yield_sleep_ms)
         renderer = KeyframeRenderer(base_weights=args.fashn_base, lora=adapter, source=str(args.fashn_src), garment=GARMENT,
                                     remote_url=args.remote_gpu_url, shape=canvas,
                                     device=args.local_backend, steps=args.keyframe_steps, warm_on_start=args.prepare_local_on_start,
@@ -687,10 +748,10 @@ if __name__ == "__main__":
             p.error("--garment-library requires standalone LiveMirror mode")
         from engine.garment_library import GarmentLibrary
         from training.garments_v60 import GarmentMatting
-        matting = GarmentMatting(args.garment_matting) if args.garment_matting else None
+        matting = GarmentMatting(args.garment_matting, threads=1 if args.pipelined_tracking else 2) if args.garment_matting else None
         library = GarmentLibrary(args.garment_library, args.garment_uploads, matting=matting)
     uvicorn.run(create_service(weights, keyframe_renderer=renderer, fast_tracking=args.fast_tracking,
-                               parser_utility=args.parser_utility,
+                               parser_utility=args.parser_utility, pipelined_tracking=args.pipelined_tracking,
                                raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale,
                                garment_library=library), host="127.0.0.1", port=args.port,
                 ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False, ws="websockets-sansio")

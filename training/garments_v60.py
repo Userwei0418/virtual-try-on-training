@@ -64,16 +64,26 @@ def background_alpha(rgb):
 class GarmentMatting:
     """Local BiRefNet Lite inference for ordinary product photos."""
 
-    def __init__(self, weights):
+    def __init__(self, weights, *, threads=2):
+        from threading import Lock
+
         self.weights = Path(weights)
+        self.threads = threads
+        self.lock = Lock()
         if not self.weights.is_file():
             raise FileNotFoundError(self.weights)
 
     def __call__(self, rgb):
+        # Only complex uploads enter this path. Release the ONNX session at
+        # the end of the call, and avoid loading two copies on concurrent uploads.
+        with self.lock:
+            return self.matte(rgb)
+
+    def matte(self, rgb):
         import onnxruntime as ort
 
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 2
+        options.intra_op_num_threads = self.threads
         options.inter_op_num_threads = 1
         options.add_session_config_entry("session.intra_op.allow_spinning", "0")
         session = ort.InferenceSession(str(self.weights), sess_options=options, providers=["CPUExecutionProvider"])

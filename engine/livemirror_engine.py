@@ -46,6 +46,7 @@ class Keyframe:
     sample_ms: float | None = None
     premultiplied_rgba: np.ndarray = field(init=False, repr=False)
     support: tuple[int, int, int, int] = field(init=False, repr=False)
+    tracking_alpha16: np.ndarray | None = field(default=None, init=False, repr=False)
     face_alpha: float | None = None
     storage: InitVar[np.ndarray | None] = None
     bounds: InitVar[tuple[int, int, int, int] | None] = None
@@ -59,6 +60,58 @@ class Keyframe:
             x, y, width, height = cv2.boundingRect(cv2.compare(self.alpha, 0., cv2.CMP_GT))
             bounds = (x, y, x + width, y + height)
         self.support = bounds
+
+
+    def compact_for_tracking(self):
+        x0, y0, x1, y1 = self.support
+        # Keep fractional coverage until after interpolation. Rounding it
+        # twice at a near-opaque edge changes both alpha and straight RGB.
+        self.tracking_alpha16 = np.rint(self.alpha[y0:y1, x0:x1] * 65535.).astype(np.uint16)
+        packed = cv2.convertScaleAbs(self.premultiplied_rgba, alpha=255.)
+        self.premultiplied_rgba = packed
+        self.premultiplied = packed[..., :3]
+        self.alpha = packed[..., 3]
+        return self
+
+    def affine_layer(self, transform, size):
+        layer = cv2.warpAffine(self.premultiplied_rgba, transform, size)
+        if self.tracking_alpha16 is not None and self.tracking_alpha16.size:
+            local = transform.copy()
+            local[:, 2] += local[:, :2] @ self.support[:2]
+            coverage = cv2.warpAffine(self.tracking_alpha16, local, size)
+            cv2.insertChannel(cv2.convertScaleAbs(coverage, alpha=1. / 257.), layer, 3)
+        return layer
+
+    def remap_layer(self, source_x, source_y):
+        layer = cv2.remap(self.premultiplied_rgba, source_x, source_y, cv2.INTER_LINEAR)
+        if self.tracking_alpha16 is not None and self.tracking_alpha16.size:
+            x0, y0, _, _ = self.support
+            coverage = cv2.remap(self.tracking_alpha16, source_x - x0, source_y - y0, cv2.INTER_LINEAR)
+            cv2.insertChannel(cv2.convertScaleAbs(coverage, alpha=1. / 257.), layer, 3)
+        return layer
+
+
+@dataclass(frozen=True, slots=True)
+class TrackingFrame:
+    key: Keyframe
+    previous: Keyframe | None
+    blend: float
+    opacity: float
+    live_pose: np.ndarray | None
+    refreshing: bool
+
+
+@lru_cache(maxsize=1)
+def unpremultiply_lut():
+    values = np.arange(256, dtype=np.float32)
+    alpha = values[:, None]
+    colors = np.rint(values[None, :] * (255. / np.maximum(alpha, 1.)))
+    colors[0] = 0
+    return np.clip(colors, 0, 255).astype(np.uint8)
+
+
+def create_dis():
+    return cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
 
 
 def sized_maps(masks, size):
@@ -281,9 +334,10 @@ def blend_keyframes(previous, current, amount):
     # torso alignment. Give both print footprints a single texture owner.
     old_r, old_g, old_b, _ = cv2.split(previous)
     new_r, new_g, new_b, _ = cv2.split(current)
-    old_chroma = cv2.max(cv2.max(old_r, old_g), old_b) - cv2.min(cv2.min(old_r, old_g), old_b)
-    new_chroma = cv2.max(cv2.max(new_r, new_g), new_b) - cv2.min(cv2.min(new_r, new_g), new_b)
-    print_changed = (np.maximum(old_chroma, new_chroma) > .23) & (np.abs(old_chroma - new_chroma) > .10)
+    old_chroma = cv2.subtract(cv2.max(cv2.max(old_r, old_g), old_b), cv2.min(cv2.min(old_r, old_g), old_b))
+    new_chroma = cv2.subtract(cv2.max(cv2.max(new_r, new_g), new_b), cv2.min(cv2.min(new_r, new_g), new_b))
+    scale = 255. if previous.dtype == np.uint8 else 1.
+    print_changed = (cv2.max(old_chroma, new_chroma) > .23 * scale) & (cv2.absdiff(old_chroma, new_chroma) > .10 * scale)
     if print_changed.any():
         neighborhood = cv2.dilate(print_changed.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
         owner = current if amount >= .5 else previous
@@ -395,9 +449,9 @@ class NativeParseSession:
         snapshot = self.snapshot(pixels)
         return self.aligned_maps(snapshot, pixels) if snapshot is not None else None
 
-    def displacement(self, snapshot, pixels, *, flow=None):
+    def displacement(self, snapshot, pixels, *, flow=None, reuse_threshold=1.5):
         thumb = parse_thumbnail(pixels)
-        if cv2.mean(cv2.absdiff(thumb, snapshot.reference))[0] <= 1.5:
+        if cv2.mean(cv2.absdiff(thumb, snapshot.reference))[0] <= reuse_threshold:
             return None
         return (self.flow if flow is None else flow).calc(thumb, snapshot.reference, None)
 
@@ -416,8 +470,8 @@ class NativeParseSession:
             return snapshot.maps
         return self.align_channels(snapshot.maps.transpose(1, 2, 0), displacement).transpose(2, 0, 1)
 
-    def tracking_masks(self, snapshot, pixels, bounds=None):
-        displacement = self.displacement(snapshot, pixels)
+    def tracking_masks(self, snapshot, pixels, bounds=None, *, flow=None, reuse_threshold=1.5):
+        displacement = self.displacement(snapshot, pixels, flow=flow, reuse_threshold=reuse_threshold)
         if displacement is None:
             protection = snapshot.static_protection
             if bounds is not None:
@@ -838,14 +892,14 @@ class KeyframeRenderer:
 
 
 class LiveMirror:
-    def __init__(self, renderer, seed, *, garment=None, fast_tracking=False):
+    def __init__(self, renderer, seed, *, garment=None, fast_tracking=False, pipelined=False):
         self.renderer = renderer
         self.fast_tracking = fast_tracking
+        self.pipelined = pipelined
+        self.tracker = threading.local()
         self.seed = seed
         self.garment = garment
         self.cancel_keyframe = threading.Event()
-        self.flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
-        self.reverse_flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
         self.previous = self.current = None
         self.task = None
         self.fade_frames = FADE_FRAMES
@@ -853,7 +907,6 @@ class LiveMirror:
         self.last_request = -float("inf")
         self.last_error = None
         self.points = None
-        self.protected_parse = self.scene_protection = None
         self.last_tracking_stages = None
 
     def prime(self, rgb, rgba, sequence, points=None):
@@ -862,6 +915,8 @@ class LiveMirror:
         premultiplied = (pixels[..., :3].astype(np.float32) / 255) * alpha[..., None]
         self.current = Keyframe(small_gray(rgb), premultiplied, alpha, sequence, 0., perf_counter(), generated=False,
                                 points_k=points.copy() if points is not None else None)
+        if self.pipelined:
+            self.current.compact_for_tracking()
 
     def update_pose(self, points, size):
         if points is None:
@@ -922,22 +977,32 @@ class LiveMirror:
                 parser, snapshot = native
                 flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_ULTRAFAST)
                 maps = parser.aligned_maps(snapshot, frame, flow=flow)
-            return self.renderer.make(frame, maps, captured_pose, self.seed, sequence,
-                                      garment=self.garment, cancelled=self.cancel_keyframe.is_set)
+            key = self.renderer.make(frame, maps, captured_pose, self.seed, sequence,
+                                     garment=self.garment, cancelled=self.cancel_keyframe.is_set)
+            return key.compact_for_tracking() if self.pipelined else key
         self.task = asyncio.get_running_loop().run_in_executor(self.renderer.executor, capture)
 
-    def residual_flow(self, curr, aligned, motion, limit):
+    def flow_worker(self, name):
+        flow = getattr(self.tracker, name, None)
+        if flow is None:
+            flow = create_dis()
+            setattr(self.tracker, name, flow)
+        return flow
+
+    def residual_flow(self, curr, aligned, motion, limit, *, one_way=False):
         strength = max(0., 1. - motion / .12)
         if strength == 0. or cv2.mean(cv2.absdiff(curr, aligned))[0] <= 1.0:
             return None
-        qx, qy = map_coordinates(*FLOW_SIZE)
-        backward = self.flow.calc(curr, aligned, None)
-        forward = self.reverse_flow.calc(aligned, curr, None)
+        width, height = FLOW_SIZE
+        qx, qy = map_coordinates(width, height)
+        backward = self.flow_worker("backward").calc(curr, aligned, None)
         sx, sy = qx + backward[..., 0], qy + backward[..., 1]
-        inverse = cv2.remap(forward, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        error = backward + inverse
-        consistent = cv2.magnitude(error[..., 0], error[..., 1]) <= 1.
-        consistent &= (sx >= 0) & (sy >= 0) & (sx < FLOW_SIZE[0] - 1) & (sy < FLOW_SIZE[1] - 1)
+        consistent = (sx >= 0) & (sy >= 0) & (sx < width - 1) & (sy < height - 1)
+        if not one_way:
+            forward = self.flow_worker("reverse").calc(aligned, curr, None)
+            inverse = cv2.remap(forward, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+            error = backward + inverse
+            consistent &= cv2.magnitude(error[..., 0], error[..., 1]) <= 1.
         magnitude = cv2.magnitude(backward[..., 0], backward[..., 1])
         factor = strength * consistent * np.minimum(1., limit / np.maximum(magnitude, 1e-6))
         flow = cv2.GaussianBlur(backward * factor[..., None], (5, 5), 1.)
@@ -945,7 +1010,7 @@ class LiveMirror:
         gradient = max(np.abs(np.diff(flow, axis=0)).max(), np.abs(np.diff(flow, axis=1)).max())
         return flow * min(1., .42 / max(float(gradient), 1e-6))
 
-    def warp(self, key, curr, width, height, points, *, residual=True):
+    def warp(self, key, curr, width, height, points, *, residual=True, one_way=False):
         transform, motion = torso_transform(key.points_k, points, width, height)
         thumb_scale = np.array(FLOW_SIZE, np.float32) / np.array((width, height), np.float32)
         flow = None
@@ -956,10 +1021,10 @@ class LiveMirror:
             thumb_transform[:, 2] = transform[:, 2] * thumb_scale + offset - thumb_transform[:, :2] @ offset
             aligned = cv2.warpAffine(key.gray, thumb_transform, FLOW_SIZE, borderMode=cv2.BORDER_REFLECT_101)
             limit = min(2.5, MAX_RESIDUAL_PX * min(thumb_scale))
-            flow = self.residual_flow(curr, aligned, motion, limit)
+            flow = self.residual_flow(curr, aligned, motion, limit, one_way=one_way)
         left, top, right, bottom = key.support
         if left == right or top == bottom:
-            return np.empty((0, 0, 4), dtype=np.float32), (0, 0, 0, 0)
+            return np.empty((0, 0, 4), dtype=key.premultiplied_rgba.dtype), (0, 0, 0, 0)
         corners = np.float32([[left, top], [left, bottom], [right, top], [right, bottom]])
         bounds = corners @ transform[:, :2].T + transform[:, 2]
         pad = max(3, round(MAX_RESIDUAL_PX) + 2) if flow is not None else 3
@@ -968,11 +1033,11 @@ class LiveMirror:
         x0, y0, x1, y1 = map(int, (x0, y0, x1, y1))
         size = (x1 - x0, y1 - y0)
         if not all(size):
-            return np.empty((0, 0, 4), dtype=np.float32), (0, 0, 0, 0)
+            return np.empty((0, 0, 4), dtype=key.premultiplied_rgba.dtype), (0, 0, 0, 0)
         if flow is None:
             cropped = transform.copy()
             cropped[:, 2] -= (x0, y0)
-            layer = cv2.warpAffine(key.premultiplied_rgba, cropped, size)
+            layer = key.affine_layer(cropped, size)
             return layer, (x0, y0, x1, y1)
 
         xx, yy = map_coordinates(width, height)
@@ -989,76 +1054,89 @@ class LiveMirror:
         my = yy[region] + moved[..., 1] / thumb_scale[1]
         # Compose the inverse maps and resample RGBA once to retain fine texture.
         inverse = cv2.invertAffineTransform(transform).astype(np.float32)
-        rgba = cv2.remap(key.premultiplied_rgba, inverse[0, 0] * mx + inverse[0, 1] * my + inverse[0, 2],
-                         inverse[1, 0] * mx + inverse[1, 1] * my + inverse[1, 2], cv2.INTER_LINEAR)
+        rgba = key.remap_layer(inverse[0, 0] * mx + inverse[0, 1] * my + inverse[0, 2],
+                               inverse[1, 0] * mx + inverse[1, 1] * my + inverse[1, 2])
         return rgba, (x0, y0, x1, y1)
+
+    def prepare_render(self, shape, points):
+        key = self.current
+        if key is None or key.alpha.shape != shape:
+            return None
+        previous, blend, opacity = self.previous, 1., 1.
+        if self.fade_frames < FADE_FRAMES:
+            self.fade_frames += 1
+            if previous is None:
+                opacity = self.fade_frames / FADE_FRAMES
+            else:
+                blend = self.fade_frames / FADE_FRAMES
+                if self.fade_frames == FADE_FRAMES:
+                    self.previous = None
+        else:
+            previous = None
+        pose = self.points if self.points is not None else points
+        return TrackingFrame(key, previous, blend, opacity, pose, self.pipelined and self.task is not None)
 
     def render(self, rgb, parse, points=None, *, gray=None, compact=False, native=None):
         self.last_tracking_stages = None
-        if self.current is None or self.current.alpha.shape != rgb.shape[:2]:
+        job = self.prepare_render(rgb.shape[:2], points)
+        if job is None:
             return None
+        patch, elapsed, stages = self.render_frame(job, rgb, parse, points, gray=gray, compact=compact, native=native)
+        self.last_tracking_stages = stages
+        return patch, elapsed
+
+    def render_frame(self, job, rgb, parse, points, *, gray=None, compact=False, native=None):
         start = perf_counter()
         h, w = rgb.shape[:2]
         if gray is None:
             gray = small_gray(rgb)
-        live_pose = self.points if self.points is not None else points
-        layer, (x0, y0, x1, y1) = self.warp(self.current, gray, w, h, live_pose)
-        opacity = 1.
-        if self.previous is None and self.fade_frames < FADE_FRAMES:
-            self.fade_frames += 1
-            opacity = self.fade_frames / FADE_FRAMES
-        elif self.previous is not None and self.fade_frames < FADE_FRAMES:
-            old_layer, (left, top, right, bottom) = self.warp(self.previous, gray, w, h, live_pose,
+        layer, (x0, y0, x1, y1) = self.warp(job.key, gray, w, h, job.live_pose, one_way=job.refreshing)
+        if job.previous is not None:
+            old_layer, (left, top, right, bottom) = self.warp(job.previous, gray, w, h, job.live_pose,
                                                                residual=not self.fast_tracking)
-            self.fade_frames += 1
-            amount = self.fade_frames / FADE_FRAMES
             xmin, ymin, xmax, ymax = min(x0, left), min(y0, top), max(x1, right), max(y1, bottom)
             extent = (ymax - ymin, xmax - xmin, 4)
             if extent[0] and extent[1]:
-                old_box = np.zeros(extent, dtype=np.float32)
+                old_box = np.zeros(extent, dtype=layer.dtype)
                 box = np.zeros_like(old_box)
                 old_box[top - ymin:bottom - ymin, left - xmin:right - xmin] = old_layer
                 box[y0 - ymin:y1 - ymin, x0 - xmin:x1 - xmin] = layer
-                layer = blend_keyframes(old_box, box, amount)
-            if self.fade_frames == FADE_FRAMES:
-                self.previous = None
+                layer = blend_keyframes(old_box, box, job.blend)
             x0, y0, x1, y1 = xmin, ymin, xmax, ymax
         if x0 == x1 or y0 == y1:
             empty = (np.empty((0, 0, 4), dtype=np.uint8), 0, 0) if compact else bytes(h * w * 4)
-            return empty, (perf_counter() - start) * 1000
+            return empty, (perf_counter() - start) * 1000, None
         warped_at = perf_counter()
         bounds = (x0, y0, x1, y1)
         region = np.s_[y0:y1, x0:x1]
         if native is not None:
             parser, snapshot = native
-            protected, skin = parser.tracking_masks(snapshot, rgb, bounds)
+            flow = self.flow_worker("parse") if self.pipelined else None
+            protected, skin = parser.tracking_masks(snapshot, rgb, bounds, flow=flow,
+                                                     reuse_threshold=2.5 if self.pipelined else 1.5)
             arms = forearm_keepout(skin, points, w, h, skin_only=True, bounds=bounds)
         else:
-            if self.protected_parse is not parse or self.scene_protection.shape != (h, w):
-                self.scene_protection = base_protection(parse, w, h, outside_person(parse))
-                self.protected_parse = parse
-            protected = self.scene_protection[region]
+            scene = getattr(self.tracker, "scene_protection", None)
+            if getattr(self.tracker, "protected_parse", None) is not parse or scene.shape != (h, w):
+                scene = base_protection(parse, w, h, outside_person(parse))
+                self.tracker.protected_parse, self.tracker.scene_protection = parse, scene
+            protected = scene[region]
             arms = forearm_keepout(parse, points, w, h, bounds=bounds if self.fast_tracking else None)
             if arms is not None and not self.fast_tracking:
                 arms = arms[region]
         if arms is not None:
             protected = np.maximum(protected, arms)
         protected_at = perf_counter()
-        image, alpha = layer[..., :3], layer[..., 3]
-        denominator = cv2.max(alpha, 1e-5)
-        color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
-        rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
-        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected), alpha=255. * opacity)
+        rgb_patch, alpha_mask = encode_tracked_layer(layer, protected, job.opacity)
         if compact:
             rgba = np.empty((y1 - y0, x1 - x0, 4), dtype=np.uint8)
             cv2.mixChannels([rgb_patch, alpha_mask], [rgba], (0, 0, 1, 1, 2, 2, 3, 3))
             finished = perf_counter()
-            self.last_tracking_stages = ((warped_at - start) * 1000, (protected_at - warped_at) * 1000,
-                                         (finished - protected_at) * 1000)
-            return (rgba, x0, y0), (finished - start) * 1000
+            stages = ((warped_at - start) * 1000, (protected_at - warped_at) * 1000, (finished - protected_at) * 1000)
+            return (rgba, x0, y0), (finished - start) * 1000, stages
         rgba = np.zeros((h, w, 4), dtype=np.uint8)
         cv2.mixChannels([rgb_patch, alpha_mask], [rgba[region]], (0, 0, 1, 1, 2, 2, 3, 3))
-        return rgba.tobytes(), (perf_counter() - start) * 1000
+        return rgba.tobytes(), (perf_counter() - start) * 1000, None
 
     def shutdown(self):
         # Cancel local diffusion at its next block boundary. The single worker
@@ -1066,6 +1144,18 @@ class LiveMirror:
         self.cancel_keyframe.set()
         if self.task is not None:
             self.task.add_done_callback(_drain)
+
+
+def encode_tracked_layer(layer, protected, opacity):
+    image, alpha = layer[..., :3], layer[..., 3]
+    if layer.dtype == np.uint8:
+        rgb = unpremultiply_lut()[alpha[..., None], image]
+        mask = cv2.multiply(alpha, 1 - protected, scale=opacity, dtype=cv2.CV_8U)
+        return rgb, mask
+    denominator = cv2.max(alpha, 1e-5)
+    color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
+    return cv2.convertScaleAbs(color, alpha=255.), cv2.convertScaleAbs(
+        cv2.multiply(alpha, 1 - protected), alpha=255. * opacity)
 
 
 def _drain(task):
