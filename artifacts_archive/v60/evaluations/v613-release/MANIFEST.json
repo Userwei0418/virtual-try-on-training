@@ -1,0 +1,28 @@
+{
+  "files": {
+    "chrome-720p-five-switches.json": {
+      "sha256": "ac95d10c48f79ddaed392115a25900dc567a33f129634f3b5adf77444b934dcc",
+      "bytes": 36498
+    },
+    "dev18-pure-u8.json": {
+      "sha256": "83b4d7cdaf4fca58dbb7fb12d1b6468cacf1f3f90efe06407a011fdffd41d523",
+      "bytes": 3325
+    },
+    "preflight-recovery.json": {
+      "sha256": "e05c72daa4ed1b347af385f7c3eee00efd309195e4f31978c7000c5ac524c255",
+      "bytes": 1743
+    },
+    "production-health.json": {
+      "sha256": "e6026d292ac1adf172707a8e2532e8f80b556004a2c7486895a3b9e798ef1a7e",
+      "bytes": 954
+    },
+    "release-decision.json": {
+      "sha256": "4be783e14b66d9d9ece625289e6cd0cc9f47ad711da20cb7f36bcd5b002f5c2c",
+      "bytes": 4006
+    },
+    "server-metrics.json": {
+      "sha256": "3e8cc02ded5c59f6ebca0926f4aed9b634be836138d3f5c4b79a90414ba5ff4a",
+      "bytes": 17658
+    }
+  }
+}

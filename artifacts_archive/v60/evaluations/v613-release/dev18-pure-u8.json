@@ -1,0 +1,137 @@
+{
+  "source": "Cached dev-18 layers generated for V6.1.3, reshaped only by the production tracking code on CPU",
+  "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "paired_lpips": 0.0012513888856725923,
+  "psnr_min_db": 60.6240381841029,
+  "max_pixel_error": 3,
+  "cases": [
+    {
+      "name": "dev-01",
+      "minimum_psnr_db": 65.98699144445983,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-02",
+      "minimum_psnr_db": 62.31773772571536,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-03",
+      "minimum_psnr_db": 62.82910085464678,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-04",
+      "minimum_psnr_db": 63.0644887101214,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-05",
+      "minimum_psnr_db": 62.48468248325325,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-06",
+      "minimum_psnr_db": 61.0491508080301,
+      "max_pixel_error": 3,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-07",
+      "minimum_psnr_db": 63.81789691335639,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-08",
+      "minimum_psnr_db": 61.06284250243371,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-09",
+      "minimum_psnr_db": 64.5389976742938,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-10",
+      "minimum_psnr_db": 69.5186824139024,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-11",
+      "minimum_psnr_db": 63.313177536724616,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-12",
+      "minimum_psnr_db": 63.6263916821349,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-13",
+      "minimum_psnr_db": 64.06737527646587,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-14",
+      "minimum_psnr_db": 62.358433372658446,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-15",
+      "minimum_psnr_db": 60.6240381841029,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-16",
+      "minimum_psnr_db": 62.461439099047915,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-17",
+      "minimum_psnr_db": 65.08773390319996,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    },
+    {
+      "name": "dev-18",
+      "minimum_psnr_db": 65.00976666185139,
+      "max_pixel_error": 2,
+      "rgba_bytes": 1990656,
+      "coverage_bytes": 0
+    }
+  ],
+  "training_or_sampling_rerun": false,
+  "passed": true
+}

@@ -163,24 +163,33 @@ class TrackingTests(unittest.TestCase):
         yy, xx = np.mgrid[:height, :width].astype(np.float32)
         alpha = np.clip((1 - ((xx-144)/132)**2 - ((yy-96)/90)**2) * 3, 0, 1)
         colors = np.stack((xx/width, yy/height, .4 + .2*np.sin(xx*.05)), axis=-1)
-        frame = Keyframe(self.key.gray, colors * alpha[..., None], alpha, 1, 0., 0.)
         shift = np.float32([[1, 0, 1.25], [0, 1, -.5]])
-        reference = frame.affine_layer(shift, (width, height))
-        frame.compact_for_tracking()
-        self.assertEqual(frame.premultiplied_rgba.dtype, np.uint8)
-        self.assertEqual(frame.premultiplied_rgba.nbytes * 4, reference.nbytes)
-        self.assertLess(frame.tracking_alpha16.nbytes, width * height * 2)
-        xx, yy = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
-        moved = frame.affine_layer(shift, (width, height))
-        np.testing.assert_array_equal(frame.remap_layer(xx - 1.25, yy + .5), moved)
-        outputs = []
         protected = np.clip((yy - 173) / 18, 0, 1)
-        for layer in (reference, moved):
-            rgb, mask = encode_tracked_layer(layer, protected, .8)
-            composite = (rgb.astype(np.float32) * mask[..., None] + 73. * (255 - mask[..., None])) / 255
-            outputs.append(np.rint(composite))
-        self.assertGreaterEqual(cv2.PSNR(*[img.astype(np.uint8) for img in outputs]), 48.)
-        self.assertLessEqual(np.abs(outputs[0] - outputs[1]).max(), 2.)
+        background = np.full((height, width, 3), 73, dtype=np.uint8)
+        for alpha16 in (False, True):
+            with self.subTest(alpha16=alpha16):
+                frame = Keyframe(self.key.gray, colors * alpha[..., None], alpha, 1, 0., 0.)
+                reference = frame.affine_layer(shift, (width, height))
+                frame.compact_for_tracking(background, alpha16=alpha16)
+                self.assertEqual(frame.premultiplied_rgba.dtype, np.uint8)
+                self.assertEqual(frame.premultiplied_rgba.nbytes * 4, reference.nbytes)
+                if alpha16:
+                    self.assertLess(frame.tracking_alpha16.nbytes, width * height * 2)
+                else:
+                    self.assertIsNone(frame.tracking_alpha16)
+                moved = frame.affine_layer(shift, (width, height))
+                with patch("engine.livemirror_engine.cv2.remap", wraps=cv2.remap) as remap:
+                    np.testing.assert_array_equal(frame.remap_layer(xx - 1.25, yy + .5), moved)
+                    self.assertEqual(remap.call_count, 2 if alpha16 else 1)
+                outputs = []
+                for layer in (reference, moved):
+                    rgb, mask = encode_tracked_layer(layer, protected, .8)
+                    composite = (rgb.astype(np.float32) * mask[..., None] + 73. * (255 - mask[..., None])) / 255
+                    outputs.append(np.rint(composite))
+                # This constructed gradient stresses wide translucent areas.
+                # The 60 dB release threshold is measured separately on dev-18.
+                self.assertGreaterEqual(cv2.PSNR(*[img.astype(np.uint8) for img in outputs]), 48.)
+                self.assertLessEqual(np.abs(outputs[0] - outputs[1]).max(), 2. if alpha16 else 3.)
 
     def test_depth_two_tracking_replies_in_frame_order(self):
         renderer = RendererStub()

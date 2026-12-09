@@ -177,6 +177,28 @@ async def brief(page, garment, selected_at, since, server, want_packet):
     return data, packet
 
 
+def v613_release_gates(report):
+    baseline_ms = (5670, 6710, 5720, 8540, 7090)
+    switches = [row.get("selection_to_paint_ms") for row in report["chrome"]]
+    steady = report.get("steady", {})
+    display = steady.get("display", {})
+    neural = steady.get("neural", {})
+    camera = steady.get("video_status", {})
+    complete = len(switches) == len(baseline_ms) and all(ms is not None for ms in switches)
+    return {
+        "foreground_720p": camera.get("focused") is True and camera.get("input") == [1280, 720],
+        "five_switches_no_stale": report["consecutive_passed"] == 5
+                                  and all(row["stale_count"] == 0 for row in report["chrome"]),
+        "face_alpha_zero": report.get("face_alpha_max") == 0,
+        "superseded_zero": report.get("superseded") == 0,
+        "display_average_at_least_29": (display.get("fps") or 0) >= 29,
+        "display_min_5s_at_least_27_5": (display.get("min_window_fps") or 0) >= 27.5,
+        "effective_min_5s_at_least_24": (neural.get("min_window_fps") or 0) >= 24,
+        "all_switches_at_most_5500_ms": complete and all(ms <= 5500 for ms in switches),
+        "all_switches_faster_than_fp16": complete and all(ms < cap for ms, cap in zip(switches, baseline_ms, strict=True)),
+    }
+
+
 async def run(args):
     from urllib.parse import urlsplit
 
@@ -315,6 +337,8 @@ async def run(args):
         "neural_min_5s_at_least_24_fps": steady["neural"]["min_window_fps"] >= 24 if steady and
                                        steady["neural"]["min_window_fps"] is not None else None,
     }
+    if args.v613_release:
+        output["v613_release_gates"] = v613_release_gates(output)
     write_json(args.output, output)
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
@@ -333,4 +357,5 @@ if __name__ == "__main__":
     cli.add_argument("--headful", action="store_true")
     cli.add_argument("--catalog-only-switches", action="store_true")
     cli.add_argument("--baseline-only", action="store_true")
+    cli.add_argument("--v613-release", action="store_true", help="Record the V6.1.3 Chrome release gates")
     asyncio.run(run(cli.parse_args()))

@@ -1,0 +1,148 @@
+{
+  "accepted": false,
+  "prior_model_owner": 99847,
+  "idle_seconds": 20,
+  "release_baseline_ms": [
+    5670,
+    6710,
+    5720,
+    8540,
+    7090
+  ],
+  "max_switch_ms": 5500,
+  "system_before_start": {
+    "page_bytes": 16384,
+    "Pageouts": 32289967,
+    "Swapins": 840239758,
+    "Swapouts": 887824603,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "candidate_health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 4,
+      "layout": true,
+      "compile_ops": false,
+      "quantize": true,
+      "detector_compute": "gpu",
+      "yield_sleep_ms": 1.0
+    },
+    "fast_tracking": true,
+    "pipelined_tracking": true,
+    "tracking_alpha16": false,
+    "parser_utility": false,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "candidate_pid": 830,
+  "system_before_chrome": {
+    "page_bytes": 16384,
+    "Pageouts": 32292944,
+    "Swapins": 840301986,
+    "Swapouts": 887879742,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "gates": {
+    "foreground_720p": true,
+    "five_switches_no_stale": true,
+    "face_alpha_zero": true,
+    "superseded_zero": true,
+    "display_average_at_least_29": true,
+    "display_min_5s_at_least_27_5": true,
+    "effective_min_5s_at_least_24": false,
+    "all_switches_at_most_5500_ms": false,
+    "all_switches_faster_than_fp16": false,
+    "local_mlx_keyframes": true
+  },
+  "system_after_chrome": {
+    "page_bytes": 16384,
+    "Pageouts": 32299451,
+    "Swapins": 840393336,
+    "Swapouts": 888025390,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "production_health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 4,
+      "layout": false,
+      "compile_ops": false,
+      "quantize": false,
+      "detector_compute": "cpu2"
+    },
+    "fast_tracking": false,
+    "pipelined_tracking": false,
+    "tracking_alpha16": false,
+    "parser_utility": false,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "production": "Update-400 FP16",
+  "unit_tests_passed": 41,
+  "sealed_holdout_reads": 0,
+  "cloud_gpu_requests": 0,
+  "chrome_rounds": 1,
+  "origin_head": "c23af25149794f9048cd0821af01c09930dce7ba",
+  "origin_updated": false,
+  "system_paging_gib": {
+    "Swapins": 1.393890380859375,
+    "Swapouts": 2.222412109375,
+    "Pageouts": 0.0992889404296875
+  }
+}

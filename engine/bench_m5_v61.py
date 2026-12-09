@@ -42,7 +42,7 @@ def lpips_distance(metric, original, candidate):
     return float(metric(*tensors).item())
 
 
-def compact_tracking_quality(frame, source):
+def compact_tracking_quality(frame, source, *, alpha16=False):
     h, w = source.shape[:2]
     mask = np.zeros((h, w), np.float32)
     transforms = [(np.float32([[1, 0, dx], [0, 1, dy]]), opacity)
@@ -58,11 +58,12 @@ def compact_tracking_quality(frame, source):
         return images
 
     reference = evaluate()
-    frame.compact_for_tracking()
+    frame.compact_for_tracking(source, alpha16=alpha16)
     pairs = list(zip(reference, evaluate(), strict=True))
+    coverage = frame.tracking_alpha16
     return {"minimum_psnr_db": min(float(cv2.PSNR(a, b)) for a, b in pairs),
             "max_pixel_error": max(int(cv2.absdiff(a, b).max()) for a, b in pairs),
-            "rgba_bytes": frame.premultiplied_rgba.nbytes, "coverage_bytes": frame.tracking_alpha16.nbytes}
+            "rgba_bytes": frame.premultiplied_rgba.nbytes, "coverage_bytes": coverage.nbytes if coverage is not None else 0}
 
 
 def contact_sheet(rows, output, baseline):

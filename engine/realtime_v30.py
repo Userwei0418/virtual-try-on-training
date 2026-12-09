@@ -252,7 +252,7 @@ def remember_parse(cache, key, snapshot, now):
 
 
 def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tracking=False, parser_utility=False,
-                   pipelined_tracking=False,
+                   pipelined_tracking=False, tracking_alpha16=False,
                    raft_scale=None, synthesis_scale=None,
                    garment_library=None):
     standalone = weights is None
@@ -387,6 +387,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                                          and value is not None},
                 "fast_tracking": fast_tracking,
                 "pipelined_tracking": pipelined_tracking,
+                "tracking_alpha16": tracking_alpha16,
                 "parser_utility": parser_utility,
                 "keyframe_canvas_hw": getattr(keyframe_renderer, "shape", None),
                 "keyframe_mlx_rope_scale": getattr(keyframe_renderer, "mlx_rope_scale", None)
@@ -456,7 +457,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     return
             # Each garment selection opens a new stream with empty warp state.
             mirror = LiveMirror(keyframe_renderer, secrets.randbits(62), garment=garment,
-                                fast_tracking=fast_tracking, pipelined=pipelined_tracking)
+                                fast_tracking=fast_tracking, pipelined=pipelined_tracking,
+                                tracking_alpha16=tracking_alpha16)
         else:
             mirror = None
         trace_id = socket.query_params.get("trace_id", "")
@@ -687,6 +689,7 @@ if __name__ == "__main__":
     p.add_argument("--parser-utility", action="store_true", help="Run periodic native segmentation at utility priority")
     p.add_argument("--fast-tracking", action="store_true", help="Align cached protection and prioritize the newest camera frame")
     p.add_argument("--pipelined-tracking", action="store_true", help="Use two ordered CPU tracking workers with 8-bit layers")
+    p.add_argument("--tracking-alpha16", action="store_true", help="Resample optional 16-bit coverage in pipelined tracking")
     p.add_argument("--keyframe-process", action="store_true", help="Isolate the single local MLX model in a child process")
     p.add_argument("--mlx-yield-blocks", type=int, choices=(2, 3, 4, 8), default=4)
     p.add_argument("--mlx-yield-sleep-ms", type=float, choices=(1., 2.))
@@ -710,6 +713,8 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.pipelined_tracking and (not args.fast_tracking or args.keyframe_process or args.local_backend != "mlx"):
         p.error("--pipelined-tracking requires single-process MLX with --fast-tracking")
+    if args.tracking_alpha16 and not args.pipelined_tracking:
+        p.error("--tracking-alpha16 requires --pipelined-tracking")
     if args.mlx_cache_limit_mib is not None and args.mlx_cache_limit_mib <= 0:
         p.error("--mlx-cache-limit-mib must be positive")
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
@@ -752,6 +757,7 @@ if __name__ == "__main__":
         library = GarmentLibrary(args.garment_library, args.garment_uploads, matting=matting)
     uvicorn.run(create_service(weights, keyframe_renderer=renderer, fast_tracking=args.fast_tracking,
                                parser_utility=args.parser_utility, pipelined_tracking=args.pipelined_tracking,
+                               tracking_alpha16=args.tracking_alpha16,
                                raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale,
                                garment_library=library), host="127.0.0.1", port=args.port,
                 ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False, ws="websockets-sansio")

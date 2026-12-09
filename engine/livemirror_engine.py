@@ -61,16 +61,23 @@ class Keyframe:
             bounds = (x, y, x + width, y + height)
         self.support = bounds
 
-
-    def compact_for_tracking(self):
-        x0, y0, x1, y1 = self.support
-        # Keep fractional coverage until after interpolation. Rounding it
-        # twice at a near-opaque edge changes both alpha and straight RGB.
-        self.tracking_alpha16 = np.rint(self.alpha[y0:y1, x0:x1] * 65535.).astype(np.uint16)
+    def compact_for_tracking(self, background=None, *, alpha16=False):
+        if alpha16:
+            x0, y0, x1, y1 = self.support
+            self.tracking_alpha16 = np.rint(self.alpha[y0:y1, x0:x1] * 65535.).astype(np.uint16)
         packed = cv2.convertScaleAbs(self.premultiplied_rgba, alpha=255.)
+        if not alpha16 and background is not None:
+            # Keep the visible color stable over the captured background
+            # when coverage and premultiplied RGB round to byte values.
+            adjustment = (packed[..., 3].astype(np.float32) / 255. - self.alpha)[..., None]
+            corrected = np.rint(self.premultiplied * 255. + adjustment * background)
+            packed[..., :3] = np.clip(corrected, 0, packed[..., 3:4]).astype(np.uint8)
         self.premultiplied_rgba = packed
         self.premultiplied = packed[..., :3]
         self.alpha = packed[..., 3]
+        if not alpha16:
+            x, y, width, height = cv2.boundingRect(self.alpha)
+            self.support = x, y, x + width, y + height
         return self
 
     def affine_layer(self, transform, size):
@@ -892,10 +899,11 @@ class KeyframeRenderer:
 
 
 class LiveMirror:
-    def __init__(self, renderer, seed, *, garment=None, fast_tracking=False, pipelined=False):
+    def __init__(self, renderer, seed, *, garment=None, fast_tracking=False, pipelined=False, tracking_alpha16=False):
         self.renderer = renderer
         self.fast_tracking = fast_tracking
         self.pipelined = pipelined
+        self.tracking_alpha16 = tracking_alpha16
         self.tracker = threading.local()
         self.seed = seed
         self.garment = garment
@@ -916,7 +924,7 @@ class LiveMirror:
         self.current = Keyframe(small_gray(rgb), premultiplied, alpha, sequence, 0., perf_counter(), generated=False,
                                 points_k=points.copy() if points is not None else None)
         if self.pipelined:
-            self.current.compact_for_tracking()
+            self.current.compact_for_tracking(rgb, alpha16=self.tracking_alpha16)
 
     def update_pose(self, points, size):
         if points is None:
@@ -979,7 +987,7 @@ class LiveMirror:
                 maps = parser.aligned_maps(snapshot, frame, flow=flow)
             key = self.renderer.make(frame, maps, captured_pose, self.seed, sequence,
                                      garment=self.garment, cancelled=self.cancel_keyframe.is_set)
-            return key.compact_for_tracking() if self.pipelined else key
+            return key.compact_for_tracking(frame, alpha16=self.tracking_alpha16) if self.pipelined else key
         self.task = asyncio.get_running_loop().run_in_executor(self.renderer.executor, capture)
 
     def flow_worker(self, name):

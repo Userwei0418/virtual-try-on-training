@@ -45,10 +45,17 @@ case $profile in
                 set -- "$@" --parser-utility
             fi
         elif [[ "$profile" == --v613-test ]]; then
+            yield_blocks=4
+            if [[ "$profile" == --v613-test ]]; then
+                yield_blocks=${VTON_MLX_YIELD_BLOCKS:-4}
+            fi
             set -- "$@" --fast-tracking --pipelined-tracking --mlx-int8 --mlx-layout
-            set -- "$@" --mlx-yield-blocks "${VTON_MLX_YIELD_BLOCKS:-4}" --mlx-yield-sleep-ms 1
+            set -- "$@" --mlx-yield-blocks "$yield_blocks" --mlx-yield-sleep-ms 1
             set -- "$@" --mlx-garment-cache .cache/v61/garment-tokens --mlx-detector-compute gpu
             set -- "$@" --mlx-cache-limit-mib 128
+            if [[ "${VTON_TRACKING_ALPHA16:-0}" == 1 ]]; then
+                set -- "$@" --tracking-alpha16
+            fi
         fi
         ;;
     --native)

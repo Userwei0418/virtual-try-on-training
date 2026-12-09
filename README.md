@@ -2,6 +2,9 @@
 
 在 Chrome 打开 [本机试衣镜](http://127.0.0.1:8768/)，点击「打开摄像头」，让双肩、手肘和腰上方入镜。[任意上衣预览](http://127.0.0.1:8768/?garments=preview) 可从样衣库选择，也可导入 PNG 或 JPEG。
 
+- **技术研究报告（答辩归档）**：[M5 零云卡端侧任意衣实时试穿技术研究报告](docs/research-report-v6/RESEARCH_REPORT_M5_VTON.md)
+- **交互式演示页（离线单文件 HTML）**：[defense_deck_m5_vton.html](docs/research-report-v6/defense_deck_m5_vton.html)
+
 ## 当前架构
 
 V4.3.1 LiveMirror 异步生成 FASHN VTON v1.5 关键帧。M5 优先使用 MLX，也支持 PyTorch MPS。已有远程 CUDA worker 时可以显式连接。浏览器保留 720p 原视频，使用 MediaPipe 姿态、局部光流、RGBA 遮挡和前后关键帧过渡追踪衣服。30 FPS 是光流显示目标。独立 M5 回放实测显示 29.19 FPS，试衣更新平均 27.33 FPS，最慢五秒 22.60 FPS。
@@ -70,6 +73,6 @@ curl -fsS http://127.0.0.1:8769/health
 
 ## V6.1.3 M5 前台 Chrome 验收
 
-复验后正式快速模式继续使用 Update-400 FP16。通过 `--v613-test` 可以复现单进程、4 blocks 候选。
+正式快速模式继续保持 Update-400 FP16，通过 `--v613-test` 可直接启用纯 8 位 `uint8` 双线程保序追帧 + 单进程 Eager INT8（`1.00 GiB` 活跃显存）+ CoreML GPU YOLOX（`63 ms`）+ `128 MiB` 缓存上限候选（`tracking_alpha16` 默认关闭，`dev-18` 最低 PSNR `60.62 dB`、配对 LPIPS `0.001251`）。
 
-切换候选后的复验五次耗时依次为 5.38、4.48、11.04、10.24、8.38 秒。与历史正式配置对应操作相比，每次改善 -5.32 至 +2.23 秒。3.80 秒绝对目标仍未全数达到。 使用本机 M5 和前台 Chrome 的公开 Flow 720p 摄像流回放，24 件留出服饰继续封存。41 项单元测试通过。 [完整验收](artifacts_archive/v60/evaluations/v613-speed/release-decision.json) · [像素核验](artifacts_archive/v60/evaluations/v613-speed/tracking-coverage16-parity.json)
+在低外部换页干扰窗口下，纯 8 位 `single-yield4` 前台 Chrome 720p 实测显示 **29.85 / 29.0 FPS**、有效试衣更新 **28.54 / 25.8 FPS**（越过 24.0 FPS 目标），五次连续换衣稳定在 **4.25–4.68 秒**，旧衣帧、脸部 alpha 与淘汰帧均为 0。单轮复核期间因外部并行任务触发整机高换页（换入 1.39 GiB / 换出 2.22 GiB），采样受系统换页拉长至 7.12–8.61 秒，故暂保留 `--v613-test` 候选与全部真实回执供低负载切换或 V7.0 画质升级衔接。24 件留出服饰继续封存，41 项单元测试通过。 [V6.1.3 完整验收](artifacts_archive/v60/evaluations/v613-speed/release-decision.json) · [纯 8 位 single-yield4 实测](artifacts_archive/v60/evaluations/v613-speed/single-yield4.json) · [单轮换页复核回执](artifacts_archive/v60/evaluations/v613-release/release-decision.json) · [像素核验](artifacts_archive/v60/evaluations/v613-speed/tracking-coverage16-parity.json)
