@@ -1,0 +1,82 @@
+{
+  "blind-01": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-02": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-03": {
+    "A": "step1250",
+    "B": "candidate"
+  },
+  "blind-04": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-05": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-06": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-07": {
+    "A": "step1250",
+    "B": "candidate"
+  },
+  "blind-08": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-09": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-10": {
+    "A": "step1250",
+    "B": "candidate"
+  },
+  "blind-11": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-12": {
+    "A": "step1250",
+    "B": "candidate"
+  },
+  "blind-13": {
+    "A": "step1250",
+    "B": "candidate"
+  },
+  "blind-14": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-15": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-16": {
+    "A": "step1250",
+    "B": "candidate"
+  },
+  "blind-17": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-18": {
+    "A": "step1250",
+    "B": "candidate"
+  },
+  "blind-19": {
+    "A": "candidate",
+    "B": "step1250"
+  },
+  "blind-20": {
+    "A": "candidate",
+    "B": "step1250"
+  }
+}

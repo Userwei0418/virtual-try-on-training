@@ -15,6 +15,7 @@ from training.archive import sha256, write_json
 
 
 BASELINE = Path("artifacts_archive/v40/checkpoints/fashn_v15_fast_lora.safetensors")
+FAST_ADAPTER = Path("artifacts_archive/v60/checkpoints/fashn_v15_fast_lora_m5_576x384.safetensors")
 ENV = {**os.environ, "OMP_NUM_THREADS": "2"}
 
 
@@ -42,17 +43,19 @@ def start_server(command, log):
                                 start_new_session=True, env=ENV)
 
 
-def verify_startup(adapter, web, backend):
+def verify_startup(adapter, web, backend, *, rope_scale=1.):
     expected = sha256(adapter)
     deadline = monotonic()+100
-    while monotonic() < deadline and web.poll() is None and backend.poll() is None:
+    while monotonic() < deadline and (web is None or web.poll() is None) and backend.poll() is None:
         try:
             with urlopen("http://127.0.0.1:8768/", timeout=2) as response:
                 html = response.read().decode()
             with urlopen("http://127.0.0.1:8769/health", timeout=2) as response:
                 health = json.load(response)
             if ("data-garment-picker=\"enabled\"" in html and health["ready"] and health["live_mirror"]
-                    and not health["keyframe_warming"] and health["lora_sha256"] == expected):
+                    and not health["keyframe_warming"] and health["lora_sha256"] == expected
+                    and health["keyframe_canvas_hw"] == [576, 384]
+                    and health.get("keyframe_mlx_rope_scale", 1.) == rope_scale):
                 return health
         except (URLError, TimeoutError):
             pass
@@ -60,12 +63,21 @@ def verify_startup(adapter, web, backend):
     raise RuntimeError("Frontend and MLX adapter did not become healthy after restart")
 
 
-def serve(adapter, logs):
-    stop_server(8768, "http.server 8768")
+def serve(adapter, logs, *, backend_only=False):
+    web = None
+    if not backend_only:
+        stop_server(8768, "http.server 8768")
     stop_server(8769, "engine.realtime_v30 --port 8769")
-    web = start_server([sys.executable, "-m", "http.server", "8768", "--bind", "127.0.0.1", "--directory", "dist"], logs / "web.log")
-    backend = start_server(["bash", "engine/run_local_tryon.sh", "serve", "8769", str(adapter)], logs / "mlx.log")
-    return verify_startup(adapter, web, backend)
+    if not backend_only:
+        web = start_server([sys.executable, "-m", "http.server", "8768", "--bind", "127.0.0.1", "--directory", "dist"], logs / "web.log")
+    if adapter == FAST_ADAPTER:
+        profile = ["--fast-canvas", "8769"]
+    elif adapter == BASELINE:
+        profile = ["--rollback", "8769"]
+    else:
+        profile = ["candidate", "8769", str(adapter)]
+    backend = start_server(["bash", "engine/run_local_tryon.sh", *profile], logs / "mlx.log")
+    return verify_startup(adapter, web, backend, rope_scale=1.5 if adapter == FAST_ADAPTER else 1.)
 
 
 def chrome(report, log):
@@ -82,13 +94,15 @@ def chrome(report, log):
 def restore(args):
     args.output.mkdir(parents=True, exist_ok=True)
     args.logs.mkdir(parents=True, exist_ok=True)
-    initial = args.adapter
+    initial = FAST_ADAPTER if args.fast_canvas else args.adapter
+    if args.fast_canvas and not initial.is_file():
+        raise FileNotFoundError(initial)
     failures = []
-    selection = list(dict.fromkeys([args.adapter, BASELINE]))
+    selection = list(dict.fromkeys([initial, BASELINE]))
     for adapter in selection:
         label = "step1250" if adapter == BASELINE else "candidate"
         try:
-            health = serve(adapter, args.logs)
+            health = serve(adapter, args.logs, backend_only=args.backend_only)
             write_json(args.output / f"{label}-health.json", health)
             if not chrome(args.output / f"{label}-chrome-five-switches.json", args.logs / f"{label}-chrome.log"):
                 raise RuntimeError("Foreground Chrome five-switch gate missed")
@@ -104,7 +118,10 @@ def restore(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--adapter", type=Path, default=BASELINE)
+    adapters = cli.add_mutually_exclusive_group()
+    adapters.add_argument("--adapter", type=Path, default=BASELINE)
+    adapters.add_argument("--fast-canvas", action="store_true", help="Load the approved fast-canvas adapter with RoPE 1.5")
+    cli.add_argument("--backend-only", action="store_true", help="Keep the frontend running during the reload")
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--logs", type=Path, required=True)
     restore(cli.parse_args())

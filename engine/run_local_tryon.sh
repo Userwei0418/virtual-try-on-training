@@ -4,23 +4,61 @@ cd "$(dirname "$0")/.."
 
 port=${2:-8769}
 baseline=artifacts_archive/v40/checkpoints/fashn_v15_fast_lora.safetensors
+fast_adapter=artifacts_archive/v60/checkpoints/fashn_v15_fast_lora_m5_576x384.safetensors
+baseline_sha=84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816
+fast_sha=f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29
 adapter=${3:-$baseline}
 profile=${1:-serve}
+expected_sha=
+if [[ "$profile" == serve ]]; then
+    if [[ $# -ge 3 ]]; then
+        profile=candidate
+    else
+        profile=--fast-canvas
+    fi
+fi
+local_settings=(--local-backend mlx --keyframe-steps 3 --prepare-local-on-start
+    --garment-library data/garments_v60 --garment-matting .cache/v60/birefnet-lite.onnx
+    --hybrid-official --mlx-cache-limit-mib 512)
 case $profile in
-    serve|candidate)
-        set -- --local-backend mlx --fast-canvas --keyframe-steps 3 --prepare-local-on-start \
-            --garment-library data/garments_v60 --garment-matting .cache/v60/birefnet-lite.onnx \
-            --hybrid-official --mlx-cache-limit-mib 512
+    candidate)
+        set -- "${local_settings[@]}" --fast-canvas
+        ;;
+    --fast-canvas)
+        adapter=$fast_adapter
+        expected_sha=$fast_sha
+        set -- "${local_settings[@]}" --fast-canvas --mlx-rope-scale 1.5
+        ;;
+    --native)
+        adapter=$baseline
+        expected_sha=$baseline_sha
+        set -- "${local_settings[@]}"
+        ;;
+    --rollback)
+        adapter=$baseline
+        expected_sha=$baseline_sha
+        set -- "${local_settings[@]}" --fast-canvas
         ;;
     rollback)
         adapter=$baseline
+        expected_sha=$baseline_sha
         set --
         ;;
     *)
-        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|rollback] [port] [adapter]' >&2
+        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|--fast-canvas|--native|--rollback|rollback] [port] [adapter]' >&2
         exit 2
         ;;
 esac
 
-test -s "$adapter"
+if ! test -s "$adapter"; then
+    printf 'Adapter unavailable: %s\n' "$adapter" >&2
+    exit 1
+fi
+if [[ -n "$expected_sha" ]]; then
+    read -r actual_sha _ < <(shasum -a 256 "$adapter")
+    if [[ "$actual_sha" != "$expected_sha" ]]; then
+        printf 'Unexpected adapter checksum: %s\n' "$adapter" >&2
+        exit 1
+    fi
+fi
 exec .venv/bin/python -u -m engine.realtime_v30 --port "$port" --livemirror-standalone --lora "$adapter" "$@"

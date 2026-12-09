@@ -1,0 +1,43 @@
+{
+  "metric_reference": "flat-lay garment crop",
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "candidate_rope_scale": 1.5,
+  "comparisons": {
+    "step1250": {
+      "pairs": 20,
+      "measurable_pairs": 20,
+      "baseline_garment_lpips": 0.5780359506607056,
+      "candidate_garment_lpips": 0.5930991172790527,
+      "median_paired_delta": 0.014807641506195068,
+      "candidate_lpips_wins": 6
+    },
+    "step1250_matched": {
+      "pairs": 20,
+      "measurable_pairs": 20,
+      "baseline_garment_lpips": 0.6086186766624451,
+      "candidate_garment_lpips": 0.5930991172790527,
+      "median_paired_delta": -0.011005997657775879,
+      "candidate_lpips_wins": 12
+    }
+  },
+  "by_mode": {
+    "step1250": {
+      "median_model_seconds": 3.628455854486674,
+      "nonzero_face_alpha": 0,
+      "nonzero_top_black_wedge": 0
+    },
+    "candidate": {
+      "median_model_seconds": 3.588325020391494,
+      "nonzero_face_alpha": 0,
+      "nonzero_top_black_wedge": 0
+    },
+    "step1250_matched": {
+      "median_model_seconds": 2.737048187525943,
+      "nonzero_face_alpha": 0,
+      "nonzero_top_black_wedge": 0
+    }
+  }
+}

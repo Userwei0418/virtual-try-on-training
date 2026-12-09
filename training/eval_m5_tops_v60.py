@@ -67,12 +67,12 @@ def aggregate(rows):
             "strong_structure_failures": sum(bool(row["structure_failures"]) for row in rows)}
 
 
-def model_and_preprocessor(args, garment, canvas, adapter):
+def model_and_preprocessor(args, garment, canvas, adapter, *, rope_scale=1.):
     _, pose, _ = upstream(str(args.source))
     parser = SemanticParser()
     prep = HybridConditioner(parser, local_pose_detector(pose, args.weights), str(args.source))
     runtime = MlxFashn(args.weights, garment, str(args.source), lora=adapter, load_pose_detector=False,
-                       shape=canvas, cache_limit_mib=768)
+                       shape=canvas, cache_limit_mib=768, rope_scale=rope_scale)
     return runtime, prep, parser
 
 
@@ -108,7 +108,7 @@ def eval_dev(args, jobs):
     if cached_native:
         parser = SemanticParser()
     else:
-        runtime, prep, parser = model_and_preprocessor(args, default, shape, args.adapter)
+        runtime, prep, parser = model_and_preprocessor(args, default, shape, args.adapter, rope_scale=args.rope_scale)
     results = []
     for name, row, _, garment_path in jobs:
         reference = reference_root / name
@@ -125,6 +125,8 @@ def eval_dev(args, jobs):
             receipt = read(receipt_path)
             if (receipt["adapter_sha256"] != adapter_hash or receipt["canvas_hw"] != list(shape)
                     or receipt.get("steps", 3) != args.steps
+                    or receipt.get("rope_scale", 1.) != args.rope_scale
+                    or receipt.get("preserve_hem", False) != args.preserve_hem
                     or receipt["teacher_raw_sha256"] != teacher_receipt["raw_sha256"]):
                 raise ValueError(f"Cached eval has different provenance: {receipt_path}")
         else:
@@ -146,8 +148,8 @@ def eval_dev(args, jobs):
                 points = np.load(reference / "source-pose33.npy", allow_pickle=False)
                 # Keep the held-out reference conditioning fixed across adapters.
                 case = prep.prepare(rgb, points, row["garment_category"], known_outerwear=metadata["known_old_outerwear"],
-                                    preserve_hem=False)
-                if list(case["roi"]) != teacher_receipt["roi_ltrb"]:
+                                    preserve_hem=args.preserve_hem)
+                if not args.preserve_hem and list(case["roi"]) != teacher_receipt["roi_ltrb"]:
                     raise ValueError(f"Teacher and student ROI differ for {name}")
                 roi, model_seconds, condition = generate(runtime, prep, case, cloth, row["seed"], shape, steps=args.steps)
                 if shape == NATIVE and condition != teacher_receipt["conditioning_sha256"]:
@@ -156,7 +158,8 @@ def eval_dev(args, jobs):
                 maps = sized_maps(parser(raw), source.size)
                 final, _, _, qc = composite_for_reference("R4" if case["contour_erasure"] else "R1", case, raw, roi, parser, maps)
                 structure = garment_shape(case, sized_maps(parser(final), source.size), row["garment_category"])
-            receipt = {"name": name, "category": row["garment_category"], "seed": row["seed"], "canvas_hw": shape, "steps": args.steps,
+            receipt = {"name": name, "category": row["garment_category"], "seed": row["seed"], "canvas_hw": shape,
+                       "steps": args.steps, "rope_scale": args.rope_scale, "preserve_hem": args.preserve_hem,
                        "adapter_sha256": adapter_hash, "teacher_raw_sha256": teacher_receipt["raw_sha256"],
                        "conditioning_sha256": condition, "model_seconds": model_seconds,
                        "face_alpha": qc["face_alpha"], "top_black_wedge_pixels": qc["top_black_wedge_pixels"],
@@ -173,6 +176,7 @@ def eval_dev(args, jobs):
                 mx.clear_cache()
         results.append(receipt)
         write_json(args.output / "metrics.json", {"canvas_hw": shape, "adapter_sha256": adapter_hash, "steps": args.steps,
+            "rope_scale": args.rope_scale, "preserve_hem": args.preserve_hem,
             "complete": len(results) == len(jobs), "aggregate_median": aggregate(results), "cases": results})
         print(f"{args.canvas} {name}: LPIPS {receipt['lpips']:.4f} in {receipt['model_seconds']:.2f}s", flush=True)
     for first in range(0, len(jobs), 6):
@@ -187,10 +191,14 @@ if __name__ == "__main__":
     cli.add_argument("--canvas", choices=tuple(CANVASES), required=True)
     cli.add_argument("--adapter", type=Path, default=BASELINE)
     cli.add_argument("--steps", type=int, choices=(3, 4), default=3)
+    cli.add_argument("--rope-scale", type=float, choices=(1., 1.5), default=1.)
+    cli.add_argument("--preserve-hem", action="store_true", help="Use the current serving ROI with the frozen comparison region")
     for name, path in {"weights": ".cache/v4-fashn-weights", "source": ".cache/fashn-src/src/fashn_vton",
                        "archive": "artifacts_archive/v60", "garments": "data/garments_v60", "people": "artifacts_archive/v53"}.items():
         cli.add_argument(f"--{name}", type=Path, default=Path(path))
     args = cli.parse_args()
+    if args.canvas == "native" and (args.rope_scale != 1. or args.preserve_hem):
+        cli.error("The pinned native comparison uses its original ROI and RoPE 1.0")
     config = SimpleNamespace(group="dev", archive=args.archive, people=args.people, garments=args.garments)
     dev = fixtures(config, read_lines(args.archive / PLAN))
     eval_dev(args, dev)

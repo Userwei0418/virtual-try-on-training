@@ -653,3 +653,26 @@ Hybrid 默认覆盖下摆，可靠髋点下给推理 ROI 留 0.50 倍肩宽，�
 保留下摆的取景使 dev-05/11/16 的 ROI 到达原图底边，三张原来的紫色横条均消失。dev-05 仍有原始生成中的衣料与手臂变形。train-002 的旧衣残留指标从 15.88% 降到 5.09%，下摆仍有白色和深色碎片。四张脸部 alpha 均为 0。 [下摆对照](artifacts_archive/v60/m5-tops-reclaim-20261209/hem-check/hem-regression.jpg)
 
 前台 Chrome 720p 回放五次换衣共 0 张旧衣帧，上传选衣到上屏 5.42 秒，四次缓存换衣 4.15–4.65 秒。首帧 5.94 秒。显示均值 29.75 FPS、最慢五秒 29.2 FPS。神经更新最慢五秒 20.6 FPS。 [Chrome 实测](artifacts_archive/v60/m5-tops-reclaim-20261209/release/step1250-chrome-five-switches.json)
+
+### M5 双尺寸适配器验证
+
+固定原生 864×576 使用 Step-1250 和 RoPE 1.0。本机独立端口实际预热并核对了原生画布、权重 SHA-256 和 RoPE。快速画布候选单独审核。历史 MLX 快速评测实际使用 RoPE 1.0，因此使用当前保留下摆的 ROI 和 RoPE 1.5 重跑了 18 对。300 步 LPIPS 0.32742、ΔE00 6.739。400 步 LPIPS 0.32615、ΔE00 6.687，视觉相近且 dev-12 手肘边界略干净，选它进入盲测。 [开发集对照](artifacts_archive/v60/evaluations/dual-adapters/dev-compare-2.jpg)
+
+锁定 20 对 CC-BY-2.0 来源人物与未见服饰，重复使用相同取景、商品图和随机种子，另外 24 件服饰封存。400 步在匿名视觉对照中优于当前 Step-1250 15 对、落后 1 对、持平 4 对，两组脸部 alpha 均为零。盲测 LPIPS 以商品图衣片为参考，开发集 LPIPS 的参考是 Teacher 渲染。 [匿名视觉对照](artifacts_archive/v60/evaluations/dual-adapters/blind/visual-1.jpg) · [逐对记录](artifacts_archive/v60/evaluations/dual-adapters/blind/visual-review.json)
+
+| 576×384 盲测配置 | 衣料 LPIPS 中位数 |
+|---|---:|
+| 切换前 Step-1250，RoPE 1.0 | 0.57804 |
+| Update-400，RoPE 1.5 | 0.59310 |
+| Step-1250，RoPE 1.5 对照 | 0.60862 |
+| Update-400，RoPE 1.0 诊断 | 0.58698 |
+
+400 步在匹配 RoPE 1.5 的配对中改善了衣片距离，仍高于实际线上 Step-1250 的数值。1.0 诊断复用已揭盲的同一批样本，衣料 LPIPS 也高于线上基线。初次自动评审按这项数值保留了 Step-1250。后续人工签核的依据见下节。 [盲测指标](artifacts_archive/v60/evaluations/dual-adapters/blind/paired-metrics.json) · [位置网格诊断](artifacts_archive/v60/evaluations/dual-adapters/diagnostic-rope-1/paired-metrics.json) · [原生启动验证](artifacts_archive/v60/evaluations/dual-adapters/native-smoke.json)
+
+#### Update-400 人工签核与上线
+
+用户根据 20 对匿名视觉比对的 15 胜、1 负、4 平和零脸部覆盖批准 400 步。直接拿平铺商品图与穿着衣片计算 LPIPS，缺少位置与遮挡对齐，可能把画在餐桌或头盔上的衣料当作保真。blind-04 保护了餐盘与餐桌，但衣料 LPIPS 从 0.56506 升到 0.67101。blind-06 消除了两道假腰线，视觉与衣料 LPIPS 同向改善，0.55646 降到 0.50164。因此相对旧线上配置的未对齐衣料 LPIPS 仍保留为诊断，发布由此次人工视觉签核放行。同一组 18 件开发服饰及 Teacher 参考上的原始画面 LPIPS 从 0.38636 降至 0.32615，下降 15.6%。该前后比较包含 RoPE 和下摆取景的变化。两边都用 RoPE 1.5 的盲测中，衣料 LPIPS 从 0.60862 降至 0.59310。 24 件留出服饰继续封存。 [视觉复核](artifacts_archive/v60/evaluations/dual-adapters/blind/visual-review.json) · [签核记录](artifacts_archive/v60/evaluations/dual-adapters/manual-promotion.json)
+
+默认快速模式在 576×384、RoPE 1.5 下加载 Update-400 EMA，权重 SHA-256 为 `f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29`。本机使用三步 MLX，缓存上限 512 MiB，Hybrid 保留下摆取景。只重启 8769，原生与回滚保留 Step-1250 和 RoPE 1.0。 [运行回执](artifacts_archive/v60/evaluations/dual-adapters/release/runtime.json)
+
+前台 Chrome 720p 回放中，首个神经关键帧 6.77 秒，稳态关键帧间隔中位 8.04 秒。一次上传换衣 5.67 秒，四次样衣库切换 5.72–8.54 秒，旧衣帧 0。显示平均 29.13 FPS，最慢五秒 27.8 FPS。有效试衣更新平均 24.19 FPS，最慢五秒 21.6 FPS。 [Chrome 实测](artifacts_archive/v60/evaluations/dual-adapters/release/candidate-chrome-five-switches.json)

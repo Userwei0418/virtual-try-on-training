@@ -394,7 +394,7 @@ class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
                  coreml_cache=Path(".cache/fashn-coreml"), *, anchor_near_top=False, remote_timeout=None,
                  native_webcam=False, agnostic_mode=None, steps=None, warm_on_start=False,
-                 hybrid_official=False, mlx_cache_limit_mib=None):
+                 hybrid_official=False, mlx_cache_limit_mib=None, mlx_rope_scale=1.):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
@@ -404,11 +404,14 @@ class KeyframeRenderer:
         self.warm_on_start = warm_on_start
         self.hybrid_official = hybrid_official
         self.mlx_cache_limit_mib = mlx_cache_limit_mib
+        self.mlx_rope_scale = mlx_rope_scale
         self.garment_category = None
         if hybrid_official and (device != "mlx" or remote_url):
             raise ValueError("Hybrid Official rendering uses the local MLX runtime")
-        if device == "mlx" and (shape != (576, 384) or native_webcam or agnostic_mode):
-            raise ValueError("MLX LiveMirror uses the 576×384 legacy Fast-LoRA canvas")
+        if device == "mlx" and (shape not in ((576, 384), (864, 576)) or native_webcam or agnostic_mode):
+            raise ValueError("MLX LiveMirror supports the fast and portrait canvases")
+        if mlx_rope_scale != 1. and (device != "mlx" or shape != (576, 384) or mlx_rope_scale != 1.5 or remote_url):
+            raise ValueError("MLX RoPE 1.5 requires the local 576×384 fast canvas")
         if agnostic_mode not in (None, "v53") or (agnostic_mode and (native_webcam or anchor_near_top)):
             raise ValueError("V5.3 agnostic generation needs centered conditioning")
         if native_webcam and (anchor_near_top or shape is not None or device == "coreml"):
@@ -584,8 +587,9 @@ class KeyframeRenderer:
         if self.device == "mlx":
             from engine.fashn_mlx import MlxFashn
 
-            net = MlxFashn(self.base_weights, cloth, self.source, lora=self.lora, cooperative=True,
-                           hybrid_official=self.hybrid_official, cache_limit_mib=self.mlx_cache_limit_mib)
+            net = MlxFashn(self.base_weights, cloth, self.source, lora=self.lora, cooperative=True, shape=self.shape,
+                           hybrid_official=self.hybrid_official, cache_limit_mib=self.mlx_cache_limit_mib,
+                           rope_scale=self.mlx_rope_scale)
             self.settings, self.loaded_lora_sha256 = net.settings, sha256(self.lora)
         elif self.device == "coreml":
             from engine.fashn_coreml import FashnCoreML

@@ -1,0 +1,129 @@
+{
+  "checkpoint_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "files": {
+    "artifacts_archive/v60/checkpoints/fashn_v15_fast_lora_m5_576x384.safetensors": {
+      "sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "bytes": 87839872
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/MANIFEST.json": {
+      "sha256": "54f8e7216735001a2acaa8c7fc38ff8187fc7c75e634bfc2d8592812d67cf0c2",
+      "bytes": 3316
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/assignments.jsonl": {
+      "sha256": "8bbd3f8f5bdb5a046219ce8cf23b69b18afd387b7ae80875168ab779c68868fe",
+      "bytes": 20001
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/blind-choices.json": {
+      "sha256": "ceba95efd0cae4907b21ac5d5b21d4ec800fe63fa8720304afe2898827054f06",
+      "bytes": 2921
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/blind-orientation.json": {
+      "sha256": "1aded8a407d6127651802ca5bfcdd9f98df200840b541037248acbbe29da9e98",
+      "bytes": 1263
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/metrics.json": {
+      "sha256": "70a1f3e4c90b1af61845088b7944d6346a009bbe223c73649d6a42bdaa1e61ad",
+      "bytes": 134267
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/paired-metrics.json": {
+      "sha256": "519fee33ed9a5633b1101e50946d7bc51680ff3048571b037215a928015f0a10",
+      "bytes": 1125
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/split.json": {
+      "sha256": "1853563b0f54f532841e52419f88be7add2e7862233578a5129153eb71954dcf",
+      "bytes": 131
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/visual-1.jpg": {
+      "sha256": "d97caca6045396d9059ab9db965e288fe5783ac7bb8fc5534f530663aa99c8a0",
+      "bytes": 290731
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/visual-2.jpg": {
+      "sha256": "438f590d0b4aef24aaf9c882810f93803128f78ca0b823194cc7260b88852461",
+      "bytes": 362859
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/visual-3.jpg": {
+      "sha256": "3f4abcca1039d70a7e479c9c7a8283b1c91f96e799ff7bef157b86a1c501bd06",
+      "bytes": 415747
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/visual-4.jpg": {
+      "sha256": "7cd90ac7f62bd8ea3dd6f74ad5470dd569a16bad1e32a91588a01a3322da5921",
+      "bytes": 300799
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/visual-5.jpg": {
+      "sha256": "568cb8020cc0fcd9ad4355e75da4d5c27a5c77457920a9147c2a9519193d5098",
+      "bytes": 294592
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/blind/visual-review.json": {
+      "sha256": "cd20013d21e8d5b68539f08003d238a4adfc7b64a5bbf7c1e0f6dbecd4a9f26f",
+      "bytes": 4014
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/decision.json": {
+      "sha256": "a06913d92286955604bf79c9bf316845b155ad8af356cee253191edd33ddd004",
+      "bytes": 1168
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/dev-compare-1.jpg": {
+      "sha256": "7e349c0f802133f9a5fa75804443c0350ae1d93789d862e26dd4f55d0b96af9c",
+      "bytes": 236164
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/dev-compare-2.jpg": {
+      "sha256": "0315c2150d38a3e983a9e20ea95b8a33fdb2c53ef0e8dde6eea3617043b8f12c",
+      "bytes": 226423
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/dev-compare-3.jpg": {
+      "sha256": "c7b1c4be1a43123cfe673e775b9920817f814f4f3e3fcbe78ba08bbc270d3383",
+      "bytes": 282989
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/diagnostic-rope-1/metrics.json": {
+      "sha256": "7f8a99b2c74853df8fcd96a62f2d08a8d616e4bc9b26f3c4ae7a47cedd63ec0d",
+      "bytes": 90442
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/diagnostic-rope-1/paired-metrics.json": {
+      "sha256": "c20ccae15ed1fa4b0a8d15dec3685aedfd6f95281c9e4886897bcc933846abcc",
+      "bytes": 707
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/diagnostic-rope-1/selection.json": {
+      "sha256": "7352faf5990a02ff3d5e696cb77c253e0cc89a81a3dcba9f9ce94be585ae0ab8",
+      "bytes": 769
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/manual-promotion.json": {
+      "sha256": "699a62cb8048dffd40599cb22afe86c09a8fd1757ae9a5623cf7ac903adf9279",
+      "bytes": 865
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/native-smoke.json": {
+      "sha256": "3fd528a9f3dc75b2a11793489635f33591863d1f38b66842ed94999c9f1527b3",
+      "bytes": 718
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/posed-dev/0300/metrics.json": {
+      "sha256": "966e1df66ce76a9eb6439423eceacf279a53563760f7e91cdbd69aba670e9195",
+      "bytes": 18738
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/posed-dev/0400/metrics.json": {
+      "sha256": "4733a118aa1323aa8f48331db6755f32352c61c5da7483d60b0303942b5e4a87",
+      "bytes": 18739
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/release/before.json": {
+      "sha256": "1a3c1c73ccc8f9cd1f891bb66e01030769cb2cf29cdefaf2f3377a159e18d6ad",
+      "bytes": 767
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/release/candidate-chrome-five-switches.json": {
+      "sha256": "efa8b98ac3e1910bc6c351d74f089146e052223945e504e3f56728f62db89c78",
+      "bytes": 35148
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/release/candidate-health.json": {
+      "sha256": "e931d7ece9d6dcf22126a03567970e93e86f44f417c9f287ca4cd2c82db199b4",
+      "bytes": 653
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/release/release.json": {
+      "sha256": "f0ddf862bf72df9c3887013864520c9ff5c23dc62a17382a62e279bffbbe77fa",
+      "bytes": 264
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/release/runtime.json": {
+      "sha256": "63a6e139a4b75af69ae6a5ecefe474aff5f501389f93bfb630d36361ed4e3d54",
+      "bytes": 1018
+    },
+    "artifacts_archive/v60/evaluations/dual-adapters/selection.json": {
+      "sha256": "9a8ca00212928f1a51803be52ec94952da5bc78e0ab29dd4ad27602145ebd832",
+      "bytes": 776
+    }
+  }
+}

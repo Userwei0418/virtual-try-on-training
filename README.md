@@ -6,7 +6,7 @@
 
 V4.3.1 LiveMirror 异步生成 FASHN VTON v1.5 关键帧。M5 优先使用 MLX，也支持 PyTorch MPS。已有远程 CUDA worker 时可以显式连接。浏览器保留 720p 原视频，使用 MediaPipe 姿态、局部光流、RGBA 遮挡和前后关键帧过渡追踪衣服。30 FPS 是光流显示目标。独立 M5 回放实测显示 29.19 FPS，试衣更新平均 27.33 FPS，最慢五秒 22.60 FPS。
 
-V6.0 样衣接口按图片哈希缓存服饰条件。浏览器复用姿态 Worker，以服饰会话隔离旧帧。严格符合纯色棚拍条件的图片使用快速去背，复杂背景走本机 BiRefNet。本机加载 Step-1250 并重启服务。前台 Chrome 720p 回放五次换衣共 0 张旧衣帧，上传选衣到上屏 5.42 秒，四次缓存换衣 4.15–4.65 秒。首帧 5.94 秒。显示均值 29.75 FPS、最慢五秒 29.2 FPS。神经更新最慢五秒 20.6 FPS。 [Chrome 实测](artifacts_archive/v60/m5-tops-reclaim-20261209/release/step1250-chrome-five-switches.json)
+V6.0 样衣接口按图片哈希缓存服饰条件。浏览器复用姿态 Worker，以服饰会话隔离旧帧。严格符合纯色棚拍条件的图片使用快速去背，复杂背景走本机 BiRefNet。本机快速模式加载 Update-400。前台 Chrome 720p 回放中，首个神经关键帧 6.77 秒，稳态关键帧间隔中位 8.04 秒。一次上传换衣 5.67 秒，四次样衣库切换 5.72–8.54 秒，旧衣帧 0。显示平均 29.13 FPS，最慢五秒 27.8 FPS。有效试衣更新平均 24.19 FPS，最慢五秒 21.6 FPS。 [Chrome 实测](artifacts_archive/v60/evaluations/dual-adapters/release/candidate-chrome-five-switches.json)
 
 ## M5 启动
 
@@ -19,11 +19,13 @@ V6.0 样衣接口按图片哈希缓存服饰条件。浏览器复用姿态 Worke
 ```
 
 ```sh
-bash engine/run_local_tryon.sh serve 8769
+bash engine/run_local_tryon.sh --fast-canvas 8769
 curl -fsS http://127.0.0.1:8769/health
 ```
 
-`serve` 使用本机 MLX、576×384、三步 Step-1250、Hybrid Official 条件和 512 MiB MLX 缓存上限。恢复 V4.3.1 配置时，先结束该端口现有进程，再执行 `bash engine/run_local_tryon.sh rollback 8769`。已存在可访问的 CUDA worker 时，可用 `.venv/bin/python -m engine.realtime_v30 --port 8769 --livemirror-standalone --remote-gpu-url http://127.0.0.1:8781` 连接。此命令只连接已有 worker。
+`serve` 和 `--fast-canvas` 默认从 [已签核的 Update-400 权重](artifacts_archive/v60/checkpoints/fashn_v15_fast_lora_m5_576x384.safetensors) 加载 576×384、RoPE 1.5、三步 MLX，设 512 MiB MLX 缓存上限并保留下摆取景。`--native` 加载 Step-1250、864×576、RoPE 1.0。先结束当前后端再用 `--rollback` 恢复 Step-1250 快速模式。旧版 V4.3.1 启动入口为 `rollback`。
+
+用户根据 20 对匿名视觉比对的 15 胜、1 负、4 平和零脸部覆盖批准 400 步。直接拿平铺商品图与穿着衣片计算 LPIPS，缺少位置与遮挡对齐，可能把画在餐桌或头盔上的衣料当作保真。blind-04 保护了餐盘与餐桌，但衣料 LPIPS 从 0.56506 升到 0.67101。blind-06 消除了两道假腰线，视觉与衣料 LPIPS 同向改善，0.55646 降到 0.50164。因此相对旧线上配置的未对齐衣料 LPIPS 仍保留为诊断，发布由此次人工视觉签核放行。同一组 18 件开发服饰及 Teacher 参考上的原始画面 LPIPS 从 0.38636 降至 0.32615，下降 15.6%。该前后比较包含 RoPE 和下摆取景的变化。两边都用 RoPE 1.5 的盲测中，衣料 LPIPS 从 0.60862 降至 0.59310。 [匿名视觉复核](artifacts_archive/v60/evaluations/dual-adapters/blind/visual-review.json) · [签核记录](artifacts_archive/v60/evaluations/dual-adapters/manual-promotion.json)
 
 ## 本机回放与测试
 

@@ -1,0 +1,131 @@
+{
+  "reviews": [
+    {
+      "name": "blind-01",
+      "choice": "A",
+      "reason": "Both lose the short-sleeve outline; A retains the jeans contour and has less black spread below the tee.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-02",
+      "choice": "tie",
+      "reason": "Both strip away the podium and create a translucent hem and belly band.",
+      "preferred": "tie"
+    },
+    {
+      "name": "blind-03",
+      "choice": "B",
+      "reason": "Cleaner tank neckline and fewer white blobs on the chest.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-04",
+      "choice": "A",
+      "reason": "The dining table and dishes stay visible; B spreads plaid across the foreground.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-05",
+      "choice": "A",
+      "reason": "Both fail the close framing, but A covers substantially less of the helmet.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-06",
+      "choice": "A",
+      "reason": "Natural sweater hem without the two false pale bands.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-07",
+      "choice": "B",
+      "reason": "Less grey spread onto the rail and cleaner crossed-arm silhouette; both retain the old lower coat.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-08",
+      "choice": "A",
+      "reason": "Less dotted leakage onto the lectern; neither render preserves the full hand detail.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-09",
+      "choice": "A",
+      "reason": "The guitar body and bridge remain clearer; B has a big dark hem patch.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-10",
+      "choice": "tie",
+      "reason": "Both approximate the navy top but redraw the held object and underlying skirt.",
+      "preferred": "tie"
+    },
+    {
+      "name": "blind-11",
+      "choice": "tie",
+      "reason": "Both remove most of the guitar and fail to reproduce the polo collar.",
+      "preferred": "tie"
+    },
+    {
+      "name": "blind-12",
+      "choice": "tie",
+      "reason": "Both leave a loose sleeved baseball silhouette despite a sleeveless target.",
+      "preferred": "tie"
+    },
+    {
+      "name": "blind-13",
+      "choice": "B",
+      "reason": "Red hem continues across the waist without the exposed light patch.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-14",
+      "choice": "A",
+      "reason": "Cake and plate remain more legible; both lose the requested chest lettering.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-15",
+      "choice": "A",
+      "reason": "Less false black waist and hand-obscuring cloth, while still losing sweater pockets.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-16",
+      "choice": "B",
+      "reason": "Whiter, more coherent shirt front and a clearer opening at the upper chest.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-17",
+      "choice": "A",
+      "reason": "Fewer rectangular bands on the surroundings below the red top.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-18",
+      "choice": "A",
+      "reason": "Both incorrectly add long sleeves; A avoids the bare midriff and broad armhole hole.",
+      "preferred": "step1250"
+    },
+    {
+      "name": "blind-19",
+      "choice": "A",
+      "reason": "Original car hood and hands remain more coherent; B extends black cloth onto the car.",
+      "preferred": "candidate"
+    },
+    {
+      "name": "blind-20",
+      "choice": "A",
+      "reason": "Long sleeves better match the reference, without the distracting white waist patch.",
+      "preferred": "candidate"
+    }
+  ],
+  "counts": {
+    "candidate": 15,
+    "tie": 4,
+    "step1250": 1
+  },
+  "review_order_sha256": "1aded8a407d6127651802ca5bfcdd9f98df200840b541037248acbbe29da9e98",
+  "masked_review_sha256": "ceba95efd0cae4907b21ac5d5b21d4ec800fe63fa8720304afe2898827054f06"
+}

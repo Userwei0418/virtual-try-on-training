@@ -12,7 +12,7 @@ from PIL import Image
 import torch
 
 from training.fashn_v15 import (BASE_SHA256, FAST, NATIVE, GARMENT_CACHE_SIZE, FashnV15, check_keyframe_cancelled,
-                              fit_canvas, garment_identity, pack_noise, upstream)
+                              fit_canvas, garment_identity, native_rope_grid, pack_noise, upstream)
 
 HIDDEN = 1280
 HEADS = 10
@@ -45,10 +45,11 @@ class MlxFashn:
     zero_padded_condition = FashnV15.zero_padded_condition
 
     def __init__(self, weights, garment, source, *, lora=None, cooperative=False, load_pose_detector=True, shape=FAST,
-                 dtype=mx.float16, hybrid_official=False, cache_limit_mib=None, base_weights=None):
+                 dtype=mx.float16, hybrid_official=False, cache_limit_mib=None, base_weights=None, rope_scale=1.):
         if shape not in (FAST, NATIVE):
             raise ValueError(f"Unsupported FASHN canvas {shape}")
         self.shape = shape
+        self.rope_scale = rope_scale
         self.dtype = dtype
         self.cooperative = cooperative
         self.pad_mode = "legacy"
@@ -66,6 +67,7 @@ class MlxFashn:
             self.hybrid = HybridConditioner(None, self.detector, source)
         self.draw_pose = pose.draw_pose
         _, position_ids = modules.prepare(torch.zeros(1, 1, self.height, self.width))
+        position_ids = native_rope_grid(position_ids, self.shape, PATCH, rope_scale)
         embedding = modules.EmbedND(dim=128, theta=10000, axes_dim=(16, 56, 56))
         if base_weights is None:
             self.weights = {name: data.astype(self.dtype) for name, data in mx.load(str(weights / "model.safetensors")).items()}

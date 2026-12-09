@@ -1,0 +1,96 @@
+{
+  "files": {
+    "decision.json": {
+      "sha256": "a06913d92286955604bf79c9bf316845b155ad8af356cee253191edd33ddd004",
+      "bytes": 1168
+    },
+    "selection.json": {
+      "sha256": "9a8ca00212928f1a51803be52ec94952da5bc78e0ab29dd4ad27602145ebd832",
+      "bytes": 776
+    },
+    "native-smoke.json": {
+      "sha256": "3fd528a9f3dc75b2a11793489635f33591863d1f38b66842ed94999c9f1527b3",
+      "bytes": 718
+    },
+    "dev-compare-1.jpg": {
+      "sha256": "7e349c0f802133f9a5fa75804443c0350ae1d93789d862e26dd4f55d0b96af9c",
+      "bytes": 236164
+    },
+    "dev-compare-2.jpg": {
+      "sha256": "0315c2150d38a3e983a9e20ea95b8a33fdb2c53ef0e8dde6eea3617043b8f12c",
+      "bytes": 226423
+    },
+    "dev-compare-3.jpg": {
+      "sha256": "c7b1c4be1a43123cfe673e775b9920817f814f4f3e3fcbe78ba08bbc270d3383",
+      "bytes": 282989
+    },
+    "posed-dev/0300/metrics.json": {
+      "sha256": "966e1df66ce76a9eb6439423eceacf279a53563760f7e91cdbd69aba670e9195",
+      "bytes": 18738
+    },
+    "posed-dev/0400/metrics.json": {
+      "sha256": "4733a118aa1323aa8f48331db6755f32352c61c5da7483d60b0303942b5e4a87",
+      "bytes": 18739
+    },
+    "blind/assignments.jsonl": {
+      "sha256": "8bbd3f8f5bdb5a046219ce8cf23b69b18afd387b7ae80875168ab779c68868fe",
+      "bytes": 20001
+    },
+    "blind/split.json": {
+      "sha256": "1853563b0f54f532841e52419f88be7add2e7862233578a5129153eb71954dcf",
+      "bytes": 131
+    },
+    "blind/metrics.json": {
+      "sha256": "70a1f3e4c90b1af61845088b7944d6346a009bbe223c73649d6a42bdaa1e61ad",
+      "bytes": 134267
+    },
+    "blind/paired-metrics.json": {
+      "sha256": "519fee33ed9a5633b1101e50946d7bc51680ff3048571b037215a928015f0a10",
+      "bytes": 1125
+    },
+    "blind/visual-review.json": {
+      "sha256": "cd20013d21e8d5b68539f08003d238a4adfc7b64a5bbf7c1e0f6dbecd4a9f26f",
+      "bytes": 4014
+    },
+    "blind/blind-choices.json": {
+      "sha256": "ceba95efd0cae4907b21ac5d5b21d4ec800fe63fa8720304afe2898827054f06",
+      "bytes": 2921
+    },
+    "blind/blind-orientation.json": {
+      "sha256": "1aded8a407d6127651802ca5bfcdd9f98df200840b541037248acbbe29da9e98",
+      "bytes": 1263
+    },
+    "blind/visual-1.jpg": {
+      "sha256": "d97caca6045396d9059ab9db965e288fe5783ac7bb8fc5534f530663aa99c8a0",
+      "bytes": 290731
+    },
+    "blind/visual-2.jpg": {
+      "sha256": "438f590d0b4aef24aaf9c882810f93803128f78ca0b823194cc7260b88852461",
+      "bytes": 362859
+    },
+    "blind/visual-3.jpg": {
+      "sha256": "3f4abcca1039d70a7e479c9c7a8283b1c91f96e799ff7bef157b86a1c501bd06",
+      "bytes": 415747
+    },
+    "blind/visual-4.jpg": {
+      "sha256": "7cd90ac7f62bd8ea3dd6f74ad5470dd569a16bad1e32a91588a01a3322da5921",
+      "bytes": 300799
+    },
+    "blind/visual-5.jpg": {
+      "sha256": "568cb8020cc0fcd9ad4355e75da4d5c27a5c77457920a9147c2a9519193d5098",
+      "bytes": 294592
+    },
+    "diagnostic-rope-1/selection.json": {
+      "sha256": "7352faf5990a02ff3d5e696cb77c253e0cc89a81a3dcba9f9ce94be585ae0ab8",
+      "bytes": 769
+    },
+    "diagnostic-rope-1/metrics.json": {
+      "sha256": "7f8a99b2c74853df8fcd96a62f2d08a8d616e4bc9b26f3c4ae7a47cedd63ec0d",
+      "bytes": 90442
+    },
+    "diagnostic-rope-1/paired-metrics.json": {
+      "sha256": "c20ccae15ed1fa4b0a8d15dec3685aedfd6f95281c9e4886897bcc933846abcc",
+      "bytes": 707
+    }
+  }
+}

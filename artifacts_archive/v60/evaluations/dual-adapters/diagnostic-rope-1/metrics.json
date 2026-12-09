@@ -1,0 +1,2980 @@
+{
+  "step1250": [
+    {
+      "name": "blind-01",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "d81a94dc4688c7df7896af1f9c3023c5bf469a350e9ae3aed7079743cc6846b7",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "2dd475e1f5aeee982c086ef912285f71660e9437acad9b377c215f5e9a2f2c38",
+      "model_seconds": 4.0478048752993345,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 31.214485492910683,
+        "scene_pixels": 165626,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 15798,
+        "erased_mask_fraction": 0.4118665475641617,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.23375476659454109,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 642,
+          "retained_white_collar_pixels": 269,
+          "retained_fraction": 0.4190031152647975
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 7648,
+          "undercovered_pixels": 3,
+          "undercovered_fraction": 0.0003922594142259414
+        }
+      },
+      "garment_lpips": 0.5796527862548828,
+      "garment_delta_e": 34.02934267808687,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.8386811017990112,
+            "clothes": 0.022609999403357506,
+            "samples": 9
+          },
+          {
+            "skin": 0.022117583081126213,
+            "clothes": 0.208234041929245,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.706308126449585,
+            "clothes": 0.21804691851139069,
+            "samples": 9
+          },
+          {
+            "skin": 0.024175459519028664,
+            "clothes": 0.7408300042152405,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.049895066767930984,
+            "clothes": 0.604826033115387
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.047604549676179886,
+            "clothes": 0.719478189945221
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.06665967404842377,
+            "clothes": 0.7840088605880737
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.08043160289525986,
+            "clothes": 0.7974797487258911
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.0492304190993309,
+            "clothes": 0.8338117599487305
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-02",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "dabffd7abba89348f4e730768aba35e77b4a42717ff7da1181b787e1c8cdfa10",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "03c12ad93f707239fada7636a027df757c0f64046e74b535d8a7eeb1e1b9b8ae",
+      "model_seconds": 4.298351624980569,
+      "qc": {
+        "background_psnr_db": 55.50605936201954,
+        "raw_background_psnr_db": 41.17767827092729,
+        "scene_pixels": 214796,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 38884,
+        "erased_mask_fraction": 0.4188406562455992,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.05164403860787376,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 1044,
+          "undercovered_pixels": 21,
+          "undercovered_fraction": 0.020114942528735632
+        }
+      },
+      "garment_lpips": 0.5442691445350647,
+      "garment_delta_e": 3.865456104862331,
+      "shape": {
+        "forearms": [],
+        "upper_arms": [
+          {
+            "skin": 0.10488422960042953,
+            "clothes": 0.3925226032733917,
+            "samples": 9
+          },
+          {
+            "skin": 0.18997904658317566,
+            "clothes": 0.6757124662399292,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.3095802068710327,
+            "clothes": 0.555533230304718
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-03",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "068ab1737508ebb0d0d1e9ca2335b6216d74362e22b5da5ad63d7ea19c145372",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "c15bfaf3a855b2c568d00f162bca96a0babaa983af65aba8e38dcb3ad2459d8e",
+      "model_seconds": 4.467578291893005,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 35.11851780335723,
+        "scene_pixels": 139075,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 69938,
+        "erased_mask_fraction": 0.42306568489948576,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.003603735519979175,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 18527,
+          "undercovered_pixels": 223,
+          "undercovered_fraction": 0.01203648728882172
+        }
+      },
+      "garment_lpips": 0.5736837387084961,
+      "garment_delta_e": 10.473229120481514,
+      "shape": {
+        "forearms": [],
+        "upper_arms": [
+          {
+            "skin": 0.15739589929580688,
+            "clothes": 0.709814727306366,
+            "samples": 9
+          },
+          {
+            "skin": 0.8710123300552368,
+            "clothes": 0.017003141343593597,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-04",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "82651f2ac1134ea78c5f8c321e3f00f7f69437080c089ce7a2c00be86917d495",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "0770b7fe3c53837d2388e938c8b0314997b9111f0d06f713b2a92be9244163e4",
+      "model_seconds": 4.178294209297746,
+      "qc": {
+        "background_psnr_db": 10.792345873609854,
+        "raw_background_psnr_db": 10.713616235941528,
+        "scene_pixels": 132188,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 32226,
+        "erased_mask_fraction": 0.6547670717592593,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.4512858772930747,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 2,
+          "retained_white_collar_pixels": 2,
+          "retained_fraction": 1.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 0,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": null
+        }
+      },
+      "garment_lpips": 0.5650642514228821,
+      "garment_delta_e": 13.424294270661724,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.016823897138237953,
+            "clothes": 0.9158765077590942,
+            "samples": 5
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016724899411201477,
+            "clothes": 0.9167370200157166,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-05",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "9f29ea90dda9fdc9bc02eb819b55be3c6f30a929ea95a391e9b0dee75a6f8c6b",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "59c12572314c230aae070b0eeb7cbee4a05a4da7579c43ef134c7f77b01e652a",
+      "model_seconds": 4.21312720887363,
+      "qc": {
+        "background_psnr_db": 35.12680782813922,
+        "raw_background_psnr_db": 15.021582075983515,
+        "scene_pixels": 109594,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 36535,
+        "erased_mask_fraction": 0.3799913194444444,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 4.48974094194765e-05,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 187,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 0,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": null
+        }
+      },
+      "garment_lpips": 0.6202864646911621,
+      "garment_delta_e": 4.1160808236280015,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.02340521290898323,
+            "clothes": 0.017331574112176895,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.021753815934062004,
+            "clothes": 0.01719757728278637,
+            "samples": 9
+          },
+          {
+            "skin": 0.02856701985001564,
+            "clothes": 0.8902823328971863,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-06",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "5ba243527f13704f267e27644b76b82d4662cdfacb480f09b7ef077c3867aa9c",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "03cd62147e713ead6a551a58012d3f1bc78c042b0f90d55d415e734e2c3d3bff",
+      "model_seconds": 3.052201499696821,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 22.895771486205625,
+        "scene_pixels": 207118,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 14815,
+        "erased_mask_fraction": 0.2716893325617284,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.14130302250281115,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 1116,
+          "undercovered_pixels": 95,
+          "undercovered_fraction": 0.08512544802867383
+        }
+      },
+      "garment_lpips": 0.5564616322517395,
+      "garment_delta_e": 4.5899654590206636,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.02314610965549946,
+            "clothes": 0.8525629639625549,
+            "samples": 9
+          },
+          {
+            "skin": 0.01669434644281864,
+            "clothes": 0.9166846871376038,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016798123717308044,
+            "clothes": 0.9158518314361572,
+            "samples": 9
+          },
+          {
+            "skin": 0.01660347543656826,
+            "clothes": 0.899221658706665,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.016841774806380272,
+            "clothes": 0.9157052040100098
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016821643337607384,
+            "clothes": 0.9157910346984863
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016802171245217323,
+            "clothes": 0.915830135345459
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016799520701169968,
+            "clothes": 0.9159468412399292
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016793666407465935,
+            "clothes": 0.9159451723098755
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-07",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "7e1eb978cfcbf208ec4162d03ec6e7360538794bafbbf049898c593768ef0bca",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "4a615728f4515ac94506e220246235e5b07a0702279170ca63c3110e35ea1952",
+      "model_seconds": 3.027028209064156,
+      "qc": {
+        "background_psnr_db": 37.98746339373918,
+        "raw_background_psnr_db": 23.322739630936923,
+        "scene_pixels": 273142,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 22751,
+        "erased_mask_fraction": 0.2539162969393004,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.26642965657651324,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 2,
+          "retained_white_collar_pixels": 1,
+          "retained_fraction": 0.5
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 194,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.5568656325340271,
+      "garment_delta_e": 10.604344716332175,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.021942339837551117,
+            "clothes": 0.9088809490203857,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.024304280057549477,
+            "clothes": 0.9036017656326294,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.016911890357732773,
+            "clothes": 0.9151697158813477
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016805868595838547,
+            "clothes": 0.915660560131073
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016710590571165085,
+            "clothes": 0.916145920753479
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01721988245844841,
+            "clothes": 0.9133309125900269
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.2347564697265625,
+            "clothes": 0.6318853497505188
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-08",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "f1d9f60de4f5275cec2abfa430b01ea32ad5bdce9b64da5ba54bbef4ef13d0b8",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "fa88bf29b88ec1e3e1d74826e13c585d05d5d16d40df6507293725b6aba99f77",
+      "model_seconds": 2.9746727920137346,
+      "qc": {
+        "background_psnr_db": 20.812485844418806,
+        "raw_background_psnr_db": 13.82037305127465,
+        "scene_pixels": 312597,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 18760,
+        "erased_mask_fraction": 0.2781607434640523,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0013345458410591333,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 90,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 108,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.5219325423240662,
+      "garment_delta_e": 7.693891343714696,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.03435606509447098,
+            "clothes": 0.13627533614635468,
+            "samples": 9
+          },
+          {
+            "skin": 0.03883572667837143,
+            "clothes": 0.8592939972877502,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.019050084054470062,
+            "clothes": 0.5903910398483276,
+            "samples": 9
+          },
+          {
+            "skin": 0.01671498268842697,
+            "clothes": 0.9138840436935425,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.01674453727900982,
+            "clothes": 0.9159888029098511
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016529187560081482,
+            "clothes": 0.9167091250419617
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016702596098184586,
+            "clothes": 0.9158045053482056
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01692359149456024,
+            "clothes": 0.9078000783920288
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.01647207885980606,
+            "clothes": 0.8933313488960266
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-09",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "213f449b3c470778fcb81cc09581a9dd04911d7f9796ba350a2d111a6007f64c",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "a7a840c8f7cc973b6a0ad77acd84c5cb3c44a199e5e42715d1c65cd9a2bb562d",
+      "model_seconds": 3.652168917004019,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 18.969101041965082,
+        "scene_pixels": 131040,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 12948,
+        "erased_mask_fraction": 0.4110391441120608,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.33097566839168446,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 1,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 3282,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.6130736470222473,
+      "garment_delta_e": 34.291327554111845,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.7533214092254639,
+            "clothes": 0.02419135719537735,
+            "samples": 9
+          },
+          {
+            "skin": 0.9158045649528503,
+            "clothes": 0.016716590151190758,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.30616700649261475,
+            "clothes": 0.5605127811431885,
+            "samples": 9
+          },
+          {
+            "skin": 0.9131171107292175,
+            "clothes": 0.018532773479819298,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.01676512323319912,
+            "clothes": 0.915888786315918
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.01664886064827442,
+            "clothes": 0.9162840843200684
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.01741190440952778,
+            "clothes": 0.9139949679374695
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.03412186726927757,
+            "clothes": 0.8926385641098022
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.045341651886701584,
+            "clothes": 0.8784011602401733
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-10",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "9d4ffe59ae3c01d73feda00fa701ef407640c05dd91b647861973f677fed70f9",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "6634b362788ebed2eb12d0e552e0ac983eb88a1504841161376fac4e958fc3eb",
+      "model_seconds": 4.584145250264555,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 29.80468923681155,
+        "scene_pixels": 307679,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 17274,
+        "erased_mask_fraction": 0.14530084555041153,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.050641915924257305,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 919,
+          "retained_white_collar_pixels": 147,
+          "retained_fraction": 0.15995647442872687
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 154,
+          "undercovered_pixels": 1,
+          "undercovered_fraction": 0.006493506493506494
+        }
+      },
+      "garment_lpips": 0.5623872876167297,
+      "garment_delta_e": 6.807302148900874,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.6548528075218201,
+            "clothes": 0.06473397463560104,
+            "samples": 7
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.3317727744579315,
+            "clothes": 0.5386319756507874,
+            "samples": 9
+          },
+          {
+            "skin": 0.07317928224802017,
+            "clothes": 0.1826307475566864,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.18,
+            "skin": 0.01953931525349617,
+            "clothes": 0.8938643336296082
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.021069679409265518,
+            "clothes": 0.8865361213684082
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.280839741230011,
+            "clothes": 0.5774281620979309
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.8812354207038879,
+            "clothes": 0.03954416885972023
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-11",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "2c21f28c061ffedd910aefca80c4acdf51e823a67334c45d36e86c8e68204d22",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "08c5491aff852120a5436f5450a97c7e93f40788abe473002bab7f93c9c73aef",
+      "model_seconds": 3.3861334999091923,
+      "qc": {
+        "background_psnr_db": 38.0807934797316,
+        "raw_background_psnr_db": 19.468977762668878,
+        "scene_pixels": 138775,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 23760,
+        "erased_mask_fraction": 0.4496335942295887,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.030453421269579554,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 1221,
+          "retained_white_collar_pixels": 27,
+          "retained_fraction": 0.022113022113022112
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 3232,
+          "undercovered_pixels": 37,
+          "undercovered_fraction": 0.011448019801980198
+        }
+      },
+      "garment_lpips": 0.6506584882736206,
+      "garment_delta_e": 11.415951238272026,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.19870620965957642,
+            "clothes": 0.6996167898178101,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016825105994939804,
+            "clothes": 0.9159958362579346,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.44441118836402893,
+            "clothes": 0.38228893280029297
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.41627416014671326,
+            "clothes": 0.4981191158294678
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.06851232051849365,
+            "clothes": 0.8490392565727234
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016748318448662758,
+            "clothes": 0.9162979125976562
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016792109236121178,
+            "clothes": 0.9160652160644531
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-12",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "a86c89c3e05041563f914ad4713d496c39534a86f287bd4822556b83ad5d38bc",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "6be43629f80a041da53bdc5863c271e5a99772ddaeee719493839b7819d82541",
+      "model_seconds": 3.350657250266522,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 52.63863316360434,
+        "scene_pixels": 342323,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 2462,
+        "erased_mask_fraction": 0.2182752349684563,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0627284560383717,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 493,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 891,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.6617738604545593,
+      "garment_delta_e": 14.716392303323927,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.9057027101516724,
+            "clothes": 0.02157350815832615,
+            "samples": 9
+          },
+          {
+            "skin": 0.01799170859158039,
+            "clothes": 0.8351770639419556,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.038753170520067215,
+            "clothes": 0.8866710662841797,
+            "samples": 9
+          },
+          {
+            "skin": 0.01789139397442341,
+            "clothes": 0.8521953225135803,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": [
+          "sleeve_type_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "blind-13",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "3f1ab947ce88a4bf295c25a1df525b757a3ec9d4daf614f01e8312034014e367",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "7ed09be12a635f717e8c11f2fcbb3223b6f976aabfef61e88c15f0bb61c38a4f",
+      "model_seconds": 5.501115165650845,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 32.06326217653055,
+        "scene_pixels": 222502,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 18542,
+        "erased_mask_fraction": 0.4446313175154321,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.04001047737541746,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 530,
+          "retained_white_collar_pixels": 10,
+          "retained_fraction": 0.018867924528301886
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 39,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.5923332571983337,
+      "garment_delta_e": 3.997339174240806,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.6629891991615295,
+            "clothes": 0.2646348476409912,
+            "samples": 9
+          },
+          {
+            "skin": 0.4437178373336792,
+            "clothes": 0.485068678855896,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01677786186337471,
+            "clothes": 0.916157603263855,
+            "samples": 9
+          },
+          {
+            "skin": 0.016703080385923386,
+            "clothes": 0.9164307117462158,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.016866212710738182,
+            "clothes": 0.9149389266967773
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.01699184812605381,
+            "clothes": 0.9133180379867554
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.017532125115394592,
+            "clothes": 0.9117377400398254
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.017222370952367783,
+            "clothes": 0.9131039381027222
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.01750071719288826,
+            "clothes": 0.912554144859314
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-14",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "f69afe062770554e3f2f08767b66d9a492468a098d318ea91985cc89ca32ef73",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "ddc64c19a04fe28576a71180c8004523a68a02438f8572c3ac9e7b2f832c05cf",
+      "model_seconds": 4.187563583254814,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 23.04437799962696,
+        "scene_pixels": 108993,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 19573,
+        "erased_mask_fraction": 0.5060959690893901,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.2591405094367386,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 10768,
+          "undercovered_pixels": 4,
+          "undercovered_fraction": 0.0003714710252600297
+        }
+      },
+      "garment_lpips": 0.576776385307312,
+      "garment_delta_e": 15.103752883589724,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.017554432153701782,
+            "clothes": 0.017891645431518555,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016812099143862724,
+            "clothes": 0.9158350825309753,
+            "samples": 9
+          },
+          {
+            "skin": 0.016778595745563507,
+            "clothes": 0.016644993796944618,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.016784582287073135,
+            "clothes": 0.9159987568855286
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016781022772192955,
+            "clothes": 0.916004478931427
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016769248992204666,
+            "clothes": 0.9160408973693848
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016778001561760902,
+            "clothes": 0.9159513711929321
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016781574115157127,
+            "clothes": 0.915835976600647
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-15",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "0a666e0b9207e34c33157ade36a3399deb17a051a1caa8c101aa33dece46e578",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "49c679e96b9fcaa56ef5719f824393f42f0127f6a7aff69f77bb888d6ac196fc",
+      "model_seconds": 3.4247723747976124,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 19.366677213916446,
+        "scene_pixels": 283548,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 18565,
+        "erased_mask_fraction": 0.2782045088566828,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.30866254774784013,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 104,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.9704872965812683,
+      "garment_delta_e": 1.518271292416797,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.01759364642202854,
+            "clothes": 0.9147874116897583,
+            "samples": 9
+          },
+          {
+            "skin": 0.031200507655739784,
+            "clothes": 0.8904221057891846,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016731904819607735,
+            "clothes": 0.9165467023849487,
+            "samples": 9
+          },
+          {
+            "skin": 0.016710711643099785,
+            "clothes": 0.916423499584198,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-16",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "c22c205a89ffa29a08554bf1a1aa9091e3766c43bdd8bbdfb4a094ce9155ad8f",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "8772139c133063fe6e977f94af35527dbacf0917e77f67c1fa0899b2090f548f",
+      "model_seconds": 3.5447684158571064,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 34.945036473768965,
+        "scene_pixels": 245502,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 26309,
+        "erased_mask_fraction": 0.3189963509516461,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.156115508599011,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 17,
+          "retained_white_collar_pixels": 13,
+          "retained_fraction": 0.7647058823529411
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 89,
+          "undercovered_pixels": 4,
+          "undercovered_fraction": 0.0449438202247191
+        }
+      },
+      "garment_lpips": 0.5683261156082153,
+      "garment_delta_e": 18.418706988194522,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.9150301814079285,
+            "clothes": 0.01690644398331642,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.9165734052658081,
+            "clothes": 0.016566278412938118,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-17",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "49ebaab2a129ac2b4de92bfa9fb8b289c5524807edfb36a3ade2e2cbd2513c30",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "c706f8da3a5767af9625ecd17bdeba0ebc910d7e67108f83f3bf27b32eca59ca",
+      "model_seconds": 3.307435542345047,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 27.444712181413983,
+        "scene_pixels": 217723,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 17839,
+        "erased_mask_fraction": 0.3275395905755118,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.1926998055090687,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 1911,
+          "undercovered_pixels": 99,
+          "undercovered_fraction": 0.05180533751962323
+        }
+      },
+      "garment_lpips": 0.5925909876823425,
+      "garment_delta_e": 25.205822298484023,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.01713838428258896,
+            "clothes": 0.017242494970560074,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016825679689645767,
+            "clothes": 0.9160671234130859,
+            "samples": 9
+          },
+          {
+            "skin": 0.17589262127876282,
+            "clothes": 0.7248505353927612,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.017141113057732582,
+            "clothes": 0.9141556024551392
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.01706664450466633,
+            "clothes": 0.9115376472473145
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.01709066703915596,
+            "clothes": 0.9071491956710815
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.017167210578918457,
+            "clothes": 0.9031800031661987
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.01678336039185524,
+            "clothes": 0.8985339999198914
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-18",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "4bd4aeb8d617bfb56ca2adc3ed060738d160226bdf17ae060cab83b16363de36",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "ed8f8d547c50b8c9c63c9302021f6dd38a41286b020afb1167f70140cb68ee87",
+      "model_seconds": 3.604742791969329,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 29.11405242059601,
+        "scene_pixels": 76790,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 25487,
+        "erased_mask_fraction": 0.569677533436214,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.009484777517564403,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 1043,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.5702017545700073,
+      "garment_delta_e": 19.882753584736175,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.12287051230669022,
+            "clothes": 0.6104266047477722,
+            "samples": 9
+          },
+          {
+            "skin": 0.1406865268945694,
+            "clothes": 0.46417394280433655,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01675398088991642,
+            "clothes": 0.8908597230911255,
+            "samples": 9
+          },
+          {
+            "skin": 0.01599632017314434,
+            "clothes": 0.8557799458503723,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.4799005091190338,
+            "clothes": 0.4226387143135071
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.01670593023300171,
+            "clothes": 0.9166114926338196
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016802063211798668,
+            "clothes": 0.9163600206375122
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01683369278907776,
+            "clothes": 0.9158164858818054
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016780363395810127,
+            "clothes": 0.9160296320915222
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-19",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "ce1d1790cbab9f388222e56cd6c346d376cc4151d8b64ea0c71f1312f162ab9d",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "7391e9d7d01938068b982759b51582ee57756b10f21b9287bf8efd605482bbda",
+      "model_seconds": 3.056968125049025,
+      "qc": {
+        "background_psnr_db": 59.35515873609085,
+        "raw_background_psnr_db": 14.711062958018008,
+        "scene_pixels": 318534,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 13945,
+        "erased_mask_fraction": 0.3256815843621399,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.8584589896004746,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 206,
+          "retained_white_collar_pixels": 26,
+          "retained_fraction": 0.1262135922330097
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 10,
+          "undercovered_pixels": 1,
+          "undercovered_fraction": 0.1
+        }
+      },
+      "garment_lpips": 0.5792955160140991,
+      "garment_delta_e": 1.3771766326578094,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.016806669533252716,
+            "clothes": 0.9144468307495117,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016886966302990913,
+            "clothes": 0.9139140248298645,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.04220845550298691,
+            "clothes": 0.8617847561836243
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.017778024077415466,
+            "clothes": 0.8787212371826172
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.017332015559077263,
+            "clothes": 0.8610957264900208
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.017052188515663147,
+            "clothes": 0.8589770197868347
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-20",
+      "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+      "conditioning_sha256": "c754e5cbd9b8259232e08b8e3ca878162600094099199ff707e04e678e97e178",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "4e2716e4fddd76d8de09c313136e0178486eede59f507d9a2d1c204d818e21a1",
+      "model_seconds": 4.172319416888058,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 36.12028940835255,
+        "scene_pixels": 130557,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 20677,
+        "erased_mask_fraction": 0.5504914446185998,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.1609789078945534,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 332,
+          "retained_white_collar_pixels": 306,
+          "retained_fraction": 0.9216867469879518
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 1751,
+          "undercovered_pixels": 6,
+          "undercovered_fraction": 0.0034266133637921186
+        }
+      },
+      "garment_lpips": 0.6146755218505859,
+      "garment_delta_e": 20.32356939734188,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.9116244912147522,
+            "clothes": 0.018803708255290985,
+            "samples": 9
+          },
+          {
+            "skin": 0.3681614100933075,
+            "clothes": 0.44733959436416626,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.4311216175556183,
+            "clothes": 0.48173728585243225,
+            "samples": 9
+          },
+          {
+            "skin": 0.022693369537591934,
+            "clothes": 0.9082744121551514,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.26,
+            "skin": 0.017988311126828194,
+            "clothes": 0.9131875038146973
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016790345311164856,
+            "clothes": 0.9157682657241821
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016790155321359634,
+            "clothes": 0.9158579707145691
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "name": "blind-01",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "d81a94dc4688c7df7896af1f9c3023c5bf469a350e9ae3aed7079743cc6846b7",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "1d013c25d1b8dc57e668decb5d4dc512ed09dcc118b145c4351409d5d3f2cacc",
+      "model_seconds": 3.2140392498113215,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 33.983172869191314,
+        "scene_pixels": 165626,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 15798,
+        "erased_mask_fraction": 0.4062692100814507,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.21878927830230044,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 642,
+          "retained_white_collar_pixels": 279,
+          "retained_fraction": 0.43457943925233644
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 6704,
+          "undercovered_pixels": 389,
+          "undercovered_fraction": 0.05802505966587112
+        }
+      },
+      "garment_lpips": 0.5676312446594238,
+      "garment_delta_e": 12.152108516838743,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.8365200161933899,
+            "clothes": 0.025170713663101196,
+            "samples": 9
+          },
+          {
+            "skin": 0.026717113330960274,
+            "clothes": 0.15142743289470673,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.6044731140136719,
+            "clothes": 0.3214415907859802,
+            "samples": 9
+          },
+          {
+            "skin": 0.03672857582569122,
+            "clothes": 0.2121034562587738,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.03419945016503334,
+            "clothes": 0.621796190738678
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.03496042639017105,
+            "clothes": 0.749324381351471
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.03255341947078705,
+            "clothes": 0.8165326118469238
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.032430171966552734,
+            "clothes": 0.8487416505813599
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.021596353501081467,
+            "clothes": 0.8890289068222046
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-02",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "dabffd7abba89348f4e730768aba35e77b4a42717ff7da1181b787e1c8cdfa10",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "6c1af0e899dbb09ccc942a33d467f14bc9cebd7521337cac344feb8b1b7621d8",
+      "model_seconds": 3.2144060423597693,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 42.66941207840381,
+        "scene_pixels": 214980,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 38884,
+        "erased_mask_fraction": 0.41857880932263064,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0418819335976611,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 228,
+          "undercovered_pixels": 7,
+          "undercovered_fraction": 0.03070175438596491
+        }
+      },
+      "garment_lpips": 0.48210179805755615,
+      "garment_delta_e": 2.2753939613901366,
+      "shape": {
+        "forearms": [],
+        "upper_arms": [
+          {
+            "skin": 0.12034964561462402,
+            "clothes": 0.7965161800384521,
+            "samples": 9
+          },
+          {
+            "skin": 0.30244770646095276,
+            "clothes": 0.5871046781539917,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-03",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "068ab1737508ebb0d0d1e9ca2335b6216d74362e22b5da5ad63d7ea19c145372",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "8a64c76aec1f0f485e256a0d33026a7989b63997440a5cb46e7a916ab990fbbb",
+      "model_seconds": 2.81463412521407,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 37.89590725498216,
+        "scene_pixels": 139075,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 69938,
+        "erased_mask_fraction": 0.4227345332709989,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.004417219836001562,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 18816,
+          "undercovered_pixels": 230,
+          "undercovered_fraction": 0.012223639455782313
+        }
+      },
+      "garment_lpips": 0.5764724612236023,
+      "garment_delta_e": 9.349628080190117,
+      "shape": {
+        "forearms": [],
+        "upper_arms": [
+          {
+            "skin": 0.16620761156082153,
+            "clothes": 0.7023978233337402,
+            "samples": 9
+          },
+          {
+            "skin": 0.9155917763710022,
+            "clothes": 0.016555938869714737,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-04",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "82651f2ac1134ea78c5f8c321e3f00f7f69437080c089ce7a2c00be86917d495",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "76458f8d3220218acb330e64be19d8c004972e481faadd7a0ca258c62914e9dd",
+      "model_seconds": 2.8077771249227226,
+      "qc": {
+        "background_psnr_db": 16.949294632451874,
+        "raw_background_psnr_db": 16.041468372741118,
+        "scene_pixels": 292142,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 32226,
+        "erased_mask_fraction": 0.3247753504372428,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.4525585886070394,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 2,
+          "retained_white_collar_pixels": 2,
+          "retained_fraction": 1.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 0,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": null
+        }
+      },
+      "garment_lpips": 0.6888023018836975,
+      "garment_delta_e": 17.988651166742315,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.01887262985110283,
+            "clothes": 0.9111770391464233,
+            "samples": 5
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01819528453052044,
+            "clothes": 0.9134324193000793,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-05",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "9f29ea90dda9fdc9bc02eb819b55be3c6f30a929ea95a391e9b0dee75a6f8c6b",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "7a7a45bc50ddba63f5334b7264952808b8ca82fdbb85dddb63d1f538d6cf6928",
+      "model_seconds": 2.7570312079042196,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 26.7320204475077,
+        "scene_pixels": 129522,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 36535,
+        "erased_mask_fraction": 0.20756172839506173,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 187,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 0,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": null
+        }
+      },
+      "garment_lpips": 0.8122643828392029,
+      "garment_delta_e": 17.76732294784976,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.024026215076446533,
+            "clothes": 0.01735672540962696,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.02238438092172146,
+            "clothes": 0.017214210703969002,
+            "samples": 9
+          },
+          {
+            "skin": 0.9164261221885681,
+            "clothes": 0.016768690198659897,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": [
+          "sleeve_type_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "blind-06",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "5ba243527f13704f267e27644b76b82d4662cdfacb480f09b7ef077c3867aa9c",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "9ed3b258afcb4586bec3ec0038cca99fbafd80e46c41a3bd8241b8431557144c",
+      "model_seconds": 2.870866000186652,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 31.172164909857184,
+        "scene_pixels": 207117,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 14815,
+        "erased_mask_fraction": 0.27464715149176955,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.143844754396604,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 738,
+          "undercovered_pixels": 11,
+          "undercovered_fraction": 0.014905149051490514
+        }
+      },
+      "garment_lpips": 0.5496041774749756,
+      "garment_delta_e": 2.795209290941168,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.021926701068878174,
+            "clothes": 0.8272764086723328,
+            "samples": 9
+          },
+          {
+            "skin": 0.01673448085784912,
+            "clothes": 0.9164810180664062,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01680624857544899,
+            "clothes": 0.9157329201698303,
+            "samples": 9
+          },
+          {
+            "skin": 0.016739383339881897,
+            "clothes": 0.9139318466186523,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.016860272735357285,
+            "clothes": 0.915486216545105
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.01683986559510231,
+            "clothes": 0.9155920147895813
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016813520342111588,
+            "clothes": 0.9156752824783325
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01680314913392067,
+            "clothes": 0.9158090353012085
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016790103167295456,
+            "clothes": 0.9158231019973755
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-07",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "7e1eb978cfcbf208ec4162d03ec6e7360538794bafbbf049898c593768ef0bca",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "e72a55f06afe58e03b9c5125d7b3261f79f922d5228292ba954f7f1810b09f3d",
+      "model_seconds": 3.438366792164743,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 30.84884882924272,
+        "scene_pixels": 274042,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 22751,
+        "erased_mask_fraction": 0.25300202546296297,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.34301304177086994,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 2,
+          "retained_white_collar_pixels": 1,
+          "retained_fraction": 0.5
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 453,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.5898500680923462,
+      "garment_delta_e": 12.250040462050748,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.016815755516290665,
+            "clothes": 0.9157359004020691,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01728168874979019,
+            "clothes": 0.9141943454742432,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.34,
+            "skin": 0.022189250215888023,
+            "clothes": 0.9100242853164673
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.14282885193824768,
+            "clothes": 0.7644330859184265
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-08",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "f1d9f60de4f5275cec2abfa430b01ea32ad5bdce9b64da5ba54bbef4ef13d0b8",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "ae3be4638be1b08a0feb40c617bb898d504e5b65071533d8c4b874f1eede9162",
+      "model_seconds": 3.1307761669158936,
+      "qc": {
+        "background_psnr_db": 40.10644434844204,
+        "raw_background_psnr_db": 16.90809244062839,
+        "scene_pixels": 331163,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 18760,
+        "erased_mask_fraction": 0.23608558006535948,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0011927818980584817,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 90,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 70,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.4807133674621582,
+      "garment_delta_e": 6.031103825304915,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.14565357565879822,
+            "clothes": 0.20558048784732819,
+            "samples": 9
+          },
+          {
+            "skin": 0.03104005567729473,
+            "clothes": 0.6720397472381592,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01825791411101818,
+            "clothes": 0.7950915098190308,
+            "samples": 9
+          },
+          {
+            "skin": 0.01828332059085369,
+            "clothes": 0.8530688881874084,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.017810886725783348,
+            "clothes": 0.7400370836257935
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016811082139611244,
+            "clothes": 0.8140517473220825
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.015739968046545982,
+            "clothes": 0.7503367066383362
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.0160134918987751,
+            "clothes": 0.6973675489425659
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016440510749816895,
+            "clothes": 0.7466033697128296
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-09",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "213f449b3c470778fcb81cc09581a9dd04911d7f9796ba350a2d111a6007f64c",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "feb6ef076ca65248a20ac2006504b5d8219ec2069b885bec232f87b17d9eca17",
+      "model_seconds": 2.9325946252793074,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 21.800217258333312,
+        "scene_pixels": 131106,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 12948,
+        "erased_mask_fraction": 0.4090507775403609,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.3531080995100846,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 1,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 3222,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.613638699054718,
+      "garment_delta_e": 27.999160536213466,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.7774006724357605,
+            "clothes": 0.025041857734322548,
+            "samples": 9
+          },
+          {
+            "skin": 0.9163563251495361,
+            "clothes": 0.016610004007816315,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.6338518857955933,
+            "clothes": 0.24821537733078003,
+            "samples": 9
+          },
+          {
+            "skin": 0.9156572818756104,
+            "clothes": 0.01701889932155609,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.01888951100409031,
+            "clothes": 0.9042218923568726
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016579467803239822,
+            "clothes": 0.9162617921829224
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016747819259762764,
+            "clothes": 0.91594398021698
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016771618276834488,
+            "clothes": 0.9159194827079773
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.01675521209836006,
+            "clothes": 0.9163141250610352
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-10",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "9d4ffe59ae3c01d73feda00fa701ef407640c05dd91b647861973f677fed70f9",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "65f03c13615b4b821dc62ac9aa2c8ec1fe5840121eb1ff5941e58dc06347fc42",
+      "model_seconds": 2.851467333268374,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 34.064549441817526,
+        "scene_pixels": 307679,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 17274,
+        "erased_mask_fraction": 0.14816020447530864,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.14904842050750905,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 919,
+          "retained_white_collar_pixels": 188,
+          "retained_fraction": 0.2045701849836779
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 104,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.5676074028015137,
+      "garment_delta_e": 7.595505642798916,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.913639485836029,
+            "clothes": 0.01784411445260048,
+            "samples": 7
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.29261529445648193,
+            "clothes": 0.5929816365242004,
+            "samples": 9
+          },
+          {
+            "skin": 0.09412602335214615,
+            "clothes": 0.2472110539674759,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.18,
+            "skin": 0.016877159476280212,
+            "clothes": 0.9155405759811401
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016683097928762436,
+            "clothes": 0.916448712348938
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.21213003993034363,
+            "clothes": 0.6718710660934448
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.8613513708114624,
+            "clothes": 0.056942977011203766
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-11",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "2c21f28c061ffedd910aefca80c4acdf51e823a67334c45d36e86c8e68204d22",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "b3fa461fa994d4fa559822dc15fefbe16606031b73dfa8f13c9f518c8b8931b9",
+      "model_seconds": 3.0040389159694314,
+      "qc": {
+        "background_psnr_db": 33.62168972953616,
+        "raw_background_psnr_db": 22.190533808277053,
+        "scene_pixels": 139838,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 23760,
+        "erased_mask_fraction": 0.4408059648045836,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0365045342126958,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 1221,
+          "retained_white_collar_pixels": 30,
+          "retained_fraction": 0.02457002457002457
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 3479,
+          "undercovered_pixels": 33,
+          "undercovered_fraction": 0.009485484334578902
+        }
+      },
+      "garment_lpips": 0.643628716468811,
+      "garment_delta_e": 10.660958377502055,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.1287321001291275,
+            "clothes": 0.7077338695526123,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.017034096643328667,
+            "clothes": 0.9093456268310547,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.37607187032699585,
+            "clothes": 0.3892870843410492
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.3855270743370056,
+            "clothes": 0.5273116230964661
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.04484573379158974,
+            "clothes": 0.8779147863388062
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016768209636211395,
+            "clothes": 0.916222870349884
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016808148473501205,
+            "clothes": 0.9159805178642273
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-12",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "a86c89c3e05041563f914ad4713d496c39534a86f287bd4822556b83ad5d38bc",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "f7578d7ac517a3dd2e5229ab6d484cd8093ce73b239d4ebc8acb58773e6f48bf",
+      "model_seconds": 3.0251138750463724,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 52.186994167181375,
+        "scene_pixels": 342323,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 2462,
+        "erased_mask_fraction": 0.2182752349684563,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0475366866965034,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 493,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": 0.0
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 774,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.6417726874351501,
+      "garment_delta_e": 9.73227788332832,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.9043152928352356,
+            "clothes": 0.022516703233122826,
+            "samples": 9
+          },
+          {
+            "skin": 0.017432456836104393,
+            "clothes": 0.8655746579170227,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.017452098429203033,
+            "clothes": 0.912449300289154,
+            "samples": 9
+          },
+          {
+            "skin": 0.017494847998023033,
+            "clothes": 0.8804023265838623,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": [
+          "sleeve_type_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "blind-13",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "3f1ab947ce88a4bf295c25a1df525b757a3ec9d4daf614f01e8312034014e367",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "d5e848a799908b82f877d8dc42289f824980f2f0fe6ca57bdcb190208b6b2bf8",
+      "model_seconds": 3.027152916882187,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 32.35113974388056,
+        "scene_pixels": 222556,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 18542,
+        "erased_mask_fraction": 0.4439682195216049,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.0493287931373191,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 530,
+          "retained_white_collar_pixels": 16,
+          "retained_fraction": 0.03018867924528302
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 70,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.5934568047523499,
+      "garment_delta_e": 4.575095901686537,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.6601026058197021,
+            "clothes": 0.26908501982688904,
+            "samples": 9
+          },
+          {
+            "skin": 0.43306535482406616,
+            "clothes": 0.49590083956718445,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01676207222044468,
+            "clothes": 0.9162641167640686,
+            "samples": 9
+          },
+          {
+            "skin": 0.016681944951415062,
+            "clothes": 0.9166579842567444,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.01673857308924198,
+            "clothes": 0.916268527507782
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016739172860980034,
+            "clothes": 0.9159688949584961
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016780616715550423,
+            "clothes": 0.915198028087616
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01675410568714142,
+            "clothes": 0.915490448474884
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016864413395524025,
+            "clothes": 0.9147441983222961
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-14",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "f69afe062770554e3f2f08767b66d9a492468a098d318ea91985cc89ca32ef73",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "d0af40ff67908abeb24942402f2f29fe1744865f590ae7a2ecdf503dfbb18bde",
+      "model_seconds": 2.9568487498909235,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 25.18120348820041,
+        "scene_pixels": 110231,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 19573,
+        "erased_mask_fraction": 0.4992690058479532,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.40796127783155856,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 8608,
+          "undercovered_pixels": 4,
+          "undercovered_fraction": 0.00046468401486988845
+        }
+      },
+      "garment_lpips": 0.5679394602775574,
+      "garment_delta_e": 14.461895955867119,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.02554299868643284,
+            "clothes": 0.020318785682320595,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01686764508485794,
+            "clothes": 0.915278971195221,
+            "samples": 9
+          },
+          {
+            "skin": 0.016932105645537376,
+            "clothes": 0.016781611368060112,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.01675800234079361,
+            "clothes": 0.9160828590393066
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.016747890040278435,
+            "clothes": 0.916141152381897
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016768772155046463,
+            "clothes": 0.9160144925117493
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016765834763646126,
+            "clothes": 0.9159784317016602
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.01672992669045925,
+            "clothes": 0.9161491394042969
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-15",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "0a666e0b9207e34c33157ade36a3399deb17a051a1caa8c101aa33dece46e578",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "1c1f7f20e179fbbfbd25937f301f6f713b76cdb040faf9d0652c8fee4c9763e2",
+      "model_seconds": 3.424440541770309,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 21.658466745593906,
+        "scene_pixels": 284069,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 18565,
+        "erased_mask_fraction": 0.2748731884057971,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.4120746010382619,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 114,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.973737895488739,
+      "garment_delta_e": 1.953753209335363,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.01723780855536461,
+            "clothes": 0.9149764180183411,
+            "samples": 9
+          },
+          {
+            "skin": 0.15406928956508636,
+            "clothes": 0.7362900972366333,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016737736761569977,
+            "clothes": 0.9163621068000793,
+            "samples": 9
+          },
+          {
+            "skin": 0.020969649776816368,
+            "clothes": 0.6747642159461975,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-16",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "c22c205a89ffa29a08554bf1a1aa9091e3766c43bdd8bbdfb4a094ce9155ad8f",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "9fcfbb5134b7a62d68cd8c6ba17a60fd7242bf3d33d4a58fce8657531215454c",
+      "model_seconds": 3.6089495001360774,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 40.74160984547373,
+        "scene_pixels": 246283,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 26309,
+        "erased_mask_fraction": 0.3164283532664609,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.19285750451469175,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 17,
+          "retained_white_collar_pixels": 14,
+          "retained_fraction": 0.8235294117647058
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 94,
+          "undercovered_pixels": 4,
+          "undercovered_fraction": 0.0425531914893617
+        }
+      },
+      "garment_lpips": 0.5274874567985535,
+      "garment_delta_e": 13.467504261631893,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.9146721959114075,
+            "clothes": 0.01699424348771572,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.9165723323822021,
+            "clothes": 0.016548581421375275,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-17",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "49ebaab2a129ac2b4de92bfa9fb8b289c5524807edfb36a3ade2e2cbd2513c30",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "d74e79bfec3557ede660c19a4c19114d3aa87ce7dceaefa7b03bb5f47fe44014",
+      "model_seconds": 3.624461124651134,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 29.627327537670055,
+        "scene_pixels": 219860,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 17839,
+        "erased_mask_fraction": 0.32458236770954035,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.25822908469240996,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 375,
+          "undercovered_pixels": 86,
+          "undercovered_fraction": 0.22933333333333333
+        }
+      },
+      "garment_lpips": 0.5995994806289673,
+      "garment_delta_e": 22.410925457063698,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.025750676169991493,
+            "clothes": 0.31091150641441345,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016809312626719475,
+            "clothes": 0.916187047958374,
+            "samples": 9
+          },
+          {
+            "skin": 0.3669775128364563,
+            "clothes": 0.5513479113578796,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.017499011009931564,
+            "clothes": 0.9125162959098816
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.017290998250246048,
+            "clothes": 0.9119346737861633
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.0168472770601511,
+            "clothes": 0.9150000810623169
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01671949401497841,
+            "clothes": 0.9159728288650513
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016771476715803146,
+            "clothes": 0.9150913953781128
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-18",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "4bd4aeb8d617bfb56ca2adc3ed060738d160226bdf17ae060cab83b16363de36",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "a7f5b9eb175b047fedc0e888a7b3137bcaaf3c4e3b420fdb7528fb17bd8111ae",
+      "model_seconds": 3.3880042918026447,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 34.027470878180004,
+        "scene_pixels": 77304,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 25487,
+        "erased_mask_fraction": 0.5673908500514403,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.017394081328507557,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 0,
+          "retained_white_collar_pixels": 0,
+          "retained_fraction": null
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 6489,
+          "undercovered_pixels": 0,
+          "undercovered_fraction": 0.0
+        }
+      },
+      "garment_lpips": 0.56452476978302,
+      "garment_delta_e": 19.322686959665074,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.04226312041282654,
+            "clothes": 0.6714811325073242,
+            "samples": 9
+          },
+          {
+            "skin": 0.03919799253344536,
+            "clothes": 0.6360903978347778,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.016818296164274216,
+            "clothes": 0.9156195521354675,
+            "samples": 9
+          },
+          {
+            "skin": 0.032827429473400116,
+            "clothes": 0.06562323123216629,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.1372973769903183,
+            "clothes": 0.7816389799118042
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.01672006957232952,
+            "clothes": 0.9163810610771179
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.01683228276669979,
+            "clothes": 0.9161523580551147
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.016855845227837563,
+            "clothes": 0.9155584573745728
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016830408945679665,
+            "clothes": 0.9157198667526245
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-19",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "ce1d1790cbab9f388222e56cd6c346d376cc4151d8b64ea0c71f1312f162ab9d",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "78ba366312508dabb6b8e00a1f3deb1821bd7ce8b9cac6be09eaa2739dcb650e",
+      "model_seconds": 3.2451568339020014,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 42.18287387281727,
+        "scene_pixels": 319340,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 13945,
+        "erased_mask_fraction": 0.3228222254372428,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.9339870817521353,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 206,
+          "retained_white_collar_pixels": 30,
+          "retained_fraction": 0.14563106796116504
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 4,
+          "undercovered_pixels": 2,
+          "undercovered_fraction": 0.5
+        }
+      },
+      "garment_lpips": 0.5841149687767029,
+      "garment_delta_e": 1.4978330568487266,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.017067797482013702,
+            "clothes": 0.881257176399231,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.01680687814950943,
+            "clothes": 0.915618360042572,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.1,
+            "skin": 0.04931365326046944,
+            "clothes": 0.8735162019729614
+          },
+          {
+            "depth": 0.18,
+            "skin": 0.01680489256978035,
+            "clothes": 0.9160128831863403
+          },
+          {
+            "depth": 0.26,
+            "skin": 0.016775205731391907,
+            "clothes": 0.9160696268081665
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01680167019367218,
+            "clothes": 0.9159724116325378
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.016811896115541458,
+            "clothes": 0.9159845113754272
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    },
+    {
+      "name": "blind-20",
+      "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "conditioning_sha256": "c754e5cbd9b8259232e08b8e3ca878162600094099199ff707e04e678e97e178",
+      "canvas_hw": [
+        576,
+        384
+      ],
+      "rope_scale": 1.0,
+      "image_sha256": "a0be8ce48bfd98f17fdc7ca8f23dab6f8dfbc3bf5a5a35b239329c16c203209e",
+      "model_seconds": 3.1525455000810325,
+      "qc": {
+        "background_psnr_db": 100.0,
+        "raw_background_psnr_db": 38.47836231569327,
+        "scene_pixels": 130560,
+        "face_alpha": 0.0,
+        "face_keepout_pixels": 20677,
+        "erased_mask_fraction": 0.5467090081853013,
+        "top_black_wedge_pixels": 0,
+        "retained_original_clothes_ratio": 0.2516922862421137,
+        "chin_white_rim": {
+          "original_white_collar_pixels": 332,
+          "retained_white_collar_pixels": 303,
+          "retained_fraction": 0.9126506024096386
+        },
+        "outer_shoulder_ghost": {
+          "candidate_pixels": 1889,
+          "undercovered_pixels": 21,
+          "undercovered_fraction": 0.01111699311805188
+        }
+      },
+      "garment_lpips": 0.6153799891471863,
+      "garment_delta_e": 7.54007258077375,
+      "shape": {
+        "forearms": [
+          {
+            "skin": 0.9007317423820496,
+            "clothes": 0.029151562601327896,
+            "samples": 9
+          },
+          {
+            "skin": 0.19783172011375427,
+            "clothes": 0.6995728015899658,
+            "samples": 9
+          }
+        ],
+        "upper_arms": [
+          {
+            "skin": 0.4105556011199951,
+            "clothes": 0.5119039416313171,
+            "samples": 9
+          },
+          {
+            "skin": 0.026153933256864548,
+            "clothes": 0.9027407765388489,
+            "samples": 9
+          }
+        ],
+        "neck_profile": [
+          {
+            "depth": 0.26,
+            "skin": 0.049129679799079895,
+            "clothes": 0.8642843961715698
+          },
+          {
+            "depth": 0.34,
+            "skin": 0.01826927810907364,
+            "clothes": 0.9058070182800293
+          },
+          {
+            "depth": 0.42,
+            "skin": 0.017126871272921562,
+            "clothes": 0.9131597280502319
+          }
+        ],
+        "neckline_review_required": true,
+        "strong_mismatch_reasons": []
+      }
+    }
+  ]
+}

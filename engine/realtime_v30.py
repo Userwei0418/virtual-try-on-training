@@ -337,6 +337,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 "keyframe_steps": getattr(keyframe_renderer, "steps", None),
                 "keyframe_recipe": "hybrid_official" if getattr(keyframe_renderer, "hybrid_official", False) else "legacy",
                 "keyframe_canvas_hw": getattr(keyframe_renderer, "shape", None),
+                "keyframe_mlx_rope_scale": getattr(keyframe_renderer, "mlx_rope_scale", None)
+                if getattr(keyframe_renderer, "device", None) == "mlx" else None,
                 "keyframe_warming": app.state.keyframe_warmup is not None and not app.state.keyframe_warmup.done(),
                 "garment_library_available": garment_library is not None,
                 "remote_keyframes_configured": bool(getattr(keyframe_renderer, "remote_url", None)),
@@ -540,6 +542,7 @@ if __name__ == "__main__":
     p.add_argument("--local-backend", choices=("mps", "mlx"), default="mps")
     p.add_argument("--hybrid-official", action="store_true")
     p.add_argument("--mlx-cache-limit-mib", type=int)
+    p.add_argument("--mlx-rope-scale", type=float, choices=(1., 1.5), default=1.)
     p.add_argument("--keyframe-steps", type=int, choices=(3, 4))
     p.add_argument("--prepare-local-on-start", action="store_true")
     p.add_argument("--native-webcam", action="store_true", help="Use the native V5.0 LiveMirror adapter")
@@ -566,12 +569,13 @@ if __name__ == "__main__":
             p.error("--native-webcam requires standalone mode with the explicit V5.0 --lora path")
         if args.agnostic_mode and (not args.livemirror_standalone or args.lora is None):
             p.error("--agnostic-mode requires standalone mode and an explicit V5.3 --lora")
+        canvas = (576, 384) if args.fast_canvas else (864, 576) if args.local_backend == "mlx" else None
         renderer = KeyframeRenderer(args.fashn_base, adapter, str(args.fashn_src), GARMENT,
-                                    remote_url=args.remote_gpu_url, shape=(576, 384) if args.fast_canvas else None,
+                                    remote_url=args.remote_gpu_url, shape=canvas,
                                     device=args.local_backend, steps=args.keyframe_steps, warm_on_start=args.prepare_local_on_start,
                                     anchor_near_top=False, remote_timeout=timeout, native_webcam=args.native_webcam,
                                     agnostic_mode=args.agnostic_mode, hybrid_official=args.hybrid_official,
-                                    mlx_cache_limit_mib=args.mlx_cache_limit_mib)
+                                    mlx_cache_limit_mib=args.mlx_cache_limit_mib, mlx_rope_scale=args.mlx_rope_scale)
     weights = None if args.livemirror_standalone else args.weights
     library = None
     if args.garment_library is not None:

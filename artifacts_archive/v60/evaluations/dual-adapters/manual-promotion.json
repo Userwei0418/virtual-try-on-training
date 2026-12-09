@@ -1,0 +1,24 @@
+{
+  "user_visual_sign_off": true,
+  "update": 400,
+  "weight_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "checkpoint": "artifacts_archive/v60/m5-tops-reclaim-20261209/checkpoints/update-0400/ema.safetensors",
+  "serving_adapter": "artifacts_archive/v60/checkpoints/fashn_v15_fast_lora_m5_576x384.safetensors",
+  "shape_hw": [
+    576,
+    384
+  ],
+  "rope_scale": 1.5,
+  "mlx_cache_mib": 512,
+  "preserve_hem": true,
+  "overridden_metric": "unaligned flat-lay garment LPIPS versus the incumbent at RoPE 1.0",
+  "visual_preference": {
+    "candidate": 15,
+    "tie": 4,
+    "step1250": 1
+  },
+  "heldout_opened": 20,
+  "heldout_sealed": 24,
+  "visual_review_sha256": "cd20013d21e8d5b68539f08003d238a4adfc7b64a5bbf7c1e0f6dbecd4a9f26f",
+  "paired_metrics_sha256": "519fee33ed9a5633b1101e50946d7bc51680ff3048571b037215a928015f0a10"
+}

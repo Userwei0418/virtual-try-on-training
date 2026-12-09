@@ -1,0 +1,18 @@
+{
+  "update": 400,
+  "ema_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "dev_visual_passed": true,
+  "dev_count": 18,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "rope_scale": 1.0,
+  "preserve_hem": true,
+  "prior_baseline_rope_scale": 1.0,
+  "candidate_dev_metrics_sha256": "4733a118aa1323aa8f48331db6755f32352c61c5da7483d60b0303942b5e4a87",
+  "alternate_dev_metrics_sha256": "966e1df66ce76a9eb6439423eceacf279a53563760f7e91cdbd69aba670e9195",
+  "notes": "Diagnostic of the original development grid using the already revealed and frozen holdout assets. Production gate remains the preselected RoPE 1.5 run.",
+  "diagnostic_only": true,
+  "holdout_assignments_sha256": "8bbd3f8f5bdb5a046219ce8cf23b69b18afd387b7ae80875168ab779c68868fe"
+}

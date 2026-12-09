@@ -1,0 +1,48 @@
+{
+  "selected_update": 400,
+  "gate_passed": false,
+  "visual_preference": {
+    "candidate": 15,
+    "tie": 4,
+    "step1250": 1
+  },
+  "incumbent_lpips_improved": false,
+  "opened": 20,
+  "sealed": 24,
+  "reason": "Candidate garment LPIPS exceeded the currently served Step-1250 profile despite the visual preference.",
+  "production_health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+    "keyframe_backend": "mlx",
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "production_reloaded": false,
+  "fresh_chrome_verification": false,
+  "git_publication_triggered": false,
+  "native_profile_tested": true
+}

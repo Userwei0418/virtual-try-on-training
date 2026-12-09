@@ -5,6 +5,7 @@ from collections import defaultdict
 from hashlib import sha256 as digest
 from pathlib import Path
 from random import Random
+from statistics import median
 
 import cv2
 import lpips
@@ -22,7 +23,7 @@ from training.evaluate_teacher_v60_reference import composite_for_reference, ope
 from training.fashn_v15 import BASE_SHA256, FAST
 from training.garment_shape_v60 import garment_shape
 from training.garments_v60 import active_catalog
-from training.prepare_webcam_v50 import original_bounds, source_crops
+from training.prepare_webcam_v50 import PHOTOGRAPH_LICENSES, original_bounds, source_crops
 from training.resume_v60_inputs import people_split, write_jsonl
 from training.teacher_factory import PoseReader
 from training.teacher_v60 import fidelity
@@ -51,6 +52,8 @@ def blind_assignments(archive, garments, output):
         if row["sample_id"] not in parents or row["job_id"] in used:
             continue
         source, path, landmarks = parents[row["sample_id"]]
+        if source["source_kind"] != "licensed_photo" or source["license"] not in PHOTOGRAPH_LICENSES:
+            continue
         if sha256(path) != row["parent_sha256"]:
             raise ValueError(f"Held-out portrait differs: {row['sample_id']}")
         original = open_image(path, "RGB")
@@ -99,6 +102,7 @@ def blind(args):
     torch.set_num_threads(2)
     selection = read(args.authorization)
     if (not selection["dev_visual_passed"] or selection["ema_sha256"] != sha256(args.adapter)
+            or selection.get("rope_scale", 1.) != args.candidate_rope_scale
             or sha256(args.weights / "model.safetensors") != BASE_SHA256):
         raise ValueError("Need the visually approved, hash-verified dev winner for the blind stage")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -108,10 +112,13 @@ def blind(args):
         raise ValueError("Blind assignments changed")
     metric = lpips.LPIPS(net="alex", verbose=False).eval().requires_grad_(False)
     results = {}
-    for mode, adapter in (("step1250", BASELINE), ("candidate", args.adapter)):
+    modes = {"step1250": (BASELINE, 1.), "candidate": (args.adapter, args.candidate_rope_scale)}
+    if args.matched_rope_control and args.candidate_rope_scale != 1.:
+        modes["step1250_matched"] = (BASELINE, args.candidate_rope_scale)
+    for mode, (adapter, rope_scale) in modes.items():
         adapter_hash = sha256(adapter)
         default = open_image(args.output / rows[0]["name"] / "garment.png", "RGBA")
-        runtime, prep, parser = model_and_preprocessor(args, default, FAST, adapter)
+        runtime, prep, parser = model_and_preprocessor(args, default, FAST, adapter, rope_scale=rope_scale)
         results[mode] = []
         for row in rows:
             folder = args.output / row["name"]
@@ -121,7 +128,8 @@ def blind(args):
             receipt_path = folder / f"{mode}.json"
             if receipt_path.exists():
                 receipt = read(receipt_path)
-                if receipt["adapter_sha256"] != adapter_hash or receipt["image_sha256"] != sha256(folder / f"{mode}.png"):
+                if (receipt["adapter_sha256"] != adapter_hash or receipt.get("rope_scale", 1.) != rope_scale
+                        or receipt["image_sha256"] != sha256(folder / f"{mode}.png")):
                     raise ValueError(f"Blind result changed: {receipt_path}")
             else:
                 person = open_image(folder / "person.png", "RGB")
@@ -141,6 +149,7 @@ def blind(args):
                     perceptual = color = None
                 Image.fromarray(final).save(folder / f"{mode}.png")
                 receipt = {"name": row["name"], "adapter_sha256": adapter_hash, "conditioning_sha256": fingerprint,
+                           "canvas_hw": list(FAST), "rope_scale": rope_scale,
                            "image_sha256": sha256(folder / f"{mode}.png"), "model_seconds": seconds, "qc": qc,
                            "garment_lpips": perceptual, "garment_delta_e": color, "shape": shape}
                 write_json(receipt_path, receipt)
@@ -153,6 +162,26 @@ def blind(args):
         panel(args.output, [row["name"] for row in rows[first:first+5]], f"blind-{first+1:02d}-{first+5:02d}.jpg",
               (("Garment", "garment.png"), ("Person", "person.png"), ("Step-1250", "step1250.png"), ("Candidate", "candidate.png")))
     write_json(args.output / "metrics.json", results)
+    measured = {}
+    for name, baseline in results.items():
+        if name == "candidate":
+            continue
+        pairs = list(zip(baseline, results["candidate"], strict=True))
+        if any((a["name"], a["conditioning_sha256"]) != (b["name"], b["conditioning_sha256"]) for a, b in pairs):
+            raise ValueError("Blind run must use identical input conditioning and noise")
+        scores = [(a["garment_lpips"], b["garment_lpips"]) for a, b in pairs
+                  if a["garment_lpips"] is not None and b["garment_lpips"] is not None]
+        measured[name] = {"pairs": len(pairs), "measurable_pairs": len(scores),
+            "baseline_garment_lpips": median([a for a, _ in scores]) if scores else None,
+            "candidate_garment_lpips": median([b for _, b in scores]) if scores else None,
+            "median_paired_delta": median([b-a for a, b in scores]) if scores else None,
+            "candidate_lpips_wins": sum(b < a for a, b in scores)}
+    write_json(args.output / "paired-metrics.json", {"metric_reference": "flat-lay garment crop",
+        "canvas_hw": list(FAST), "candidate_rope_scale": args.candidate_rope_scale, "comparisons": measured,
+        "by_mode": {name: {"median_model_seconds": median(row["model_seconds"] for row in cases),
+            "nonzero_face_alpha": sum(row["qc"]["face_alpha"] != 0 for row in cases),
+            "nonzero_top_black_wedge": sum(row["qc"]["top_black_wedge_pixels"] != 0 for row in cases)}
+            for name, cases in results.items()}})
 
 
 if __name__ == "__main__":
@@ -160,6 +189,8 @@ if __name__ == "__main__":
     cli.add_argument("--authorization", type=Path, required=True, help="Verified dev visual decision and EMA checksum")
     cli.add_argument("--adapter", type=Path, required=True)
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--candidate-rope-scale", type=float, choices=(1., 1.5), default=1.)
+    cli.add_argument("--matched-rope-control", action="store_true", help="Also evaluate Step-1250 on the candidate's RoPE grid")
     for name, path in {"weights": ".cache/v4-fashn-weights", "source": ".cache/fashn-src/src/fashn_vton",
                        "archive": "artifacts_archive/v60", "garments": "data/garments_v60"}.items():
         cli.add_argument(f"--{name}", type=Path, default=Path(path))

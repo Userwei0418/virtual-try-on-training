@@ -1,0 +1,34 @@
+{
+  "warm_and_ready": true,
+  "startup_seconds": 17.9130765828304,
+  "ready": true,
+  "device": "mlx",
+  "dtype": "float16",
+  "model_version": "v43",
+  "shapes": [
+    [
+      384,
+      576
+    ],
+    [
+      576,
+      320
+    ]
+  ],
+  "conditioning": "semantic",
+  "pretrained_feature_scales": null,
+  "student_sha256": null,
+  "lora_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "keyframe_backend": null,
+  "keyframe_steps": 3,
+  "keyframe_recipe": "hybrid_official",
+  "keyframe_canvas_hw": [
+    864,
+    576
+  ],
+  "keyframe_mlx_rope_scale": 1.0,
+  "keyframe_warming": false,
+  "garment_library_available": true,
+  "remote_keyframes_configured": false,
+  "live_mirror": true
+}
