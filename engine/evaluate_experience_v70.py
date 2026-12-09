@@ -99,10 +99,10 @@ def details(path, source, before, after, points, alpha, *, prior=None):
     stops=(("Neckline", center-(0,.18*span)),("Chest texture / print",mark_point),("Sleeve edge",edge),
            ("Waist and hem", (center[0],hem_y)))
     images = (source, before, after)
-    headings = ("Source detail","V6 576x320 enlarged","V7.0-A.1 native 1280x720")
+    headings = ("Source detail","V6 576x320 enlarged","V7.0-A.2 native 1280x720")
     if prior is not None:
         images = (source,before,prior,after)
-        headings = (*headings[:2],"V7.0-A native 1280x720",headings[-1])
+        headings = (*headings[:2],"V7.0-A.1 native 1280x720",headings[-1])
     rows=[("Full 720p frame",images)]
     scores={}
     for name,(x,y) in stops:
@@ -191,7 +191,10 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
         report["detail_laplacian_variance"]=details(output/"hd-details.jpg",rgb,enlarged,high,points,after.alpha,prior=prior)
         if rendered:
             sheet(output/"old-sleeves.jpg",list(rendered.values()),("Source","Garment","V6","V7"))
-        report["hd"]={"size":[w,h],"face_alpha":after.face_alpha,"legacy_input":[576,320]}
+        _, _, hd_pad = renderer.net.hybrid.scene_canvas(condition, renderer.shape)
+        report["hd"]={"size":[w,h],"face_alpha":after.face_alpha,"legacy_input":[576,320],
+                      "virtual_extension_px":condition["virtual_extension"],
+                      "canvas_padding_ltrb":hd_pad.pad_fn.padding_mem}
         if prior is not None:
             xy = points[11:13,:2] * np.float32((w,h))
             mid = xy.mean(0)
@@ -203,8 +206,9 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
                 return (b-r >= 48) & (b-g >= 26)
             source_strip = lower_torso & cobalt(rgb)
             report["hd"]["source_blue_hem_pixels"] = {
-                "v70a":int((source_strip & cobalt(prior)).sum()),
-                "v70a1":int((source_strip & cobalt(high)).sum())}
+                "v6":int((source_strip & cobalt(enlarged)).sum()),
+                "v70a1":int((source_strip & cobalt(prior)).sum()),
+                "v70a2":int((source_strip & cobalt(high)).sum())}
 
         desk=desk_capture(rgb,points)
         if desk is None:
@@ -215,12 +219,22 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
             raise RuntimeError("Desktop crop had insufficient torso depth")
         crop,crop_points=desk
         key=renderer.make(crop,parser(crop),crop_points,90210,2)
-        scene, _, _=renderer.net.hybrid.scene_canvas(condition, (576,384))
-        report["desk"]={**body_context(crop_points,crop.shape[1],crop.shape[0]),"face_alpha":key.face_alpha,
-                        "bottom_anchor":condition["bottom_anchor"],"bottom_alpha_pixels":int((key.alpha[-1] > .2).sum()),
-                        "keyframe_ms":key.elapsed_ms}
-        sheet(output/"desktop-chest-up.jpg",[("Elbows cropped",(crop,scene,composite(crop,key)))],
-              ("Input","Conditioning canvas","V7.0-A.1 keyframe"))
+        scene, _, desk_pad = renderer.net.hybrid.scene_canvas(condition, renderer.shape)
+        desk_out = composite(crop,key)
+        context = body_context(crop_points,crop.shape[1],crop.shape[0])
+        y, x = np.ogrid[:crop.shape[0], :crop.shape[1]]
+        span = context["shoulder_span_px"]
+        sy = context["shoulder_y_px"]
+        cx = crop_points[11:13,0].mean() * crop.shape[1]
+        neck = (abs(x-cx) < .40*span) & (y >= sy-.44*span) & (y <= sy+.04*span)
+        pale = neck & (crop.min(axis=2) > 160) & (np.ptp(crop,axis=2) < 42)
+        pale_remaining = pale & (desk_out.min(axis=2) > 160) & (np.ptp(desk_out,axis=2) < 42)
+        report["desk"]={**context,"face_alpha":key.face_alpha,"virtual_extension_px":condition["virtual_extension"],
+                        "canvas_padding_ltrb":desk_pad.pad_fn.padding_mem,
+                        "bottom_alpha_pixels":int((key.alpha[-1] > .2).sum()),"keyframe_ms":key.elapsed_ms,
+                        "source_pale_neck_pixels":int(pale.sum()),"retained_pale_neck_pixels":int(pale_remaining.sum())}
+        sheet(output/"desktop-chest-up.jpg",[("Elbows cropped",(crop,scene,desk_out))],
+              ("Input","Centered canvas with torso extension","V7.0-A.2 keyframe"))
         write_json(output/"model-quality.json",report)
         print("HD/Desktop",report["hd"],report["desk"],flush=True)
     finally:

@@ -454,6 +454,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 "model_version": live_version if standalone else ("v31" if engine.semantic else "v30"),
                 "shapes": sorted(SHAPES | ({(1280,720),(720,1280)} if experience_v70 else set())),
                 "hd_roi": bool(experience_v70), "hd_transport": "dual-rate-rgb-roi-jpeg" if experience_v70 else None,
+                "hd_framing": "centered-desktop-extension" if experience_v70 else None,
                 "conditioning": "semantic" if standalone else engine.condition_mode,
                 "pretrained_feature_scales": None if standalone else engine.scales,
                 "student_sha256": None if standalone else engine.weights_sha256,

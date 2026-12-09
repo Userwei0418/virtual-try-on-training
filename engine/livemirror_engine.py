@@ -945,7 +945,8 @@ class KeyframeRenderer:
                                            background_max_edge=256 if self.experience_v70 else None)
         if self.experience_v70:
             color = garment_finish(rgb[region], color, patch, case["old_maps"][region], new_maps,
-                                   case["exclusion"], bottom_visible=case["bottom_anchor"], points=case["roi_landmarks"])
+                                   case["exclusion"], bottom_visible=case["virtual_extension"] > 0,
+                                   points=case["roi_landmarks"])
             patch *= protection
         alpha = np.zeros(rgb.shape[:2], np.float32)
         rgba = np.zeros(rgb.shape, np.float32)
@@ -1286,14 +1287,14 @@ def encode_tracked_layer(layer, protected, opacity, *, sparse=False):
     image, alpha = layer[..., :3], layer[..., 3]
     if layer.dtype == np.uint8:
         if sparse:
-            rgba = layer.reshape(-1,4)
-            byte_alpha = rgba[:,3]
-            edges = np.flatnonzero((byte_alpha>0)&(byte_alpha<255))
-            if edges.size < byte_alpha.size//3:
-                rgb = image.copy()
-                rgb.reshape(-1,3)[edges] = unpremultiply_lut()[byte_alpha[edges,None],rgba[edges,:3]]
-            else:
-                rgb = unpremultiply_lut()[alpha[..., None], image]
+            alpha = cv2.extractChannel(layer, 3)
+            colors = cv2.cvtColor(layer, cv2.COLOR_RGBA2RGB)
+            rgb = cv2.copyTo(colors, alpha)
+            edges = np.flatnonzero(cv2.inRange(alpha, 1, 254))
+            if edges.size:
+                flat = rgb.reshape(-1, 3)
+                edge_alpha = alpha.ravel()[edges]
+                flat[edges] = unpremultiply_lut()[edge_alpha[:, None], flat[edges]]
         else:
             rgb = unpremultiply_lut()[alpha[..., None], image]
         mask = cv2.multiply(alpha, 1 - protected, scale=opacity, dtype=cv2.CV_8U)

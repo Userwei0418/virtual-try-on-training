@@ -34,28 +34,50 @@ class HybridConditioner:
         if repair_shape and category in ("hoodie_sweatshirt", "polo"):
             roi = collar_context(roi, points, width, height)
         x0, y0, x1, y1 = roi
+        roi_width, roi_height = x1 - x0, y1 - y0
         rgb_roi = rgb[y0:y1, x0:x1]
+        extension = 0
+        if target_sleeve is not None and y1 >= height - 6:
+            framing = body_context(points, width, height)
+            if framing["chest_up_supported"] and not framing["half_body_supported"]:
+                extension = round(.65 * framing["shoulder_span_px"])
+        model_height = roi_height + extension
+        if extension:
+            rgb_roi = cv2.copyMakeBorder(rgb_roi, 0, extension, 0, 0, cv2.BORDER_REPLICATE)
         converter = self.transforms.AspectPreserveResize(target_size=(864, 864), mode="fit", backend="pil")
         official = np.asarray(converter(Image.fromarray(rgb_roi), allow_upsampling=False))
         local = crop_points(points, roi, width, height)
+        if extension:
+            local[local[:, 1] > 1., 3] = 0.
+            local[:, 1] *= roi_height / model_height
         bgr = official[..., ::-1].copy()
         dwpose = self.detector.from_landmarks(bgr, local) if hasattr(self.detector, "from_landmarks") else self.detector(bgr)
         local = body_landmarks(dwpose, local)
-        case = {"rgb": rgb, "old_parse": parse, "old_maps": old_maps, "roi": roi, "roi_landmarks": local,
-                "framing": body_context(local, x1-x0, y1-y0)}
+        visible_pose = local.copy()
+        if extension:
+            visible_pose[:, 1] *= model_height / roi_height
+            visible_pose[visible_pose[:, 1] > 1., 3] = 0.
+        case = {"rgb": rgb, "old_parse": parse, "old_maps": old_maps, "roi": roi, "roi_landmarks": visible_pose,
+                "framing": body_context(visible_pose, roi_width, roi_height), "virtual_extension": extension}
         evidence = garment_shape(case, old_maps, category)
         covered = [item["clothes"] for item in evidence["forearms"]]
         erase = category == "tank_top" and (known_outerwear or any(value >= .48 for value in covered))
         region_maps = old_maps[y0:y1, x0:x1].transpose(2, 0, 1)
+        if extension:
+            region_maps = np.pad(region_maps, ((0, 0), (0, extension), (0, 0)), mode="edge")
         maps = sized_maps(region_maps, (official.shape[1], official.shape[0])).transpose(2, 0, 1)
+
         def restore(mask):
-            return cv2.resize(mask.astype(np.uint8), (x1-x0, y1-y0), interpolation=cv2.INTER_NEAREST) != 0
+            restored = cv2.resize(mask.astype(np.uint8), (roi_width, model_height), interpolation=cv2.INTER_NEAREST)
+            return restored[:roi_height] != 0
 
         changed, erased, identity, exclude = apache2_clothing_agnostic_v53(
             official, maps, dwpose, local, source=self.source, hem_margin=.42 if preserve_hem else .12)
         if scene_keepout is not None:
-            visible_scene = cv2.resize(scene_keepout[y0:y1, x0:x1].astype(np.uint8),
-                                       official.shape[1::-1], interpolation=cv2.INTER_NEAREST) != 0
+            scene_region = scene_keepout[y0:y1, x0:x1].astype(np.uint8)
+            if extension:
+                scene_region = cv2.copyMakeBorder(scene_region, 0, extension, 0, 0, cv2.BORDER_REPLICATE)
+            visible_scene = cv2.resize(scene_region, official.shape[1::-1], interpolation=cv2.INTER_NEAREST) != 0
             exclude |= visible_scene
             erased &= ~visible_scene
         erasure_pixels = int(erased.sum()) if erase else 0
@@ -75,9 +97,6 @@ class HybridConditioner:
             erased |= sleeves
             erasure_pixels = int(sleeves.sum())
             case["sleeve_erasure"] = restore(sleeves)
-            case["bottom_anchor"] = bool(y1 >= height-6 and (
-                region_maps[4, -min(6,y1-y0):].mean() > .12 or
-                not body_context(points,width,height)["half_body_supported"]))
 
         case.update(official_rgb=official, conditioned_rgb=changed if erase else official,
                     person_pose=self.pose.draw_pose(dwpose, official.shape[0], official.shape[1], grayscale=True),
@@ -89,15 +108,17 @@ class HybridConditioner:
     def scene_canvas(self, case, shape):
         height, width = shape
         padding = self.transforms.ResizePad((width, height), backend="opencv")
-        if case.get("bottom_anchor"):
-            from training.experience_v70 import BottomAlignedCanvas
-            padding = BottomAlignedCanvas(padding.resize_fn, (width, height))
-            scene = padding.put(case["conditioned_rgb"], remember=True, replicate=True)
-            pose = padding.put(case["person_pose"], interpolation=cv2.INTER_NEAREST_EXACT)
-            return scene, pose[..., None], padding
         scene = padding(case["conditioned_rgb"], mem_padding=True)
         pose = padding(case["person_pose"], interpolation=cv2.INTER_NEAREST_EXACT)
         return scene, pose[..., None], padding
+
+    @staticmethod
+    def restore_scene(case, image, padding):
+        left, top, right, bottom = case["roi"]
+        height = bottom - top
+        restored = padding.unpad(image).resize((right - left, height + case.get("virtual_extension", 0)),
+                                               Image.Resampling.BICUBIC)
+        return np.asarray(restored)[:height]
 
     def garment_canvas(self, cloth, shape):
         height, width = shape

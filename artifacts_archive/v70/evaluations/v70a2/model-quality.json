@@ -1,0 +1,67 @@
+{
+  "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "fixture": "half-body-flow-720p.y4m",
+  "fixture_sha256": "7243f6314da988f830b6e00f234de358698c4edd6cd70bb8be1c452db57f6024",
+  "dev": [],
+  "detail_laplacian_variance": {
+    "Neckline": [
+      31.96310043334961,
+      178.04222106933594
+    ],
+    "Chest texture / print": [
+      37.103336334228516,
+      92.3585433959961
+    ],
+    "Sleeve edge": [
+      46.87775802612305,
+      25.221704483032227
+    ],
+    "Waist and hem": [
+      18.690744400024414,
+      85.47750091552734
+    ]
+  },
+  "hd": {
+    "size": [
+      1280,
+      720
+    ],
+    "face_alpha": 0.0,
+    "legacy_input": [
+      576,
+      320
+    ],
+    "virtual_extension_px": 0,
+    "canvas_padding_ltrb": [
+      0,
+      44,
+      0,
+      45
+    ],
+    "source_blue_hem_pixels": {
+      "v6": 8578,
+      "v70a1": 10918,
+      "v70a2": 9050
+    }
+  },
+  "desk": {
+    "shoulder_span_px": 218.94489639181734,
+    "shoulder_y_px": 267.8310284614563,
+    "below_shoulder_spans": 0.7498186723875571,
+    "chest_up_supported": true,
+    "visible_elbows": 0,
+    "half_body_supported": false,
+    "face_alpha": 0.0,
+    "virtual_extension_px": 142,
+    "canvas_padding_ltrb": [
+      0,
+      5,
+      0,
+      5
+    ],
+    "bottom_alpha_pixels": 378,
+    "keyframe_ms": 58381.49962481111,
+    "source_pale_neck_pixels": 3934,
+    "retained_pale_neck_pixels": 2281
+  }
+}

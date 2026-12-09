@@ -1,0 +1,58 @@
+{
+  "thread_cpu_p50_ms": {
+    "torso": 12.039728999999832,
+    "a1": 14.5103124999999,
+    "articulated": 12.835895999999902
+  },
+  "setup": "90 identical HD frames, warmed and interleaved on one CPU thread, A.1 and A.2 share the same motion geometry",
+  "exact_a1_a2_frames": 90,
+  "p50_ms": {
+    "torso": 20.48997930251062,
+    "a1": 26.00472909398377,
+    "articulated": 21.036895690485835
+  },
+  "p95_ms": {
+    "torso": 127.48468723148103,
+    "a1": 96.02917958982279,
+    "articulated": 105.96970617771137
+  },
+  "stage_p50_ms": {
+    "torso": {
+      "warp_fade": 2.415208611637354,
+      "protection": 2.1980623714625835,
+      "encode": 13.24206287972629
+    },
+    "a1": {
+      "warp_fade": 12.522229691967368,
+      "protection": 2.8206876013427973,
+      "encode": 7.166957948356867
+    },
+    "articulated": {
+      "warp_fade": 12.143020750954747,
+      "protection": 3.064541844651103,
+      "encode": 4.011583048850298
+    }
+  },
+  "cuff_error_px": {
+    "torso": 174.59561629954678,
+    "a1": 4.049946750704454,
+    "articulated": 4.049946750704454
+  },
+  "encoder_fixture": {
+    "size_hw": [
+      550,
+      500
+    ],
+    "partial_alpha_fraction": 0.024996363636363636,
+    "p50_ms": {
+      "full_lut": 8.773041889071465,
+      "a1": 2.5815204717218876,
+      "a2": 1.2296666391193867
+    },
+    "p95_ms": {
+      "full_lut": 14.91026082076132,
+      "a1": 5.859289527870713,
+      "a2": 3.474141936749218
+    }
+  }
+}

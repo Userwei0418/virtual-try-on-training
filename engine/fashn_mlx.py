@@ -418,10 +418,9 @@ class MlxFashn:
 
     def generate_hybrid(self, case, seed, steps, *, cancelled=None):
         person, pose, padding = self.hybrid.scene_canvas(case, self.shape)
-        left, top, right, bottom = case["roi"]
         value = self.render_canvas(person, pose, seed, steps, cancelled=cancelled)
         image = self.utils.tensor_to_pil(value[0].float().clamp(-1, 1), unnormalize=True)
-        return np.asarray(padding.unpad(image).resize((right-left, bottom-top), Image.Resampling.BICUBIC))
+        return self.hybrid.restore_scene(case, image, padding)
 
     def memory_report(self):
         return {"active_bytes": mx.get_active_memory(), "cache_bytes": mx.get_cache_memory(),

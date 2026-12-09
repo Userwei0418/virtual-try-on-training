@@ -1,0 +1,363 @@
+{
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v70",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "hd_roi": true,
+    "hd_transport": "dual-rate-rgb-roi-jpeg",
+    "hd_framing": "centered-desktop-extension",
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 4,
+      "layout": true,
+      "compile_ops": false,
+      "quantize": true,
+      "detector_compute": "gpu",
+      "yield_sleep_ms": 1.0
+    },
+    "fast_tracking": true,
+    "pipelined_tracking": true,
+    "tracking_alpha16": false,
+    "parser_utility": false,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "load_before_quality": "23:06  up 30 days, 7 hrs, 4 users, load averages: 73.84 96.98 87.80",
+  "load_before_restart": "23:12  up 30 days,  7:06, 4 users, load averages: 41.00 82.31 87.32",
+  "load_after_chrome": "23:14  up 30 days,  7:08, 4 users, load averages: 45.46 70.08 81.82",
+  "swap_before_chrome": "vm.swapusage: total = 43008.00M  used = 41946.62M  free = 1061.38M  (encrypted)",
+  "motion": {
+    "setup": "90 identical HD frames, warmed and interleaved on one CPU thread, A.1 and A.2 share the same motion geometry",
+    "exact_a1_a2_frames": 90,
+    "p50_ms": {
+      "torso": 26.955625042319298,
+      "a1": 52.496146177873015,
+      "articulated": 35.655125277116895
+    },
+    "p95_ms": {
+      "torso": 290.69591709412634,
+      "a1": 647.2915337188165,
+      "articulated": 659.1699684970079
+    },
+    "stage_p50_ms": {
+      "torso": {
+        "warp_fade": 3.2186873722821474,
+        "protection": 3.114313120022416,
+        "encode": 18.02325015887618
+      },
+      "a1": {
+        "warp_fade": 23.684083949774504,
+        "protection": 4.431061912328005,
+        "encode": 9.711562655866146
+      },
+      "articulated": {
+        "warp_fade": 19.34935455210507,
+        "protection": 3.9903956931084394,
+        "encode": 6.421188125386834
+      }
+    },
+    "cuff_error_px": {
+      "torso": 174.59561629954678,
+      "a1": 4.049946750704454,
+      "articulated": 4.049946750704454
+    },
+    "encoder_fixture": {
+      "size_hw": [
+        550,
+        500
+      ],
+      "partial_alpha_fraction": 0.024996363636363636,
+      "p50_ms": {
+        "full_lut": 11.801333632320166,
+        "a1": 3.2036250922828913,
+        "a2": 1.8973744008690119
+      },
+      "p95_ms": {
+        "full_lut": 23.78827680367976,
+        "a1": 7.47126876376569,
+        "a2": 4.35296024661511
+      }
+    }
+  },
+  "motion_repeat": {
+    "thread_cpu_p50_ms": {
+      "torso": 12.039728999999832,
+      "a1": 14.5103124999999,
+      "articulated": 12.835895999999902
+    },
+    "setup": "90 identical HD frames, warmed and interleaved on one CPU thread, A.1 and A.2 share the same motion geometry",
+    "exact_a1_a2_frames": 90,
+    "p50_ms": {
+      "torso": 20.48997930251062,
+      "a1": 26.00472909398377,
+      "articulated": 21.036895690485835
+    },
+    "p95_ms": {
+      "torso": 127.48468723148103,
+      "a1": 96.02917958982279,
+      "articulated": 105.96970617771137
+    },
+    "stage_p50_ms": {
+      "torso": {
+        "warp_fade": 2.415208611637354,
+        "protection": 2.1980623714625835,
+        "encode": 13.24206287972629
+      },
+      "a1": {
+        "warp_fade": 12.522229691967368,
+        "protection": 2.8206876013427973,
+        "encode": 7.166957948356867
+      },
+      "articulated": {
+        "warp_fade": 12.143020750954747,
+        "protection": 3.064541844651103,
+        "encode": 4.011583048850298
+      }
+    },
+    "cuff_error_px": {
+      "torso": 174.59561629954678,
+      "a1": 4.049946750704454,
+      "articulated": 4.049946750704454
+    },
+    "encoder_fixture": {
+      "size_hw": [
+        550,
+        500
+      ],
+      "partial_alpha_fraction": 0.024996363636363636,
+      "p50_ms": {
+        "full_lut": 8.773041889071465,
+        "a1": 2.5815204717218876,
+        "a2": 1.2296666391193867
+      },
+      "p95_ms": {
+        "full_lut": 14.91026082076132,
+        "a1": 5.859289527870713,
+        "a2": 3.474141936749218
+      }
+    }
+  },
+  "load_before_motion_repeat": "23:15  up 30 days,  7:09, 4 users, load averages: 33.52 63.79 78.97",
+  "load_after_motion_repeat": "23:15  up 30 days,  7:09, 4 users, load averages: 35.16 63.16 78.57",
+  "quality": {
+    "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "fixture": "half-body-flow-720p.y4m",
+    "fixture_sha256": "7243f6314da988f830b6e00f234de358698c4edd6cd70bb8be1c452db57f6024",
+    "dev": [],
+    "detail_laplacian_variance": {
+      "Neckline": [
+        31.96310043334961,
+        178.04222106933594
+      ],
+      "Chest texture / print": [
+        37.103336334228516,
+        92.3585433959961
+      ],
+      "Sleeve edge": [
+        46.87775802612305,
+        25.221704483032227
+      ],
+      "Waist and hem": [
+        18.690744400024414,
+        85.47750091552734
+      ]
+    },
+    "hd": {
+      "size": [
+        1280,
+        720
+      ],
+      "face_alpha": 0.0,
+      "legacy_input": [
+        576,
+        320
+      ],
+      "virtual_extension_px": 0,
+      "canvas_padding_ltrb": [
+        0,
+        44,
+        0,
+        45
+      ],
+      "source_blue_hem_pixels": {
+        "v6": 8578,
+        "v70a1": 10918,
+        "v70a2": 9050
+      }
+    },
+    "desk": {
+      "shoulder_span_px": 218.94489639181734,
+      "shoulder_y_px": 267.8310284614563,
+      "below_shoulder_spans": 0.7498186723875571,
+      "chest_up_supported": true,
+      "visible_elbows": 0,
+      "half_body_supported": false,
+      "face_alpha": 0.0,
+      "virtual_extension_px": 142,
+      "canvas_padding_ltrb": [
+        0,
+        5,
+        0,
+        5
+      ],
+      "bottom_alpha_pixels": 378,
+      "keyframe_ms": 58381.49962481111,
+      "source_pale_neck_pixels": 3934,
+      "retained_pale_neck_pixels": 2281
+    }
+  },
+  "browser": {
+    "fixture": "half-body-flow-720p.y4m",
+    "video": {
+      "visibility": "visible",
+      "quality": {},
+      "focused": true,
+      "input": [
+        1280,
+        720
+      ],
+      "overlay": [
+        1280,
+        720
+      ],
+      "recent_presentations": [
+        [
+          68697.8,
+          2026,
+          67.787984
+        ],
+        [
+          68731.2,
+          2027,
+          67.820197
+        ],
+        [
+          68764.5,
+          2028,
+          67.855827
+        ],
+        [
+          68797.2,
+          2029,
+          67.888639
+        ],
+        [
+          68831.2,
+          2030,
+          67.919368
+        ]
+      ]
+    },
+    "display": {
+      "seconds": 36.18659999990463,
+      "count": 1082,
+      "fps": 29.90057092964942,
+      "window_seconds": 5,
+      "min_window_fps": 29.2,
+      "min_window_start_seconds": 24.737299999713898,
+      "p95_gap_ms": 41.40000004768372,
+      "longest_gap_ms": 85.10000038146973,
+      "longest_gap_start_seconds": 28.670299999713897
+    },
+    "effective": {
+      "seconds": 36.18659999990463,
+      "count": 662,
+      "fps": 18.294064653815077,
+      "window_seconds": 5,
+      "min_window_fps": 4.8,
+      "min_window_start_seconds": 25.96309999990463,
+      "p95_gap_ms": 224.82000002861008,
+      "longest_gap_ms": 565.5999999046326,
+      "longest_gap_start_seconds": 27.1895
+    },
+    "initial_keyframe_ms": 16969,
+    "switches_ms": [
+      13780.700000286102
+    ],
+    "stale_frames": 0,
+    "superseded": 0,
+    "face_alpha_max": 0.0,
+    "switches_passed": 1,
+    "tracking_ms": {
+      "count": 600,
+      "model_ms": {
+        "p50": 42.33695799484849,
+        "p95": 304.7399299219249
+      },
+      "reply_ms": {
+        "p50": 101.12514533102512,
+        "p95": 781.1867023585363
+      }
+    },
+    "stages_ms": {
+      "warp_and_fade": {
+        "p50": 20.68070904351771,
+        "p95": 169.84207127243255
+      },
+      "protection": {
+        "p50": 7.244499865919352,
+        "p95": 57.994965952821026
+      },
+      "encode": {
+        "p50": 7.532916963100433,
+        "p95": 85.11897746939194
+      }
+    },
+    "hd_capture_packets": 154,
+    "raw_track_packets": 819
+  },
+  "gates": {
+    "all_tracking_bytes_identical": true,
+    "controlled_p50_at_most_10_ms": false,
+    "effective_min_5s_at_least_24": false,
+    "desk_white_collar_eliminated": false,
+    "standing_no_old_blue_hem": false
+  },
+  "unit_tests": 47,
+  "cloud_gpu_requests": 0,
+  "sealed_garments_read": 0,
+  "sha256": {
+    "hd-details.jpg": "68e77a087fb00cb6927732d728153eb53271e96ba34b552adde3b5d3b3b1a2c4",
+    "desktop-chest-up.jpg": "00c3e36ae2a9ab5c8157dfba6c5e31b4b21878e6b48a85439e8a624bcc7e72ec",
+    "arm-follow.jpg": "ca4d442bd5f32ca83c3467fc05d54764cda53b102c4367dac8605422461d20a8",
+    "motion.json": "775fc11ad36c8cf904395ce5a996c9398b6dc6c34b81c45141ee97bf767f8f10",
+    "model-quality.json": "fff8e6108a02e5e9f72e774180bc52fd49fbfb6aeaeb203deb261a3332f3b93f",
+    "deployment.json": "086f00742935ae4fb09b2cc0622f7f9555a3bbe412b202f61f165eb7c740dc57",
+    "chrome-720p.json": "b3d74ce55bd1477ded41583ce577c5f75f5dd7e50fdffd6a49b6198f5c1693f7",
+    "production-metrics.json": "57a885588ec17653a78d1e55157057e57e39edd1888934bf0a6a0a04be408d49",
+    "motion-foreground-repeat.json": "7a45a61572a59b07d74708f5c04b672de53dfcc3da357b36f298014aad891855"
+  }
+}

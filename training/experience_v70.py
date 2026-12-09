@@ -79,25 +79,6 @@ def retained_sleeve(new_maps, erased):
     return bool((visible[:, 4] >= .40).mean() > .52 and (visible[:, 2] >= .45).mean() < .24)
 
 
-class BottomAlignedCanvas:
-    def __init__(self, resize, size):
-        self.resize = resize
-        self.width, self.height = size
-        self.content = None
-
-    def put(self, image, *, interpolation=None, remember=False, replicate=False):
-        scaled = self.resize(image, interpolation=interpolation)
-        h,w = scaled.shape[:2]
-        left, top = (self.width-w)//2, self.height-h
-        if remember:
-            self.content = (left,top,left+w,top+h)
-        border = cv2.BORDER_REPLICATE if replicate else cv2.BORDER_CONSTANT
-        return cv2.copyMakeBorder(scaled,top,0,left,self.width-w-left,border,value=0)
-
-    def unpad(self, image):
-        return image.crop(self.content)
-
-
 def cover_old_hem(original, edited, alpha, old_maps, exclusion, cloth, points):
     h, w = alpha.shape
     shoulders = points[11:13]

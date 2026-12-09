@@ -1,14 +1,15 @@
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import cv2
 import numpy as np
 from PIL import Image
 
 from engine.articulated_v70 import SleeveGrid
-from engine.livemirror_engine import Keyframe, LiveMirror, body_context, small_gray
+from engine.livemirror_engine import Keyframe, LiveMirror, body_context, encode_tracked_layer, small_gray
 from engine.realtime_v30 import HD_ROI, LIVEMIRROR_HD_PROTO, MAGIC, REQUEST, decode_request, tracking_size
-from training.experience_v70 import BottomAlignedCanvas, clear_pale_collar, cover_old_hem, garment_finish, localized_erasure, retained_sleeve, sleeve_type
+from training.experience_v70 import clear_pale_collar, cover_old_hem, garment_finish, localized_erasure, retained_sleeve, sleeve_type
+from training.hybrid_teacher_v60 import HybridConditioner
 
 
 def hd_packet(rgb, box, *, raw_context=False):
@@ -93,20 +94,63 @@ class ExperienceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 decode_request(packet[:-1],LIVEMIRROR_HD_PROTO)
 
-    def test_desktop_pose_and_bottom_padding(self):
-        points=np.zeros((33,4),np.float32)
-        points[11]=(.64,.50,0,.8)
-        points[12]=(.36,.50,0,.8)
-        framing=body_context(points,1280,720)
-        self.assertTrue(framing["chest_up_supported"])
-        self.assertFalse(framing["half_body_supported"])
-        canvas=BottomAlignedCanvas(lambda image,interpolation: image,(10,10))
-        rgb=np.full((4,6,3),180,dtype=np.uint8)
-        padded=canvas.put(rgb,remember=True)
-        self.assertTrue((padded[0]==0).all())
-        self.assertTrue((padded[-1,2:8]==180).all())
-        np.testing.assert_array_equal(np.array(canvas.unpad(Image.fromarray(padded))),rgb)
-        self.assertTrue((canvas.put(rgb,replicate=True)==180).all())
+    def test_only_desk_pose_extends_before_centering(self):
+        converter = Mock(side_effect=lambda image, **_: image)
+        transforms = Mock(AspectPreserveResize=Mock(return_value=converter))
+        detector = Mock()
+        detector.from_landmarks.return_value = {}
+        conditioner = HybridConditioner.__new__(HybridConditioner)
+        conditioner.source = ""
+        conditioner.detector = detector
+        conditioner.transforms = transforms
+        conditioner.pose = Mock()
+        conditioner.pose.draw_pose.side_effect = lambda _, h, w, **kw: np.zeros((h, w), np.uint8)
+        points = np.zeros((33, 4), np.float32)
+        points[11:13] = ((.65, .40, 0, .8), (.35, .40, 0, .8))
+        rgb = np.full((360, 600, 3), 144, np.uint8)
+        rgb[-1] = (95, 115, 132)
+        maps = np.zeros((6, 36, 60), np.float32)
+        maps[4] = 1.
+
+        def empty_masks(image, *_args, **_kwargs):
+            mask = np.zeros(image.shape[:2], dtype=bool)
+            return image, mask, mask.copy(), mask.copy()
+
+        with (
+            patch("training.hybrid_teacher_v60.apache2_clothing_agnostic_v53", side_effect=empty_masks),
+            patch("training.hybrid_teacher_v60.half_body_roi", return_value=(0, 0, 600, 360)),
+        ):
+            desk = conditioner.prepare(rgb, points, "tshirt", parse=maps, target_sleeve="short_sleeve")
+            detector_image, detector_pose = detector.from_landmarks.call_args.args
+            np.testing.assert_allclose(detector_pose[11:13, 1], .4 * 360 / 477)
+            np.testing.assert_allclose(desk["roi_landmarks"][11:13, 1], .4)
+            self.assertEqual(desk["virtual_extension"], 117)
+            self.assertEqual(detector_image.shape[:2], (477, 600))
+            self.assertEqual(desk["exclusion"].shape, (360, 600))
+            np.testing.assert_array_equal(desk["official_rgb"][-1], rgb[-1])
+            np.testing.assert_array_equal(desk["official_rgb"][0], rgb[0])
+            padding = Mock()
+            padding.unpad.side_effect = lambda image: image
+            restored = conditioner.restore_scene(desk, Image.fromarray(desk["official_rgb"]), padding)
+            np.testing.assert_array_equal(restored, rgb)
+
+            points[13] = (.7, .68, 0., .9)
+            normal = conditioner.prepare(rgb, points, "tshirt", parse=maps, target_sleeve="short_sleeve")
+            self.assertTrue(body_context(points, 600, 360)["half_body_supported"])
+            self.assertEqual(normal["virtual_extension"], 0)
+            np.testing.assert_array_equal(normal["official_rgb"], rgb)
+
+    def test_edge_only_unpremultiply_is_byte_exact(self):
+        alpha, channel = np.indices((256, 256), dtype=np.uint8)
+        layer = np.stack((channel, channel[::-1], channel[:, ::-1], alpha), axis=-1)
+        protected = np.linspace(0, 1, alpha.size, dtype=np.float32).reshape(alpha.shape)
+        subsets = [layer, layer[::2, ::2], layer[[0, 1, 255, 255, 255, 255]]]
+        for pixels in subsets:
+            weights = protected[:pixels.shape[0], :pixels.shape[1]].copy()
+            expected = encode_tracked_layer(pixels, weights, .73)
+            actual = encode_tracked_layer(pixels, weights, .73, sparse=True)
+            np.testing.assert_array_equal(actual[0], expected[0])
+            np.testing.assert_array_equal(actual[1], expected[1])
 
     def test_short_sleeve_condition_protects_skin_face_and_chest(self):
         _,key,_=motion_fixture()
