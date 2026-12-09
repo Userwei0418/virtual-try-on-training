@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageOps
 import torch
 
 from engine.livemirror_engine import edit_matte, semantic_pose, sized_maps, visible_roi
-from training.agnostic_v52 import apache2_clothing_agnostic, body_landmarks
+from training.agnostic_v52 import apache2_clothing_agnostic, body_landmarks, crop_points
 from training.archive import sha256, write_json
 from training.distill_fashn_lora import load_lora
 from training.fashn_v15 import BASE_SHA256, FashnV15, NATIVE, pack_noise
@@ -23,13 +23,6 @@ from training.teacher_v30 import psnr, restore_pose
 IDS = ("oi-38dde2b71edf6611", "oi-03feb3e6845bc3aa", "v12_vid_07_dramatic_sidelight_folds_f005",
        "normal_indoor_shirt", "wide_outerwear")
 LORA_SHA = "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816"
-
-
-def crop_points(points, box, width, height):
-    x0, y0, x1, y1 = box
-    local = points.copy()
-    local[:, :2] = (local[:, :2] * (width, height) - (x0, y0)) / (x1 - x0, y1 - y0)
-    return local
 
 
 def prepare(rgb, parser, pose_reader, runtime, source, *, select_roi=visible_roi,

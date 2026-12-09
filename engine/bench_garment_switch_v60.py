@@ -17,7 +17,7 @@ from playwright.async_api import TimeoutError as BrowserTimeout, async_playwrigh
 from websockets.asyncio.client import connect
 
 from engine.bench_chrome import CHROME, frame_cadence
-from engine.realtime_v30 import PIXELS, REQUEST, RESPONSE
+from engine.realtime_v30 import LIVEMIRROR_HD_PROTO, LIVEMIRROR_PROTO, PIXELS, REQUEST, RESPONSE, decode_request
 from training.archive import sha256 as sha256_file, write_json
 
 
@@ -49,7 +49,7 @@ CAPTURE_SCRIPT = """() => {
       });
     }
     send(value) {
-      if (this.keyframeTrace && value instanceof ArrayBuffer && value.byteLength > 552960) {
+      if (this.keyframeTrace && value instanceof ArrayBuffer && value.byteLength > 552) {
         const row = capture.traces[this.keyframeTrace];
         row.firstSend ??= performance.now();
         if (row.recordFrames && row.frames.length < 120) row.frames.push(value.slice(0));
@@ -88,9 +88,11 @@ def metrics(base):
 
 
 def report_frame(packet):
-    _, _, _, width, height, sequence, _ = REQUEST.unpack_from(packet)
+    _, _, flags, width, height, sequence, _ = REQUEST.unpack_from(packet)
+    rgb = (decode_request(packet, LIVEMIRROR_HD_PROTO)[4].tobytes()
+           if flags == 2 else packet[PIXELS:PIXELS+width*height*3])
     return {"frame_id": sequence, "size": [width, height],
-            "rgb_sha256": sha256(packet[PIXELS:PIXELS+width*height*3]).hexdigest(),
+            "rgb_sha256": sha256(rgb).hexdigest(), "packet_bytes": len(packet),
             "conditioning_sha256": sha256(packet[REQUEST.size:]).hexdigest()}
 
 
@@ -108,7 +110,8 @@ async def direct_replay(args, packet, garment, origin):
     payload = packet[REQUEST.size:]
     counts = Counter()
     start = perf_counter()
-    async with connect(uri, origin=origin, subprotocols=["fashn-livemirror-v4"], open_timeout=6) as socket:
+    protocol = LIVEMIRROR_HD_PROTO if flags == 2 else LIVEMIRROR_PROTO
+    async with connect(uri, origin=origin, subprotocols=[protocol], open_timeout=6) as socket:
         for seq in range(1, 1500):
             if perf_counter()-start > args.timeout:
                 break
@@ -240,7 +243,7 @@ async def run(args):
                 initial = await page.evaluate("at => pickerBench.paints.find(p => p.garmentId === null && p.at >= at)",
                                               camera_at)
                 output["initial_keyframe_ms"] = initial["at"]-camera_at if initial else None
-            for index in range(1 if args.baseline_only else 5):
+            for index in range(1 if args.baseline_only else args.switches):
                 count = index+1
                 selected_at = await page.evaluate("performance.now()")
                 if index == 0:
@@ -284,10 +287,11 @@ async def run(args):
                 await asyncio.sleep(args.steady_seconds)
                 ready_t1 = await asyncio.to_thread(metrics, args.engine)
                 marker = await page.evaluate("""() => {
-                  const video=document.querySelector('#video');
+                  const video=document.querySelector('#video'), overlay=document.querySelector('#neural-overlay');
                   return {end:performance.now(), camera:pickerBench.cameraPaints, video:pickerBench.videoFrames,
                           quality:video.getVideoPlaybackQuality?.(), visibility:document.visibilityState,
                           focused:document.hasFocus(), input:[video.videoWidth, video.videoHeight],
+                          overlay:[overlay.width,overlay.height],
                           neural:pickerBench.paints.map(p=>p.at)};
                 }""")
                 warm_keys = ready_t1["fashn_keyframes"]["ready_timestamps_s"]
@@ -300,7 +304,7 @@ async def run(args):
                                     "video_presentations": cadence([row[0] for row in marker["video"]],
                                                                    monitor_started, marker["end"]),
                                     "video_status": {"visibility": marker["visibility"], "quality": marker["quality"],
-                                                     "focused": marker["focused"], "input": marker["input"],
+                                                     "focused": marker["focused"], "input": marker["input"], "overlay": marker["overlay"],
                                                      "recent_presentations": marker["video"][-5:]},
                                     "ready_intervals_seconds": intervals,
                                     "keyframe_interval_median_seconds": median(intervals) if intervals else None}
@@ -312,7 +316,7 @@ async def run(args):
                 await page.screenshot(path=args.preview, type="jpeg")
         finally:
             await browser.close()
-    if original_packet is not None and upload_garment:
+    if original_packet is not None and upload_garment and not args.skip_direct_replay:
         output["same_packet_direct_engine"] = await direct_replay(args, original_packet, upload_garment, origin)
     output["consecutive_passed"] = sum(row["first_paint"] is not None and row["stale_count"] == 0 for row in output["chrome"])
     output["fixture_sha256"] = sha256_file(args.clip)
@@ -357,5 +361,7 @@ if __name__ == "__main__":
     cli.add_argument("--headful", action="store_true")
     cli.add_argument("--catalog-only-switches", action="store_true")
     cli.add_argument("--baseline-only", action="store_true")
+    cli.add_argument("--switches", type=int, choices=range(1,6), default=5)
+    cli.add_argument("--skip-direct-replay", action="store_true", help="Measure only the browser session")
     cli.add_argument("--v613-release", action="store_true", help="Record the V6.1.3 Chrome release gates")
     asyncio.run(run(cli.parse_args()))

@@ -1,0 +1,20 @@
+{
+  "setup": "90 frames, controlled HD elbow lift and return, same textured sleeve and ground-truth cuff marker",
+  "grid_p50_ms": 1.1835412587970495,
+  "p50_ms": {
+    "torso": 12.199020944535732,
+    "articulated": 14.31260397657752
+  },
+  "p95_ms": {
+    "torso": 40.419355919584625,
+    "articulated": 39.0054172836244
+  },
+  "cuff_error_px": {
+    "torso": 174.59561629954678,
+    "articulated": 4.012305551271967
+  },
+  "missing_cuff_frames": {
+    "torso": 0,
+    "articulated": 0
+  }
+}

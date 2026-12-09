@@ -8,9 +8,8 @@ import numpy as np
 from PIL import Image
 
 from engine.livemirror_engine import body_context, half_body_roi, sized_maps
-from training.agnostic_v52 import body_landmarks
+from training.agnostic_v52 import body_landmarks, crop_points
 from training.agnostic_v53 import apache2_clothing_agnostic_v53
-from training.evaluate_agnostic_v52 import crop_points
 from training.fashn_v15 import upstream
 from training.garment_shape_v60 import garment_shape
 from training.teacher_preprocessing_v60 import flat_lay
@@ -26,12 +25,12 @@ class HybridConditioner:
         spec.loader.exec_module(self.transforms)
 
     def prepare(self, rgb, points, category, *, known_outerwear=False, parse=None, preserve_hem=True,
-                repair_shape=False, sleeveless=False, erase_neckline=False, scene_keepout=None):
+                repair_shape=False, sleeveless=False, erase_neckline=False, scene_keepout=None, target_sleeve=None):
         height, width = rgb.shape[:2]
         if parse is None:
             parse = self.parser(rgb)
         old_maps = sized_maps(parse, (width, height))
-        roi = half_body_roi(parse, points, width, height, preserve_hem=preserve_hem)
+        roi = half_body_roi(parse, points, width, height, preserve_hem=preserve_hem, chest_up=target_sleeve is not None)
         if repair_shape and category in ("hoodie_sweatshirt", "polo"):
             roi = collar_context(roi, points, width, height)
         x0, y0, x1, y1 = roi
@@ -49,6 +48,9 @@ class HybridConditioner:
         erase = category == "tank_top" and (known_outerwear or any(value >= .48 for value in covered))
         region_maps = old_maps[y0:y1, x0:x1].transpose(2, 0, 1)
         maps = sized_maps(region_maps, (official.shape[1], official.shape[0])).transpose(2, 0, 1)
+        def restore(mask):
+            return cv2.resize(mask.astype(np.uint8), (x1-x0, y1-y0), interpolation=cv2.INTER_NEAREST) != 0
+
         changed, erased, identity, exclude = apache2_clothing_agnostic_v53(
             official, maps, dwpose, local, source=self.source, hem_margin=.42 if preserve_hem else .12)
         if scene_keepout is not None:
@@ -64,9 +66,19 @@ class HybridConditioner:
             erased |= contour
             erase = bool(contour.any())
             erasure_pixels = int(contour.sum())
-
-        def restore(mask):
-            return cv2.resize(mask.astype(np.uint8), (x1-x0, y1-y0), interpolation=cv2.INTER_NEAREST) != 0
+        if target_sleeve is not None:
+            from training.experience_v70 import localized_erasure
+            sleeves, collar = localized_erasure(maps, local, exclude, target_sleeve, category)
+            localized = sleeves | collar
+            changed = official.copy()
+            changed[localized] = 127
+            erase = bool(localized.any())
+            erased |= localized
+            erasure_pixels = int(localized.sum())
+            case["sleeve_erasure"] = restore(sleeves)
+            case["bottom_anchor"] = bool(y1 >= height-6 and (
+                region_maps[4, -min(6,y1-y0):].mean() > .12 or
+                not body_context(points,width,height)["half_body_supported"]))
 
         case.update(official_rgb=official, conditioned_rgb=changed if erase else official,
                     person_pose=self.pose.draw_pose(dwpose, official.shape[0], official.shape[1], grayscale=True),
@@ -78,6 +90,12 @@ class HybridConditioner:
     def scene_canvas(self, case, shape):
         height, width = shape
         padding = self.transforms.ResizePad((width, height), backend="opencv")
+        if case.get("bottom_anchor"):
+            from training.experience_v70 import BottomAlignedCanvas
+            padding = BottomAlignedCanvas(padding.resize_fn, (width, height))
+            scene = padding.put(case["conditioned_rgb"], remember=True)
+            pose = padding.put(case["person_pose"], interpolation=cv2.INTER_NEAREST_EXACT)
+            return scene, pose[..., None], padding
         scene = padding(case["conditioned_rgb"], mem_padding=True)
         pose = padding(case["person_pose"], interpolation=cv2.INTER_NEAREST_EXACT)
         return scene, pose[..., None], padding

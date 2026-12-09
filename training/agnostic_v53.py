@@ -98,7 +98,8 @@ def apache2_clothing_agnostic_v53(rgb, parse, dwpose_dict, points33, *, source, 
                                      protect_clipped_frame=True, hem_margin=hem_margin)
 
 
-def agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased_mask, exclusion_mask, *, return_rgb=False):
+def agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased_mask, exclusion_mask, *,
+                        return_rgb=False, background_max_edge=None):
     """Build the alpha matte and optionally return the background-matched RGB for compositing."""
     height, width = old_rgb.shape[:2]
     if new_rgb.shape != old_rgb.shape or erased_mask.shape != (height, width) or exclusion_mask.shape != (height, width):
@@ -125,13 +126,30 @@ def agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased_mask, exc
     if not return_rgb:
         return alpha
 
-    return alpha, match_disoccluded_background(old_rgb, new_rgb, old, new, erased, editable, new_person)
+    return alpha, match_disoccluded_background(old_rgb, new_rgb, old, new, erased, editable, new_person,
+                                                max_edge=background_max_edge)
 
 
-def match_disoccluded_background(old_rgb, new_rgb, old, new, erased, editable, new_person):
+def match_disoccluded_background(old_rgb, new_rgb, old, new, erased, editable, new_person, *, max_edge=None):
     outside = (cv2.dilate(erased.astype(np.uint8), _BACKGROUND_BAND) != 0) & ~erased
     reference = outside & (old[..., 0] >= .60) & (new[..., 0] >= .60)
     background = editable & ~new_person
+    if max_edge and max(background.shape) > max_edge and background.any() and reference.any():
+        # Only extend the low-frequency scene residual at reduced resolution.
+        # Preserve the full-resolution sample and matte around the garment.
+        height, width = background.shape
+        scale = max_edge / max(height, width)
+        size = (max(1,round(width*scale)),max(1,round(height*scale)))
+        def down(image):
+            return cv2.resize(image,size,interpolation=cv2.INTER_AREA)
+        src, dst = down(old_rgb), down(new_rgb)
+        inside = down(background.astype(np.float32)) >= .35
+        anchors = (down(reference.astype(np.float32)) >= .30) & ~inside
+        residual = harmonic_background(src,dst,inside,anchors) - dst
+        residual = cv2.resize(residual,(width,height),interpolation=cv2.INTER_LINEAR)
+        result = new_rgb.astype(np.float32)
+        result[background] = (result[background]+residual[background]).clip(0,255)
+        return result
     return harmonic_background(old_rgb, new_rgb, background, reference)
 
 

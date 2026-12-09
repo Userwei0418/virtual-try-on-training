@@ -47,6 +47,8 @@ class Keyframe:
     premultiplied_rgba: np.ndarray = field(init=False, repr=False)
     support: tuple[int, int, int, int] = field(init=False, repr=False)
     tracking_alpha16: np.ndarray | None = field(default=None, init=False, repr=False)
+    articulation: object = field(default=None, init=False, repr=False)
+    sleeve_fallback: bool = field(default=False, init=False)
     face_alpha: float | None = None
     storage: InitVar[np.ndarray | None] = None
     bounds: InitVar[tuple[int, int, int, int] | None] = None
@@ -158,12 +160,15 @@ def body_context(points, width, height):
     shoulder_y = float(xy[11:13, 1].mean())
     depth = float((height-shoulder_y) / max(span, 1))
     elbows = int(visible[13:15].sum())
+    chest = bool(visible[11:13].all() and points[11:13, 3].min() >= .45
+                 and span >= 55 * min(width, height) / 720 and depth >= .50)
     return {"shoulder_span_px": span, "shoulder_y_px": shoulder_y, "below_shoulder_spans": depth,
+            "chest_up_supported": chest,
             "visible_elbows": elbows, "half_body_supported": bool(visible[11:13].all() and span >= 20
                                                                      and depth >= .85 and elbows >= 1)}
 
 
-def half_body_roi(parse, points, width, height, *, preserve_hem=True):
+def half_body_roi(parse, points, width, height, *, preserve_hem=True, chest_up=False):
     from training.agnostic_v53 import visible_roi_v53
 
     left, top, right, bottom = visible_roi_v53(parse, points, width, height)
@@ -187,6 +192,8 @@ def half_body_roi(parse, points, width, height, *, preserve_hem=True):
         reliable_hips = visible[23:25].all() and points[23:25, 3].min() >= .65 and (
             xy[23:25, 1].mean() - context["shoulder_y_px"] >= 1.05*span)
         torso_bottom = max(torso_bottom, float(xy[23:25, 1].max()) + .50*span) if reliable_hips else height
+    if chest_up and context["chest_up_supported"] and not context["half_body_supported"]:
+        torso_bottom = height
     return max(0, left), max(0, top), min(width, right), min(height, int(np.ceil(torso_bottom)))
 
 
@@ -352,14 +359,14 @@ def blend_keyframes(previous, current, amount):
     return blended
 
 
-def keyframe_thread_qos():
+def keyframe_thread_qos(level=0x11):
     if sys.platform == "darwin":
         import ctypes
 
         setter = ctypes.CDLL(None).pthread_set_qos_class_self_np
         setter.argtypes = (ctypes.c_uint, ctypes.c_int)
         setter.restype = ctypes.c_int
-        setter(0x11, 0)  # QOS_CLASS_UTILITY in the Darwin SDK.
+        setter(level, 0)
 
 
 def small_gray(rgb):
@@ -370,6 +377,11 @@ def small_gray(rgb):
 def map_coordinates(width, height):
     xx, yy = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
     return xx, yy
+
+
+@lru_cache(maxsize=2)
+def coordinate_vectors(width, height):
+    return cv2.merge(map_coordinates(width,height))
 
 
 def parse_thumbnail(pixels):
@@ -481,7 +493,11 @@ class NativeParseSession:
         displacement = self.displacement(snapshot, pixels, flow=flow, reuse_threshold=reuse_threshold)
         if displacement is None:
             protection = snapshot.static_protection
-            if bounds is not None:
+            if protection.shape != pixels.shape[:2]:
+                height, width = pixels.shape[:2]
+                protection = resize_mask(protection,width,height,bounds)
+                protection[protection >= .95] = 1.
+            elif bounds is not None:
                 left, top, right, bottom = bounds
                 protection = protection[top:bottom, left:right]
             return protection, snapshot.maps[2]
@@ -499,9 +515,10 @@ class NativeParseSession:
             height, width = rgb.shape[:2]
             ph, pw = maps.shape[-2:]
             outside = outside_person(maps)
-            snapshot.static_protection = base_protection(maps, width, height, outside)
             kernel = max(3, 2 * round(pw / width) + 1)
             coarse = base_protection(maps, pw, ph, outside, kernel_size=kernel)
+            snapshot.static_protection = (coarse if width*height >= 450000 else
+                                          base_protection(maps, width, height, outside))
             snapshot.masks = cv2.merge((coarse, maps[2]))
             snapshot.fallback_pose = semantic_pose(maps)
         return snapshot
@@ -549,7 +566,8 @@ class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
                  coreml_cache=Path(".cache/fashn-coreml"), *, anchor_near_top=False, remote_timeout=None,
                  native_webcam=False, agnostic_mode=None, steps=None, warm_on_start=False,
-                 hybrid_official=False, mlx_cache_limit_mib=None, mlx_rope_scale=1., mlx_options=None):
+                 hybrid_official=False, mlx_cache_limit_mib=None, mlx_rope_scale=1., mlx_options=None,
+                 experience_v70=False):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
@@ -558,6 +576,8 @@ class KeyframeRenderer:
         self.steps = steps
         self.warm_on_start = warm_on_start
         self.hybrid_official = hybrid_official
+        self.experience_v70 = experience_v70
+        self.sleeve_profiles = {}
         self.mlx_cache_limit_mib = mlx_cache_limit_mib
         self.mlx_rope_scale = mlx_rope_scale
         self.mlx_options = mlx_options or {}
@@ -611,12 +631,18 @@ class KeyframeRenderer:
         return bool(self.remote_url or (self.lora.is_file() and (self.base_weights / "model.safetensors").is_file()))
 
     def warm_local(self):
-        self.prepare()
-        if self.device == "mlx":
-            for garment in self.prewarm_garments:
-                self.activate_garment(garment)
-            self.activate_garment(None)
-            self.net.warm(self.steps or int(self.settings["steps"]))
+        if self.experience_v70:
+            keyframe_thread_qos(0x19)  # QOS_CLASS_USER_INITIATED for startup only.
+        try:
+            self.prepare()
+            if self.device == "mlx":
+                for garment in self.prewarm_garments:
+                    self.activate_garment(garment)
+                self.activate_garment(None)
+                self.net.warm(self.steps or int(self.settings["steps"]))
+        finally:
+            if self.experience_v70:
+                keyframe_thread_qos()
 
     def sample(self, rgb, seed, *, top_anchored=False, align_pose=False, garment=None, cancelled=None):
         if cancelled is not None and cancelled():
@@ -852,27 +878,72 @@ class KeyframeRenderer:
         check_keyframe_cancelled(cancelled)
         self.activate_garment(garment)
         category = self.garment_category(garment[0]) if garment is not None and self.garment_category else "tshirt"
-        case = self.net.hybrid.prepare(rgb, points, category, parse=parse, preserve_hem=True)
+        options = {}
+        if self.experience_v70:
+            from training.experience_v70 import sleeve_type
+            identifier = self.net.garment_sha256
+            if identifier not in self.sleeve_profiles:
+                cloth = self.default_garment_image if garment is None else None
+                if cloth is None:
+                    with Image.open(garment[1]) as upload:
+                        profile = sleeve_type(upload, category)
+                else:
+                    profile = sleeve_type(cloth, category)
+                if len(self.sleeve_profiles) >= 64:
+                    self.sleeve_profiles.pop(next(iter(self.sleeve_profiles)))
+                self.sleeve_profiles[identifier] = profile
+            options["target_sleeve"] = self.sleeve_profiles[identifier]
+        case = self.net.hybrid.prepare(rgb, points, category, parse=parse, preserve_hem=True, **options)
         steps = self.steps or int(self.settings["steps"])
         began = perf_counter()
         edited = self.net.generate_hybrid(case, seed, steps, cancelled=cancelled)
-        self.last_backend = self.device
         sample_ms = (perf_counter()-began)*1000
+        self.last_backend = self.device
         left, top, right, bottom = case["roi"]
         region = np.s_[top:bottom, left:right]
         old_crop = case["old_maps"][region].transpose(2, 0, 1)
         new_parse = self.semantic_parser(edited)
+        sleeve_fallback = False
+        if self.experience_v70:
+            from training.experience_v70 import garment_finish, retained_sleeve
+            new_maps = sized_maps(new_parse, (right-left, bottom-top))
+            if retained_sleeve(new_maps, case["sleeve_erasure"]):
+                # Discard a failed gray-conditioned sleeve. One maskless
+                # retry keeps this failure from becoming a new gray artifact.
+                unmasked = {**case,"conditioned_rgb":case["official_rgb"]}
+                began = perf_counter()
+                edited = self.net.generate_hybrid(unmasked, seed, steps, cancelled=cancelled)
+                sample_ms += (perf_counter()-began)*1000
+                new_parse = self.semantic_parser(edited)
+                new_maps = sized_maps(new_parse, (right-left, bottom-top))
+                sleeve_fallback = True
         target_cloth = sized_maps(new_parse, (right-left, bottom-top))[..., 4] >= .35
         edit_mask = case["mask"] | (cv2.dilate(target_cloth.astype(np.uint8), np.ones((5, 5), np.uint8)) != 0)
+        protection = None
+        if self.experience_v70:
+            protection = keyframe_protection_v70(parse, case["identity"], new_maps, rgb.shape[:2], region)
+            edit_mask &= protection > .01
         patch, color = agnostic_edit_matte(rgb[region], edited, old_crop, new_parse, edit_mask,
-                                           case["exclusion"], return_rgb=True)
+                                           case["exclusion"], return_rgb=True,
+                                           background_max_edge=256 if self.experience_v70 else None)
+        if self.experience_v70:
+            color = garment_finish(rgb[region], color, patch, case["old_maps"][region], new_maps,
+                                   case["exclusion"], bottom_visible=case["bottom_anchor"])
+            patch *= protection
         alpha = np.zeros(rgb.shape[:2], np.float32)
         rgba = np.zeros(rgb.shape, np.float32)
         alpha[region] = patch
         rgba[region] = color * (patch[..., None]/255.)
-        return Keyframe(small_gray(rgb), rgba, alpha, sequence, (perf_counter()-start)*1000, perf_counter(),
-                        points_k=points.copy(), pose_aligned=True, sample_ms=sample_ms,
-                        face_alpha=float(patch[case["identity"]].max(initial=0)))
+        key = Keyframe(small_gray(rgb), rgba, alpha, sequence, (perf_counter()-start)*1000, perf_counter(),
+                       points_k=points.copy(), pose_aligned=True, sample_ms=sample_ms,
+                       face_alpha=float(patch[case["identity"]].max(initial=0)))
+        if self.experience_v70:
+            from engine.articulated_v70 import SleeveGrid
+            key.articulation = SleeveGrid.from_keyframe(key.support, points, (rgb.shape[1], rgb.shape[0]),
+                                                        new_maps[...,4], options["target_sleeve"],
+                                                        cloth_origin=(left, top))
+            key.sleeve_fallback = sleeve_fallback
+        return key
 
     def make_agnostic(self, rgb, parse, points, seed, sequence, start, *, garment=None, cancelled=None):
         from training.agnostic_v53 import agnostic_edit_matte, visible_roi_v53
@@ -903,6 +974,8 @@ class LiveMirror:
         self.renderer = renderer
         self.fast_tracking = fast_tracking
         self.pipelined = pipelined
+        self.experience_v70 = getattr(renderer, "experience_v70", False)
+        self.fade_length = 10 if self.experience_v70 else FADE_FRAMES
         self.tracking_alpha16 = tracking_alpha16
         self.tracker = threading.local()
         self.seed = seed
@@ -910,7 +983,7 @@ class LiveMirror:
         self.cancel_keyframe = threading.Event()
         self.previous = self.current = None
         self.task = None
-        self.fade_frames = FADE_FRAMES
+        self.fade_frames = self.fade_length
         self.min_interval = .12
         self.last_request = -float("inf")
         self.last_error = None
@@ -965,8 +1038,10 @@ class LiveMirror:
                 self.task = None
         if points is None or not self.renderer.ready() or self.task is not None or start - self.last_request < self.min_interval:
             return
-        if self.garment is not None and not body_context(points, w, h)["half_body_supported"]:
-            return
+        if self.garment is not None or self.experience_v70:
+            framing = body_context(points, w, h)
+            if not (framing["half_body_supported"] or (self.experience_v70 and framing["chest_up_supported"])):
+                return
         if getattr(self.renderer, "agnostic_mode", None) == "v53" and not has_visible_torso(points, w, h):
             return
         if self.last_error and start - self.last_request < 2:
@@ -1020,6 +1095,7 @@ class LiveMirror:
 
     def warp(self, key, curr, width, height, points, *, residual=True, one_way=False):
         transform, motion = torso_transform(key.points_k, points, width, height)
+        bones = key.articulation.transforms(key.points_k, points, (width, height), transform) if key.articulation else ()
         thumb_scale = np.array(FLOW_SIZE, np.float32) / np.array((width, height), np.float32)
         flow = None
         if residual and motion < .12:
@@ -1035,6 +1111,8 @@ class LiveMirror:
             return np.empty((0, 0, 4), dtype=key.premultiplied_rgba.dtype), (0, 0, 0, 0)
         corners = np.float32([[left, top], [left, bottom], [right, top], [right, bottom]])
         bounds = corners @ transform[:, :2].T + transform[:, 2]
+        if bones:
+            bounds = np.concatenate([bounds, *key.articulation.transformed_bounds(bones)])
         pad = max(3, round(MAX_RESIDUAL_PX) + 2) if flow is not None else 3
         x0, y0 = np.clip(np.floor(bounds.min(0)).astype(int) - pad, (0, 0), (width, height))
         x1, y1 = np.clip(np.ceil(bounds.max(0)).astype(int) + pad, (0, 0), (width, height))
@@ -1042,7 +1120,7 @@ class LiveMirror:
         size = (x1 - x0, y1 - y0)
         if not all(size):
             return np.empty((0, 0, 4), dtype=key.premultiplied_rgba.dtype), (0, 0, 0, 0)
-        if flow is None:
+        if flow is None and not bones:
             cropped = transform.copy()
             cropped[:, 2] -= (x0, y0)
             layer = key.affine_layer(cropped, size)
@@ -1050,20 +1128,41 @@ class LiveMirror:
 
         xx, yy = map_coordinates(width, height)
         region = np.s_[y0:y1, x0:x1]
-        if self.fast_tracking:
+        if flow is None:
+            mx, my = xx[region], yy[region]
+        elif self.fast_tracking:
             # OpenCV resize uses pixel centers. Sampling the destination ROI
             # with the full-frame scale preserves motion magnitude and origin.
             moved = cv2.remap(flow, (xx[region] + .5) * thumb_scale[0] - .5,
                               (yy[region] + .5) * thumb_scale[1] - .5, cv2.INTER_LINEAR,
                               borderMode=cv2.BORDER_REPLICATE)
+            mx = xx[region] + moved[..., 0] / thumb_scale[0]
+            my = yy[region] + moved[..., 1] / thumb_scale[1]
         else:
             moved = cv2.resize(flow, (width, height), interpolation=cv2.INTER_LINEAR)[region]
-        mx = xx[region] + moved[..., 0] / thumb_scale[0]
-        my = yy[region] + moved[..., 1] / thumb_scale[1]
+            mx = xx[region] + moved[..., 0] / thumb_scale[0]
+            my = yy[region] + moved[..., 1] / thumb_scale[1]
         # Compose the inverse maps and resample RGBA once to retain fine texture.
         inverse = cv2.invertAffineTransform(transform).astype(np.float32)
-        rgba = key.remap_layer(inverse[0, 0] * mx + inverse[0, 1] * my + inverse[0, 2],
-                               inverse[1, 0] * mx + inverse[1, 1] * my + inverse[1, 2])
+        if bones:
+            grid = key.articulation.inverse_grid((x0, y0, x1, y1), inverse, bones)
+            delta = cv2.resize(grid, size, interpolation=cv2.INTER_LINEAR)
+            vectors = coordinate_vectors(width,height)[region] if flow is None else cv2.merge((mx,my))
+            maps = cv2.transform(vectors,inverse)
+            maps = cv2.add(maps,delta[...,:2])
+            rgba = (cv2.remap(key.premultiplied_rgba,maps,None,cv2.INTER_LINEAR)
+                    if key.tracking_alpha16 is None else key.remap_layer(maps[...,0],maps[...,1]))
+            # Remove the old sleeve footprint where that bone moved away.
+            opacity = delta[...,2]
+            if rgba.dtype == np.uint8:
+                mask = cv2.convertScaleAbs(opacity, alpha=255.)
+                rgba = cv2.multiply(rgba, cv2.merge((mask,)*4), scale=1./255.)
+            else:
+                rgba *= opacity[...,None]
+        else:
+            source_x = inverse[0, 0] * mx + inverse[0, 1] * my + inverse[0, 2]
+            source_y = inverse[1, 0] * mx + inverse[1, 1] * my + inverse[1, 2]
+            rgba = key.remap_layer(source_x, source_y)
         return rgba, (x0, y0, x1, y1)
 
     def prepare_render(self, shape, points):
@@ -1071,13 +1170,16 @@ class LiveMirror:
         if key is None or key.alpha.shape != shape:
             return None
         previous, blend, opacity = self.previous, 1., 1.
-        if self.fade_frames < FADE_FRAMES:
+        if self.fade_frames < self.fade_length:
             self.fade_frames += 1
+            amount = self.fade_frames / self.fade_length
+            if self.experience_v70:
+                amount = .5 - .5 * np.cos(np.pi * amount)
             if previous is None:
-                opacity = self.fade_frames / FADE_FRAMES
+                opacity = amount
             else:
-                blend = self.fade_frames / FADE_FRAMES
-                if self.fade_frames == FADE_FRAMES:
+                blend = amount
+                if self.fade_frames == self.fade_length:
                     self.previous = None
         else:
             previous = None
@@ -1135,7 +1237,7 @@ class LiveMirror:
         if arms is not None:
             protected = np.maximum(protected, arms)
         protected_at = perf_counter()
-        rgb_patch, alpha_mask = encode_tracked_layer(layer, protected, job.opacity)
+        rgb_patch, alpha_mask = encode_tracked_layer(layer, protected, job.opacity, sparse=self.experience_v70 or job.key.articulation is not None)
         if compact:
             rgba = np.empty((y1 - y0, x1 - x0, 4), dtype=np.uint8)
             cv2.mixChannels([rgb_patch, alpha_mask], [rgba], (0, 0, 1, 1, 2, 2, 3, 3))
@@ -1154,10 +1256,32 @@ class LiveMirror:
             self.task.add_done_callback(_drain)
 
 
-def encode_tracked_layer(layer, protected, opacity):
+def keyframe_protection_v70(parse, identity, new_maps, shape, region):
+    h, w = shape
+    outer = outside_person(parse)
+    visible = 1. - cv2.resize(outer, (w,h), interpolation=cv2.INTER_LINEAR)[region] if outer is not None else np.ones_like(identity,dtype=np.float32)
+    if identity.any():
+        distance = cv2.distanceTransform((~identity).astype(np.uint8), cv2.DIST_L2,5)
+        throat = (new_maps[...,2]>=.35) & (new_maps[...,4]<.25) & (distance<5)
+        visible[throat] *= .5-.5*np.cos(np.pi*distance[throat]/5)
+        visible[identity]=0
+    return visible
+
+
+def encode_tracked_layer(layer, protected, opacity, *, sparse=False):
     image, alpha = layer[..., :3], layer[..., 3]
     if layer.dtype == np.uint8:
-        rgb = unpremultiply_lut()[alpha[..., None], image]
+        if sparse:
+            rgba = layer.reshape(-1,4)
+            byte_alpha = rgba[:,3]
+            edges = np.flatnonzero((byte_alpha>0)&(byte_alpha<255))
+            if edges.size < byte_alpha.size//3:
+                rgb = image.copy()
+                rgb.reshape(-1,3)[edges] = unpremultiply_lut()[byte_alpha[edges,None],rgba[edges,:3]]
+            else:
+                rgb = unpremultiply_lut()[alpha[..., None], image]
+        else:
+            rgb = unpremultiply_lut()[alpha[..., None], image]
         mask = cv2.multiply(alpha, 1 - protected, scale=opacity, dtype=cv2.CV_8U)
         return rgb, mask
     denominator = cv2.max(alpha, 1e-5)

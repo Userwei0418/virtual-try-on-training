@@ -25,6 +25,13 @@ def in_frame(coords):
     return np.isfinite(coords).all(axis=-1) & ((coords >= 0) & (coords <= 1)).all(axis=-1)
 
 
+def crop_points(points, box, width, height):
+    x0, y0, x1, y1 = box
+    local = points.copy()
+    local[:, :2] = (local[:, :2] * (width, height) - (x0, y0)) / (x1 - x0, y1 - y0)
+    return local
+
+
 def hull_mask(coords, height, width, radius=0):
     mask = np.zeros((height, width), np.uint8)
     coords = np.asarray(coords, dtype=np.float32).reshape(-1, 2)

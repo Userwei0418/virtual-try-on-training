@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from functools import partial
 from hashlib import sha256 as digest
+from io import BytesIO
 import os
 from pathlib import Path
 import struct
@@ -36,6 +37,7 @@ from training.pose_and_losses import compute_uv_prior_v30, pose_geometry_v30, ra
 PROTO = "pfwarp-v30"
 V31_PROTO = "pfwarp-v31"
 LIVEMIRROR_PROTO = "fashn-livemirror-v4"
+LIVEMIRROR_HD_PROTO = "fashn-livemirror-v7"
 PARSE_SHAPES = {(576, 320): (54, 96), (384, 576): (96, 64)}
 MAGIC = b"VTON"
 VERSION = 3
@@ -44,7 +46,9 @@ REQUEST = struct.Struct("<4sBBHH2xId")
 RESPONSE = struct.Struct("<4sBBHH2xIdff")
 PATCH_BOUNDS = struct.Struct("<4H")
 PIXELS = REQUEST.size + 4 * POSE_FLOATS
-MAX_BYTES = PIXELS + max(w * h * 3 + 6 * int(np.prod(PARSE_SHAPES[w, h])) for w, h in SHAPES)
+HD_ROI = struct.Struct("<4H2I")
+MAX_HD_BYTES = 665600
+MAX_BYTES = max(MAX_HD_BYTES, PIXELS + max(w * h * 3 + 6 * int(np.prod(PARSE_SHAPES[w, h])) for w, h in SHAPES))
 WEIGHTS = ROOT / "artifacts_archive/v30/checkpoints/student_v30_fused_fp16.safetensors"
 V31_WEIGHTS = ROOT / "artifacts_archive/v30/checkpoints/student_v31_fused_fp16.safetensors"
 ORIGINS = {"http://127.0.0.1:8768", "http://localhost:8768", "http://127.0.0.1:8770"}
@@ -204,6 +208,8 @@ def decode_request(packet, protocol=PROTO, *, copy_pixels=True):
     if len(packet) < PIXELS:
         raise ValueError("Incomplete VTON packet")
     magic, version, flags, w, h, frame_id, sent = REQUEST.unpack_from(packet)
+    if protocol == LIVEMIRROR_HD_PROTO:
+        return decode_hd_request(packet)
     semantic = protocol in (V31_PROTO, LIVEMIRROR_PROTO)
     if (magic != MAGIC or version != (4 if semantic else VERSION)
             or flags not in ((0, 1) if semantic else (0,)) or (w, h) not in SHAPES):
@@ -228,6 +234,48 @@ def decode_request(packet, protocol=PROTO, *, copy_pixels=True):
             raise ValueError("Missing shoulders")
         coords = None
     return w, h, frame_id, sent, pixels.copy() if copy_pixels else pixels, coords.copy() if coords is not None else None, parse
+
+
+def decode_hd_request(packet):
+    import cv2
+
+    first_image = PIXELS + HD_ROI.size
+    if not first_image < len(packet) <= MAX_HD_BYTES:
+        raise ValueError("Invalid HD packet size")
+    magic, version, flags, w, h, frame_id, sent = REQUEST.unpack_from(packet)
+    if (magic != MAGIC or version != 4 or flags != 2 or not np.isfinite(sent)
+            or min(w,h) < 320 or max(w,h) > 1280 or w*h > 1280*720):
+        raise ValueError("Invalid HD frame")
+    left, top, rw, rh, jpeg_bytes, context_bytes = HD_ROI.unpack_from(packet, PIXELS)
+    full = (left, top, rw, rh) == (0, 0, w, h)
+    if (not rw or not rh or left+rw > w or top+rh > h or not jpeg_bytes
+            or first_image+jpeg_bytes+context_bytes != len(packet) or full == bool(context_bytes)):
+        raise ValueError("Invalid HD ROI")
+    coords = np.frombuffer(packet,dtype="<f4",count=POSE_FLOATS,offset=REQUEST.size).reshape(33,4)
+    if not np.isfinite(coords).all() or np.abs(coords).max() > 9:
+        raise ValueError("Invalid HD pose")
+
+    def jpeg(offset, length, size):
+        encoded = memoryview(packet)[offset:offset+length]
+        try:
+            with Image.open(BytesIO(encoded), formats=["JPEG"]) as image:
+                if image.size != size:
+                    raise ValueError("JPEG dimensions differ from its declared ROI")
+            rgb = cv2.imdecode(np.frombuffer(encoded, dtype=np.uint8), cv2.IMREAD_COLOR_RGB | cv2.IMREAD_IGNORE_ORIENTATION)
+            if rgb is None or rgb.shape[:2] != size[::-1]:
+                raise ValueError("Could not decode HD JPEG")
+            return rgb
+        except (OSError, Image.DecompressionBombError, cv2.error) as error:
+            raise ValueError("Invalid HD JPEG") from error
+
+    pixels = jpeg(first_image, jpeg_bytes, (rw,rh))
+    if not full:
+        context_size = (160,90) if w >= h else (90,160)
+        context = jpeg(first_image+jpeg_bytes,context_bytes,context_size)
+        native = cv2.resize(context,(w,h),interpolation=cv2.INTER_LINEAR)
+        native[top:top+rh,left:left+rw] = pixels
+        pixels = native
+    return w, h, frame_id, sent, pixels, coords.copy() if (coords[11:13,3] >= .35).all() else None, None
 
 
 PARSE_REUSE_SECONDS = 2.5
@@ -256,10 +304,13 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                    raft_scale=None, synthesis_scale=None,
                    garment_library=None):
     standalone = weights is None
+    experience_v70 = getattr(keyframe_renderer, "experience_v70", False)
     if standalone and keyframe_renderer is None:
         raise ValueError("Standalone LiveMirror needs FASHN weights or a keyframe worker")
     if garment_library is not None and getattr(keyframe_renderer, "hybrid_official", False):
-        keyframe_renderer.garment_category = garment_library.category
+        keyframe_renderer.garment_category = (lambda identifier: garment_library.category(identifier)
+                                              if identifier in garment_library.catalog else "upload"
+                                              ) if experience_v70 else garment_library.category
         if keyframe_renderer.mlx_options.get("garment_cache_dir"):
             # The first page contains 12 previews. Uploads and evaluation
             # garments are excluded from startup conditioning.
@@ -372,9 +423,12 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
             live_version = "v53"
         if garment_library is not None and getattr(keyframe_renderer, "device", None) != "mlx":
             live_version = "v60"
+        if experience_v70:
+            live_version = "v70"
         return {"ready": True, "device": getattr(keyframe_renderer, "device", "mps") if standalone else "mps", "dtype": "float16",
                 "model_version": live_version if standalone else ("v31" if engine.semantic else "v30"),
-                "shapes": sorted(SHAPES), "conditioning": "semantic" if standalone else engine.condition_mode,
+                "shapes": sorted(SHAPES | ({(1280,720),(720,1280)} if experience_v70 else set())),
+                "hd_roi": bool(experience_v70), "conditioning": "semantic" if standalone else engine.condition_mode,
                 "pretrained_feature_scales": None if standalone else engine.scales,
                 "student_sha256": None if standalone else engine.weights_sha256,
                 "lora_sha256": getattr(keyframe_renderer, "loaded_lora_sha256", None),
@@ -433,7 +487,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
         engine = app.state.engine
         semantic = standalone or engine.semantic
         if standalone:
-            allowed = (LIVEMIRROR_PROTO,)
+            allowed = (LIVEMIRROR_HD_PROTO, LIVEMIRROR_PROTO) if experience_v70 else (LIVEMIRROR_PROTO,)
         elif semantic:
             allowed = (V31_PROTO, LIVEMIRROR_PROTO) if keyframe_renderer else (V31_PROTO,)
         else:
@@ -442,7 +496,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
         if socket.headers.get("origin") not in origins or protocol is None:
             await socket.close(code=1008)
             return
-        if protocol == LIVEMIRROR_PROTO:
+        hd = protocol == LIVEMIRROR_HD_PROTO
+        if protocol in (LIVEMIRROR_PROTO, LIVEMIRROR_HD_PROTO):
             import secrets
             from engine.livemirror_engine import LiveMirror, body_context, small_gray
             identifier = socket.query_params.get("garment_id")
@@ -488,7 +543,10 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 packet = await socket.receive_bytes()
                 begin = perf_counter()
                 try:
-                    frame = decode_request(packet, protocol, copy_pixels=not fast_mirror)
+                    if hd:
+                        frame = await asyncio.to_thread(decode_hd_request, packet)
+                    else:
+                        frame = decode_request(packet, protocol, copy_pixels=not fast_mirror)
                 except ValueError:
                     await socket.close(code=1007)
                     return
@@ -496,11 +554,20 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     trace_progress["received"] += 1
                     trace_progress.setdefault("socket_to_packet_ms", (begin-opened_at)*1000)
                     trace_progress.setdefault("first_frame_id", frame[2])
+                    if hd:
+                        trace_progress["hd_frames"] = trace_progress.get("hd_frames", 0) + 1
+                        trace_progress["max_capture_packet_bytes"] = max(
+                            len(packet), trace_progress.get("max_capture_packet_bytes", 0))
                 if frame[2] <= last:
                     await socket.close(code=1008)
                     return
                 last = frame[2]
-                await pending.put((frame, begin))
+                roi = HD_ROI.unpack_from(packet, PIXELS)[:4] if hd else None
+                if hd and traced:
+                    trace_progress["cropped_hd_frames"] = trace_progress.get("cropped_hd_frames", 0) + (
+                        roi != (0,0,frame[0],frame[1]))
+                    trace_progress["last_hd_roi"] = roi
+                await pending.put((frame, begin, roi))
 
         recorded_key = traced_key = None
         first_received = first_pose = None
@@ -510,7 +577,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
         async def prepare_frame():
             nonlocal first_received, first_pose, first_native
             gray = None
-            frame, begin = await pending.get()
+            frame, begin, roi = await pending.get()
             w, h, frame_id, sent, pixels, points, parse = frame
             native = None
             if parser is not None and parse is None:
@@ -546,6 +613,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     trace_progress["latest_framing"] = crop
                     if crop["half_body_supported"]:
                         trace_progress["socket_to_half_body_ms"] = (perf_counter()-opened_at)*1000
+                    elif experience_v70 and crop["chest_up_supported"]:
+                        trace_progress.setdefault("socket_to_chest_up_ms", (perf_counter()-opened_at)*1000)
             if mirror is not None and parse is not None:
                 gray = small_gray(pixels)
                 previous_task = mirror.task if traced else None
@@ -556,13 +625,22 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     trace_progress.setdefault("first_capture_id", frame_id)
                     if len(capture_hashes) > 8:
                         del capture_hashes[next(iter(capture_hashes))]
-            return (w, h, frame_id, sent, pixels, points, parse), begin, gray, native
+            return (w, h, frame_id, sent, pixels, points, parse), begin, gray, native, roi
 
-        async def send_frame(frame, begin, key, tracked, stages):
+        async def send_frame(frame, begin, key, tracked, stages, roi):
             nonlocal recorded_key, traced_key
             w, h, frame_id, sent, pixels, points, parse = frame
             if tracked is not None:
                 (layer, x, y), model_ms = tracked
+                if roi is not None and layer.size:
+                    left, top, rw, rh = roi
+                    xmin, ymin = max(x, left), max(y, top)
+                    xmax = min(x+layer.shape[1],left+rw)
+                    ymax = min(y+layer.shape[0],top+rh)
+                    if xmin < xmax and ymin < ymax:
+                        layer, x, y = layer[ymin-y:ymax-y,xmin-x:xmax-x], xmin, ymin
+                    else:
+                        layer, x, y = layer[:0,:0], 0, 0
                 patch = bounded_patch_payload(layer, w, h, x, y)
                 method = 1 if key.generated else 2
                 if fast_mirror and stages is not None:
@@ -600,18 +678,19 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     "socket_to_queue_ms": (key.queued_at-opened_at)*1000,
                     "queue_ms": max(0., queue_ms), "make_keyframe_ms": key.elapsed_ms,
                     "sample_ms": key.sample_ms, "face_alpha": key.face_alpha,
+                    "sleeve_fallback": key.sleeve_fallback,
                     "ready_to_reply_ms": (perf_counter()-key.ready_at)*1000})
 
         async def reply():
             while True:
-                frame, begin, gray, native = await prepare_frame()
+                frame, begin, gray, native, roi = await prepare_frame()
                 tracked = stages = key = None
                 if mirror is not None and mirror.current is not None and frame[6] is not None:
                     key = mirror.current
                     tracked = await asyncio.to_thread(mirror.render, frame[4], frame[6], frame[5],
                                                       gray=gray, compact=True, native=native)
                     stages = mirror.last_tracking_stages
-                await send_frame(frame, begin, key, tracked, stages)
+                await send_frame(frame, begin, key, tracked, stages, roi)
 
         renders = set()
         if mirror is not None and pipelined_tracking:
@@ -622,7 +701,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 loop = asyncio.get_running_loop()
                 while True:
                     await slots.acquire()
-                    frame, begin, gray, native = await prepare_frame()
+                    frame, begin, gray, native, roi = await prepare_frame()
                     job = mirror.prepare_render(frame[4].shape[:2], frame[5]) if frame[6] is not None else None
                     task = None
                     if job is not None:
@@ -630,17 +709,17 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                             mirror.render_frame, job, frame[4], frame[6], frame[5],
                             gray=gray, compact=True, native=native))
                         renders.add(task)
-                    ordered.put_nowait((frame, begin, job, task))
+                    ordered.put_nowait((frame, begin, job, task, roi))
 
             async def send_in_order():
                 while True:
-                    frame, begin, job, task = await ordered.get()
+                    frame, begin, job, task, roi = await ordered.get()
                     tracked = stages = None
                     if task is not None:
                         patch, elapsed, stages = await asyncio.shield(task)
                         tracked = (patch, elapsed)
                         renders.remove(task)
-                    await send_frame(frame, begin, job.key if job is not None else None, tracked, stages)
+                    await send_frame(frame, begin, job.key if job is not None else None, tracked, stages, roi)
                     slots.release()
 
             tasks = [asyncio.create_task(coro()) for coro in (receive, render_ahead, send_in_order)]
@@ -690,6 +769,7 @@ if __name__ == "__main__":
     p.add_argument("--fast-tracking", action="store_true", help="Align cached protection and prioritize the newest camera frame")
     p.add_argument("--pipelined-tracking", action="store_true", help="Use two ordered CPU tracking workers with 8-bit layers")
     p.add_argument("--tracking-alpha16", action="store_true", help="Resample optional 16-bit coverage in pipelined tracking")
+    p.add_argument("--experience-v70", action="store_true", help="Native HD capture and V7.0-A clothing motion")
     p.add_argument("--keyframe-process", action="store_true", help="Isolate the single local MLX model in a child process")
     p.add_argument("--mlx-yield-blocks", type=int, choices=(2, 3, 4, 8), default=4)
     p.add_argument("--mlx-yield-sleep-ms", type=float, choices=(1., 2.))
@@ -715,6 +795,8 @@ if __name__ == "__main__":
         p.error("--pipelined-tracking requires single-process MLX with --fast-tracking")
     if args.tracking_alpha16 and not args.pipelined_tracking:
         p.error("--tracking-alpha16 requires --pipelined-tracking")
+    if args.experience_v70 and not (args.livemirror_standalone and args.pipelined_tracking and args.hybrid_official):
+        p.error("--experience-v70 needs standalone pipelined Hybrid Official LiveMirror")
     if args.mlx_cache_limit_mib is not None and args.mlx_cache_limit_mib <= 0:
         p.error("--mlx-cache-limit-mib must be positive")
     if os.environ.get("PYTORCH_ENABLE_MPS_FALLBACK") == "1":
@@ -745,7 +827,7 @@ if __name__ == "__main__":
                                     anchor_near_top=False, remote_timeout=timeout, native_webcam=args.native_webcam,
                                     agnostic_mode=args.agnostic_mode, hybrid_official=args.hybrid_official,
                                     mlx_cache_limit_mib=args.mlx_cache_limit_mib, mlx_rope_scale=args.mlx_rope_scale,
-                                    mlx_options=mlx_options)
+                                    mlx_options=mlx_options, experience_v70=args.experience_v70)
     weights = None if args.livemirror_standalone else args.weights
     library = None
     if args.garment_library is not None:

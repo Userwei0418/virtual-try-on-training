@@ -1,0 +1,292 @@
+{
+  "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "fixture": "half-body-flow-720p.y4m",
+  "fixture_sha256": "7243f6314da988f830b6e00f234de358698c4edd6cd70bb8be1c452db57f6024",
+  "dev": [
+    {
+      "name": "dev-01",
+      "category": "polo",
+      "erasure_pixels": 1544,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 4971.90354205668,
+      "keyframe_ms": 6197.81408412382
+    },
+    {
+      "name": "dev-02",
+      "category": "tshirt",
+      "erasure_pixels": 23551,
+      "sleeve_erasure_pixels": 20200,
+      "old_sleeve_match": [
+        0.15202970297029703,
+        0.1562871287128713
+      ],
+      "face_alpha": 0.0,
+      "sleeve_fallback": true,
+      "sample_ms": 20568.5608740896,
+      "keyframe_ms": 34143.01483286545
+    },
+    {
+      "name": "dev-03",
+      "category": "polo",
+      "erasure_pixels": 3817,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 7806.561499834061,
+      "keyframe_ms": 10128.80487460643
+    },
+    {
+      "name": "dev-04",
+      "category": "dress_upper",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 12628.258833196014,
+      "keyframe_ms": 15098.252709023654
+    },
+    {
+      "name": "dev-05",
+      "category": "tank_top",
+      "erasure_pixels": 49859,
+      "sleeve_erasure_pixels": 46827,
+      "old_sleeve_match": [
+        0.0,
+        0.0
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 15428.210416808724,
+      "keyframe_ms": 19637.56116712466
+    },
+    {
+      "name": "dev-06",
+      "category": "knitwear",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 13673.53087477386,
+      "keyframe_ms": 18836.295375134796
+    },
+    {
+      "name": "dev-07",
+      "category": "jacket_coat",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 4257.422833237797,
+      "keyframe_ms": 5291.940583381802
+    },
+    {
+      "name": "dev-08",
+      "category": "dress_upper",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 13965.027291327715,
+      "keyframe_ms": 17754.854958038777
+    },
+    {
+      "name": "dev-09",
+      "category": "shirt_blouse",
+      "erasure_pixels": 30970,
+      "sleeve_erasure_pixels": 29711,
+      "old_sleeve_match": [
+        0.0,
+        0.012419642556628857
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 3809.7882913425565,
+      "keyframe_ms": 4669.66350004077
+    },
+    {
+      "name": "dev-10",
+      "category": "hoodie_sweatshirt",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 13842.620582785457,
+      "keyframe_ms": 18840.169624891132
+    },
+    {
+      "name": "dev-11",
+      "category": "tshirt",
+      "erasure_pixels": 32592,
+      "sleeve_erasure_pixels": 28456,
+      "old_sleeve_match": [
+        0.003935901040202418,
+        0.00400618498734889
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 10726.958916056901,
+      "keyframe_ms": 12706.711874809116
+    },
+    {
+      "name": "dev-12",
+      "category": "jacket_coat",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 8756.223750300705,
+      "keyframe_ms": 18911.898750346154
+    },
+    {
+      "name": "dev-13",
+      "category": "long_sleeve_tee",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 10437.939166091383,
+      "keyframe_ms": 14891.792125068605
+    },
+    {
+      "name": "dev-14",
+      "category": "long_sleeve_tee",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 10669.074249919504,
+      "keyframe_ms": 16043.473749887198
+    },
+    {
+      "name": "dev-15",
+      "category": "shirt_blouse",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 10724.97837478295,
+      "keyframe_ms": 14981.895207893103
+    },
+    {
+      "name": "dev-16",
+      "category": "knitwear",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 10288.834040984511,
+      "keyframe_ms": 15552.79070790857
+    },
+    {
+      "name": "dev-17",
+      "category": "hoodie_sweatshirt",
+      "erasure_pixels": 0,
+      "sleeve_erasure_pixels": 0,
+      "old_sleeve_match": [
+        null,
+        null
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 9765.238874591887,
+      "keyframe_ms": 11760.508957784623
+    },
+    {
+      "name": "dev-18",
+      "category": "tank_top",
+      "erasure_pixels": 28415,
+      "sleeve_erasure_pixels": 26709,
+      "old_sleeve_match": [
+        0.0008611329514395897,
+        0.0
+      ],
+      "face_alpha": 0.0,
+      "sample_ms": 13361.099667381495,
+      "keyframe_ms": 16402.668042108417
+    }
+  ],
+  "detail_laplacian_variance": {
+    "Neckline": [
+      31.96310043334961,
+      226.5154266357422
+    ],
+    "Chest texture / print": [
+      37.123355865478516,
+      53.701690673828125
+    ],
+    "Sleeve edge": [
+      46.850460052490234,
+      52.75374984741211
+    ]
+  },
+  "hd": {
+    "size": [
+      1280,
+      720
+    ],
+    "face_alpha": 0.0,
+    "legacy_input": [
+      576,
+      320
+    ]
+  },
+  "desk": {
+    "shoulder_span_px": 218.94489639181734,
+    "shoulder_y_px": 267.8310284614563,
+    "below_shoulder_spans": 0.7498186723875571,
+    "chest_up_supported": true,
+    "visible_elbows": 0,
+    "half_body_supported": false,
+    "face_alpha": 0.0,
+    "bottom_anchor": true,
+    "bottom_alpha_pixels": 379,
+    "keyframe_ms": 17848.09358417988
+  },
+  "validation_sources": {
+    "broad_scan": "18 existing dev cases with fixed seeds and Update-400",
+    "category_refresh": [
+      "dev-02",
+      "dev-07",
+      "dev-09",
+      "dev-11"
+    ],
+    "maskless_retry_recheck": [
+      "dev-02"
+    ],
+    "sealed_items_read": 0
+  }
+}

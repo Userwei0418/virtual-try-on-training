@@ -1,0 +1,44 @@
+{
+  "files": {
+    "arm-follow.jpg": {
+      "sha256": "b55fbe27c818fd14ab19c23a8f20dc333f7a6fdc2436219d1d6df7763133c889",
+      "bytes": 105823
+    },
+    "chrome-720p.json": {
+      "sha256": "abc332d72ae02720546618ad02f0e7b1e6c221444fd7a0d6c40d6b0a0f2d6442",
+      "bytes": 16618
+    },
+    "desktop-chest-up.jpg": {
+      "sha256": "546e1269161e5c530357b9adadc292d67afee8168c6fac87bc0d24c192929a35",
+      "bytes": 36981
+    },
+    "hd-details.jpg": {
+      "sha256": "15da7fa686cf15ca6b6b1ca7f2c4b678d2a8fbc1b2b35dc1ce3cb6ee251e4774",
+      "bytes": 149403
+    },
+    "model-quality.json": {
+      "sha256": "e6a97114ad5ed1e2365c6bc3e4e26dfa3e5fe3e82c171a4462e8f0ae9821a7c0",
+      "bytes": 6799
+    },
+    "motion.json": {
+      "sha256": "b5c817671884973cad07786acd4ad7ded275d33bcdf6a191126a4fddacab5e05",
+      "bytes": 494
+    },
+    "old-sleeves.jpg": {
+      "sha256": "72ac12f9116ee9cd12571f64b58475ac1d66b5ecf43a779a8b2ccb9bd2e57cab",
+      "bytes": 235890
+    },
+    "production-health-final.json": {
+      "sha256": "27abb179a7a7d6f95ca99872b3a70865d27f210a6b814985a744cefca70913a5",
+      "bytes": 811
+    },
+    "production-metrics.json": {
+      "sha256": "210810622c67ed0a7d449fa29f1f8c6998962b1ac7a338cdec6b0c670bea8f53",
+      "bytes": 8849
+    },
+    "release.json": {
+      "sha256": "c24046a9a693494e7913a3c4f0b1d0187270bd731d157e292869267862224473",
+      "bytes": 4453
+    }
+  }
+}

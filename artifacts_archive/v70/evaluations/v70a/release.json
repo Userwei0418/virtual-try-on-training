@@ -1,0 +1,177 @@
+{
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v70",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "hd_roi": true,
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 4,
+      "layout": true,
+      "compile_ops": false,
+      "quantize": true,
+      "detector_compute": "gpu",
+      "yield_sleep_ms": 1.0
+    },
+    "fast_tracking": true,
+    "pipelined_tracking": true,
+    "tracking_alpha16": false,
+    "parser_utility": false,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "production_pids": {
+    "keyframe_owner": 44493
+  },
+  "camera_input": [
+    1280,
+    720
+  ],
+  "overlay": [
+    1280,
+    720
+  ],
+  "foreground": true,
+  "switches_ms": [
+    70676.3,
+    62545.7
+  ],
+  "stale_frames": 0,
+  "superseded": 0,
+  "successful_switches": 2,
+  "keyframe_ms": 62862.7999997139,
+  "display": {
+    "seconds": 36.21340000009537,
+    "count": 1075,
+    "fps": 29.685144173073198,
+    "window_seconds": 5,
+    "min_window_fps": 28.8,
+    "min_window_start_seconds": 21.8082999997139,
+    "p95_gap_ms": 41.90000009536743,
+    "longest_gap_ms": 107.5,
+    "longest_gap_start_seconds": 26.7077999997139
+  },
+  "effective": {
+    "seconds": 36.21340000009537,
+    "count": 276,
+    "fps": 7.621488178389026,
+    "window_seconds": 5,
+    "min_window_fps": 1.8,
+    "min_window_start_seconds": 17.1347999997139,
+    "p95_gap_ms": 465.3399999618527,
+    "longest_gap_ms": 1313.8999996185303,
+    "longest_gap_start_seconds": 18.85390000009537
+  },
+  "mlX_memory": {
+    "active_bytes": 1077707982,
+    "cache_bytes": 13620238,
+    "cache_limit_bytes": 134217728,
+    "peak_bytes": 1875804180
+  },
+  "hd_frames": 1729,
+  "cropped_hd_frames": 1729,
+  "max_capture_packet_bytes": 74209,
+  "motion": {
+    "setup": "90 frames, controlled HD elbow lift and return, same textured sleeve and ground-truth cuff marker",
+    "grid_p50_ms": 1.1835412587970495,
+    "p50_ms": {
+      "torso": 12.199020944535732,
+      "articulated": 14.31260397657752
+    },
+    "p95_ms": {
+      "torso": 40.419355919584625,
+      "articulated": 39.0054172836244
+    },
+    "cuff_error_px": {
+      "torso": 174.59561629954678,
+      "articulated": 4.012305551271967
+    },
+    "missing_cuff_frames": {
+      "torso": 0,
+      "articulated": 0
+    }
+  },
+  "detail_laplacian_variance": {
+    "Neckline": [
+      31.96310043334961,
+      226.5154266357422
+    ],
+    "Chest texture / print": [
+      37.123355865478516,
+      53.701690673828125
+    ],
+    "Sleeve edge": [
+      46.850460052490234,
+      52.75374984741211
+    ]
+  },
+  "dev_face_alpha_max": 0.0,
+  "chrome_face_alpha_max": 0.0,
+  "dev_02": {
+    "name": "dev-02",
+    "category": "tshirt",
+    "erasure_pixels": 23551,
+    "sleeve_erasure_pixels": 20200,
+    "old_sleeve_match": [
+      0.15202970297029703,
+      0.1562871287128713
+    ],
+    "face_alpha": 0.0,
+    "sleeve_fallback": true,
+    "sample_ms": 20568.5608740896,
+    "keyframe_ms": 34143.01483286545
+  },
+  "desktop": {
+    "shoulder_span_px": 218.94489639181734,
+    "shoulder_y_px": 267.8310284614563,
+    "below_shoulder_spans": 0.7498186723875571,
+    "chest_up_supported": true,
+    "visible_elbows": 0,
+    "half_body_supported": false,
+    "face_alpha": 0.0,
+    "bottom_anchor": true,
+    "bottom_alpha_pixels": 379,
+    "keyframe_ms": 17848.09358417988
+  },
+  "cloud_gpu_requests": 0,
+  "sealed_garments_read": 0,
+  "unit_tests": 46,
+  "production_fixture": "Foreground Chrome with the existing public Flow 720p replay",
+  "browser_revision": "HD cadence and switch receipt recorded before the final vacated-sleeve corridor refinement",
+  "motion_revision": "Final vacated-sleeve corridor refinement",
+  "production_handshake": "Current V7 server warmed on the final code",
+  "startup_health_and_browser_timing_are_separate": true
+}

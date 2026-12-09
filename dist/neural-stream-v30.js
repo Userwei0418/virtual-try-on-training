@@ -16,7 +16,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   const version = semantic ? 4 : 3;
 
   const view = (overlay || stage).getContext("2d");
-  const workerUrl = new URL("./neural-capture-worker-v30.js", import.meta.url);
+  const workerUrl = new URL("./neural-capture-worker-v30.js?v=70a", import.meta.url);
   const workerInit = {init: true, semantic, nativeSemantic: document.body.dataset.semanticEngine !== "browser"};
   const traceEnabled = new URLSearchParams(location.search).get("switchTrace") === "1";
   let stream, capture, latest, ready, mirror, status, id = 0;
@@ -29,6 +29,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   let inFlightLimit = MAX_IN_FLIGHT, captureSlots = 1;
   let painted = 0;
   let overlayActive = false;
+  let overlayBounds;
   const queuedPaints = [];
   const pending = new Map();
 
@@ -58,6 +59,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     queuedPaints.length = 0;
     if (overlayActive) view.clearRect(0, 0, view.canvas.width, view.canvas.height);
     overlayActive = false;
+    overlayBounds = undefined;
     prepared?.bitmap.close();
     preparing = 0;
     prepared = undefined;
@@ -92,7 +94,9 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
 
   function connect(mode = "neural", garmentId = null) {
     const photoreal = mode === "fashn_livemirror";
-    const protocol = photoreal ? "fashn-livemirror-v4" : (semantic ? "pfwarp-v31" : "pfwarp-v30");
+    const hd = photoreal && document.body.dataset.hdRoi === "enabled";
+    const protocol = hd ? ["fashn-livemirror-v7", "fashn-livemirror-v4"] :
+      (photoreal ? "fashn-livemirror-v4" : (semantic ? "pfwarp-v31" : "pfwarp-v30"));
     stop({keepCapture: true});
     const warmed = warmedCapture;
     warmedCapture = undefined;
@@ -189,7 +193,9 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       const method = meta.getUint8(5);
       if (method === 4) return;  // The server acknowledged a superseded frame.
       if (method === 3) {
-        const hint = garmentId ? "试衣准备中 · 请让双肩和一侧手肘入镜"
+        const hint = hd && socket.protocol === "fashn-livemirror-v7"
+          ? "试衣准备中 · 请保持双肩与胸口在画面内"
+          : garmentId ? "试衣准备中 · 请让双肩和一侧手肘入镜"
           : photoreal ? "原画面 · 正在生成试衣关键帧" : "正在寻找上半身";
         if (status !== hint) onStatus(hint);
         status = hint;
@@ -232,7 +238,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
         if (method === 1) awaitingKeyframe = false;
         trace("decoded", frameId);
         const hints = {
-          0: "全画幅神经试衣运行中", 1: "高画质 · 光流追帧",
+          0: "全画幅神经试衣运行中", 1: socket.protocol === "fashn-livemirror-v7" ? "高清试衣 · 姿态随动" : "高画质 · 光流追帧",
           2: "极速预览 · 等待高画质关键帧",
         };
         const hint = hints[latest.method];
@@ -254,7 +260,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     if (overlay) {
       // Native video updates underneath the overlay without repainting its pixels.
       if (overlayActive && fresh && visible.id === painted) return;
-      if (overlayActive) view.clearRect(0, 0, width, height);
+      if (overlayActive) view.clearRect(...(overlayBounds ?? [0, 0, width, height]));
       overlayActive = false;
     } else {
       view.save();
@@ -263,10 +269,14 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       view.restore();
     }
     if (fresh) {
-      if (visible.pixels) view.putImageData(visible.pixels, visible.left, visible.top);
+      if (visible.pixels) {
+        view.putImageData(visible.pixels, visible.left, visible.top);
+        overlayBounds = [visible.left, visible.top, visible.pixels.width, visible.pixels.height];
+      }
       else {
         const [left, top, patchWidth, patchHeight] = visible.bounds;
-        view.drawImage(visible.bitmap, left * width, top * height, patchWidth * width, patchHeight * height);
+        overlayBounds = [left * width, top * height, patchWidth * width, patchHeight * height];
+        view.drawImage(visible.bitmap, ...overlayBounds);
       }
       overlayActive = Boolean(overlay);
       if (visible.id !== painted && visible.method !== 3) {
@@ -287,12 +297,26 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     lastSubmit = now;
     mirror = mirrored;
     const landscape = video.videoWidth >= video.videoHeight;
-    const [width, height] = landscape ? [576, 320] : [384, 576];
+    const offeredHD = stream.protocol === "fashn-livemirror-v7";
+    const [videoWidth, videoHeight] = [video.videoWidth, video.videoHeight];
+    const actualHD = Math.min(videoWidth, videoHeight) >= 320 && Math.max(videoWidth, videoHeight) <= 1280
+      && videoWidth * videoHeight <= 1280 * 720;
+    const [width, height] = offeredHD ? (actualHD ? [videoWidth, videoHeight] : (landscape ? [1280, 720] : [720, 1280]))
+      : (landscape ? [576, 320] : [384, 576]);
+    if (overlay && document.body.dataset.hdRoi === "enabled" &&
+        (view.canvas.width !== (offeredHD ? width : videoWidth) || view.canvas.height !== (offeredHD ? height : videoHeight))) {
+      view.canvas.width = offeredHD ? width : videoWidth;
+      view.canvas.height = offeredHD ? height : videoHeight;
+      overlayActive = false;
+      overlayBounds = undefined;
+    }
     const worker = capture;
     const socket = stream;
-    const job = {id: ++id, width, height, mirror: mirrored, sent: now};
+    const job = {id: ++id, width, height, mirror: mirrored, sent: now, hd: offeredHD};
     preparing++;
-    createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: "low"}).then(bitmap => {
+    const bitmap = offeredHD && actualHD ? createImageBitmap(video) :
+      createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: offeredHD ? "high" : "low"});
+    bitmap.then(bitmap => {
       if (worker !== capture || socket !== stream) {
         bitmap.close();
         return;

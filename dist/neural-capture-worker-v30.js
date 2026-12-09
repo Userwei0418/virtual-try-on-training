@@ -22,6 +22,11 @@ let poseFailed = false;
 let byteCopy = typeof VideoFrame === "function";
 let captures = Promise.resolve();
 const spareReadbacks = [];
+const roiImage = new OffscreenCanvas(1, 1);
+const roiContext = roiImage.getContext("2d", {alpha: false});
+const sceneImage = new OffscreenCanvas(160, 90);
+const sceneContext = sceneImage.getContext("2d", {alpha: false});
+let roiWindow;
 
 async function init(semanticEnabled, nativeSemantic) {
   modelVersion = semanticEnabled ? 4 : 3;
@@ -77,6 +82,101 @@ function framePoints(now) {
     const visibility = projected[0] >= 0 && projected[0] <= 1 && projected[1] >= 0 && projected[1] <= 1 ? point[3] : .01;
     return [...projected, visibility];
   });
+}
+
+function captureBounds(points, width, height) {
+  const all = [0, 0, width, height];
+  if (!points || [11, 12].some(i => points[i][3] < .42)) {
+    roiWindow = undefined;
+    return all;
+  }
+  const upper = [0, 11, 12, 13, 14, 15, 16, 23, 24].filter(i => points[i][3] >= .40);
+  const xs = upper.map(i => points[i][0] * width);
+  const ys = upper.map(i => points[i][1] * height);
+  const sx = (points[11][0] + points[12][0]) * width / 2;
+  const sy = (points[11][1] + points[12][1]) * height / 2;
+  const span = Math.hypot((points[11][0] - points[12][0]) * width, (points[11][1] - points[12][1]) * height);
+  const need = [Math.min(...xs, sx - .88 * span), Math.min(...ys, sy - .92 * span),
+    Math.max(...xs, sx + .88 * span), Math.max(...ys, sy + 1.90 * span)];
+  const step = 16;
+  const margin = Math.max(26, .24 * span);
+  const candidate = need.map((value, i) => {
+    const max = i % 2 ? height : width;
+    const bound = i < 2 ? Math.floor((value - margin) / step) : Math.ceil((value + margin) / step);
+    return clip(bound * step, 0, max);
+  });
+  if (roiWindow?.width === width && roiWindow.height === height) {
+    const old = roiWindow.box;
+    const contained = need.every((value, i) => {
+      const bound = clip(value, 0, i % 2 ? height : width);
+      return i < 2 ? bound >= old[i] : bound <= old[i];
+    });
+    const area = box => (box[2] - box[0]) * (box[3] - box[1]);
+    if (contained && area(old) <= 1.34 * area(candidate)) return old;
+  }
+  roiWindow = {width, height, box: candidate};
+  return candidate;
+}
+
+function drawCrop(canvas, context, bitmap, fullWidth, mirror, x, y, w, h, outW, outH) {
+  if (canvas.width !== outW) canvas.width = outW;
+  if (canvas.height !== outH) canvas.height = outH;
+  context.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? outW : 0, 0);
+  context.drawImage(bitmap, mirror ? fullWidth - x - w : x, y, w, h, 0, 0, outW, outH);
+}
+
+async function captureHD({id, bitmap, sent, width, height, mirror}) {
+  try {
+    if (mirrorMode !== mirror) roiWindow = undefined;
+    if (mirrorMode !== mirror || sent - lastPoseAt >= interval) {
+      const sampleWidth = width >= height ? 256 : 96;
+      drawCrop(source, sourceContext, bitmap, width, mirror, 0, 0, width, height,
+        sampleWidth, Math.max(1, Math.round(sampleWidth * height / width)));
+      updatePose(sent, mirror);
+    }
+    const points = framePoints(sent);
+    const [left, top, right, bottom] = captureBounds(points, width, height);
+    const rw = right - left, rh = bottom - top;
+    const full = rw === width && rh === height;
+    drawCrop(roiImage, roiContext, bitmap, width, mirror, left, top, rw, rh, rw, rh);
+    const scene = full ? null : (() => {
+      drawCrop(sceneImage, sceneContext, bitmap, width, mirror, 0, 0, width, height,
+        width >= height ? 160 : 90, width >= height ? 90 : 160);
+      return sceneImage.convertToBlob({type: "image/jpeg", quality: .70});
+    })();
+    let image = await roiImage.convertToBlob({type: "image/jpeg", quality: .94});
+    const background = await scene;
+    const contextBytes = background?.size ?? 0;
+    if (image.size + contextBytes + 568 > 665600) {
+      image = await roiImage.convertToBlob({type: "image/jpeg", quality: .84});
+    }
+    const header = 24 + 33 * 16;
+    const packet = new ArrayBuffer(header + 16 + image.size + contextBytes);
+    if (packet.byteLength > 665600) throw new Error("HD frame exceeds loopback packet limit");
+    const meta = new DataView(packet);
+    meta.setUint32(0, 0x56544f4e);
+    meta.setUint8(4, 4);
+    meta.setUint8(5, 2);
+    meta.setUint16(6, width, true);
+    meta.setUint16(8, height, true);
+    meta.setUint32(12, id, true);
+    meta.setFloat64(16, sent, true);
+    const pose = new Float32Array(packet, 24, 132);
+    points?.forEach((point, i) => point.forEach((value,j) => {
+      pose[i * 4 + j] = Number.isFinite(value) ? clip(value, -9, 9) : 0;
+    }));
+    [left, top, rw, rh].forEach((value, i) => meta.setUint16(header + i * 2, value, true));
+    meta.setUint32(header + 8, image.size, true);
+    meta.setUint32(header + 12, contextBytes, true);
+    const payload = new Uint8Array(packet, header + 16);
+    payload.set(new Uint8Array(await image.arrayBuffer()));
+    if (background) payload.set(new Uint8Array(await background.arrayBuffer()), image.size);
+    self.postMessage({id, packet, capturePath: "hd-roi-jpeg"}, [packet]);
+  } catch (error) {
+    self.postMessage({id, error: error.message});
+  } finally {
+    bitmap.close();
+  }
 }
 
 function updateParse(now) {
@@ -194,6 +294,7 @@ async function capture(data, readback) {
 
 self.onmessage = ({data}) => {
   if (data.init) init(data.semantic, data.nativeSemantic).catch(error => self.postMessage({error: error.message}));
+  else if (data.hd) captures = captures.then(() => captureHD(data));
   else {
     const readback = frameBytes(data.bitmap, data.width, data.height, data.sent);
     // Prepare pixels while the previous frame finishes, but feed PoseLandmarker in timestamp order.

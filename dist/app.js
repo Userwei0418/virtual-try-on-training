@@ -1,7 +1,7 @@
 import { coverRect, loadClassifier, toCanvasPoints } from "./geometry.js";
 import { createDemo, createRenderer } from "./render.js";
 import { createNeuralStream } from "./neural-stream.js";
-import { createNeuralStreamV30 } from "./neural-stream-v30.js";
+import { createNeuralStreamV30 } from "./neural-stream-v30.js?v=70a";
 
 const fullFrameNeural = ["v30", "v31", "v41", "v43", "v50", "v51", "v60"].includes(document.body.dataset.neuralVersion);
 
@@ -122,6 +122,13 @@ function syncVideoLayers() {
   ui.video.hidden = overlay.hidden = !liveNeural;
   ui.stage.hidden = liveNeural;
   ui.video.classList.toggle("is-mirrored", ui.mirror.checked);
+  if (document.body.dataset.hdRoi === "enabled") {
+    const viewport = ui.video.parentElement;
+    const portrait = liveNeural && ui.video.videoHeight > ui.video.videoWidth;
+    viewport.style.aspectRatio = liveNeural && ui.video.videoWidth ? `${ui.video.videoWidth} / ${ui.video.videoHeight}` : "";
+    viewport.style.maxWidth = portrait ? "min(100%, 56vh)" : "";
+    viewport.style.marginInline = portrait ? "auto" : "";
+  }
 }
 
 function resetNeuralCounter() {
@@ -463,6 +470,7 @@ async function boot() {
 }
 
 ui.camera.addEventListener("click", toggleCamera);
+ui.video.addEventListener("resize", syncVideoLayers);
 ui.demo.addEventListener("click", () => {
   stopCamera();
   demoStarted = performance.now();
