@@ -99,10 +99,10 @@ def details(path, source, before, after, points, alpha, *, prior=None):
     stops=(("Neckline", center-(0,.18*span)),("Chest texture / print",mark_point),("Sleeve edge",edge),
            ("Waist and hem", (center[0],hem_y)))
     images = (source, before, after)
-    headings = ("Source detail","V6 576x320 enlarged","V7.0-A.2 native 1280x720")
+    headings = ("Source detail","V6 576x320 enlarged","V7.0-A.3 native 1280x720")
     if prior is not None:
         images = (source,before,prior,after)
-        headings = (*headings[:2],"V7.0-A.1 native 1280x720",headings[-1])
+        headings = (*headings[:2],"V7.0-A.2 native 1280x720",headings[-1])
     rows=[("Full 720p frame",images)]
     scores={}
     for name,(x,y) in stops:
@@ -115,6 +115,15 @@ def details(path, source, before, after, points, alpha, *, prior=None):
                       for image in (regions[1],regions[-1])]
     sheet(path,rows,headings)
     return scores
+
+
+def framing_metrics(case, padding, canvas_width):
+    left, _, right, _ = case["roi"]
+    pads = padding.pad_fn.padding_mem
+    canvas_content_width = canvas_width - pads[0] - pads[2]
+    return {"roi": case["roi"], "virtual_extension_px": case["virtual_extension"],
+            "canvas_padding_ltrb": pads, "canvas_shoulder_span_px":
+                float(case["framing"]["shoulder_span_px"] * canvas_content_width / (right - left))}
 
 
 @torch.inference_mode()
@@ -134,6 +143,8 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
         renderer.warm_local()
         condition={}
         prepare=renderer.net.hybrid.prepare
+        generate = renderer.net.generate_hybrid
+        generated = None
 
         def inspect(*args, **kwargs):
             value=prepare(*args,**kwargs)
@@ -142,6 +153,13 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
             return value
 
         renderer.net.hybrid.prepare=inspect
+
+        def inspect_generated(*args, **kwargs):
+            nonlocal generated
+            generated = generate(*args, **kwargs)
+            return generated
+
+        renderer.net.generate_hybrid = inspect_generated
         for n in (() if camera_only else (only or range(1,19))):
             name=f"dev-{n:02d}"
             item=DEV/name
@@ -193,8 +211,7 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
             sheet(output/"old-sleeves.jpg",list(rendered.values()),("Source","Garment","V6","V7"))
         _, _, hd_pad = renderer.net.hybrid.scene_canvas(condition, renderer.shape)
         report["hd"]={"size":[w,h],"face_alpha":after.face_alpha,"legacy_input":[576,320],
-                      "virtual_extension_px":condition["virtual_extension"],
-                      "canvas_padding_ltrb":hd_pad.pad_fn.padding_mem}
+                      **framing_metrics(condition, hd_pad, renderer.shape[1])}
         if prior is not None:
             xy = points[11:13,:2] * np.float32((w,h))
             mid = xy.mean(0)
@@ -207,8 +224,8 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
             source_strip = lower_torso & cobalt(rgb)
             report["hd"]["source_blue_hem_pixels"] = {
                 "v6":int((source_strip & cobalt(enlarged)).sum()),
-                "v70a1":int((source_strip & cobalt(prior)).sum()),
-                "v70a2":int((source_strip & cobalt(high)).sum())}
+                "v70a2":int((source_strip & cobalt(prior)).sum()),
+                "v70a3":int((source_strip & cobalt(high)).sum())}
 
         desk=desk_capture(rgb,points)
         if desk is None:
@@ -221,6 +238,9 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
         key=renderer.make(crop,parser(crop),crop_points,90210,2)
         scene, _, desk_pad = renderer.net.hybrid.scene_canvas(condition, renderer.shape)
         desk_out = composite(crop,key)
+        left, top, right, bottom = condition["roi"]
+        raw_frame = crop.copy()
+        raw_frame[top:bottom, left:right] = generated
         context = body_context(crop_points,crop.shape[1],crop.shape[0])
         y, x = np.ogrid[:crop.shape[0], :crop.shape[1]]
         span = context["shoulder_span_px"]
@@ -228,13 +248,14 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
         cx = crop_points[11:13,0].mean() * crop.shape[1]
         neck = (abs(x-cx) < .40*span) & (y >= sy-.44*span) & (y <= sy+.04*span)
         pale = neck & (crop.min(axis=2) > 160) & (np.ptp(crop,axis=2) < 42)
+        raw_pale = pale & (raw_frame.min(axis=2) > 160) & (np.ptp(raw_frame,axis=2) < 42)
         pale_remaining = pale & (desk_out.min(axis=2) > 160) & (np.ptp(desk_out,axis=2) < 42)
-        report["desk"]={**context,"face_alpha":key.face_alpha,"virtual_extension_px":condition["virtual_extension"],
-                        "canvas_padding_ltrb":desk_pad.pad_fn.padding_mem,
+        report["desk"]={**context,"face_alpha":key.face_alpha,**framing_metrics(condition, desk_pad, renderer.shape[1]),
                         "bottom_alpha_pixels":int((key.alpha[-1] > .2).sum()),"keyframe_ms":key.elapsed_ms,
-                        "source_pale_neck_pixels":int(pale.sum()),"retained_pale_neck_pixels":int(pale_remaining.sum())}
-        sheet(output/"desktop-chest-up.jpg",[("Elbows cropped",(crop,scene,desk_out))],
-              ("Input","Centered canvas with torso extension","V7.0-A.2 keyframe"))
+                        "source_pale_neck_pixels":int(pale.sum()),"raw_pale_neck_pixels":int(raw_pale.sum()),
+                        "retained_pale_neck_pixels":int(pale_remaining.sum())}
+        sheet(output/"desktop-chest-up.jpg",[("Elbows cropped",(crop,scene,raw_frame,desk_out))],
+              ("Input","Wide centered canvas","Raw generated ROI","V7.0-A.3 composite"))
         write_json(output/"model-quality.json",report)
         print("HD/Desktop",report["hd"],report["desk"],flush=True)
     finally:

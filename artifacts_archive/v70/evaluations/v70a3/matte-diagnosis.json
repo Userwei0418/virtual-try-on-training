@@ -1,0 +1,21 @@
+{
+  "desk": {
+    "source_pale_pixels": 3934,
+    "reintroduced_after_generation": 1954,
+    "in_identity_keepout": 1,
+    "in_exclusion_mask": 614,
+    "outside_model_mask": 1950,
+    "alpha_below_half": 1954,
+    "reintroduced_outside_exclusion": 1340,
+    "old_cloth_ge_0_25": 0,
+    "new_skin_ge_0_35": 1649,
+    "confirmed_cloth_and_skin_outside_exclusion": 0
+  },
+  "half_body": {
+    "sampled_source_blue_pixels": 8333,
+    "brown_pixels_raw": 2080,
+    "brown_pixels_composite": 2120,
+    "brown_pixels_in_both": 2050
+  },
+  "stage": "A.3 geometry and color cleanup, before the narrow neckline alpha repair"
+}

@@ -228,6 +228,9 @@ def half_body_roi(parse, points, width, height, *, preserve_hem=True, chest_up=F
             xy[23:25, 1].mean() - context["shoulder_y_px"] >= 1.05*span)
         torso_bottom = max(torso_bottom, float(xy[23:25, 1].max()) + .50*span) if reliable_hips else height
     if chest_up and context["chest_up_supported"] and not context["half_body_supported"]:
+        center_x = xy[11:13, 0].mean()
+        left = min(left, int(np.floor(center_x - 1.22 * span)))
+        right = max(right, int(np.ceil(center_x + 1.22 * span)))
         torso_bottom = height
     return max(0, left), max(0, top), min(width, right), min(height, int(np.ceil(torso_bottom)))
 
@@ -933,21 +936,25 @@ class KeyframeRenderer:
         new_parse = self.semantic_parser(edited)
         new_maps = sized_maps(new_parse, (right-left, bottom-top))
         if self.experience_v70:
-            from training.experience_v70 import garment_finish
+            from training.experience_v70 import garment_finish, neckline_alpha_support
         target_cloth = new_maps[..., 4] >= .35
         edit_mask = case["mask"] | (cv2.dilate(target_cloth.astype(np.uint8), np.ones((5, 5), np.uint8)) != 0)
         protection = None
         if self.experience_v70:
+            if case["virtual_extension"]:
+                edit_mask |= neckline_alpha_support(rgb[region], case["old_maps"][region], new_maps,
+                                                     case["roi_landmarks"], case["exclusion"])
             protection = keyframe_protection_v70(parse, case["identity"], new_maps, rgb.shape[:2], region)
             edit_mask &= protection > .01
-        patch, color = agnostic_edit_matte(rgb[region], edited, old_crop, new_parse, edit_mask,
-                                           case["exclusion"], return_rgb=True,
-                                           background_max_edge=256 if self.experience_v70 else None)
+        matte = agnostic_edit_matte(rgb[region], edited, old_crop, new_parse, edit_mask,
+                                   case["exclusion"], return_rgb=not self.experience_v70)
         if self.experience_v70:
-            color = garment_finish(rgb[region], color, patch, case["old_maps"][region], new_maps,
-                                   case["exclusion"], bottom_visible=case["virtual_extension"] > 0,
-                                   points=case["roi_landmarks"])
+            patch = matte
+            color = garment_finish(rgb[region], edited, patch, case["old_maps"][region], new_maps,
+                                   case["exclusion"], bottom_visible=case["virtual_extension"] > 0)
             patch *= protection
+        else:
+            patch, color = matte
         alpha = np.zeros(rgb.shape[:2], np.float32)
         rgba = np.zeros(rgb.shape, np.float32)
         alpha[region] = patch

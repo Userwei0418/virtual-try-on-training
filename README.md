@@ -77,12 +77,12 @@ curl -fsS http://127.0.0.1:8769/health
 
 在低外部换页干扰窗口下，纯 8 位 `single-yield4` 前台 Chrome 720p 实测显示 **29.85 / 29.0 FPS**、有效试衣更新 **28.54 / 25.8 FPS**（越过 24.0 FPS 目标），五次连续换衣稳定在 **4.25–4.68 秒**，旧衣帧、脸部 alpha 与淘汰帧均为 0。单轮复核期间因外部并行任务触发整机高换页（换入 1.39 GiB / 换出 2.22 GiB），采样受系统换页拉长至 7.12–8.61 秒，故暂保留 `--v613-test` 候选与全部真实回执供低负载切换或 V7.0 画质升级衔接。24 件留出服饰继续封存，41 项单元测试通过。 [V6.1.3 完整验收](artifacts_archive/v60/evaluations/v613-speed/release-decision.json) · [纯 8 位 single-yield4 实测](artifacts_archive/v60/evaluations/v613-speed/single-yield4.json) · [单轮换页复核回执](artifacts_archive/v60/evaluations/v613-release/release-decision.json) · [像素核验](artifacts_archive/v60/evaluations/v613-speed/tracking-coverage16-parity.json)
 
-## V7.0-A.2 本机高清试衣
+## V7.0-A.3 本机高清试衣
 
 [打开本机试衣镜](http://127.0.0.1:8768/?garments=preview)。默认快速配置使用原像素 720p ROI 和叠加画布、五段肩臂随动、局部旧袖擦除和桌面胸肩姿态，沿用本机单进程 Eager INT8。使用 `engine/run_local_tryon.sh --v6-fp16` 可恢复 V6，`--rollback` 可恢复旧快画布 Step-1250。
 
 实时追踪直接发送 320×180 RGB，原生高清 ROI 只在首次连接及之后每 320 ms 抓拍。服务端仅用高清抓拍生成关键帧，跟踪使用局部 8 位图层并返回原生 720p 坐标。实时换衣每个关键帧只执行一次三步扩散。[体验规范](ALGORITHM_SPEC_V7_0_EXPERIENCE.md)
 
-半身使用官方居中构图。触及画面底部的纯桌面胸肩近景先向下虚拟延拓，再按同一构图生成，输出裁回原画面。实时路径的反预乘仅查询半透明边缘。[体验规范](ALGORITHM_SPEC_V7_0_EXPERIENCE.md)
+半身使用官方居中构图。桌面近景从真实相机画面取得更宽的左右背景，按肩宽确定画布底部延拓。领口和下摆使用生成图与 Alpha 合成，亮度校准采用统一增益。实时路径的反预乘仅查询半透明边缘。[体验规范](ALGORITHM_SPEC_V7_0_EXPERIENCE.md)
 
-前台 Chrome 公开 720p 回放的有效试衣平均 18.29 FPS，最慢五秒 4.8 FPS。受控 90 帧的编码输出与 A.1 逐字节一致，追帧 p50 为 21.04 ms。桌面头顶拉伸条纹已消失，白领和半身下摆仍有残留。[A.2 发布回执](artifacts_archive/v70/evaluations/v70a2/release.json)
+同帧复验中，桌面白领区域残留亮色像素较 A.2 减少 27.5%，半身仍有模型生成的棕色腰部过渡。A.3 沿用 A.2 的 720p 追帧和编码实现，回执含原始生成与最终合成对照。[A.3 发布回执](artifacts_archive/v70/evaluations/v70a3/release.json)

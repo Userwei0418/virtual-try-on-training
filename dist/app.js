@@ -1,7 +1,7 @@
 import { coverRect, loadClassifier, toCanvasPoints } from "./geometry.js";
 import { createDemo, createRenderer } from "./render.js";
 import { createNeuralStream } from "./neural-stream.js";
-import { createNeuralStreamV30 } from "./neural-stream-v30.js?v=70a1";
+import { createNeuralStreamV30 } from "./neural-stream-v30.js?v=70a3";
 
 const fullFrameNeural = ["v30", "v31", "v41", "v43", "v50", "v51", "v60"].includes(document.body.dataset.neuralVersion);
 

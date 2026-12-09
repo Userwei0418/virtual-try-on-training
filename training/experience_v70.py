@@ -79,150 +79,52 @@ def retained_sleeve(new_maps, erased):
     return bool((visible[:, 4] >= .40).mean() > .52 and (visible[:, 2] >= .45).mean() < .24)
 
 
-def cover_old_hem(original, edited, alpha, old_maps, exclusion, cloth, points):
-    h, w = alpha.shape
-    shoulders = points[11:13]
-    if shoulders[:, 3].min() < .35:
-        return edited
-    xy = shoulders[:, :2] * (w, h)
-    center, shoulder_y = xy.mean(0)
-    span = float(np.linalg.norm(xy[0] - xy[1]))
-    y, x = np.ogrid[:h, :w]
-    torso = np.abs(x - center) <= .57 * span
-    source = cv2.cvtColor(original, cv2.COLOR_RGB2HSV)
-    result = cv2.cvtColor(edited, cv2.COLOR_RGB2HSV)
-    old_fabric = (old_maps[..., 4] >= .14) & (old_maps[..., 2] < .47) & ~exclusion
-    reference = old_fabric & torso & (y >= shoulder_y + .28 * span) & (y <= shoulder_y + .87 * span)
-    reference &= source[..., 1] >= 95
-    if reference.sum() < 48:
-        return edited
-    hue = int(np.argmax(np.bincount(source[..., 0][reference], minlength=180)))
-
-    def hue_distance(image):
-        gap = np.abs(image[..., 0].astype(np.int16) - hue)
-        return np.minimum(gap, 180 - gap)
-
-    source_color = (hue_distance(source) <= 14) & (source[..., 1] >= 73) & (source[..., 2] >= 25)
-    result_hue = hue_distance(result)
-    preserved = ((result_hue <= 15) & (result[..., 1] >= 85) & (result[..., 2] >= .61 * source[..., 2]))
-    preserved |= alpha < .45
-    search = old_fabric & torso & source_color & (y >= shoulder_y + .95 * span)
-    # Anchor to a sustained row of residual source color. Isolated parser
-    # pixels below a hand are insufficient evidence of the real hem.
-    rows = np.flatnonzero((search & preserved).sum(axis=1) >= max(10, round(.13 * span)))
-    if rows.size < 5:
-        return edited
-    top = int(rows[0])
-    sample = cloth & torso & (y >= top - .18 * span) & (y <= top - .055 * span) & ~preserved
-    if sample.sum() < 40:
-        return edited
-    color = np.median(edited[sample], axis=0)
-    if color.max() > 83:
-        return edited
-    candidate = search & (y >= top - 12) & (y <= top + min(136., .64 * span))
-    bright = (result_hue <= 14) & (result[..., 1] >= 52) & (result[..., 2] >= .49 * source[..., 2])
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
-    nearby = cv2.dilate((candidate & (bright | (alpha < .8))).astype(np.uint8), kernel)
-    cover = candidate & (nearby != 0)
-    if not cover.any():
-        return edited
-    distance = cv2.distanceTransform(cover.astype(np.uint8), cv2.DIST_L2, 5)
-    weight = .5 - .5 * np.cos(np.pi * np.clip(distance[cover] / 7., 0., 1.))
-    luminance = source[..., 2][cover].astype(np.float32)
-    shading = np.clip(luminance / max(20., float(np.median(luminance))), .67, 1.43)
-    corrected = edited.copy()
-    corrected[cover] = np.rint(edited[cover] * (1 - weight[:, None]) + color * (shading * weight)[:, None])
-    alpha[cover] = np.maximum(alpha[cover], weight)
-    return corrected
+def neckline_alpha_support(source, old_maps, new_maps, points, exclusion):
+    """Admit generated neck skin where the source parser split a pale collar."""
+    height, width = source.shape[:2]
+    if points[[9, 10, 11, 12], 3].min() < .35:
+        return np.zeros((height, width), dtype=bool)
+    shoulders = points[11:13, :2] * (width, height)
+    cx, sy = shoulders.mean(axis=0)
+    span = np.linalg.norm(shoulders[0] - shoulders[1])
+    below_mouth = points[9:11, 1].max() * height + .10 * span
+    y, x = np.ogrid[:height, :width]
+    neck = ((np.abs(x - cx) < .38 * span) & (y >= max(below_mouth, sy - .44 * span))
+            & (y <= sy + .02 * span))
+    pale = (source.min(axis=2) > 160) & (np.ptp(source, axis=2) < 42)
+    apparel = (old_maps[..., 4] >= .22) | (old_maps[..., 5] >= .18)
+    return neck & pale & apparel & (old_maps[..., 2] < .25) & (new_maps[..., 2] >= .65) & ~exclusion
 
 
-def clear_pale_collar(original, edited, alpha, old_maps, new_maps, exclusion, points):
-    h, w = alpha.shape
-    if points[11:13, 3].min() < .35:
-        return edited
-    shoulders = points[11:13, :2] * (w, h)
-    cx, sy = shoulders.mean(0)
-    span = float(np.linalg.norm(shoulders[0] - shoulders[1]))
-    y, x = np.ogrid[:h, :w]
-    neck = (abs(x-cx) <= .38*span) & (y >= sy-.42*span) & (y <= sy+.035*span)
-    old_min = original.min(axis=2)
-    pale = (old_min > 154) & (np.ptp(original, axis=2) < 48)
-    stale = neck & pale & (old_maps[..., 4] >= .12) & ~exclusion
-    if not stale.any():
-        return edited
-    red, green, blue = edited.astype(np.int16).transpose(2, 0, 1)
-    skin = neck & (new_maps[..., 2] >= .55) & (new_maps[..., 4] < .27) & (red-blue >= 23) & (red-green >= 10)
-    radius = max(5, min(23, round(.09*span)))
-    kernel = (2*radius+1, 2*radius+1)
-    count = cv2.boxFilter(skin.astype(np.float32),-1,kernel,normalize=False)
-    local_top = (np.abs(x-cx) <= .38*span) & (y >= sy+.18*span) & (y <= sy+.48*span) & (new_maps[...,4] >= .38)
-    if local_top.sum() < 32 or np.median(edited.max(axis=2)[local_top]) >= 140:
-        return edited
-    pale_output = (edited.min(axis=2) > 145) & (red-blue < 20)
-    matches_source = np.max(np.abs(edited.astype(np.int16)-original),axis=2) <= 16
-    cover = stale & (count >= 8) & ((new_maps[...,2] >= .35) | (pale_output & matches_source))
-    if not cover.any():
-        return edited
-    remaining_white = cover & pale_output
-    if remaining_white.any():
-        weights = edited.astype(np.float32)*skin[...,None]
-        skin_rgb = cv2.boxFilter(weights,-1,kernel,normalize=False)
-        edited = edited.copy()
-        edited[remaining_white] = np.rint(skin_rgb[remaining_white]/count[remaining_white,None]).astype(np.uint8)
-    alpha[cover] = 1.
-    return edited
-
-
-def garment_finish(original, edited, alpha, old_maps, new_maps, exclusion, *, bottom_visible, points=None):
-    """Keep a frame-edge garment continuous and blend the visible lower hem."""
-    h,w = alpha.shape
-    new_cloth = new_maps[...,4] >= .32
-    old_cloth = old_maps[...,4] >= .30
-    cloth = new_cloth & (alpha > .05)
+def garment_finish(original, edited, alpha, old_maps, new_maps, exclusion, *, bottom_visible):
+    """Keep edge continuity and apply one achromatic garment gain."""
+    height, width = alpha.shape
+    new_cloth = new_maps[..., 4] >= .32
+    old_cloth = old_maps[..., 4] >= .30
+    cloth = new_cloth & (alpha > .05) & ~exclusion
     occupied = cloth.any(axis=0)
     if occupied.any():
-        hem = h-1-np.argmax(cloth[::-1],axis=0)
-        y = np.arange(h)[:,None]
+        hem = height - 1 - np.argmax(cloth[::-1], axis=0)
+        y = np.arange(height)[:, None]
         if bottom_visible:
-            # Extend only a genuine garment contour already in the bottom band.
-            columns = occupied & (hem >= h-12) & old_cloth[-1]
-            extend = (y > hem) & columns & ~exclusion & old_cloth & (new_maps[...,4] >= .18)
-            rows = np.arange(w)
-            alpha[extend] = np.broadcast_to(alpha[hem,rows],alpha.shape)[extend]
+            columns = occupied & (hem >= height - 12) & old_cloth[-1]
+            extend = (y > hem) & columns & ~exclusion & old_cloth & (new_maps[..., 4] >= .18)
+            alpha[extend] = np.broadcast_to(alpha[hem, np.arange(width)], alpha.shape)[extend]
         else:
-            distance = cv2.distanceTransform(new_cloth.astype(np.uint8),cv2.DIST_L2,5)
-            band = occupied & (hem >= .58*h)
-            edge = band & cloth & ~old_cloth & (y >= hem-19)
-            feather = np.clip(distance/16,0,1)
-            alpha[edge] *= (.5-.5*np.cos(np.pi*feather[edge]))
-        if points is not None:
-            edited = cover_old_hem(original, edited, alpha, old_maps, exclusion, cloth, points)
-    if points is not None:
-        edited = clear_pale_collar(original, edited, alpha, old_maps, new_maps, exclusion, points)
+            distance = cv2.distanceTransform(new_cloth.astype(np.uint8), cv2.DIST_L2, 5)
+            band = occupied & (hem >= .58 * height)
+            edge = band & cloth & ~old_cloth & (y >= hem - 19)
+            feather = np.clip(distance[edge] / 16, 0, 1)
+            alpha[edge] *= .5 - .5 * np.cos(np.pi * feather)
     alpha[exclusion] = 0.
-    if cloth.any() and old_cloth.any():
-        # Estimate a scene gradient from the old garment and apply its
-        # achromatic gain, preserving the sample garment's hue and print.
-        gray = cv2.cvtColor(original,cv2.COLOR_RGB2GRAY).astype(np.float32)
-        mask = old_cloth.astype(np.float32)
-        weighted = cv2.resize(gray*mask,(12,12),interpolation=cv2.INTER_AREA)
-        weight = cv2.resize(mask,(12,12),interpolation=cv2.INTER_AREA)
-        reference = max(25.,float(np.median(gray[old_cloth])))
-        light = (weighted + .15*reference) / (weight+.15)
-        gain = cv2.resize(np.clip(light/reference,.92,1.08),(w,h),interpolation=cv2.INTER_LINEAR)
-        pixels = edited[cloth].astype(np.float32)
-        correction = gain[cloth,None]
-        # Infer subtle ambient tint from skin visible in both images. Apply
-        # it only to near-neutral cloth and leave colored prints achromatic.
-        skin = (old_maps[...,2] >= .65) & (new_maps[...,2] >= .65) & ~old_cloth
-        if skin.sum() >= 48:
-            old_color = np.median(original[skin],axis=0)
-            new_color = np.median(edited[skin],axis=0)
-            channel_gain = (old_color+24.)/(new_color+24.)
-            tint = np.clip(channel_gain/channel_gain.mean(),.98,1.02)-1.
-            neutral = np.clip(1.-np.ptp(pixels,axis=1)/36.,0.,1.)
-            correction = np.clip(correction*(1.+neutral[:,None]*tint),.92,1.08)
-        changed = edited.copy()
-        changed[cloth] = np.rint(pixels*correction).clip(0,255).astype(np.uint8)
-        return changed
-    return edited
+
+    skin = (old_maps[..., 2] >= .65) & (new_maps[..., 2] >= .65) & ~old_cloth & ~exclusion
+    if not cloth.any() or skin.sum() < 48:
+        return edited
+    # Shared skin separates room exposure from differences in garment color.
+    old_light = np.median(cv2.cvtColor(original, cv2.COLOR_RGB2GRAY)[skin])
+    new_light = np.median(cv2.cvtColor(edited, cv2.COLOR_RGB2GRAY)[skin])
+    gain = np.clip((old_light + 24.) / (new_light + 24.), .96, 1.04)
+    adjusted = edited.copy()
+    adjusted[cloth] = np.rint(edited[cloth] * gain).clip(0, 255).astype(np.uint8)
+    return adjusted

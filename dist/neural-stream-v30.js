@@ -17,7 +17,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   const version = semantic ? 4 : 3;
 
   const view = (overlay || stage).getContext("2d");
-  const workerUrl = new URL("./neural-capture-worker-v30.js?v=70a1", import.meta.url);
+  const workerUrl = new URL("./neural-capture-worker-v30.js?v=70a3", import.meta.url);
   const workerInit = {init: true, semantic, nativeSemantic: document.body.dataset.semanticEngine !== "browser"};
   const traceEnabled = new URLSearchParams(location.search).get("switchTrace") === "1";
   let stream, capture, latest, ready, mirror, status, id = 0;

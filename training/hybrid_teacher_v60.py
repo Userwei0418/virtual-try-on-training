@@ -1,6 +1,7 @@
 """Half-body framing and the official FASHN recipe with conditional contour erasure."""
 
 from importlib.util import module_from_spec, spec_from_file_location
+from math import ceil
 from pathlib import Path
 
 import cv2
@@ -40,7 +41,8 @@ class HybridConditioner:
         if target_sleeve is not None and y1 >= height - 6:
             framing = body_context(points, width, height)
             if framing["chest_up_supported"] and not framing["half_body_supported"]:
-                extension = round(.65 * framing["shoulder_span_px"])
+                target_height = ceil(framing["shoulder_y_px"] - y0 + 1.75 * framing["shoulder_span_px"])
+                extension = max(0, target_height - roi_height)
         model_height = roi_height + extension
         if extension:
             rgb_roi = cv2.copyMakeBorder(rgb_roi, 0, extension, 0, 0, cv2.BORDER_REPLICATE)

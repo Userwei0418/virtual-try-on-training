@@ -96,8 +96,11 @@ function captureBounds(points, width, height) {
   const sx = (points[11][0] + points[12][0]) * width / 2;
   const sy = (points[11][1] + points[12][1]) * height / 2;
   const span = Math.hypot((points[11][0] - points[12][0]) * width, (points[11][1] - points[12][1]) * height);
-  const need = [Math.min(...xs, sx - .88 * span), Math.min(...ys, sy - .92 * span),
-    Math.max(...xs, sx + .88 * span), Math.max(...ys, sy + 1.90 * span)];
+  // Preserve true HD context for the server's wider desktop crop.
+  const desk = [13, 14].every(i => points[i][3] < .35) || height - sy < .85 * span;
+  const side = (desk ? 1.22 : .88) * span;
+  const need = [Math.min(...xs, sx - side), Math.min(...ys, sy - .92 * span),
+    Math.max(...xs, sx + side), Math.max(...ys, sy + 1.90 * span)];
   const step = 16;
   const margin = Math.max(26, .24 * span);
   const candidate = need.map((value, i) => {

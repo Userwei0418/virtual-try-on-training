@@ -1,0 +1,20 @@
+{
+  "source": "public 720p replay fixture captured locally for the geometry check",
+  "native_size": [
+    1280,
+    720
+  ],
+  "transport": "fashn-livemirror-v7",
+  "first_patch_seconds": 7.570676415693015,
+  "patch_bounds_xywh": [
+    449,
+    167,
+    404,
+    553
+  ],
+  "methods": {
+    "3": 74,
+    "1": 1
+  },
+  "face_alpha_max": 0.0
+}
