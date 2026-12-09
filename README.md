@@ -55,3 +55,9 @@ curl -fsS http://127.0.0.1:8769/health
 :8768 与 :8769 已恢复 Update-400 默认配置。V6.1 三轮前台 Chrome 720p 回放均完成一次上传和四次样衣库切换，旧衣帧合计 0，关键帧脸部 alpha 为 0。三轮中有效更新最慢五秒最高为 20.6 FPS，目标为 24.0 FPS。测量期间仍有系统换页，单轮最多换出 2.02 GiB。V6.1 候选保持实验入口。
 
 停止当前后端后，`engine/run_local_tryon.sh --v61-test` 可复现单子进程 FP16 候选。它使用同一 Update-400、576×384、RoPE 1.5、三步和 512 MiB 缓存。默认快速模式仍使用 Update-400，原生模式和 Step-1250 回退入口继续可用。[完整 V6.1 回执](artifacts_archive/v60/evaluations/v61-speed/release-decision.json) · [基线计时](artifacts_archive/v60/evaluations/v61-speed/baseline-profile.json)
+
+## V6.1.1 共享内存与追帧验证
+
+正式入口继续运行 Update-400 FP16。V6.1.1 的 CoreML GPU YOLOX 与完整 INT8 组合通过 dev-18。四轮前台 Chrome 720p 回放中，有效试衣最慢五秒最高为 12.8 FPS，最快样衣库换衣 4.07 秒，发布门槛仍有缺口。四轮合计 20 次换衣，旧衣帧 0，关键帧脸部 alpha 0。
+
+`engine/run_local_tryon.sh --v611-test` 是实验入口，使用共享内存、后台解析对齐、CoreML GPU YOLOX 和 INT8 组合。启动前先停止当前后端。可用 `--fp16` 恢复正式 Update-400。原生和回滚入口仍可用。[完整验收回执](artifacts_archive/v60/evaluations/v611-speed/release-decision.json)

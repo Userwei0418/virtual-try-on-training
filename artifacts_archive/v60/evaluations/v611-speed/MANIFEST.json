@@ -1,0 +1,88 @@
+{
+  "files": {
+    "chrome-bounded-yield4-process.json": {
+      "sha256": "126cf4ca3e1aec1a344a76c8421ef0a4dbccbd5c875ee69a5b73201ead74f98b",
+      "bytes": 20299
+    },
+    "chrome-bounded-yield4.json": {
+      "sha256": "8d97aba09b3c88a239bf22cdc659d58098c2503d38582240f15393b2e882fb92",
+      "bytes": 35827
+    },
+    "chrome-bounded-yield8-process.json": {
+      "sha256": "ccdb567e5e6e848a65d81a13eb75c0b793e101e8d634a2d4482ca4471b91051c",
+      "bytes": 21686
+    },
+    "chrome-bounded-yield8.json": {
+      "sha256": "31b7879bd25fb309391fc4fb8594fdac1cdba7c0bf84dd0a38130d39ae70cf97",
+      "bytes": 35746
+    },
+    "chrome-trial-1-process.json": {
+      "sha256": "9d536977b8a4b4d23917761e93f488b274bfcec74a13cc2cf1d8286687be5656",
+      "bytes": 20657
+    },
+    "chrome-trial-1.json": {
+      "sha256": "7e8d13b36afbe86ad9bbf8f28471dd5012d2e94c40a2fa3137c1321e1aacbe61",
+      "bytes": 35825
+    },
+    "chrome-trial-2-process.json": {
+      "sha256": "f0aba4cf9750b1ff74c0e7f0acbea9b48d71169b0120cb290e5cf81d5c8e23a4",
+      "bytes": 22064
+    },
+    "chrome-trial-2.json": {
+      "sha256": "38feb945f3d50c85ea2495d67683a87e0704d314a83d83b8019eafcd5d8f7945",
+      "bytes": 35915
+    },
+    "cpu-tracking-control.json": {
+      "sha256": "dde1ac29a77c55a152df1c69fb99311930c65d688ad73df30e8cd22b66ad3f08",
+      "bytes": 391
+    },
+    "dev-quality/fp16-gpu-parity/dev-01-06.jpg": {
+      "sha256": "856e9f7185b0b9a3e12434f37636b6d82273435578abdfbdd6dff1f15543343e",
+      "bytes": 210742
+    },
+    "dev-quality/fp16-gpu-parity/dev-07-12.jpg": {
+      "sha256": "c29d827ac8af08d716b6e6e1d8c89a80191c512c3bef8357d2f8fde5372503c6",
+      "bytes": 210579
+    },
+    "dev-quality/fp16-gpu-parity/dev-13-18.jpg": {
+      "sha256": "a1c12ed046c155f769307300e45107262b89ff0b72553a796e4123f38dbaa7d3",
+      "bytes": 241828
+    },
+    "dev-quality/int8-combined-gpu/dev-01-06.jpg": {
+      "sha256": "73e0a28a633bfb4bb63a542e5f675b4b6cf2fb29bdda23a43f07e3d19c786171",
+      "bytes": 210715
+    },
+    "dev-quality/int8-combined-gpu/dev-07-12.jpg": {
+      "sha256": "6a40ba1112c37498391c2336553b9e311d4d3f28c0c26fc41c9bb905dcedc922",
+      "bytes": 210574
+    },
+    "dev-quality/int8-combined-gpu/dev-13-18.jpg": {
+      "sha256": "d9a9b599e5a83ca3ec57edbf36c7efceac03fc22ed037087f0ec33d2b6f6ed2c",
+      "bytes": 241781
+    },
+    "fp16-gpu-parity.json": {
+      "sha256": "166240d3d4b24999abf5f6c9dd114adf3b936516c0592f931f3952464df05f5c",
+      "bytes": 7473
+    },
+    "int8-combined-gpu.json": {
+      "sha256": "5e00b55224aacf572f45d531a1b8196f71b34fbd224bff3ddf65335f24c6fc6e",
+      "bytes": 8022
+    },
+    "pipeline-status.json": {
+      "sha256": "5c7ee4e252dc35a0a2ecbd57403ee0764c156067ab2bbebe637556f3a27ac159",
+      "bytes": 550
+    },
+    "release-decision.json": {
+      "sha256": "eb36ef4065261758569430a1eb6a3d1522f6f50a043223fb8364a84cc96685b1",
+      "bytes": 11056
+    },
+    "restore-fp16.json": {
+      "sha256": "0edd5bca75835b3ebbf6f5e63aae7d5b658f6b449e94a9cf41cc9e29fbcafe30",
+      "bytes": 867
+    },
+    "yolox-providers.json": {
+      "sha256": "14264139d0f6651c5f121be759dcace76b2f4a89809175b3d955d573937a8d14",
+      "bytes": 28670
+    }
+  }
+}

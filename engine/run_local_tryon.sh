@@ -24,12 +24,17 @@ case $profile in
     candidate)
         set -- "${local_settings[@]}" --fast-canvas
         ;;
-    --fast-canvas|--v61-test)
+    --fast-canvas|--fp16|--v61-test|--v611-test)
         adapter=$fast_adapter
         expected_sha=$fast_sha
         set -- "${local_settings[@]}" --fast-canvas --mlx-rope-scale 1.5
         if [[ "$profile" == --v61-test ]]; then
-            set -- "$@" --keyframe-process --mlx-layout --mlx-compile --mlx-yield-blocks 4                 --mlx-garment-cache .cache/v61/garment-tokens
+            set -- "$@" --keyframe-process --mlx-layout --mlx-compile --mlx-yield-blocks 4
+            set -- "$@" --mlx-garment-cache .cache/v61/garment-tokens
+        elif [[ "$profile" == --v611-test ]]; then
+            set -- "$@" --keyframe-process --fast-tracking --mlx-int8 --mlx-layout --mlx-compile --mlx-yield-blocks "${VTON_MLX_YIELD_BLOCKS:-8}"
+            set -- "$@" --mlx-garment-cache .cache/v61/garment-tokens
+            set -- "$@" --mlx-detector-compute "${VTON_YOLOX_COMPUTE:-gpu}"
         fi
         ;;
     --native)
@@ -48,7 +53,7 @@ case $profile in
         set --
         ;;
     *)
-        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|--fast-canvas|--v61-test|--native|--rollback|rollback] [port] [adapter]' >&2
+        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|--fast-canvas|--fp16|--v61-test|--v611-test|--native|--rollback|rollback] [port] [adapter]' >&2
         exit 2
         ;;
 esac

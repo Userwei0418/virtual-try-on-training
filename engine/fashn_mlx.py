@@ -21,7 +21,11 @@ EPS = 1e-6
 PATCH = 12
 
 
-def local_pose_detector(pose, weights, *, direct=False, provider="CPUExecutionProvider"):
+DETECTOR_COMPUTE = ("cpu2", "cpu4", "ane", "gpu")
+
+
+def local_pose_detector(pose, weights, *, direct=False, provider="CPUExecutionProvider",
+                        detector_compute="cpu2", detector_profile=None):
     """Use the pinned DWPose postprocessing with bounded CPU thread pools."""
     from importlib import import_module
     import onnxruntime as ort
@@ -29,13 +33,23 @@ def local_pose_detector(pose, weights, *, direct=False, provider="CPUExecutionPr
     wholebody_class = import_module(pose.DWposeDetector.__module__).Wholebody
     detector = pose.DWposeDetector.__new__(pose.DWposeDetector)
     detector.pose_estimation = wholebody_class.__new__(wholebody_class)
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = 2
-    options.inter_op_num_threads = 1
-    options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+    if detector_compute not in DETECTOR_COMPUTE:
+        raise ValueError(f"Unsupported detector compute mode {detector_compute}")
     for attr, name in (("session_det", "yolox_l.onnx"), ("session_pose", "dw-ll_ucoco_384.onnx")):
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4 if attr == "session_det" and detector_compute == "cpu4" else 2
+        options.inter_op_num_threads = 1
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
         providers = ["CPUExecutionProvider"]
-        if attr == "session_pose" and provider == "CoreMLExecutionProvider":
+        if attr == "session_det":
+            if detector_compute in ("ane", "gpu"):
+                units = "CPUAndNeuralEngine" if detector_compute == "ane" else "CPUAndGPU"
+                providers.insert(0, ("CoreMLExecutionProvider", {"MLComputeUnits": units,
+                                         "RequireStaticInputShapes": "1", "ModelFormat": "MLProgram"}))
+            if detector_profile:
+                options.enable_profiling = True
+                options.profile_file_prefix = str(detector_profile)
+        elif provider == "CoreMLExecutionProvider":
             providers.insert(0, (provider, {"MLComputeUnits": "CPUAndNeuralEngine", "RequireStaticInputShapes": "1"}))
         session = ort.InferenceSession(str(Path(weights) / "dwpose" / name), sess_options=options, providers=providers)
         setattr(detector.pose_estimation, attr, session)
@@ -52,7 +66,8 @@ class MlxFashn:
     def __init__(self, weights, garment, source, *, lora=None, cooperative=False, load_pose_detector=True, shape=FAST,
                  dtype=mx.float16, hybrid_official=False, cache_limit_mib=None, base_weights=None, rope_scale=1.,
                  yield_blocks=4, layout=False, compile_ops=False, prune_garment=False, quantize=False,
-                 direct_pose=False, pose_provider="CPUExecutionProvider", garment_cache_dir=None):
+                 direct_pose=False, pose_provider="CPUExecutionProvider", garment_cache_dir=None,
+                 detector_compute="cpu2"):
         if shape not in (FAST, NATIVE):
             raise ValueError(f"Unsupported FASHN canvas {shape}")
         self.shape = shape
@@ -71,7 +86,8 @@ class MlxFashn:
         self.frames_since_trim = 0
         self.height, self.width = (size // PATCH for size in shape)
         modules, pose, self.utils = upstream(source)
-        self.detector = local_pose_detector(pose, weights, direct=direct_pose, provider=pose_provider) if load_pose_detector else None
+        self.detector = local_pose_detector(pose, weights, direct=direct_pose, provider=pose_provider,
+                                            detector_compute=detector_compute) if load_pose_detector else None
         self.hybrid = None
         if hybrid_official:
             from training.hybrid_teacher_v60 import HybridConditioner
@@ -318,11 +334,11 @@ class MlxFashn:
             compiled.append((stop - 1, chunk(names)))
         return compiled
 
-    def yield_gpu(self, index, cancelled, *arrays):
+    def yield_gpu(self, index, cancelled, *arrays, end_of_stage=False):
         check_keyframe_cancelled(cancelled)
-        if self.cooperative and (index + 1) % self.yield_blocks == 0:
+        if self.cooperative and (end_of_stage or (index + 1) % self.yield_blocks == 0):
             mx.eval(*arrays)
-            sleep(.002)
+            sleep(.001 if self.yield_blocks == 8 else .002)
 
     def velocity(self, x, t, person, pose, cloth, labels, cancelled):
         a = self.patch(mx.concatenate((x, person, pose), axis=-1), "x_embedder")
@@ -331,7 +347,7 @@ class MlxFashn:
         if self.compiled_blocks is None:
             for index in range(4):
                 a = self.single(a, context, self.rope, f"x_patch_mixer.{index}")
-                self.yield_gpu(index, cancelled, a)
+                self.yield_gpu(index, cancelled, a, end_of_stage=index == 3)
             for index in range(8):
                 a, cloth = self.double(a, cloth, context, f"double_blocks.{index}")
                 self.yield_gpu(index, cancelled, a, cloth)
@@ -342,7 +358,7 @@ class MlxFashn:
         else:
             for index, compute in self.compiled_blocks["x_patch_mixer"]:
                 a = compute(a, context, self.rope)
-                self.yield_gpu(index, cancelled, a)
+                self.yield_gpu(index, cancelled, a, end_of_stage=index == 3)
             for index, compute in self.compiled_blocks["double_blocks"]:
                 a, cloth = compute(a, cloth, context, self.both_positions)
                 self.yield_gpu(index, cancelled, a, cloth)

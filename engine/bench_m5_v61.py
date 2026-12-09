@@ -73,7 +73,7 @@ def run(args):
     lp = lpips.LPIPS(net="alex", verbose=False).eval().requires_grad_(False)
     config = {name.replace("-", "_"): getattr(args, name.replace("-", "_")) for name in OPTIONS if name != "coreml-pose"}
     config.update(pose_provider="CoreMLExecutionProvider" if args.coreml_pose else "CPUExecutionProvider",
-                  yield_blocks=args.yield_blocks)
+                  yield_blocks=args.yield_blocks, detector_compute=args.detector_compute)
     renderer = KeyframeRenderer(".cache/v4-fashn-weights", FAST_ADAPTER, ".cache/fashn-src/src/fashn_vton", GARMENT,
                                 shape=FAST, steps=3, device="mlx", hybrid_official=True, mlx_cache_limit_mib=512,
                                 mlx_rope_scale=1.5, mlx_options=config)
@@ -81,6 +81,15 @@ def run(args):
     began = perf_counter()
     renderer.warm_local()
     warm = perf_counter() - began
+    euler = renderer.net.euler
+    euler_ms = 0.
+    def timed_euler(*args, **kwargs):
+        nonlocal euler_ms
+        start = perf_counter()
+        result = euler(*args, **kwargs)
+        euler_ms = (perf_counter() - start) * 1000
+        return result
+    renderer.net.euler = timed_euler
     rows = []
     for n in range(1, 19):
         name = f"dev-{n:02d}"
@@ -103,7 +112,7 @@ def run(args):
         face = sized_maps(old_parse, (rgb.shape[1], rgb.shape[0]))
         identity = (face[..., 3] >= .52) & (face[..., 3] > face[..., 4] + .05)
         row = {"name": name, "category": metadata["garment_category"], "face_alpha": float(frame.alpha[identity].max(initial=0)),
-               "inference_ms": frame.sample_ms, "keyframe_ms": frame.elapsed_ms, "garment_tokens": renderer.net.garment.shape[1]}
+               "mmdit_euler_ms": euler_ms, "inference_ms": frame.sample_ms, "keyframe_ms": frame.elapsed_ms, "garment_tokens": renderer.net.garment.shape[1]}
         if args.reference:
             baseline = args.reference / name
             reference = rgb_file(baseline / "student.png")
@@ -115,7 +124,7 @@ def run(args):
         print(name, f"keyframe={frame.elapsed_ms:.0f}ms model={frame.sample_ms:.0f}ms",
               f"paired_lpips={row.get('paired_lpips')} face_alpha={row['face_alpha']}", flush=True)
     stats = {}
-    for key in ("inference_ms", "keyframe_ms", "garment_tokens", "paired_lpips", "paired_garment_delta_e00"):
+    for key in ("mmdit_euler_ms", "inference_ms", "keyframe_ms", "garment_tokens", "paired_lpips", "paired_garment_delta_e00"):
         if values := [row[key] for row in rows if row.get(key) is not None]:
             stats[key] = {"mean": float(np.mean(values)), "median": median(values), "max": max(values)}
     pose = renderer.net.detector
@@ -132,7 +141,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--reference", type=Path)
-    cli.add_argument("--yield-blocks", type=int, choices=(2, 4), default=4)
+    cli.add_argument("--yield-blocks", type=int, choices=(2, 4, 8), default=4)
+    cli.add_argument("--detector-compute", choices=("cpu2", "cpu4", "ane", "gpu"), default="cpu2")
     for option in OPTIONS:
         cli.add_argument("--" + option, action="store_true")
     run(cli.parse_args())

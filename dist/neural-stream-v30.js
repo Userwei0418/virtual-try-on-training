@@ -180,6 +180,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
       pending.delete(frameId);
       sendPrepared();
       const method = meta.getUint8(5);
+      if (method === 4) return;  // The server acknowledged a superseded frame.
       if (method === 3) {
         const hint = garmentId ? "试衣准备中 · 请让双肩和一侧手肘入镜"
           : photoreal ? "原画面 · 正在生成试衣关键帧" : "正在寻找上半身";

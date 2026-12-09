@@ -1,0 +1,364 @@
+{
+  "production": "update-400-fp16",
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 4,
+      "layout": false,
+      "compile_ops": false,
+      "quantize": false,
+      "detector_compute": "cpu2"
+    },
+    "fast_tracking": false,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "previous_release": {
+    "name": "正式 Update-400",
+    "first_keyframe_s": 6.770300000190735,
+    "upload_s": 5.670400000095367,
+    "catalog_s": [
+      6.706400000095368,
+      5.719199999809265,
+      8.536199999809265,
+      7.094
+    ],
+    "display_fps": 29.125971212290732,
+    "display_min_5s": 27.8,
+    "neural_fps": 24.1884256163024,
+    "neural_min_5s": 21.6,
+    "neural_max_gap_ms": 224.40000009536743,
+    "memory": {
+      "active_bytes": 2052731130,
+      "cache_bytes": 452267576,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 2697623270
+    }
+  },
+  "chrome_trials": [
+    {
+      "name": "每 8 个 block，单帧队列",
+      "first_keyframe_s": 5.479699999809265,
+      "upload_s": 6.163,
+      "catalog_s": [
+        5.03539999961853,
+        5.902900000095367,
+        7.9310999999046325,
+        7.141200000286102
+      ],
+      "display_fps": 29.65781917236903,
+      "display_min_5s": 29.2,
+      "neural_fps": 17.164261522565784,
+      "neural_min_5s": 10.6,
+      "neural_max_gap_ms": 549.9000000953674,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "foreground": true,
+      "memory": {
+        "active_bytes": 1077708032,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1822832900
+      },
+      "transport": {
+        "shared_layer_bytes": 1750736,
+        "inline_array_bytes": 58128,
+        "bridge_overhead_ms": 6.020708009600639
+      },
+      "tracking_stages_ms": null,
+      "full_tracking_p95_ms": 97.80458540189994,
+      "latest_stream": {
+        "trace_id": "b97ff602247f4cf7bb1d2889ce1f966f",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 1276,
+        "replied": 840,
+        "socket_to_packet_ms": 66.10924983397126,
+        "socket_to_pose_ms": 66.33916590362787,
+        "latest_framing": {
+          "shoulder_span_px": 54.93383002586429,
+          "shoulder_y_px": 119.12357330322266,
+          "below_shoulder_spans": 3.6566980056223906,
+          "visible_elbows": 2,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 66.44533295184374,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 201.51254115626216,
+        "socket_to_queue_ms": 203.87862483039498,
+        "first_capture_id": 353,
+        "superseded": 434,
+        "socket_lifetime_ms": 53797.91879095137
+      },
+      "worker_reaped": true,
+      "swap_gib": {
+        "Swapins": 0.497802734375,
+        "Swapouts": 0.541015625,
+        "Pageouts": 0.0848846435546875
+      }
+    },
+    {
+      "name": "每 8 个 block，单帧队列＋输入零拷贝",
+      "first_keyframe_s": 5.485900000095367,
+      "upload_s": 4.838699999809265,
+      "catalog_s": [
+        4.751,
+        4.3605,
+        4.8365999999046325,
+        4.253
+      ],
+      "display_fps": 29.701359897844643,
+      "display_min_5s": 28.8,
+      "neural_fps": 19.09373136290013,
+      "neural_min_5s": 9.4,
+      "neural_max_gap_ms": 657.0999999046326,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "foreground": true,
+      "memory": {
+        "active_bytes": 1077708032,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1830681860
+      },
+      "transport": {
+        "shared_layer_bytes": 1517904,
+        "inline_array_bytes": 58128,
+        "bridge_overhead_ms": 5.521542392671108
+      },
+      "tracking_stages_ms": null,
+      "full_tracking_p95_ms": 75.63618146814379,
+      "latest_stream": {
+        "trace_id": "38ad573f87ed4d09bc6d4f2854dc258d",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 1219,
+        "replied": 865,
+        "socket_to_packet_ms": 75.68241702392697,
+        "socket_to_pose_ms": 75.86387498304248,
+        "latest_framing": {
+          "shoulder_span_px": 49.924440956411026,
+          "shoulder_y_px": 119.5104455947876,
+          "below_shoulder_spans": 4.015859778585395,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 75.99875004962087,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 194.66745806857944,
+        "socket_to_queue_ms": 196.728500071913,
+        "first_capture_id": 532,
+        "superseded": 352,
+        "socket_lifetime_ms": 48168.34062477574
+      },
+      "worker_reaped": true,
+      "swap_gib": {
+        "Swapins": 0.6197052001953125,
+        "Swapouts": 0.2835693359375,
+        "Pageouts": 0.0940704345703125
+      }
+    },
+    {
+      "name": "每 8 个 block，双缓冲",
+      "first_keyframe_s": 6.759199999809265,
+      "upload_s": 5.045299999713897,
+      "catalog_s": [
+        4.646299999713897,
+        4.68,
+        4.1883000001907345,
+        4.416900000095367
+      ],
+      "display_fps": 29.570553307430227,
+      "display_min_5s": 28.6,
+      "neural_fps": 19.33550168303591,
+      "neural_min_5s": 12.8,
+      "neural_max_gap_ms": 391.6000003814697,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "foreground": true,
+      "memory": {
+        "active_bytes": 1077708032,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1822832900
+      },
+      "transport": {
+        "shared_layer_bytes": 1547520,
+        "inline_array_bytes": 58128,
+        "bridge_overhead_ms": 5.205458030104637
+      },
+      "tracking_stages_ms": {
+        "warp_and_fade": {
+          "p50": 4.061375046148896,
+          "p95": 41.73264582641408
+        },
+        "protection": {
+          "p50": 5.17241726629436,
+          "p95": 36.77967071998855
+        },
+        "encode": {
+          "p50": 2.434895606711507,
+          "p95": 19.78088750038292
+        }
+      },
+      "full_tracking_p95_ms": 113.84638471063226,
+      "latest_stream": {
+        "trace_id": "024678eb39b94fa88052cfbcdb239c40",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 1104,
+        "replied": 883,
+        "socket_to_packet_ms": 166.78470838814974,
+        "socket_to_pose_ms": 167.08608344197273,
+        "latest_framing": {
+          "shoulder_span_px": 59.1052691486025,
+          "shoulder_y_px": 118.89702796936035,
+          "below_shoulder_spans": 3.4024542130926845,
+          "visible_elbows": 2,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 167.23691625520587,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 388.82908318191767,
+        "socket_to_queue_ms": 390.91766625642776,
+        "first_capture_id": 429,
+        "superseded": 219,
+        "socket_lifetime_ms": 48498.219666071236
+      },
+      "worker_reaped": true,
+      "swap_gib": {
+        "Swapins": 0.451263427734375,
+        "Swapouts": 0.40875244140625,
+        "Pageouts": 0.038177490234375
+      }
+    },
+    {
+      "name": "每 4 个 block，双缓冲＋双向共享内存",
+      "first_keyframe_s": 5.465200000286102,
+      "upload_s": 3.7315,
+      "catalog_s": [
+        5.427,
+        4.065599999904633,
+        7.930799999713898,
+        4.108300000190735
+      ],
+      "display_fps": 29.136306635347143,
+      "display_min_5s": 26.8,
+      "neural_fps": 18.181055340456616,
+      "neural_min_5s": 10.2,
+      "neural_max_gap_ms": 791.3999996185303,
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "foreground": true,
+      "memory": {
+        "active_bytes": 1077708080,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1814968628
+      },
+      "transport": {
+        "shared_input_bytes": 1425408,
+        "shared_layer_bytes": 1517904,
+        "inline_array_bytes": 58128,
+        "bridge_overhead_ms": 4.785457625985146
+      },
+      "tracking_stages_ms": {
+        "warp_and_fade": {
+          "p50": 4.714187700301409,
+          "p95": 55.2876750938594
+        },
+        "protection": {
+          "p50": 5.588332889601588,
+          "p95": 45.033719507045966
+        },
+        "encode": {
+          "p50": 3.091667080298066,
+          "p95": 33.64530794788146
+        }
+      },
+      "full_tracking_p95_ms": 134.7080716164782,
+      "latest_stream": {
+        "trace_id": "54fb531224ee4379b6eb2f8dcb3986e5",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 1086,
+        "replied": 861,
+        "socket_to_packet_ms": 52.01291712000966,
+        "socket_to_pose_ms": 52.30087507516146,
+        "latest_framing": {
+          "shoulder_span_px": 74.78401627395516,
+          "shoulder_y_px": 118.68423461914062,
+          "below_shoulder_spans": 2.69196247288167,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 52.41708317771554,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 174.42004196345806,
+        "socket_to_queue_ms": 176.89945828169584,
+        "first_capture_id": 353,
+        "superseded": 224,
+        "socket_lifetime_ms": 49271.40220813453
+      },
+      "worker_reaped": true,
+      "swap_gib": {
+        "Swapins": 0.6511688232421875,
+        "Swapouts": 1.58447265625,
+        "Pageouts": 0.0474700927734375
+      }
+    }
+  ],
+  "detector_gpu_mean_lpips": 1.0603992753506949e-05,
+  "combo_mean_lpips": 0.0012513888856725923,
+  "tracking_cpu_control": {
+    "legacy": {
+      "count": 54,
+      "p50_ms": 4.664416657760739,
+      "p95_ms": 10.257708001881836,
+      "max_ms": 10.72279131039977
+    },
+    "v611": {
+      "count": 54,
+      "p50_ms": 4.6536249574273825,
+      "p95_ms": 8.112475113011893,
+      "max_ms": 9.928584098815918
+    },
+    "workload": "Interleaved 90-frame looping public Flow replay, identical synthetic keyframe, no diffusion or browser"
+  },
+  "acceptance": {
+    "display_fps": 29,
+    "display_min_5s": 27.5,
+    "neural_min_5s": 24,
+    "catalog_switch_s": 3.8,
+    "warp_p95_ms": 15,
+    "face_alpha_max": 0,
+    "stale_frames": 0
+  },
+  "cloud_gpu_requests": 0,
+  "sealed_garment_image_reads": 0,
+  "unit_tests": 36
+}

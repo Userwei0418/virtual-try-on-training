@@ -1,0 +1,27 @@
+{
+  "selected_yolox_compute": "gpu",
+  "combined_quality_passed": true,
+  "gpu_detector_quality_passed": true,
+  "browser_green": false,
+  "production": "update-400-fp16",
+  "trials": [
+    {
+      "name": "chrome-trial-1",
+      "green": false
+    },
+    {
+      "name": "chrome-trial-2",
+      "green": false
+    },
+    {
+      "name": "chrome-bounded-yield8",
+      "green": false,
+      "warp_p95_ms": 113.84638471063226
+    },
+    {
+      "name": "chrome-bounded-yield4",
+      "green": false,
+      "warp_p95_ms": 134.7080716164782
+    }
+  ]
+}

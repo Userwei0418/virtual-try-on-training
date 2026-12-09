@@ -1,0 +1,15 @@
+{
+  "legacy": {
+    "count": 54,
+    "p50_ms": 4.664416657760739,
+    "p95_ms": 10.257708001881836,
+    "max_ms": 10.72279131039977
+  },
+  "v611": {
+    "count": 54,
+    "p50_ms": 4.6536249574273825,
+    "p95_ms": 8.112475113011893,
+    "max_ms": 9.928584098815918
+  },
+  "workload": "Interleaved 90-frame looping public Flow replay, identical synthetic keyframe, no diffusion or browser"
+}

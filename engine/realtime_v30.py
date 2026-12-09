@@ -199,7 +199,7 @@ class RealtimeEngineV30:
         return pixels.numpy().tobytes(), self.start.elapsed_time(self.end), (perf_counter() - begin) * 1000
 
 
-def decode_request(packet, protocol=PROTO):
+def decode_request(packet, protocol=PROTO, *, copy_pixels=True):
     if len(packet) < PIXELS:
         raise ValueError("Incomplete VTON packet")
     magic, version, flags, w, h, frame_id, sent = REQUEST.unpack_from(packet)
@@ -226,10 +226,10 @@ def decode_request(packet, protocol=PROTO):
         if not semantic:
             raise ValueError("Missing shoulders")
         coords = None
-    return w, h, frame_id, sent, pixels.copy(), coords.copy() if coords is not None else None, parse
+    return w, h, frame_id, sent, pixels.copy() if copy_pixels else pixels, coords.copy() if coords is not None else None, parse
 
 
-def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_scale=None, synthesis_scale=None,
+def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tracking=False, raft_scale=None, synthesis_scale=None,
                    garment_library=None):
     standalone = weights is None
     if standalone and keyframe_renderer is None:
@@ -262,6 +262,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
         app.state.gpu = asyncio.Lock()
         app.state.times = defaultdict(lambda: deque(maxlen=600))
         app.state.keyframes = deque(maxlen=600)
+        app.state.tracking_stages = deque(maxlen=600)
         app.state.switch_trace = deque(maxlen=120)
         app.state.switch_trace_progress = deque(maxlen=40)
         app.state.keyframe_warmup = None
@@ -343,6 +344,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 "keyframe_steps": getattr(keyframe_renderer, "steps", None),
                 "keyframe_recipe": "hybrid_official" if getattr(keyframe_renderer, "hybrid_official", False) else "legacy",
                 "keyframe_worker_pid": getattr(getattr(keyframe_renderer, "worker", None), "pid", None),
+                "keyframe_mlx_options": {key: value for key, value in getattr(keyframe_renderer, "mlx_options", {}).items()
+                                         if key in ("yield_blocks", "layout", "compile_ops", "quantize", "detector_compute")},
+                "fast_tracking": fast_tracking,
                 "keyframe_canvas_hw": getattr(keyframe_renderer, "shape", None),
                 "keyframe_mlx_rope_scale": getattr(keyframe_renderer, "mlx_rope_scale", None)
                 if getattr(keyframe_renderer, "device", None) == "mlx" else None,
@@ -354,7 +358,9 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
     @app.get("/metrics")
     async def metrics():
         report = {shape: {"count": len(times), "model_ms": dict(zip(("p50", "p95"),
-                          np.percentile(np.asarray(times)[:, 0], (50, 95)).tolist()))}
+                          np.percentile(np.asarray(times)[:, 0], (50, 95)).tolist())),
+                          "reply_ms": dict(zip(("p50", "p95"),
+                          np.percentile(np.asarray(times)[:, 1], (50, 95)).tolist()))}
                 for shape, times in app.state.times.items() if times}
         if keyframe_renderer:
             keyframes = app.state.keyframes
@@ -365,6 +371,13 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                                          "face_alpha_max": max((entry[3] for entry in keyframes if entry[3] is not None),
                                                                default=None)}
             report["garment_conditioning"] = list(getattr(keyframe_renderer, "garment_conditioning", ()))
+            report["keyframe_transport"] = getattr(keyframe_renderer, "keyframe_transport", None)
+            if app.state.tracking_stages:
+                stages = np.asarray(app.state.tracking_stages)
+                report["fast_tracking_stages_ms"] = {
+                    name: dict(zip(("p50", "p95"), np.percentile(stages[:, index], (50, 95)).tolist()))
+                    for index, name in enumerate(("warp_and_fade", "protection", "encode"))
+                }
             if hasattr(getattr(keyframe_renderer, "net", None), "memory_report"):
                 report["keyframe_memory"] = keyframe_renderer.net.memory_report()
             elif getattr(keyframe_renderer, "keyframe_memory", None) is not None:
@@ -401,7 +414,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                     await socket.close(code=1008)
                     return
             # Each garment selection opens a new stream with empty warp state.
-            mirror = LiveMirror(keyframe_renderer, secrets.randbits(62), garment=garment)
+            mirror = LiveMirror(keyframe_renderer, secrets.randbits(62), garment=garment, fast_tracking=fast_tracking)
         else:
             mirror = None
         trace_id = socket.query_params.get("trace_id", "")
@@ -412,10 +425,11 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             app.state.switch_trace_progress.append(trace_progress)
         if semantic:
             from engine.livemirror_engine import NativeParseSession, semantic_pose
-            parser = NativeParseSession(app.state.native_parser)
+            parser = NativeParseSession(app.state.native_parser, fast_tracking=fast_tracking and mirror is not None)
         else:
             parser = None
         await socket.accept(subprotocol=protocol)
+        prefer_fresh = fast_tracking and mirror is not None
         pending = asyncio.Queue(maxsize=2)
         previous = StreamState()
 
@@ -425,7 +439,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 packet = await socket.receive_bytes()
                 begin = perf_counter()
                 try:
-                    frame = decode_request(packet, protocol)
+                    frame = decode_request(packet, protocol, copy_pixels=not prefer_fresh)
                 except ValueError:
                     await socket.close(code=1007)
                     return
@@ -436,7 +450,16 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                     await socket.close(code=1008)
                     return
                 last = frame[2]
-                await pending.put((frame, begin))
+                if prefer_fresh and pending.full():
+                    (w, h, expired, sent, *_), queued_at = pending.get_nowait()
+                    pending.put_nowait((frame, begin))
+                    if traced:
+                        trace_progress["superseded"] = trace_progress.get("superseded", 0) + 1
+                    empty = PATCH_BOUNDS.pack(0, 0, 0, 0)
+                    await socket.send_bytes(RESPONSE.pack(MAGIC, 4, 4, w, h, expired, sent, 0.,
+                                                          (begin - queued_at) * 1000) + empty)
+                else:
+                    await pending.put((frame, begin))
 
         async def reply():
             recorded_key = None
@@ -446,10 +469,17 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             while True:
                 (w, h, frame_id, sent, pixels, points, parse), begin = await pending.get()
                 tracked = None
+                native = None
                 if parser is not None and parse is None:
-                    parse = parser.submit(pixels)
+                    if prefer_fresh:
+                        snapshot = parser.snapshot(pixels)
+                        if snapshot is not None:
+                            native = parser, snapshot
+                            parse = snapshot.maps
+                    else:
+                        parse = parser.submit(pixels)
                 if points is None and parse is not None:
-                    points = semantic_pose(parse)
+                    points = native[1].fallback_pose if native is not None else semantic_pose(parse)
                 if traced:
                     if first_received is None:
                         first_received = begin
@@ -466,19 +496,22 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 if mirror is not None and parse is not None:
                     gray = small_gray(pixels)
                     previous_task = mirror.task if traced else None
-                    mirror.submit(pixels, parse, points, frame_id, gray=gray)
+                    mirror.submit(pixels, parse, points, frame_id, gray=gray, native=native)
                     if traced and mirror.task is not None and mirror.task is not previous_task:
-                        capture_hashes[frame_id] = digest(pixels.tobytes()).hexdigest()
+                        capture_hashes[frame_id] = digest(memoryview(pixels)).hexdigest()
                         trace_progress.setdefault("socket_to_queue_ms", (perf_counter()-opened_at)*1000)
                         trace_progress.setdefault("first_capture_id", frame_id)
                         if len(capture_hashes) > 8:
                             del capture_hashes[next(iter(capture_hashes))]
                     if mirror.current is not None:
-                        tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray, compact=True)
+                        tracked = await asyncio.to_thread(mirror.render, pixels, parse, points, gray=gray,
+                                                          compact=True, native=native)
                 if tracked is not None:
                     (layer, x, y), model_ms = tracked
                     patch = bounded_patch_payload(layer, w, h, x, y)
                     method = 1 if mirror.current.generated else 2
+                    if prefer_fresh and mirror.last_tracking_stages is not None:
+                        app.state.tracking_stages.append(mirror.last_tracking_stages)
                 elif mirror is not None:
                     patch, model_ms, method = PATCH_BOUNDS.pack(0, 0, 0, 0), 0., 3
                 elif points is None or (semantic and parse is None):
@@ -556,8 +589,10 @@ if __name__ == "__main__":
     p.add_argument("--hybrid-official", action="store_true")
     p.add_argument("--mlx-cache-limit-mib", type=int)
     p.add_argument("--mlx-rope-scale", type=float, choices=(1., 1.5), default=1.)
+    p.add_argument("--fast-tracking", action="store_true", help="Align cached protection and prioritize the newest camera frame")
     p.add_argument("--keyframe-process", action="store_true", help="Isolate the single local MLX model in a child process")
-    p.add_argument("--mlx-yield-blocks", type=int, choices=(2, 4), default=4)
+    p.add_argument("--mlx-yield-blocks", type=int, choices=(2, 4, 8), default=4)
+    p.add_argument("--mlx-detector-compute", choices=("cpu2", "cpu4", "ane", "gpu"), default="cpu2")
     p.add_argument("--mlx-layout", action="store_true")
     p.add_argument("--mlx-compile", action="store_true")
     p.add_argument("--mlx-prune-garment", action="store_true")
@@ -597,7 +632,7 @@ if __name__ == "__main__":
         mlx_options = dict(yield_blocks=args.mlx_yield_blocks, layout=args.mlx_layout, compile_ops=args.mlx_compile,
             prune_garment=args.mlx_prune_garment, quantize=args.mlx_int8, direct_pose=args.mlx_direct_pose,
             pose_provider="CoreMLExecutionProvider" if args.mlx_coreml_pose else "CPUExecutionProvider",
-            garment_cache_dir=args.mlx_garment_cache)
+            garment_cache_dir=args.mlx_garment_cache, detector_compute=args.mlx_detector_compute)
         renderer = KeyframeRenderer(base_weights=args.fashn_base, lora=adapter, source=str(args.fashn_src), garment=GARMENT,
                                     remote_url=args.remote_gpu_url, shape=canvas,
                                     device=args.local_backend, steps=args.keyframe_steps, warm_on_start=args.prepare_local_on_start,
@@ -614,7 +649,7 @@ if __name__ == "__main__":
         from training.garments_v60 import GarmentMatting
         matting = GarmentMatting(args.garment_matting) if args.garment_matting else None
         library = GarmentLibrary(args.garment_library, args.garment_uploads, matting=matting)
-    uvicorn.run(create_service(weights, keyframe_renderer=renderer,
+    uvicorn.run(create_service(weights, keyframe_renderer=renderer, fast_tracking=args.fast_tracking,
                                raft_scale=args.raft_scale, synthesis_scale=args.synthesis_scale,
                                garment_library=library), host="127.0.0.1", port=args.port,
                 ws_max_size=MAX_BYTES, ws_max_queue=2, ws_per_message_deflate=False, ws="websockets-sansio")

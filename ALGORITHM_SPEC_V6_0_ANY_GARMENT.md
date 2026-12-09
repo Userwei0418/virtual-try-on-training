@@ -699,3 +699,20 @@ Update-400 的微剖析中位数包括样衣画布 121 ms、嵌入 9.5 ms、缓�
 | INT8 · 每 4 block | 6.16s | 6.37s | 4.32–6.99s | 29.59 / 28.4 FPS | 23.53 / 14.8 FPS |
 
 三次 V6.1 回放均在前台 Chrome 播放同一段 1280×720 Flow 素材，旧衣帧 0，生成关键帧脸部 alpha 0。系统换出最高 2.02 GiB，无法据此确认低内存压力下的加速幅度。有效更新最慢五秒至少 24.0 FPS 和换衣 2.5–3.8 秒的联合目标未通过。:8768 和 :8769 已恢复正式 Update-400 配置，V6.1 保留为本机实验。24 件留出服饰图像继续封存。所有测试使用本机 M5 和 CPU。[逐轮数据与进程回执](artifacts_archive/v60/evaluations/v61-speed/release-decision.json)
+
+## V6.1.1 追帧链路与 YOLOX 验证
+
+- NativeParseSession 在解析线程预计算脸、背景和肤色保护，实时线程仅对齐两个保护通道。交接旧帧使用仿射，新帧保留双向 DIS。残差采样限制在衣片区域。双缓冲队列淘汰等待过时的帧并回送客户端确认。
+- 单个 MLX 子进程通过共享内存交换 RGB、解析图和裁剪后的 FP32 衣片。最终回放采样的 Pipe 内联数组为 56.8 KiB，桥接额外耗时 4.8 ms，输入和衣片共 2.81 MiB 通过共享内存。四个实验子进程均已回收。
+- YOLOX 固定使用 1×3×640×640 输入和原上游后处理。CPU 两线程、CPU 四线程、CoreML ANE 和 CoreML GPU 的中位数 / p95 分别是 316 / 407、269 / 317、308 / 433、63 / 87 ms。CoreML GPU 在 dev-18 上最大框坐标差 0.000252 像素，检测单项平均配对 LPIPS 0.0000106。RTM-Pose 继续用 CPU，ROI 直通和样衣 token 裁剪均关闭。[检测回执](artifacts_archive/v60/evaluations/v611-speed/yolox-providers.json)
+- INT8、预转置、编译和每 8 个 block 协作让出的同种子 dev-18 平均配对 LPIPS 为 0.001251，最高 0.007299，身份保护 alpha 为 0。纯 MMDiT 中位耗时 6.23 秒，检测单项 FP16 对照为 3.43 秒。这两轮的系统换出约为 2.40 和 1.38 GiB，耗时包含不同程度的主机换页影响。[组合回执](artifacts_archive/v60/evaluations/v611-speed/int8-combined-gpu.json) · [并排图](artifacts_archive/v60/evaluations/v611-speed/dev-quality/int8-combined-gpu/dev-13-18.jpg)
+
+| 前台 Chrome 720p | 首关键帧 | 上传 | 样衣库切换 | 显示平均 / 最慢 5s | 有效平均 / 最慢 5s | 最长断档 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 正式 Update-400 | 6.77s | 5.67s | 5.72–8.54s | 29.13 / 27.8 | 24.19 / 21.6 | 224 ms |
+| 每 8 个 block，单帧队列 | 5.48s | 6.16s | 5.04–7.93s | 29.66 / 29.2 | 17.16 / 10.6 | 550 ms |
+| 每 8 个 block，单帧队列＋输入零拷贝 | 5.49s | 4.84s | 4.25–4.84s | 29.70 / 28.8 | 19.09 / 9.4 | 657 ms |
+| 每 8 个 block，双缓冲 | 6.76s | 5.05s | 4.19–4.68s | 29.57 / 28.6 | 19.34 / 12.8 | 392 ms |
+| 每 4 个 block，双缓冲＋双向共享内存 | 5.47s | 3.73s | 4.07–7.93s | 29.14 / 26.8 | 18.18 / 10.2 | 791 ms |
+
+双缓冲的每 8 个 block 回放中，仿射与残差追帧、遮挡保护、像素编码三段 p95 分别为 41.7、36.8、19.8 ms。相同公开 Flow 输入、禁用扩散和浏览器的 90 帧 CPU 对照中有 54 帧具备可用上半身姿态。旧版和新版追帧总 p95 分别为 10.3 和 8.1 ms。对照回放使用合成关键帧，并保持相同的运动输入。正式服务恢复 Update-400，24 件留出服饰图片继续封存。[追帧对照](artifacts_archive/v60/evaluations/v611-speed/cpu-tracking-control.json) · [完整发布判定](artifacts_archive/v60/evaluations/v611-speed/release-decision.json)
