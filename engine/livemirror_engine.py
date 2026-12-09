@@ -46,6 +46,7 @@ class Keyframe:
     sample_ms: float | None = None
     premultiplied_rgba: np.ndarray = field(init=False, repr=False)
     support: tuple[int, int, int, int] = field(init=False, repr=False)
+    face_alpha: float | None = None
 
     def __post_init__(self):
         self.premultiplied_rgba = np.concatenate((self.premultiplied, self.alpha[..., None]), axis=2)
@@ -394,7 +395,7 @@ class KeyframeRenderer:
     def __init__(self, base_weights, lora, source, garment, remote_url=None, shape=None, device="mps",
                  coreml_cache=Path(".cache/fashn-coreml"), *, anchor_near_top=False, remote_timeout=None,
                  native_webcam=False, agnostic_mode=None, steps=None, warm_on_start=False,
-                 hybrid_official=False, mlx_cache_limit_mib=None, mlx_rope_scale=1.):
+                 hybrid_official=False, mlx_cache_limit_mib=None, mlx_rope_scale=1., mlx_options=None):
         self.base_weights, self.lora = Path(base_weights), Path(lora)
         self.source, self.garment = source, Path(garment)
         self.device, self.shape = device, shape
@@ -405,7 +406,9 @@ class KeyframeRenderer:
         self.hybrid_official = hybrid_official
         self.mlx_cache_limit_mib = mlx_cache_limit_mib
         self.mlx_rope_scale = mlx_rope_scale
+        self.mlx_options = mlx_options or {}
         self.garment_category = None
+        self.prewarm_garments = ()
         if hybrid_official and (device != "mlx" or remote_url):
             raise ValueError("Hybrid Official rendering uses the local MLX runtime")
         if device == "mlx" and (shape not in ((576, 384), (864, 576)) or native_webcam or agnostic_mode):
@@ -434,6 +437,7 @@ class KeyframeRenderer:
                 raise ValueError("Keyframe worker URL must use HTTPS or local HTTP")
             self.remote_timeout = remote_timeout if remote_timeout is not None else (90 if local else 30)
         self.net = None
+        self.model_lease = None
         self.loaded_lora_sha256 = None
         self.semantic_parser = None
         self.lock = threading.Lock()
@@ -455,6 +459,9 @@ class KeyframeRenderer:
     def warm_local(self):
         self.prepare()
         if self.device == "mlx":
+            for garment in self.prewarm_garments:
+                self.activate_garment(garment)
+            self.activate_garment(None)
             self.net.warm(self.steps or int(self.settings["steps"]))
 
     def sample(self, rgb, seed, *, top_anchored=False, align_pose=False, garment=None, cancelled=None):
@@ -500,6 +507,7 @@ class KeyframeRenderer:
                     self.net.set_garment(self.default_garment_image)
                     raise ValueError("Garment file changed during keyframe generation")
                 self.garment_conditioning.append({"garment_id": identifier, "cache_hit": hit,
+                                                  "cache_source": getattr(self.net, "garment_cache_source", None),
                                                   "conditioning_ms": (perf_counter() - started)*1000})
         elif self.net.garment_sha256 != self.default_garment_id:
             self.net.set_garment(self.default_garment_image)
@@ -572,6 +580,20 @@ class KeyframeRenderer:
     def prepare(self):
         if self.net is not None:
             return
+        if sys.platform == "darwin" and self.model_lease is None:
+            # The renderer that allocates the local weights owns this lease.
+            # Threaded servers, isolated workers and parity tests share it.
+            import fcntl
+
+            cache = Path(__file__).resolve().parents[1] / ".cache"
+            cache.mkdir(exist_ok=True)
+            lease = (cache / "live-fashn.lock").open("a")
+            try:
+                fcntl.flock(lease.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as error:
+                lease.close()
+                raise RuntimeError("Another local renderer already owns the FASHN model") from error
+            self.model_lease = lease
         from training.archive import sha256
         from training.fashn_v15 import BASE_SHA256, GARMENT_SHAPE, NATIVE, WEBCAM_NATIVE, FashnV15
 
@@ -589,7 +611,7 @@ class KeyframeRenderer:
 
             net = MlxFashn(self.base_weights, cloth, self.source, lora=self.lora, cooperative=True, shape=self.shape,
                            hybrid_official=self.hybrid_official, cache_limit_mib=self.mlx_cache_limit_mib,
-                           rope_scale=self.mlx_rope_scale)
+                           rope_scale=self.mlx_rope_scale, **self.mlx_options)
             self.settings, self.loaded_lora_sha256 = net.settings, sha256(self.lora)
         elif self.device == "coreml":
             from engine.fashn_coreml import FashnCoreML
@@ -695,7 +717,8 @@ class KeyframeRenderer:
         alpha[region] = patch
         rgba[region] = color * (patch[..., None]/255.)
         return Keyframe(small_gray(rgb), rgba, alpha, sequence, (perf_counter()-start)*1000, perf_counter(),
-                        points_k=points.copy(), pose_aligned=True, sample_ms=sample_ms)
+                        points_k=points.copy(), pose_aligned=True, sample_ms=sample_ms,
+                        face_alpha=float(patch[case["identity"]].max(initial=0)))
 
     def make_agnostic(self, rgb, parse, points, seed, sequence, start, *, garment=None, cancelled=None):
         from training.agnostic_v53 import agnostic_edit_matte, visible_roi_v53
@@ -736,6 +759,7 @@ class LiveMirror:
         self.last_request = -float("inf")
         self.last_error = None
         self.points = None
+        self.protected_parse = self.scene_protection = None
 
     def prime(self, rgb, rgba, sequence, points=None):
         pixels = np.frombuffer(rgba, dtype=np.uint8).reshape(*rgb.shape[:2], 4)
@@ -891,21 +915,25 @@ class LiveMirror:
         if x0 == x1 or y0 == y1:
             empty = (np.empty((0, 0, 4), dtype=np.uint8), 0, 0) if compact else bytes(h * w * 4)
             return empty, (perf_counter() - start) * 1000
-        identity = cv2.resize(np.maximum(parse[1], parse[3]), (w, h), interpolation=cv2.INTER_LINEAR)
-        core = cv2.dilate((identity >= .50).astype(np.float32), np.ones((5, 5), dtype=np.uint8))
-        protected = np.maximum(identity, core)
-        outside = outside_person(parse)
-        if outside is not None:
-            protected = np.maximum(protected, cv2.resize(outside, (w, h), interpolation=cv2.INTER_LINEAR))
+        if self.protected_parse is not parse or self.scene_protection.shape != (h, w):
+            identity = cv2.resize(np.maximum(parse[1], parse[3]), (w, h), interpolation=cv2.INTER_LINEAR)
+            core = cv2.dilate((identity >= .50).astype(np.float32), np.ones((5, 5), dtype=np.uint8))
+            self.scene_protection = np.maximum(identity, core)
+            outside = outside_person(parse)
+            if outside is not None:
+                np.maximum(self.scene_protection, cv2.resize(outside, (w, h), interpolation=cv2.INTER_LINEAR),
+                           out=self.scene_protection)
+            self.protected_parse = parse
+        region = np.s_[y0:y1, x0:x1]
+        protected = self.scene_protection[region]
         arms = forearm_keepout(parse, points, w, h)
         if arms is not None:
-            protected = np.maximum(protected, arms)
-        region = np.s_[y0:y1, x0:x1]
+            protected = np.maximum(protected, arms[region])
         image, alpha = layer[..., :3], layer[..., 3]
         denominator = cv2.max(alpha, 1e-5)
         color = cv2.divide(image, cv2.merge((denominator, denominator, denominator)))
         rgb_patch = cv2.convertScaleAbs(color, alpha=255.)
-        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected[region]), alpha=255. * opacity)
+        alpha_mask = cv2.convertScaleAbs(cv2.multiply(alpha, 1 - protected), alpha=255. * opacity)
         if compact:
             rgba = np.empty((y1 - y0, x1 - x0, 4), dtype=np.uint8)
             cv2.mixChannels([rgb_patch, alpha_mask], [rgba], (0, 0, 1, 1, 2, 2, 3, 3))

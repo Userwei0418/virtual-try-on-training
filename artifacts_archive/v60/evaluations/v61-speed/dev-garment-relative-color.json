@@ -1,0 +1,807 @@
+{
+  "int8": {
+    "count": 18,
+    "mean_increase": 0.0022474643667737488,
+    "median_increase": 0.003044934978293945,
+    "cases": [
+      {
+        "name": "dev-01",
+        "baseline_delta_e00": 13.651750527595357,
+        "candidate_delta_e00": 13.69061738418217,
+        "increase": 0.03886685658681266
+      },
+      {
+        "name": "dev-02",
+        "baseline_delta_e00": 6.04634477059046,
+        "candidate_delta_e00": 5.959251561691559,
+        "increase": -0.08709320889890115
+      },
+      {
+        "name": "dev-03",
+        "baseline_delta_e00": 11.549403681958916,
+        "candidate_delta_e00": 11.564587994650969,
+        "increase": 0.015184312692053226
+      },
+      {
+        "name": "dev-04",
+        "baseline_delta_e00": 24.192751882716603,
+        "candidate_delta_e00": 24.297771193337212,
+        "increase": 0.10501931062060876
+      },
+      {
+        "name": "dev-05",
+        "baseline_delta_e00": 12.595146441160177,
+        "candidate_delta_e00": 12.61929749494537,
+        "increase": 0.024151053785193
+      },
+      {
+        "name": "dev-06",
+        "baseline_delta_e00": 2.9849489278392634,
+        "candidate_delta_e00": 3.029144172058576,
+        "increase": 0.044195244219312535
+      },
+      {
+        "name": "dev-07",
+        "baseline_delta_e00": 2.012157035164752,
+        "candidate_delta_e00": 1.98285543896725,
+        "increase": -0.029301596197502278
+      },
+      {
+        "name": "dev-08",
+        "baseline_delta_e00": 13.153926112707138,
+        "candidate_delta_e00": 13.164836196894585,
+        "increase": 0.010910084187447211
+      },
+      {
+        "name": "dev-09",
+        "baseline_delta_e00": 8.461642923878292,
+        "candidate_delta_e00": 8.484575873135826,
+        "increase": 0.022932949257533863
+      },
+      {
+        "name": "dev-10",
+        "baseline_delta_e00": 4.432295317367892,
+        "candidate_delta_e00": 4.361191893348277,
+        "increase": -0.07110342401961489
+      },
+      {
+        "name": "dev-11",
+        "baseline_delta_e00": 6.144975086966348,
+        "candidate_delta_e00": 6.036443526156659,
+        "increase": -0.10853156080968951
+      },
+      {
+        "name": "dev-12",
+        "baseline_delta_e00": 1.6633004316352824,
+        "candidate_delta_e00": 1.5590396958892159,
+        "increase": -0.10426073574606654
+      },
+      {
+        "name": "dev-13",
+        "baseline_delta_e00": 3.4026668659634587,
+        "candidate_delta_e00": 3.3317820811270615,
+        "increase": -0.07088478483639715
+      },
+      {
+        "name": "dev-14",
+        "baseline_delta_e00": 7.3066085128419855,
+        "candidate_delta_e00": 7.275279786892586,
+        "increase": -0.031328725949399505
+      },
+      {
+        "name": "dev-15",
+        "baseline_delta_e00": 7.094475204709479,
+        "candidate_delta_e00": 7.394082031299149,
+        "increase": 0.2996068265896703
+      },
+      {
+        "name": "dev-16",
+        "baseline_delta_e00": 7.546190560460652,
+        "candidate_delta_e00": 7.503253995018021,
+        "increase": -0.04293656544263147
+      },
+      {
+        "name": "dev-17",
+        "baseline_delta_e00": 8.406838120892392,
+        "candidate_delta_e00": 8.402017906661532,
+        "increase": -0.004820214230859321
+      },
+      {
+        "name": "dev-18",
+        "baseline_delta_e00": 11.844862390098125,
+        "candidate_delta_e00": 11.874710926892483,
+        "increase": 0.029848536794357727
+      }
+    ]
+  },
+  "layout-only": {
+    "count": 18,
+    "mean_increase": -0.010336657635148707,
+    "median_increase": 0.003830838987827434,
+    "cases": [
+      {
+        "name": "dev-01",
+        "baseline_delta_e00": 13.651750527595357,
+        "candidate_delta_e00": 13.67846375371901,
+        "increase": 0.026713226123652234
+      },
+      {
+        "name": "dev-02",
+        "baseline_delta_e00": 6.04634477059046,
+        "candidate_delta_e00": 5.997869607172193,
+        "increase": -0.048475163418267186
+      },
+      {
+        "name": "dev-03",
+        "baseline_delta_e00": 11.549403681958916,
+        "candidate_delta_e00": 11.558058268971438,
+        "increase": 0.008654587012522086
+      },
+      {
+        "name": "dev-04",
+        "baseline_delta_e00": 24.192751882716603,
+        "candidate_delta_e00": 24.217733096178986,
+        "increase": 0.024981213462382357
+      },
+      {
+        "name": "dev-05",
+        "baseline_delta_e00": 12.595146441160177,
+        "candidate_delta_e00": 12.53472918870529,
+        "increase": -0.060417252454886494
+      },
+      {
+        "name": "dev-06",
+        "baseline_delta_e00": 2.9849489278392634,
+        "candidate_delta_e00": 2.9735680643742524,
+        "increase": -0.011380863465010993
+      },
+      {
+        "name": "dev-07",
+        "baseline_delta_e00": 2.012157035164752,
+        "candidate_delta_e00": 2.0182660127582412,
+        "increase": 0.006108977593489051
+      },
+      {
+        "name": "dev-08",
+        "baseline_delta_e00": 13.153926112707138,
+        "candidate_delta_e00": 13.233706891277299,
+        "increase": 0.07978077857016075
+      },
+      {
+        "name": "dev-09",
+        "baseline_delta_e00": 8.461642923878292,
+        "candidate_delta_e00": 8.46986120484837,
+        "increase": 0.008218280970076819
+      },
+      {
+        "name": "dev-10",
+        "baseline_delta_e00": 4.432295317367892,
+        "candidate_delta_e00": 4.427208131063764,
+        "increase": -0.005087186304128188
+      },
+      {
+        "name": "dev-11",
+        "baseline_delta_e00": 6.144975086966348,
+        "candidate_delta_e00": 6.1819024083420775,
+        "increase": 0.03692732137572907
+      },
+      {
+        "name": "dev-12",
+        "baseline_delta_e00": 1.6633004316352824,
+        "candidate_delta_e00": 1.66706602781911,
+        "increase": 0.0037655961838276575
+      },
+      {
+        "name": "dev-13",
+        "baseline_delta_e00": 3.4026668659634587,
+        "candidate_delta_e00": 3.406562947755286,
+        "increase": 0.0038960817918272106
+      },
+      {
+        "name": "dev-14",
+        "baseline_delta_e00": 7.3066085128419855,
+        "candidate_delta_e00": 7.3202382694832515,
+        "increase": 0.013629756641265978
+      },
+      {
+        "name": "dev-15",
+        "baseline_delta_e00": 7.094475204709479,
+        "candidate_delta_e00": 6.886752802855594,
+        "increase": -0.2077224018538848
+      },
+      {
+        "name": "dev-16",
+        "baseline_delta_e00": 7.546190560460652,
+        "candidate_delta_e00": 7.547700742705935,
+        "increase": 0.001510182245282543
+      },
+      {
+        "name": "dev-17",
+        "baseline_delta_e00": 8.406838120892392,
+        "candidate_delta_e00": 8.362964465757388,
+        "increase": -0.04387365513500363
+      },
+      {
+        "name": "dev-18",
+        "baseline_delta_e00": 11.844862390098125,
+        "candidate_delta_e00": 11.821573073326414,
+        "increase": -0.0232893167717112
+      }
+    ]
+  },
+  "prune": {
+    "count": 18,
+    "mean_increase": -0.8485910727621108,
+    "median_increase": -0.12773432415259078,
+    "cases": [
+      {
+        "name": "dev-01",
+        "baseline_delta_e00": 13.651750527595357,
+        "candidate_delta_e00": 14.237040403236234,
+        "increase": 0.5852898756408766
+      },
+      {
+        "name": "dev-02",
+        "baseline_delta_e00": 6.04634477059046,
+        "candidate_delta_e00": 4.677003158492206,
+        "increase": -1.3693416120982542
+      },
+      {
+        "name": "dev-03",
+        "baseline_delta_e00": 11.549403681958916,
+        "candidate_delta_e00": 10.782349987472353,
+        "increase": -0.7670536944865631
+      },
+      {
+        "name": "dev-04",
+        "baseline_delta_e00": 24.192751882716603,
+        "candidate_delta_e00": 16.281224908359796,
+        "increase": -7.911526974356807
+      },
+      {
+        "name": "dev-05",
+        "baseline_delta_e00": 12.595146441160177,
+        "candidate_delta_e00": 12.595146441160177,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-06",
+        "baseline_delta_e00": 2.9849489278392634,
+        "candidate_delta_e00": 1.9928579219668605,
+        "increase": -0.9920910058724028
+      },
+      {
+        "name": "dev-07",
+        "baseline_delta_e00": 2.012157035164752,
+        "candidate_delta_e00": 2.0734121140264095,
+        "increase": 0.061255078861657264
+      },
+      {
+        "name": "dev-08",
+        "baseline_delta_e00": 13.153926112707138,
+        "candidate_delta_e00": 13.45710436897161,
+        "increase": 0.3031782562644718
+      },
+      {
+        "name": "dev-09",
+        "baseline_delta_e00": 8.461642923878292,
+        "candidate_delta_e00": 8.742284895752396,
+        "increase": 0.280641971874104
+      },
+      {
+        "name": "dev-10",
+        "baseline_delta_e00": 4.432295317367892,
+        "candidate_delta_e00": 1.1971368122335249,
+        "increase": -3.235158505134367
+      },
+      {
+        "name": "dev-11",
+        "baseline_delta_e00": 6.144975086966348,
+        "candidate_delta_e00": 6.760680883830604,
+        "increase": 0.6157057968642556
+      },
+      {
+        "name": "dev-12",
+        "baseline_delta_e00": 1.6633004316352824,
+        "candidate_delta_e00": 1.2840133298835223,
+        "increase": -0.37928710175176006
+      },
+      {
+        "name": "dev-13",
+        "baseline_delta_e00": 3.4026668659634587,
+        "candidate_delta_e00": 2.1743833933372,
+        "increase": -1.2282834726262588
+      },
+      {
+        "name": "dev-14",
+        "baseline_delta_e00": 7.3066085128419855,
+        "candidate_delta_e00": 7.051139864536804,
+        "increase": -0.25546864830518157
+      },
+      {
+        "name": "dev-15",
+        "baseline_delta_e00": 7.094475204709479,
+        "candidate_delta_e00": 7.094475204709479,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-16",
+        "baseline_delta_e00": 7.546190560460652,
+        "candidate_delta_e00": 7.546190560460652,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-17",
+        "baseline_delta_e00": 8.406838120892392,
+        "candidate_delta_e00": 7.424338846300628,
+        "increase": -0.9824992745917633
+      },
+      {
+        "name": "dev-18",
+        "baseline_delta_e00": 11.844862390098125,
+        "candidate_delta_e00": 11.844862390098125,
+        "increase": 0.0
+      }
+    ]
+  },
+  "layout-compile": {
+    "count": 18,
+    "mean_increase": -0.010336657635148707,
+    "median_increase": 0.003830838987827434,
+    "cases": [
+      {
+        "name": "dev-01",
+        "baseline_delta_e00": 13.651750527595357,
+        "candidate_delta_e00": 13.67846375371901,
+        "increase": 0.026713226123652234
+      },
+      {
+        "name": "dev-02",
+        "baseline_delta_e00": 6.04634477059046,
+        "candidate_delta_e00": 5.997869607172193,
+        "increase": -0.048475163418267186
+      },
+      {
+        "name": "dev-03",
+        "baseline_delta_e00": 11.549403681958916,
+        "candidate_delta_e00": 11.558058268971438,
+        "increase": 0.008654587012522086
+      },
+      {
+        "name": "dev-04",
+        "baseline_delta_e00": 24.192751882716603,
+        "candidate_delta_e00": 24.217733096178986,
+        "increase": 0.024981213462382357
+      },
+      {
+        "name": "dev-05",
+        "baseline_delta_e00": 12.595146441160177,
+        "candidate_delta_e00": 12.53472918870529,
+        "increase": -0.060417252454886494
+      },
+      {
+        "name": "dev-06",
+        "baseline_delta_e00": 2.9849489278392634,
+        "candidate_delta_e00": 2.9735680643742524,
+        "increase": -0.011380863465010993
+      },
+      {
+        "name": "dev-07",
+        "baseline_delta_e00": 2.012157035164752,
+        "candidate_delta_e00": 2.0182660127582412,
+        "increase": 0.006108977593489051
+      },
+      {
+        "name": "dev-08",
+        "baseline_delta_e00": 13.153926112707138,
+        "candidate_delta_e00": 13.233706891277299,
+        "increase": 0.07978077857016075
+      },
+      {
+        "name": "dev-09",
+        "baseline_delta_e00": 8.461642923878292,
+        "candidate_delta_e00": 8.46986120484837,
+        "increase": 0.008218280970076819
+      },
+      {
+        "name": "dev-10",
+        "baseline_delta_e00": 4.432295317367892,
+        "candidate_delta_e00": 4.427208131063764,
+        "increase": -0.005087186304128188
+      },
+      {
+        "name": "dev-11",
+        "baseline_delta_e00": 6.144975086966348,
+        "candidate_delta_e00": 6.1819024083420775,
+        "increase": 0.03692732137572907
+      },
+      {
+        "name": "dev-12",
+        "baseline_delta_e00": 1.6633004316352824,
+        "candidate_delta_e00": 1.66706602781911,
+        "increase": 0.0037655961838276575
+      },
+      {
+        "name": "dev-13",
+        "baseline_delta_e00": 3.4026668659634587,
+        "candidate_delta_e00": 3.406562947755286,
+        "increase": 0.0038960817918272106
+      },
+      {
+        "name": "dev-14",
+        "baseline_delta_e00": 7.3066085128419855,
+        "candidate_delta_e00": 7.3202382694832515,
+        "increase": 0.013629756641265978
+      },
+      {
+        "name": "dev-15",
+        "baseline_delta_e00": 7.094475204709479,
+        "candidate_delta_e00": 6.886752802855594,
+        "increase": -0.2077224018538848
+      },
+      {
+        "name": "dev-16",
+        "baseline_delta_e00": 7.546190560460652,
+        "candidate_delta_e00": 7.547700742705935,
+        "increase": 0.001510182245282543
+      },
+      {
+        "name": "dev-17",
+        "baseline_delta_e00": 8.406838120892392,
+        "candidate_delta_e00": 8.362964465757388,
+        "increase": -0.04387365513500363
+      },
+      {
+        "name": "dev-18",
+        "baseline_delta_e00": 11.844862390098125,
+        "candidate_delta_e00": 11.821573073326414,
+        "increase": -0.0232893167717112
+      }
+    ]
+  },
+  "pose-cpu": {
+    "count": 18,
+    "mean_increase": -0.16638352962460598,
+    "median_increase": -0.013749653236029502,
+    "cases": [
+      {
+        "name": "dev-01",
+        "baseline_delta_e00": 13.651750527595357,
+        "candidate_delta_e00": 13.651750527595357,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-02",
+        "baseline_delta_e00": 6.04634477059046,
+        "candidate_delta_e00": 5.629515346057106,
+        "increase": -0.41682942453335414
+      },
+      {
+        "name": "dev-03",
+        "baseline_delta_e00": 11.549403681958916,
+        "candidate_delta_e00": 11.549403681958916,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-04",
+        "baseline_delta_e00": 24.192751882716603,
+        "candidate_delta_e00": 24.20449420410882,
+        "increase": 0.011742321392215871
+      },
+      {
+        "name": "dev-05",
+        "baseline_delta_e00": 12.595146441160177,
+        "candidate_delta_e00": 12.600787897967923,
+        "increase": 0.005641456807746081
+      },
+      {
+        "name": "dev-06",
+        "baseline_delta_e00": 2.9849489278392634,
+        "candidate_delta_e00": 3.0692561580220667,
+        "increase": 0.0843072301828034
+      },
+      {
+        "name": "dev-07",
+        "baseline_delta_e00": 2.012157035164752,
+        "candidate_delta_e00": 1.9779492609084415,
+        "increase": -0.03420777425631072
+      },
+      {
+        "name": "dev-08",
+        "baseline_delta_e00": 13.153926112707138,
+        "candidate_delta_e00": 12.334887749083686,
+        "increase": -0.8190383636234522
+      },
+      {
+        "name": "dev-09",
+        "baseline_delta_e00": 8.461642923878292,
+        "candidate_delta_e00": 8.286745507628108,
+        "increase": -0.17489741625018418
+      },
+      {
+        "name": "dev-10",
+        "baseline_delta_e00": 4.432295317367892,
+        "candidate_delta_e00": 1.4574037198789274,
+        "increase": -2.9748915974889645
+      },
+      {
+        "name": "dev-11",
+        "baseline_delta_e00": 6.144975086966348,
+        "candidate_delta_e00": 6.651774582571954,
+        "increase": 0.5067994956056054
+      },
+      {
+        "name": "dev-12",
+        "baseline_delta_e00": 1.6633004316352824,
+        "candidate_delta_e00": 1.4027905915985728,
+        "increase": -0.26050984003670963
+      },
+      {
+        "name": "dev-13",
+        "baseline_delta_e00": 3.4026668659634587,
+        "candidate_delta_e00": 3.392120694706446,
+        "increase": -0.010546171257012737
+      },
+      {
+        "name": "dev-14",
+        "baseline_delta_e00": 7.3066085128419855,
+        "candidate_delta_e00": 7.4366815576784875,
+        "increase": 0.13007304483650195
+      },
+      {
+        "name": "dev-15",
+        "baseline_delta_e00": 7.094475204709479,
+        "candidate_delta_e00": 10.098342230057069,
+        "increase": 3.0038670253475903
+      },
+      {
+        "name": "dev-16",
+        "baseline_delta_e00": 7.546190560460652,
+        "candidate_delta_e00": 7.529237425245606,
+        "increase": -0.016953135215046267
+      },
+      {
+        "name": "dev-17",
+        "baseline_delta_e00": 8.406838120892392,
+        "candidate_delta_e00": 7.19299157617201,
+        "increase": -1.213846544720382
+      },
+      {
+        "name": "dev-18",
+        "baseline_delta_e00": 11.844862390098125,
+        "candidate_delta_e00": 11.029248550064171,
+        "increase": -0.8156138400339543
+      }
+    ]
+  },
+  "baseline": {
+    "count": 18,
+    "mean_increase": 0.0,
+    "median_increase": 0.0,
+    "cases": [
+      {
+        "name": "dev-01",
+        "baseline_delta_e00": 13.651750527595357,
+        "candidate_delta_e00": 13.651750527595357,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-02",
+        "baseline_delta_e00": 6.04634477059046,
+        "candidate_delta_e00": 6.04634477059046,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-03",
+        "baseline_delta_e00": 11.549403681958916,
+        "candidate_delta_e00": 11.549403681958916,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-04",
+        "baseline_delta_e00": 24.192751882716603,
+        "candidate_delta_e00": 24.192751882716603,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-05",
+        "baseline_delta_e00": 12.595146441160177,
+        "candidate_delta_e00": 12.595146441160177,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-06",
+        "baseline_delta_e00": 2.9849489278392634,
+        "candidate_delta_e00": 2.9849489278392634,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-07",
+        "baseline_delta_e00": 2.012157035164752,
+        "candidate_delta_e00": 2.012157035164752,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-08",
+        "baseline_delta_e00": 13.153926112707138,
+        "candidate_delta_e00": 13.153926112707138,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-09",
+        "baseline_delta_e00": 8.461642923878292,
+        "candidate_delta_e00": 8.461642923878292,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-10",
+        "baseline_delta_e00": 4.432295317367892,
+        "candidate_delta_e00": 4.432295317367892,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-11",
+        "baseline_delta_e00": 6.144975086966348,
+        "candidate_delta_e00": 6.144975086966348,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-12",
+        "baseline_delta_e00": 1.6633004316352824,
+        "candidate_delta_e00": 1.6633004316352824,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-13",
+        "baseline_delta_e00": 3.4026668659634587,
+        "candidate_delta_e00": 3.4026668659634587,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-14",
+        "baseline_delta_e00": 7.3066085128419855,
+        "candidate_delta_e00": 7.3066085128419855,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-15",
+        "baseline_delta_e00": 7.094475204709479,
+        "candidate_delta_e00": 7.094475204709479,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-16",
+        "baseline_delta_e00": 7.546190560460652,
+        "candidate_delta_e00": 7.546190560460652,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-17",
+        "baseline_delta_e00": 8.406838120892392,
+        "candidate_delta_e00": 8.406838120892392,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-18",
+        "baseline_delta_e00": 11.844862390098125,
+        "candidate_delta_e00": 11.844862390098125,
+        "increase": 0.0
+      }
+    ]
+  },
+  "pose-coreml": {
+    "count": 18,
+    "mean_increase": -0.16638352962460598,
+    "median_increase": -0.013749653236029502,
+    "cases": [
+      {
+        "name": "dev-01",
+        "baseline_delta_e00": 13.651750527595357,
+        "candidate_delta_e00": 13.651750527595357,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-02",
+        "baseline_delta_e00": 6.04634477059046,
+        "candidate_delta_e00": 5.629515346057106,
+        "increase": -0.41682942453335414
+      },
+      {
+        "name": "dev-03",
+        "baseline_delta_e00": 11.549403681958916,
+        "candidate_delta_e00": 11.549403681958916,
+        "increase": 0.0
+      },
+      {
+        "name": "dev-04",
+        "baseline_delta_e00": 24.192751882716603,
+        "candidate_delta_e00": 24.20449420410882,
+        "increase": 0.011742321392215871
+      },
+      {
+        "name": "dev-05",
+        "baseline_delta_e00": 12.595146441160177,
+        "candidate_delta_e00": 12.600787897967923,
+        "increase": 0.005641456807746081
+      },
+      {
+        "name": "dev-06",
+        "baseline_delta_e00": 2.9849489278392634,
+        "candidate_delta_e00": 3.0692561580220667,
+        "increase": 0.0843072301828034
+      },
+      {
+        "name": "dev-07",
+        "baseline_delta_e00": 2.012157035164752,
+        "candidate_delta_e00": 1.9779492609084415,
+        "increase": -0.03420777425631072
+      },
+      {
+        "name": "dev-08",
+        "baseline_delta_e00": 13.153926112707138,
+        "candidate_delta_e00": 12.334887749083686,
+        "increase": -0.8190383636234522
+      },
+      {
+        "name": "dev-09",
+        "baseline_delta_e00": 8.461642923878292,
+        "candidate_delta_e00": 8.286745507628108,
+        "increase": -0.17489741625018418
+      },
+      {
+        "name": "dev-10",
+        "baseline_delta_e00": 4.432295317367892,
+        "candidate_delta_e00": 1.4574037198789274,
+        "increase": -2.9748915974889645
+      },
+      {
+        "name": "dev-11",
+        "baseline_delta_e00": 6.144975086966348,
+        "candidate_delta_e00": 6.651774582571954,
+        "increase": 0.5067994956056054
+      },
+      {
+        "name": "dev-12",
+        "baseline_delta_e00": 1.6633004316352824,
+        "candidate_delta_e00": 1.4027905915985728,
+        "increase": -0.26050984003670963
+      },
+      {
+        "name": "dev-13",
+        "baseline_delta_e00": 3.4026668659634587,
+        "candidate_delta_e00": 3.392120694706446,
+        "increase": -0.010546171257012737
+      },
+      {
+        "name": "dev-14",
+        "baseline_delta_e00": 7.3066085128419855,
+        "candidate_delta_e00": 7.4366815576784875,
+        "increase": 0.13007304483650195
+      },
+      {
+        "name": "dev-15",
+        "baseline_delta_e00": 7.094475204709479,
+        "candidate_delta_e00": 10.098342230057069,
+        "increase": 3.0038670253475903
+      },
+      {
+        "name": "dev-16",
+        "baseline_delta_e00": 7.546190560460652,
+        "candidate_delta_e00": 7.529237425245606,
+        "increase": -0.016953135215046267
+      },
+      {
+        "name": "dev-17",
+        "baseline_delta_e00": 8.406838120892392,
+        "candidate_delta_e00": 7.19299157617201,
+        "increase": -1.213846544720382
+      },
+      {
+        "name": "dev-18",
+        "baseline_delta_e00": 11.844862390098125,
+        "candidate_delta_e00": 11.029248550064171,
+        "increase": -0.8156138400339543
+      }
+    ]
+  }
+}

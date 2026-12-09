@@ -1,0 +1,398 @@
+{
+  "stages": {
+    "loop_tick_idle": {
+      "count": 4272,
+      "p50_ms": 5.711395526304841,
+      "p95_ms": 9.793549869209526,
+      "max_ms": 1582.4504578486085
+    },
+    "garment_canvas": {
+      "count": 4,
+      "p50_ms": 120.50718744285405,
+      "p95_ms": 461.33144644554693,
+      "max_ms": 506.1345840804279
+    },
+    "garment_embedder": {
+      "count": 5,
+      "p50_ms": 9.532874915748835,
+      "p95_ms": 87.3384087346494,
+      "max_ms": 106.48408392444253
+    },
+    "set_garment_miss": {
+      "count": 4,
+      "p50_ms": 554.2694164905697,
+      "p95_ms": 1044.04776673764,
+      "max_ms": 1046.3630417361856
+    },
+    "mmdit_euler": {
+      "count": 17,
+      "p50_ms": 5095.927374903113,
+      "p95_ms": 12017.78338300064,
+      "max_ms": 13616.30608374253
+    },
+    "render_canvas": {
+      "count": 17,
+      "p50_ms": 5333.614083006978,
+      "p95_ms": 12526.55070023611,
+      "max_ms": 13653.620999772102
+    },
+    "loop_tick_during_keyframe": {
+      "count": 10219,
+      "p50_ms": 5.902125034481287,
+      "p95_ms": 35.556549532339005,
+      "max_ms": 1860.3564999066293
+    },
+    "yolox_l_onnx": {
+      "count": 16,
+      "p50_ms": 820.287166396156,
+      "p95_ms": 4055.8312598150223,
+      "max_ms": 8606.855167075992
+    },
+    "dw_ll_ucoco_onnx": {
+      "count": 16,
+      "p50_ms": 195.56833361275494,
+      "p95_ms": 1782.4338129721582,
+      "max_ms": 5136.776625178754
+    },
+    "agnostic_mask": {
+      "count": 16,
+      "p50_ms": 11.275541502982378,
+      "p95_ms": 61.768104205839336,
+      "max_ms": 185.86754193529487
+    },
+    "hybrid_prepare": {
+      "count": 16,
+      "p50_ms": 1283.6369164288044,
+      "p95_ms": 6101.312333834358,
+      "max_ms": 14834.822083357722
+    },
+    "semantic_parser_edited": {
+      "count": 11,
+      "p50_ms": 57.64062516391277,
+      "p95_ms": 160.55085393600166,
+      "max_ms": 220.4052498564124
+    },
+    "agnostic_edit_matte": {
+      "count": 11,
+      "p50_ms": 262.8407496958971,
+      "p95_ms": 406.4368540421128,
+      "max_ms": 450.0982500612736
+    },
+    "make_hybrid": {
+      "count": 16,
+      "p50_ms": 7096.167270792648,
+      "p95_ms": 18905.23012552876,
+      "max_ms": 27749.359250068665
+    },
+    "optical_render": {
+      "count": 838,
+      "p50_ms": 9.953458793461323,
+      "p95_ms": 76.98616876732554,
+      "max_ms": 356.62795789539814
+    },
+    "optical_frame_gap_during_keyframe": {
+      "count": 827,
+      "p50_ms": 31.8899592384696,
+      "p95_ms": 147.58085459470743,
+      "max_ms": 407.20533300191164
+    },
+    "optical_frame_gap_idle": {
+      "count": 4,
+      "p50_ms": 43.568916618824005,
+      "p95_ms": 64.67877945397049,
+      "max_ms": 66.3186670280993
+    },
+    "set_garment_hit": {
+      "count": 3,
+      "p50_ms": 54.09429222345352,
+      "p95_ms": 125.69634173996747,
+      "max_ms": 133.65212501958013
+    }
+  },
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "vm_before": {
+    "statistics": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    28322.\nPages active:                                 295076.\nPages inactive:                               272829.\nPages speculative:                              9487.\nPages throttled:                                   0.\nPages wired down:                             371946.\nPages purgeable:                                  50.\n\"Translation faults\":                    67618709835.\nPages copy-on-write:                      1710624651.\nPages zero filled:                       23490866669.\nPages reactivated:                       28005342242.\nPages purged:                             1974862366.\nFile-backed pages:                            164114.\nAnonymous pages:                              413278.\nPages stored in compressor:                  6844218.\nPages occupied by compressor:                 538978.\nDecompressions:                          33209702401.\nCompressions:                            35124729124.\nPageins:                                  1535584337.\nPageouts:                                   32066782.\nSwapins:                                   833093210.\nSwapouts:                                  880120330.\nPages tagged:                                 282855.\nPages tagged resident:                        153236.\nPages tagged compressed:                      129619.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 6113.\nPages tag-storage free:                          166.\nPages tag-storage non-tag pageable:            42699.\nPages tag-storage non-tag wired:                 174.\nBytes of compressed tags:                   19728832.\nTagged compressions:                       593885260.\nTagged decompressions:                     580996998.\n",
+    "swapusage": "total = 44032.00M  used = 42934.00M  free = 1098.00M  (encrypted)"
+  },
+  "vm_after": {
+    "statistics": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    52168.\nPages active:                                 316550.\nPages inactive:                               306093.\nPages speculative:                              9701.\nPages throttled:                                   0.\nPages wired down:                             334038.\nPages purgeable:                                2137.\n\"Translation faults\":                    67631826419.\nPages copy-on-write:                      1710737809.\nPages zero filled:                       23498589189.\nPages reactivated:                       28010185064.\nPages purged:                             1975228342.\nFile-backed pages:                            173607.\nAnonymous pages:                              458737.\nPages stored in compressor:                  6880118.\nPages occupied by compressor:                 497668.\nDecompressions:                          33220332084.\nCompressions:                            35135943586.\nPageins:                                  1535878436.\nPageouts:                                   32069061.\nSwapins:                                   833331048.\nSwapouts:                                  880420506.\nPages tagged:                                 282409.\nPages tagged resident:                        155223.\nPages tagged compressed:                      127186.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 6036.\nPages tag-storage free:                          423.\nPages tag-storage non-tag pageable:            42519.\nPages tag-storage non-tag wired:                 174.\nBytes of compressed tags:                   19262784.\nTagged compressions:                       594002579.\nTagged decompressions:                     581116616.\n",
+    "swapusage": "total = 43008.00M  used = 41285.44M  free = 1722.56M  (encrypted)"
+  },
+  "chrome_sha256": "e2cada68feb170874abe549af0c79b820ee7dbb072b3b120855a3b8a19f3f216",
+  "first_switch": {
+    "index": 1,
+    "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+    "selected_at": 11769.89999961853,
+    "candidates": [
+      {
+        "id": "940954924de04266be305ad5c662bb95",
+        "first_send": 12536.5,
+        "first_patch": {
+          "id": 147,
+          "at": 20791.299999713898
+        },
+        "replies": 73,
+        "patches": 12,
+        "closed": null,
+        "captured_packets": 73,
+        "events": [
+          {
+            "step": "connect",
+            "frameId": null,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 12411.299999713898
+          },
+          {
+            "step": "workerReady",
+            "frameId": null,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 12411.599999904633
+          },
+          {
+            "step": "socketOpen",
+            "frameId": null,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 12441.5
+          },
+          {
+            "step": "decodeStart",
+            "frameId": 147,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20791.299999713898
+          },
+          {
+            "step": "decoded",
+            "frameId": 147,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20791.39999961853
+          },
+          {
+            "step": "decodeStart",
+            "frameId": 148,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20829
+          },
+          {
+            "step": "decoded",
+            "frameId": 148,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20829.099999904633
+          },
+          {
+            "step": "decodeStart",
+            "frameId": 149,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20906.699999809265
+          },
+          {
+            "step": "decoded",
+            "frameId": 149,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20906.699999809265
+          },
+          {
+            "step": "decodeStart",
+            "frameId": 150,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20917.5
+          },
+          {
+            "step": "decoded",
+            "frameId": 150,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20917.5
+          },
+          {
+            "step": "decodeStart",
+            "frameId": 151,
+            "traceId": "940954924de04266be305ad5c662bb95",
+            "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+            "at": 20935.89999961853
+          }
+        ]
+      }
+    ],
+    "first_paint": {
+      "id": 147,
+      "garmentId": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+      "sent": 20754.9,
+      "model": 3.825957775115967,
+      "server": 9.459416389465332,
+      "method": 1,
+      "at": 20797.099999904633
+    },
+    "stale_count": 0,
+    "status": "光流合成 3.2 ms · 本机往返 33.3 ms",
+    "server": [
+      {
+        "trace_id": "940954924de04266be305ad5c662bb95",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "capture_id": 88,
+        "input_rgb_sha256": "1d188e99d98f7de864f4a584ff8bd6a94fc7c953c3503d8d68bc07524b4933dc",
+        "reply_id": 147,
+        "socket_to_packet_ms": 101.51204187422991,
+        "packet_to_pose_ms": 2.1338332444429398,
+        "socket_to_queue_ms": 343.1958328001201,
+        "queue_ms": 879.9525829963386,
+        "make_keyframe_ms": 7032.123042270541,
+        "sample_ms": 4031.984459143132,
+        "ready_to_reply_ms": 94.29183369502425
+      }
+    ],
+    "server_progress": [
+      {
+        "trace_id": "940954924de04266be305ad5c662bb95",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "received": 73,
+        "replied": 73,
+        "socket_to_packet_ms": 101.51204187422991,
+        "socket_to_pose_ms": 103.64587511867285,
+        "latest_framing": {
+          "shoulder_span_px": 49.946278653857945,
+          "shoulder_y_px": 119.41224098205566,
+          "below_shoulder_spans": 4.016070154256639,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 103.772500064224,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 340.7754576765001,
+        "socket_to_queue_ms": 344.56766676157713,
+        "first_capture_id": 88
+      }
+    ],
+    "input": {
+      "frame_id": 88,
+      "size": [
+        576,
+        320
+      ],
+      "rgb_sha256": "1d188e99d98f7de864f4a584ff8bd6a94fc7c953c3503d8d68bc07524b4933dc",
+      "conditioning_sha256": "886b85e33eb714dcadd58887e73739313745a1db14735253942a7ba954d5e7df"
+    },
+    "matched_server_capture_id": true,
+    "matched_server_rgb_sha256": true,
+    "selection_to_paint_ms": 9027.200000286102,
+    "browser_segment_ms": {
+      "selection_to_connect": 641.4000000953674,
+      "connect_to_first_encoded_packet": 125.2000002861023,
+      "network_and_server_to_first_response": 8254.799999713898,
+      "decode": 0.09999990463256836,
+      "decoded_to_paint": 5.700000286102295
+    }
+  },
+  "cadence": {
+    "display": {
+      "seconds": 36.175,
+      "count": 1043,
+      "fps": 28.832066344160335,
+      "window_seconds": 5,
+      "min_window_fps": 27.6,
+      "min_window_start_seconds": 10.99760000038147,
+      "longest_gap_ms": 124.30000019073486
+    },
+    "neural": {
+      "seconds": 36.175,
+      "count": 725,
+      "fps": 20.041465100207326,
+      "window_seconds": 5,
+      "min_window_fps": 13.2,
+      "min_window_start_seconds": 11.946700000286102,
+      "longest_gap_ms": 407.90000009536743
+    },
+    "video_presentations": {
+      "seconds": 36.175,
+      "count": 1043,
+      "fps": 28.832066344160335,
+      "window_seconds": 5,
+      "min_window_fps": 27.6,
+      "min_window_start_seconds": 10.995900000381473,
+      "longest_gap_ms": 125.5
+    },
+    "video_status": {
+      "visibility": "visible",
+      "quality": {},
+      "recent_presentations": [
+        [
+          124821.2,
+          3558,
+          123.683498
+        ],
+        [
+          124854.6,
+          3559,
+          123.716848
+        ],
+        [
+          124878.6,
+          3560,
+          123.743739
+        ],
+        [
+          124912.9,
+          3561,
+          123.774029
+        ],
+        [
+          124946.1,
+          3562,
+          123.809579
+        ]
+      ]
+    },
+    "ready_intervals_seconds": [
+      10.51277987472713,
+      10.340266125276685,
+      7.199781541712582
+    ],
+    "keyframe_interval_median_seconds": 10.340266125276685
+  },
+  "memory": {
+    "active_bytes": 1989806290,
+    "cache_bytes": 548403298,
+    "cache_limit_bytes": 536870912,
+    "peak_bytes": 2689758960
+  }
+}

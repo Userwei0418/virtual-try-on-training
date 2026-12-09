@@ -38,8 +38,10 @@ class HybridConditioner:
         rgb_roi = rgb[y0:y1, x0:x1]
         converter = self.transforms.AspectPreserveResize(target_size=(864, 864), mode="fit", backend="pil")
         official = np.asarray(converter(Image.fromarray(rgb_roi), allow_upsampling=False))
-        dwpose = self.detector(official[..., ::-1].copy())
-        local = body_landmarks(dwpose, crop_points(points, roi, width, height))
+        local = crop_points(points, roi, width, height)
+        bgr = official[..., ::-1].copy()
+        dwpose = self.detector.from_landmarks(bgr, local) if hasattr(self.detector, "from_landmarks") else self.detector(bgr)
+        local = body_landmarks(dwpose, local)
         case = {"rgb": rgb, "old_parse": parse, "old_maps": old_maps, "roi": roi, "roi_landmarks": local,
                 "framing": body_context(local, x1-x0, y1-y0)}
         evidence = garment_shape(case, old_maps, category)
@@ -89,6 +91,14 @@ class HybridConditioner:
         cloth_pixels = padding(garment)
         cloth_pose = padding(garment_pose, interpolation=cv2.INTER_NEAREST_EXACT)
         return cloth_pixels, cloth_pose[..., None]
+
+    def garment_foreground(self, cloth, shape):
+        height, width = shape
+        alpha = cloth.convert("RGBA").getchannel("A")
+        alpha = self.transforms.AspectPreserveResize((864, 864), mode="fit", backend="pil")(
+            alpha, allow_upsampling=False)
+        padding = self.transforms.ResizePad((width, height), backend="opencv")
+        return padding(np.asarray(alpha), interpolation=cv2.INTER_NEAREST_EXACT) >= 128
 
     def canvas(self, case, cloth, shape):
         scene, pose, padding = self.scene_canvas(case, shape)

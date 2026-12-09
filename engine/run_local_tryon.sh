@@ -24,10 +24,13 @@ case $profile in
     candidate)
         set -- "${local_settings[@]}" --fast-canvas
         ;;
-    --fast-canvas)
+    --fast-canvas|--v61-test)
         adapter=$fast_adapter
         expected_sha=$fast_sha
         set -- "${local_settings[@]}" --fast-canvas --mlx-rope-scale 1.5
+        if [[ "$profile" == --v61-test ]]; then
+            set -- "$@" --keyframe-process --mlx-layout --mlx-compile --mlx-yield-blocks 4                 --mlx-garment-cache .cache/v61/garment-tokens
+        fi
         ;;
     --native)
         adapter=$baseline
@@ -45,7 +48,7 @@ case $profile in
         set --
         ;;
     *)
-        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|--fast-canvas|--native|--rollback|rollback] [port] [adapter]' >&2
+        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|--fast-canvas|--v61-test|--native|--rollback|rollback] [port] [adapter]' >&2
         exit 2
         ;;
 esac

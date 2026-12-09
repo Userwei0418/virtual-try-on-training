@@ -1,0 +1,548 @@
+{
+  "release": "retain-update-400",
+  "current_health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "previous_release": {
+    "name": "已上线 Update-400",
+    "report": "artifacts_archive/v60/evaluations/dual-adapters/release/candidate-chrome-five-switches.json",
+    "first_keyframe_s": 6.770300000190735,
+    "upload_switch_s": 5.670400000095367,
+    "catalog_switch_s": [
+      6.706400000095368,
+      5.719199999809265,
+      8.536199999809265,
+      7.094
+    ],
+    "stale_frames": 0,
+    "face_alpha_max": null,
+    "five_switches": true,
+    "display_fps": 29.125971212290732,
+    "neural_fps": 24.1884256163024,
+    "display_min_5s": 27.8,
+    "neural_min_5s": 21.6,
+    "neural_gap_p95_ms": null,
+    "neural_gap_max_ms": 224.40000009536743,
+    "keyframe_interval_s": 8.035426646005362,
+    "memory": {
+      "active_bytes": 2052731130,
+      "cache_bytes": 452267576,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 2697623270
+    },
+    "input_hw": null,
+    "document_focused": null
+  },
+  "chrome_trials": [
+    {
+      "name": "FP16 预转置与编译 · 每 4 block",
+      "report": "artifacts_archive/v60/evaluations/v61-speed/worker-yield4-chrome.json",
+      "first_keyframe_s": 7.936300000190735,
+      "upload_switch_s": 6.785799999713897,
+      "catalog_switch_s": [
+        6.466599999904632,
+        9.366900000095367,
+        7.627299999713897,
+        5.181
+      ],
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "five_switches": true,
+      "display_fps": 29.14919237636507,
+      "neural_fps": 23.834239920275714,
+      "display_min_5s": 27.4,
+      "neural_min_5s": 20.6,
+      "neural_gap_p95_ms": 125.29500019550323,
+      "neural_gap_max_ms": 848.9000000953674,
+      "keyframe_interval_s": 7.027414917014539,
+      "memory": {
+        "active_bytes": 1984050480,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2658365748
+      },
+      "input_hw": [
+        1280,
+        720
+      ],
+      "document_focused": true,
+      "vm_delta_gib": {
+        "Pageouts": 0.018524169921875,
+        "Swapins": 0.799530029296875,
+        "Swapouts": 1.4481201171875
+      },
+      "worker_reaped": true,
+      "warp_p95_ms": 44.4270772859453,
+      "cache_hits": [
+        {
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 66.56583398580551
+        },
+        {
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 42.20816679298878
+        },
+        {
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 39.720207918435335
+        },
+        {
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 59.68625005334616
+        },
+        {
+          "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 10.514458175748587
+        }
+      ]
+    },
+    {
+      "name": "FP16 预转置与编译 · 每 2 block",
+      "report": "artifacts_archive/v60/evaluations/v61-speed/worker-yield2-chrome.json",
+      "first_keyframe_s": 10.561699999809266,
+      "upload_switch_s": 5.7378000001907346,
+      "catalog_switch_s": [
+        5.645,
+        4.8185,
+        5.832799999713898,
+        11.573
+      ],
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "five_switches": true,
+      "display_fps": 29.345484947903497,
+      "neural_fps": 23.22722818046324,
+      "display_min_5s": 28.8,
+      "neural_min_5s": 11.8,
+      "neural_gap_p95_ms": 117.21499981880187,
+      "neural_gap_max_ms": 492.7999997138977,
+      "keyframe_interval_s": 7.190382062457502,
+      "memory": {
+        "active_bytes": 1984050592,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2493138340
+      },
+      "input_hw": [
+        1280,
+        720
+      ],
+      "document_focused": true,
+      "vm_delta_gib": {
+        "Pageouts": 0.0224609375,
+        "Swapins": 1.23724365234375,
+        "Swapouts": 2.0172119140625
+      },
+      "worker_reaped": true,
+      "warp_p95_ms": 48.44902639742935,
+      "cache_hits": [
+        {
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 41.3355422206223
+        },
+        {
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 39.48358399793506
+        },
+        {
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 88.15412502735853
+        },
+        {
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 43.5547917149961
+        },
+        {
+          "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 126.25912483781576
+        }
+      ]
+    },
+    {
+      "name": "INT8 · 每 4 block",
+      "report": "artifacts_archive/v60/evaluations/v61-speed/int8-worker-yield4-chrome.json",
+      "first_keyframe_s": 6.156599999904633,
+      "upload_switch_s": 6.370800000190735,
+      "catalog_switch_s": [
+        4.322900000095367,
+        4.472200000286103,
+        5.888599999904633,
+        6.988400000095368
+      ],
+      "stale_frames": 0,
+      "face_alpha_max": 0.0,
+      "five_switches": true,
+      "display_fps": 29.586617659848976,
+      "neural_fps": 23.525374191647924,
+      "display_min_5s": 28.4,
+      "neural_min_5s": 14.8,
+      "neural_gap_p95_ms": 117.95000004768372,
+      "neural_gap_max_ms": 508.5,
+      "keyframe_interval_s": 6.103472999762744,
+      "memory": {
+        "active_bytes": 1077707982,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1799145200
+      },
+      "input_hw": [
+        1280,
+        720
+      ],
+      "document_focused": true,
+      "vm_delta_gib": {
+        "Pageouts": 0.01312255859375,
+        "Swapins": 0.5700836181640625,
+        "Swapouts": 0.1335601806640625
+      },
+      "worker_reaped": true,
+      "warp_p95_ms": 47.865783399902256,
+      "cache_hits": [
+        {
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 75.04737516865134
+        },
+        {
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 38.56066660955548
+        },
+        {
+          "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 32.058415934443474
+        },
+        {
+          "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 66.13266607746482
+        },
+        {
+          "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+          "cache_hit": true,
+          "cache_source": "memory",
+          "conditioning_ms": 9.725625161081553
+        }
+      ]
+    }
+  ],
+  "dev18": {
+    "baseline": {
+      "inference_ms": {
+        "mean": 6120.860775518749,
+        "median": 5436.131812399253,
+        "max": 11330.520125105977
+      },
+      "keyframe_ms": {
+        "mean": 9327.127768632232,
+        "median": 7744.230499956757,
+        "max": 27305.28608383611
+      },
+      "garment_tokens": {
+        "mean": 1536.0,
+        "median": 1536.0,
+        "max": 1536
+      },
+      "face_alpha_max": 0.0,
+      "memory": {
+        "active_bytes": 1984050382,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2744809200
+      }
+    },
+    "layout-only": {
+      "inference_ms": {
+        "mean": 3986.2885835011384,
+        "median": 3823.1092086061835,
+        "max": 5926.872000098228
+      },
+      "keyframe_ms": {
+        "mean": 5210.638041633905,
+        "median": 4967.69691654481,
+        "max": 7043.139250017703
+      },
+      "garment_tokens": {
+        "mean": 1536.0,
+        "median": 1536.0,
+        "max": 1536
+      },
+      "paired_lpips": {
+        "mean": 0.00035109284181089606,
+        "median": 5.0652890422497876e-05,
+        "max": 0.0038620999548584223
+      },
+      "paired_garment_delta_e00": {
+        "mean": 0.09911932582514477,
+        "median": 0.10069034048964973,
+        "max": 0.14488859513403957
+      },
+      "face_alpha_max": 0.0,
+      "memory": {
+        "active_bytes": 1984050382,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2713351910
+      }
+    },
+    "layout-compile": {
+      "inference_ms": {
+        "mean": 4114.041270610566,
+        "median": 3731.1654791701585,
+        "max": 6354.846832808107
+      },
+      "keyframe_ms": {
+        "mean": 5464.608451325654,
+        "median": 4916.9214577414095,
+        "max": 8510.318499989808
+      },
+      "garment_tokens": {
+        "mean": 1536.0,
+        "median": 1536.0,
+        "max": 1536
+      },
+      "paired_lpips": {
+        "mean": 0.00035109284181089606,
+        "median": 5.0652890422497876e-05,
+        "max": 0.0038620999548584223
+      },
+      "paired_garment_delta_e00": {
+        "mean": 0.09911932582514477,
+        "median": 0.10069034048964973,
+        "max": 0.14488859513403957
+      },
+      "face_alpha_max": 0.0,
+      "memory": {
+        "active_bytes": 1984050480,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2658365748
+      }
+    },
+    "pose-cpu": {
+      "inference_ms": {
+        "mean": 4387.835286945726,
+        "median": 3817.1319789253175,
+        "max": 8399.715249892324
+      },
+      "keyframe_ms": {
+        "mean": 5439.063828904182,
+        "median": 4541.642041876912,
+        "max": 11507.412500213832
+      },
+      "garment_tokens": {
+        "mean": 1536.0,
+        "median": 1536.0,
+        "max": 1536
+      },
+      "paired_lpips": {
+        "mean": 0.023165875017487753,
+        "median": 0.012812380213290453,
+        "max": 0.1439986228942871
+      },
+      "paired_garment_delta_e00": {
+        "mean": 1.5138694985795744,
+        "median": 0.8648250650686824,
+        "max": 7.448793378154888
+      },
+      "face_alpha_max": 0.0,
+      "memory": {
+        "active_bytes": 1984050382,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2705487600
+      }
+    },
+    "pose-coreml": {
+      "inference_ms": {
+        "mean": 3668.881710722215,
+        "median": 3574.838645523414,
+        "max": 4798.935417085886
+      },
+      "keyframe_ms": {
+        "mean": 4458.27129881622,
+        "median": 4234.205416403711,
+        "max": 6232.97283379361
+      },
+      "garment_tokens": {
+        "mean": 1536.0,
+        "median": 1536.0,
+        "max": 1536
+      },
+      "paired_lpips": {
+        "mean": 0.023165875017487753,
+        "median": 0.012812380213290453,
+        "max": 0.1439986228942871
+      },
+      "paired_garment_delta_e00": {
+        "mean": 1.5138694985795744,
+        "median": 0.8648250650686824,
+        "max": 7.448793378154888
+      },
+      "face_alpha_max": 0.0,
+      "memory": {
+        "active_bytes": 1984050382,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2713351920
+      }
+    },
+    "prune": {
+      "inference_ms": {
+        "mean": 4802.234506958888,
+        "median": 4114.264187635854,
+        "max": 9712.133166845888
+      },
+      "keyframe_ms": {
+        "mean": 6701.709900335926,
+        "median": 6201.223686803132,
+        "max": 12643.507083877921
+      },
+      "garment_tokens": {
+        "mean": 1009.7777777777778,
+        "median": 896.0,
+        "max": 1536
+      },
+      "paired_lpips": {
+        "mean": 0.030832446697685454,
+        "median": 0.028683140873908997,
+        "max": 0.06938594579696655
+      },
+      "paired_garment_delta_e00": {
+        "mean": 2.344760814360233,
+        "median": 1.7725619672754191,
+        "max": 6.119687934571741
+      },
+      "face_alpha_max": 0.0,
+      "memory": {
+        "active_bytes": 1979987150,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 2701424368
+      }
+    },
+    "int8": {
+      "inference_ms": {
+        "mean": 3382.824840127594,
+        "median": 3284.4306039623916,
+        "max": 5256.494625005871
+      },
+      "keyframe_ms": {
+        "mean": 4352.315692024098,
+        "median": 4219.279228942469,
+        "max": 6389.831209089607
+      },
+      "garment_tokens": {
+        "mean": 1536.0,
+        "median": 1536.0,
+        "max": 1536
+      },
+      "paired_lpips": {
+        "mean": 0.001240824002808141,
+        "median": 0.0004326122725615278,
+        "max": 0.007299333345144987
+      },
+      "paired_garment_delta_e00": {
+        "mean": 0.4508117730697576,
+        "median": 0.47160187031850714,
+        "max": 0.625157490352492
+      },
+      "face_alpha_max": 0.0,
+      "memory": {
+        "active_bytes": 1077707982,
+        "cache_bytes": 1327104,
+        "cache_limit_bytes": 536870912,
+        "peak_bytes": 1838466790
+      }
+    }
+  },
+  "identical_fp16_layout_vs_compiler": [
+    "dev-01",
+    "dev-02",
+    "dev-03",
+    "dev-04",
+    "dev-05",
+    "dev-06",
+    "dev-07",
+    "dev-08",
+    "dev-09",
+    "dev-10",
+    "dev-11",
+    "dev-12",
+    "dev-13",
+    "dev-14",
+    "dev-15",
+    "dev-16",
+    "dev-17",
+    "dev-18"
+  ],
+  "quality_rule": "mean paired LPIPS across dev-18 with per-case and visual inspection",
+  "stale_frame_goal": 0,
+  "face_alpha_goal": 0,
+  "display_fps_goal": [
+    29,
+    27.5
+  ],
+  "neural_min_5s_goal": 24,
+  "switch_latency_goal_s": [
+    2.5,
+    3.8
+  ],
+  "sealed_garment_image_reads": 0,
+  "cloud_gpu_requests": 0
+}

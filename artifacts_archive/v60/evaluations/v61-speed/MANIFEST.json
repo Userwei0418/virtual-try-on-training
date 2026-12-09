@@ -1,0 +1,168 @@
+{
+  "files": {
+    "baseline-chrome.json": {
+      "sha256": "e2cada68feb170874abe549af0c79b820ee7dbb072b3b120855a3b8a19f3f216",
+      "bytes": 35068
+    },
+    "baseline-profile.json": {
+      "sha256": "d82069185131a91ba0e4e280b44360fcd8f200ba6a98badaeb4855bf922fcd2a",
+      "bytes": 15592
+    },
+    "dev-baseline.json": {
+      "sha256": "00ffced6f0aae6053865f69fe9f26c7adebfb31575b857ddc1aeb20deb2f347f",
+      "bytes": 4768
+    },
+    "dev-garment-relative-color.json": {
+      "sha256": "0276dbf0670f0a0c904c45696f8dc4025650a5e828bde1befac0ad882a240d11",
+      "bytes": 23694
+    },
+    "dev-int8.json": {
+      "sha256": "ca2fa14435e8a3b089c4250ae333cc16c0537d39286dda2b413cb831c8a3be1a",
+      "bytes": 6832
+    },
+    "dev-layout-compile.json": {
+      "sha256": "7c98f6c741532e6441afd616208aa7534eb0622bc1eddbd678379ac5daac83bc",
+      "bytes": 6871
+    },
+    "dev-layout-only.json": {
+      "sha256": "68cde2b59ebe372aadc4d18c801da9ca6d96a107b1bd6828a07da2d6f60c1a59",
+      "bytes": 6858
+    },
+    "dev-pose-coreml.json": {
+      "sha256": "a3636f14f8b341aa0630edc6ed20729c2dc900b0f3f54f2883aede63447d9271",
+      "bytes": 6768
+    },
+    "dev-pose-cpu.json": {
+      "sha256": "31ec2d6ef29dca00e5957e67e6ebf181feeba0577881b613c816c06e05312888",
+      "bytes": 6744
+    },
+    "dev-prune.json": {
+      "sha256": "1f8c1e802a4b5300ff2ebdfef591fd525ee2c3fe5f689f2a9d8896c3108fb24d",
+      "bytes": 6661
+    },
+    "dev-quality/baseline/dev-01-06.jpg": {
+      "sha256": "04ff8855e97b1d278e3dc90693a8076ee69eb5e0e83530768d48edc480c454be",
+      "bytes": 170677
+    },
+    "dev-quality/baseline/dev-07-12.jpg": {
+      "sha256": "361d031b4f25c232c4e59f73ae82ee0c6147779d340d66cabab9baa9a0bd65da",
+      "bytes": 171450
+    },
+    "dev-quality/baseline/dev-13-18.jpg": {
+      "sha256": "2c67509b6a56a38957e7337a13097fc79f1f7303bbff1a425b4da227aaddd12f",
+      "bytes": 190283
+    },
+    "dev-quality/int8/dev-01-06.jpg": {
+      "sha256": "f9016dd0a8fda6c3e28f843905fa8e7448061be2932440593606540cd9765d62",
+      "bytes": 210725
+    },
+    "dev-quality/int8/dev-07-12.jpg": {
+      "sha256": "6a40ba1112c37498391c2336553b9e311d4d3f28c0c26fc41c9bb905dcedc922",
+      "bytes": 210574
+    },
+    "dev-quality/int8/dev-13-18.jpg": {
+      "sha256": "c29b0e963a7a0d40a90c3a1c8fe1d976bf7c18d7f3b8a0acd58d3731551d83e3",
+      "bytes": 241809
+    },
+    "dev-quality/layout-compile/dev-01-06.jpg": {
+      "sha256": "db21a4c1ed3b1d65a49b359566ccf197f7552b05a9af30d351649e3126397a54",
+      "bytes": 215466
+    },
+    "dev-quality/layout-compile/dev-07-12.jpg": {
+      "sha256": "88a026a245b070ea51ddae66b51308e07a8b6f64ba1165cdaf386bb2c73ee79f",
+      "bytes": 215472
+    },
+    "dev-quality/layout-compile/dev-13-18.jpg": {
+      "sha256": "821a6317772fc1c43a8a4ae7cb9f273291be674a9553cc4324ed4bd422ed8b46",
+      "bytes": 247414
+    },
+    "dev-quality/layout-only/dev-01-06.jpg": {
+      "sha256": "88dcde8929fffc8b688aa7be8e8d1a101f0cedb41a60bc2e809b5f42fcd86784",
+      "bytes": 210796
+    },
+    "dev-quality/layout-only/dev-07-12.jpg": {
+      "sha256": "84e1dc4c4e3a450bd02af04b25d0b4642199e3291627042b6df9fb2bb9cfc131",
+      "bytes": 210591
+    },
+    "dev-quality/layout-only/dev-13-18.jpg": {
+      "sha256": "f6173f3cba1f20635d4e6c6fd335db0536993df8d7cba456bd3901fc60cbf165",
+      "bytes": 241859
+    },
+    "dev-quality/pose-coreml/dev-01-06.jpg": {
+      "sha256": "cabf9e4ec68c7eca750d7d24cc86048c9c40d85f43dfa0c7be8d0f66041a63ac",
+      "bytes": 210886
+    },
+    "dev-quality/pose-coreml/dev-07-12.jpg": {
+      "sha256": "e96df46507c4fad9e2a5f93e8ee37d9ee644f0f5838d8b2c5a880b43d43ed6ea",
+      "bytes": 210450
+    },
+    "dev-quality/pose-coreml/dev-13-18.jpg": {
+      "sha256": "b119f41f6909a5335d4f1f16e8b28fe50a953b558f14edc221be31ba15f472f9",
+      "bytes": 241814
+    },
+    "dev-quality/pose-cpu/dev-01-06.jpg": {
+      "sha256": "cabf9e4ec68c7eca750d7d24cc86048c9c40d85f43dfa0c7be8d0f66041a63ac",
+      "bytes": 210886
+    },
+    "dev-quality/pose-cpu/dev-07-12.jpg": {
+      "sha256": "e96df46507c4fad9e2a5f93e8ee37d9ee644f0f5838d8b2c5a880b43d43ed6ea",
+      "bytes": 210450
+    },
+    "dev-quality/pose-cpu/dev-13-18.jpg": {
+      "sha256": "b119f41f6909a5335d4f1f16e8b28fe50a953b558f14edc221be31ba15f472f9",
+      "bytes": 241814
+    },
+    "dev-quality/prune/dev-01-06.jpg": {
+      "sha256": "8ebf13947bd85183d1d112912fc7a4490757d64ce373f1427ba3ba4d886905a3",
+      "bytes": 210632
+    },
+    "dev-quality/prune/dev-07-12.jpg": {
+      "sha256": "ca80f2ace96f31202aa28f20da1a17e2aba1ec54a2bcf7876fd4448d7135b5dd",
+      "bytes": 210370
+    },
+    "dev-quality/prune/dev-13-18.jpg": {
+      "sha256": "9d5a5e7b3174f78f1d933beec29e80a22ed15385c189479be8e6fe95ffd6ca58",
+      "bytes": 241646
+    },
+    "frontend-restart.json": {
+      "sha256": "a1665d349c8c68eee187e41c0e42f0f680ecbc7aed19bc5fc59245c6703195ca",
+      "bytes": 177
+    },
+    "int8-worker-yield4-chrome-process.json": {
+      "sha256": "fb97ae176b6d2e733b240e6b5b8dea29060e1f84ff55d9a205231911cca2328e",
+      "bytes": 28579
+    },
+    "int8-worker-yield4-chrome.json": {
+      "sha256": "f7e6ce6406f0a4d468e7c41d4f3ee51da5fdf5e385796470d0bc5f0142d1837b",
+      "bytes": 35692
+    },
+    "pose-timing.json": {
+      "sha256": "da7bf9b6cdd159b0d16e1e6f508871e8bc6b03573c675f70646d9b9f1a37ab06",
+      "bytes": 6717
+    },
+    "release-decision.json": {
+      "sha256": "1c2815188549e571100f7662a790debe1cc321742fe7cd79a5dd64c84c2d2e19",
+      "bytes": 15489
+    },
+    "worker-yield2-chrome-process.json": {
+      "sha256": "7dbacb51594c0b5ca71bfbb33dbfa4d4529ed6778513ee3887629c94e0ac9281",
+      "bytes": 27919
+    },
+    "worker-yield2-chrome.json": {
+      "sha256": "632c7758a217fc7f9cdc501f05b4feab9a9d3fc9ba8a54ca9d0646b210de4a89",
+      "bytes": 35605
+    },
+    "worker-yield4-chrome-process.json": {
+      "sha256": "04da16969a3b06dd5978101c278c6fd88d2cac9e2f5f26c0e4ac2bdecdf05279",
+      "bytes": 28592
+    },
+    "worker-yield4-chrome.json": {
+      "sha256": "ec1169f25aa7c46e65ef2b7e970acd4afc33ba1d8ed29452d9b8d5ebf09a317b",
+      "bytes": 35617
+    },
+    "worker-yield4-process.json": {
+      "sha256": "7b9b67c76132aff985d87c9a3816a6ecdcfc466f28c66d539bd86d8a0b2afd73",
+      "bytes": 12527
+    }
+  }
+}

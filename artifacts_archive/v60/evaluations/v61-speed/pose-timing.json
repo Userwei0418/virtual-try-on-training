@@ -1,0 +1,286 @@
+{
+  "yolo-cpu": {
+    "rows": [
+      {
+        "name": "dev-01",
+        "pose_ms": 453.01108295097947
+      },
+      {
+        "name": "dev-02",
+        "pose_ms": 411.90208308398724
+      },
+      {
+        "name": "dev-03",
+        "pose_ms": 402.5705000385642
+      },
+      {
+        "name": "dev-04",
+        "pose_ms": 391.19416708126664
+      },
+      {
+        "name": "dev-05",
+        "pose_ms": 392.78495823964477
+      },
+      {
+        "name": "dev-06",
+        "pose_ms": 394.6235836483538
+      },
+      {
+        "name": "dev-07",
+        "pose_ms": 409.48479203507304
+      },
+      {
+        "name": "dev-08",
+        "pose_ms": 408.45774998888373
+      },
+      {
+        "name": "dev-09",
+        "pose_ms": 399.83512507751584
+      },
+      {
+        "name": "dev-10",
+        "pose_ms": 395.371959079057
+      },
+      {
+        "name": "dev-11",
+        "pose_ms": 397.8467080742121
+      },
+      {
+        "name": "dev-12",
+        "pose_ms": 393.5774159617722
+      },
+      {
+        "name": "dev-13",
+        "pose_ms": 400.7704593241215
+      },
+      {
+        "name": "dev-14",
+        "pose_ms": 385.86699962615967
+      },
+      {
+        "name": "dev-15",
+        "pose_ms": 380.6595001369715
+      },
+      {
+        "name": "dev-16",
+        "pose_ms": 386.45724998787045
+      },
+      {
+        "name": "dev-17",
+        "pose_ms": 391.28512470051646
+      },
+      {
+        "name": "dev-18",
+        "pose_ms": 394.1091247834265
+      }
+    ],
+    "median_ms": 394.9977713637054,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "direct_hits": 0
+  },
+  "direct-cpu": {
+    "rows": [
+      {
+        "name": "dev-01",
+        "pose_ms": 493.7588330358267,
+        "pose_foreground_iou": 1.0
+      },
+      {
+        "name": "dev-02",
+        "pose_ms": 79.4758340343833,
+        "pose_foreground_iou": 0.6361080163403894
+      },
+      {
+        "name": "dev-03",
+        "pose_ms": 387.70266622304916,
+        "pose_foreground_iou": 1.0
+      },
+      {
+        "name": "dev-04",
+        "pose_ms": 77.115582767874,
+        "pose_foreground_iou": 0.8123298191719612
+      },
+      {
+        "name": "dev-05",
+        "pose_ms": 77.62829214334488,
+        "pose_foreground_iou": 0.3281010600043776
+      },
+      {
+        "name": "dev-06",
+        "pose_ms": 78.58258299529552,
+        "pose_foreground_iou": 0.7371803700133132
+      },
+      {
+        "name": "dev-07",
+        "pose_ms": 78.96883273497224,
+        "pose_foreground_iou": 0.6163626312880044
+      },
+      {
+        "name": "dev-08",
+        "pose_ms": 81.44354168325663,
+        "pose_foreground_iou": 0.5759440452530195
+      },
+      {
+        "name": "dev-09",
+        "pose_ms": 79.82149999588728,
+        "pose_foreground_iou": 0.5895498465906489
+      },
+      {
+        "name": "dev-10",
+        "pose_ms": 79.63283313438296,
+        "pose_foreground_iou": 0.6772997032640949
+      },
+      {
+        "name": "dev-11",
+        "pose_ms": 79.03020828962326,
+        "pose_foreground_iou": 0.3404798806038689
+      },
+      {
+        "name": "dev-12",
+        "pose_ms": 79.11808416247368,
+        "pose_foreground_iou": 0.4399741327543997
+      },
+      {
+        "name": "dev-13",
+        "pose_ms": 82.4262909591198,
+        "pose_foreground_iou": 0.8502079498193222
+      },
+      {
+        "name": "dev-14",
+        "pose_ms": 78.75737501308322,
+        "pose_foreground_iou": 0.6940997566909975
+      },
+      {
+        "name": "dev-15",
+        "pose_ms": 80.89983370155096,
+        "pose_foreground_iou": 0.18995079194218054
+      },
+      {
+        "name": "dev-16",
+        "pose_ms": 80.65829193219543,
+        "pose_foreground_iou": 0.8036392345576902
+      },
+      {
+        "name": "dev-17",
+        "pose_ms": 82.00266677886248,
+        "pose_foreground_iou": 0.8280710724785888
+      },
+      {
+        "name": "dev-18",
+        "pose_ms": 84.3077078461647,
+        "pose_foreground_iou": 0.6226376016154922
+      }
+    ],
+    "median_ms": 79.72716656513512,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "direct_hits": 16
+  },
+  "direct-coreml": {
+    "rows": [
+      {
+        "name": "dev-01",
+        "pose_ms": 541.0452079959214,
+        "pose_foreground_iou": 1.0
+      },
+      {
+        "name": "dev-02",
+        "pose_ms": 83.89974990859628,
+        "pose_foreground_iou": 0.6361080163403894
+      },
+      {
+        "name": "dev-03",
+        "pose_ms": 405.24645801633596,
+        "pose_foreground_iou": 1.0
+      },
+      {
+        "name": "dev-04",
+        "pose_ms": 80.46645810827613,
+        "pose_foreground_iou": 0.8123298191719612
+      },
+      {
+        "name": "dev-05",
+        "pose_ms": 83.4410423412919,
+        "pose_foreground_iou": 0.3281010600043776
+      },
+      {
+        "name": "dev-06",
+        "pose_ms": 82.1245419792831,
+        "pose_foreground_iou": 0.7371803700133132
+      },
+      {
+        "name": "dev-07",
+        "pose_ms": 88.8955001719296,
+        "pose_foreground_iou": 0.6163626312880044
+      },
+      {
+        "name": "dev-08",
+        "pose_ms": 94.97425006702542,
+        "pose_foreground_iou": 0.5759440452530195
+      },
+      {
+        "name": "dev-09",
+        "pose_ms": 89.22866685315967,
+        "pose_foreground_iou": 0.5895498465906489
+      },
+      {
+        "name": "dev-10",
+        "pose_ms": 87.58991630747914,
+        "pose_foreground_iou": 0.6772997032640949
+      },
+      {
+        "name": "dev-11",
+        "pose_ms": 85.71125008165836,
+        "pose_foreground_iou": 0.3404798806038689
+      },
+      {
+        "name": "dev-12",
+        "pose_ms": 84.61791696026921,
+        "pose_foreground_iou": 0.4399741327543997
+      },
+      {
+        "name": "dev-13",
+        "pose_ms": 86.41608292236924,
+        "pose_foreground_iou": 0.8502079498193222
+      },
+      {
+        "name": "dev-14",
+        "pose_ms": 87.30345778167248,
+        "pose_foreground_iou": 0.6940997566909975
+      },
+      {
+        "name": "dev-15",
+        "pose_ms": 85.68041725084186,
+        "pose_foreground_iou": 0.18995079194218054
+      },
+      {
+        "name": "dev-16",
+        "pose_ms": 83.83708307519555,
+        "pose_foreground_iou": 0.8036392345576902
+      },
+      {
+        "name": "dev-17",
+        "pose_ms": 91.03533392772079,
+        "pose_foreground_iou": 0.8280710724785888
+      },
+      {
+        "name": "dev-18",
+        "pose_ms": 94.70529202371836,
+        "pose_foreground_iou": 0.6226376016154922
+      }
+    ],
+    "median_ms": 86.85977035202086,
+    "providers": [
+      "CoreMLExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "direct_hits": 16,
+    "kernel_events_by_provider": {
+      "CPUExecutionProvider": 223,
+      "CoreMLExecutionProvider": 1
+    }
+  }
+}

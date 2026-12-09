@@ -264,6 +264,7 @@ async def run(args):
                   const video=document.querySelector('#video');
                   return {end:performance.now(), camera:pickerBench.cameraPaints, video:pickerBench.videoFrames,
                           quality:video.getVideoPlaybackQuality?.(), visibility:document.visibilityState,
+                          focused:document.hasFocus(), input:[video.videoWidth, video.videoHeight],
                           neural:pickerBench.paints.map(p=>p.at)};
                 }""")
                 warm_keys = ready_t1["fashn_keyframes"]["ready_timestamps_s"]
@@ -276,10 +277,12 @@ async def run(args):
                                     "video_presentations": cadence([row[0] for row in marker["video"]],
                                                                    monitor_started, marker["end"]),
                                     "video_status": {"visibility": marker["visibility"], "quality": marker["quality"],
+                                                     "focused": marker["focused"], "input": marker["input"],
                                                      "recent_presentations": marker["video"][-5:]},
                                     "ready_intervals_seconds": intervals,
                                     "keyframe_interval_median_seconds": median(intervals) if intervals else None}
                 output["keyframe_memory"] = ready_t1.get("keyframe_memory")
+                output["face_alpha_max"] = ready_t1["fashn_keyframes"].get("face_alpha_max")
             if args.preview:
                 await page.screenshot(path=args.preview, type="jpeg")
         finally:

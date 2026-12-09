@@ -49,3 +49,9 @@ curl -fsS http://127.0.0.1:8769/health
 - 36 对 M5 多衣继续训练完成 400 次更新。原生 LPIPS 最低的候选为 100 步，LPIPS 0.18017、ΔE00 7.572。本机加载 Step-1250，打开 0 件最终留出服饰，剩余 44 件封存。 [训练曲线](artifacts_archive/v60/m5-tops-reclaim-20261209/loss-curves.png) · [dev-18 评测](artifacts_archive/v60/m5-tops-reclaim-20261209/dev-comparison.json)
 
 早期 PF-WarpTryOn-Lite 和单件山峰 T 恤训练的设计与盲测入口见 [V1.1 规范](ALGORITHM_SPEC_V1_1_PATCH.md)。本机多衣训练的标签、上线与留出验收见 [V6.0 规范](ALGORITHM_SPEC_V6_0_ANY_GARMENT.md)。
+
+## V6.1 M5 实时性实验
+
+:8768 与 :8769 已恢复 Update-400 默认配置。V6.1 三轮前台 Chrome 720p 回放均完成一次上传和四次样衣库切换，旧衣帧合计 0，关键帧脸部 alpha 为 0。三轮中有效更新最慢五秒最高为 20.6 FPS，目标为 24.0 FPS。测量期间仍有系统换页，单轮最多换出 2.02 GiB。V6.1 候选保持实验入口。
+
+停止当前后端后，`engine/run_local_tryon.sh --v61-test` 可复现单子进程 FP16 候选。它使用同一 Update-400、576×384、RoPE 1.5、三步和 512 MiB 缓存。默认快速模式仍使用 Update-400，原生模式和 Step-1250 回退入口继续可用。[完整 V6.1 回执](artifacts_archive/v60/evaluations/v61-speed/release-decision.json) · [基线计时](artifacts_archive/v60/evaluations/v61-speed/baseline-profile.json)

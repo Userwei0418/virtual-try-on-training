@@ -676,3 +676,26 @@ Hybrid 默认覆盖下摆，可靠髋点下给推理 ROI 留 0.50 倍肩宽，�
 默认快速模式在 576×384、RoPE 1.5 下加载 Update-400 EMA，权重 SHA-256 为 `f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29`。本机使用三步 MLX，缓存上限 512 MiB，Hybrid 保留下摆取景。只重启 8769，原生与回滚保留 Step-1250 和 RoPE 1.0。 [运行回执](artifacts_archive/v60/evaluations/dual-adapters/release/runtime.json)
 
 前台 Chrome 720p 回放中，首个神经关键帧 6.77 秒，稳态关键帧间隔中位 8.04 秒。一次上传换衣 5.67 秒，四次样衣库切换 5.72–8.54 秒，旧衣帧 0。显示平均 29.13 FPS，最慢五秒 27.8 FPS。有效试衣更新平均 24.19 FPS，最慢五秒 21.6 FPS。 [Chrome 实测](artifacts_archive/v60/evaluations/dual-adapters/release/candidate-chrome-five-switches.json)
+
+## V6.1 本机实时性验证
+
+### 基线拆解
+
+Update-400 的微剖析中位数包括样衣画布 121 ms、嵌入 9.5 ms、缓存未命中 554 ms、命中 54 ms、YOLO 820 ms、DWPose 196 ms、灰掩码 11 ms、三步 Euler 5.10 秒、生成图分割 58 ms 和合成 263 ms。关键帧期间光流帧间距 p95 为 147.6 ms，最大 407.2 ms。事件循环心跳 p95 为 35.6 ms。[阶段计时](artifacts_archive/v60/evaluations/v61-speed/baseline-profile.json)
+
+### 单模型进程、姿态与画质
+
+:8769 托管独占的 MLX 子进程。循环负责 WebSocket、语义解析和 DIS 光流。子进程通过本地 Pipe 接收图像和姿态，处理换衣取消，并随服务退出回收。启动可预编码目录首屏已授权样衣。内存 LRU 和磁盘缓存分别限制为 8 和 32 条。CoreML 与 ROI 快速路径保持可选。
+
+权重预转置加编译的平均配对 ΔLPIPS 为 0.00035，最高 0.00386。单独预转置与编译在 18/18 张上的输出 PNG 逐字节一致。DWPose 直通平均 ΔLPIPS 0.02317，高于 0.003，继续使用 YOLO。纯姿态回放的 YOLO＋CPU、ROI＋CPU、ROI＋CoreML 中位耗时分别为 395、80、87 ms。CoreML 执行 1 个分区，CPU 执行 223 个节点事件。样衣 token 裁剪平均 ΔLPIPS 0.03083，高于 0.008，第 2、4、6 张有下摆或裤腰误改。INT8 的平均 ΔLPIPS 为 0.00124，最高 0.00730，服饰参考色差均值增量为 +0.0022，峰值 MLX 内存为 1.71 GiB，相对 FP16 基线 2.56 GiB。默认保持 FP16，INT8 保留为实验开关。 Dev-18 均为脸部 alpha 0。判定使用配对 LPIPS 的 18 张平均，同时保留每张结果及并排图。[编译并排图](artifacts_archive/v60/evaluations/v61-speed/dev-quality/layout-compile/dev-13-18.jpg) · [Token 裁剪反例](artifacts_archive/v60/evaluations/v61-speed/dev-quality/prune/dev-01-06.jpg) · [INT8 并排图](artifacts_archive/v60/evaluations/v61-speed/dev-quality/int8/dev-13-18.jpg)
+
+### 前台 Chrome 五次换衣
+
+| 前台 Chrome 720p | 首关键帧 | 上传换衣 | 4 次样衣库切换 | 显示平均 / 最慢 5s | 有效更新平均 / 最慢 5s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 已上线 Update-400 | 6.77s | 5.67s | 5.72–8.54s | 29.13 / 27.8 FPS | 24.19 / 21.6 FPS |
+| FP16 预转置与编译 · 每 4 block | 7.94s | 6.79s | 5.18–9.37s | 29.15 / 27.4 FPS | 23.83 / 20.6 FPS |
+| FP16 预转置与编译 · 每 2 block | 10.56s | 5.74s | 4.82–11.57s | 29.35 / 28.8 FPS | 23.23 / 11.8 FPS |
+| INT8 · 每 4 block | 6.16s | 6.37s | 4.32–6.99s | 29.59 / 28.4 FPS | 23.53 / 14.8 FPS |
+
+三次 V6.1 回放均在前台 Chrome 播放同一段 1280×720 Flow 素材，旧衣帧 0，生成关键帧脸部 alpha 0。系统换出最高 2.02 GiB，无法据此确认低内存压力下的加速幅度。有效更新最慢五秒至少 24.0 FPS 和换衣 2.5–3.8 秒的联合目标未通过。:8768 和 :8769 已恢复正式 Update-400 配置，V6.1 保留为本机实验。24 件留出服饰图像继续封存。所有测试使用本机 M5 和 CPU。[逐轮数据与进程回执](artifacts_archive/v60/evaluations/v61-speed/release-decision.json)

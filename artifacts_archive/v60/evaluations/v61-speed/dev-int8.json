@@ -1,0 +1,239 @@
+{
+  "cases": [
+    {
+      "name": "dev-01",
+      "category": "polo",
+      "face_alpha": 0.0,
+      "inference_ms": 3380.6851250119507,
+      "keyframe_ms": 4616.699333768338,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0002726060920394957,
+      "paired_garment_delta_e00": 0.5101561720198272
+    },
+    {
+      "name": "dev-02",
+      "category": "tshirt",
+      "face_alpha": 0.0,
+      "inference_ms": 3412.154749967158,
+      "keyframe_ms": 4258.7302080355585,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.00071917031891644,
+      "paired_garment_delta_e00": 0.38583018970517113
+    },
+    {
+      "name": "dev-03",
+      "category": "polo",
+      "face_alpha": 0.0,
+      "inference_ms": 3180.060291197151,
+      "keyframe_ms": 4266.992249991745,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0007464009104296565,
+      "paired_garment_delta_e00": 0.2507259435533562
+    },
+    {
+      "name": "dev-04",
+      "category": "dress_upper",
+      "face_alpha": 0.0,
+      "inference_ms": 2919.916416052729,
+      "keyframe_ms": 3593.869375064969,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0002467507147230208,
+      "paired_garment_delta_e00": 0.3094624751119599
+    },
+    {
+      "name": "dev-05",
+      "category": "tank_top",
+      "face_alpha": 0.0,
+      "inference_ms": 3049.6479170396924,
+      "keyframe_ms": 4086.3519166596234,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.00042013233178295195,
+      "paired_garment_delta_e00": 0.5027800274598436
+    },
+    {
+      "name": "dev-06",
+      "category": "knitwear",
+      "face_alpha": 0.0,
+      "inference_ms": 3108.781916089356,
+      "keyframe_ms": 4108.356082811952,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.004022099077701569,
+      "paired_garment_delta_e00": 0.38535592160804694
+    },
+    {
+      "name": "dev-07",
+      "category": "jacket_coat",
+      "face_alpha": 0.0,
+      "inference_ms": 5256.494625005871,
+      "keyframe_ms": 6389.831209089607,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0004229473997838795,
+      "paired_garment_delta_e00": 0.44042371317717066
+    },
+    {
+      "name": "dev-08",
+      "category": "dress_upper",
+      "face_alpha": 0.0,
+      "inference_ms": 3182.284583337605,
+      "keyframe_ms": 4519.210540689528,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0002767650003079325,
+      "paired_garment_delta_e00": 0.34551238628610853
+    },
+    {
+      "name": "dev-09",
+      "category": "shirt_blouse",
+      "face_alpha": 0.0,
+      "inference_ms": 3210.8440408483148,
+      "keyframe_ms": 4137.200499884784,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.003096750471740961,
+      "paired_garment_delta_e00": 0.5103254497964361
+    },
+    {
+      "name": "dev-10",
+      "category": "hoodie_sweatshirt",
+      "face_alpha": 0.0,
+      "inference_ms": 3313.3257920853794,
+      "keyframe_ms": 4054.1682080365717,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0010376533027738333,
+      "paired_garment_delta_e00": 0.38862763501515557
+    },
+    {
+      "name": "dev-11",
+      "category": "tshirt",
+      "face_alpha": 0.0,
+      "inference_ms": 3356.765375006944,
+      "keyframe_ms": 4409.343583043665,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0004615338402800262,
+      "paired_garment_delta_e00": 0.625157490352492
+    },
+    {
+      "name": "dev-12",
+      "category": "jacket_coat",
+      "face_alpha": 0.0,
+      "inference_ms": 3961.6430001333356,
+      "keyframe_ms": 4900.113250128925,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.001770002068951726,
+      "paired_garment_delta_e00": 0.6064871996631616
+    },
+    {
+      "name": "dev-13",
+      "category": "long_sleeve_tee",
+      "face_alpha": 0.0,
+      "inference_ms": 3440.0598746724427,
+      "keyframe_ms": 4283.039208967239,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.00019329090719111264,
+      "paired_garment_delta_e00": 0.6176646637647566
+    },
+    {
+      "name": "dev-14",
+      "category": "long_sleeve_tee",
+      "face_alpha": 0.0,
+      "inference_ms": 3255.535415839404,
+      "keyframe_ms": 4102.569000329822,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.0004279530548956245,
+      "paired_garment_delta_e00": 0.5408798631119167
+    },
+    {
+      "name": "dev-15",
+      "category": "shirt_blouse",
+      "face_alpha": 0.0,
+      "inference_ms": 3361.778042279184,
+      "keyframe_ms": 4542.977457866073,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.007299333345144987,
+      "paired_garment_delta_e00": 0.5991742459612821
+    },
+    {
+      "name": "dev-16",
+      "category": "knitwear",
+      "face_alpha": 0.0,
+      "inference_ms": 3126.7099580727518,
+      "keyframe_ms": 4179.828249849379,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.00038927505374886096,
+      "paired_garment_delta_e00": 0.3217248996348942
+    },
+    {
+      "name": "dev-17",
+      "category": "hoodie_sweatshirt",
+      "face_alpha": 0.0,
+      "inference_ms": 3359.014749992639,
+      "keyframe_ms": 4110.556416213512,
+      "garment_tokens": 1536,
+      "paired_lpips": 0.00043727149022743106,
+      "paired_garment_delta_e00": 0.1850279769368158
+    },
+    {
+      "name": "dev-18",
+      "category": "tank_top",
+      "face_alpha": 0.0,
+      "inference_ms": 3015.1452496647835,
+      "keyframe_ms": 3781.845666002482,
+      "garment_tokens": 1536,
+      "paired_lpips": 9.489666990702972e-05,
+      "paired_garment_delta_e00": 0.589295662097242
+    }
+  ],
+  "statistics": {
+    "inference_ms": {
+      "mean": 3382.824840127594,
+      "median": 3284.4306039623916,
+      "max": 5256.494625005871
+    },
+    "keyframe_ms": {
+      "mean": 4352.315692024098,
+      "median": 4219.279228942469,
+      "max": 6389.831209089607
+    },
+    "garment_tokens": {
+      "mean": 1536.0,
+      "median": 1536.0,
+      "max": 1536
+    },
+    "paired_lpips": {
+      "mean": 0.001240824002808141,
+      "median": 0.0004326122725615278,
+      "max": 0.007299333345144987
+    },
+    "paired_garment_delta_e00": {
+      "mean": 0.4508117730697576,
+      "median": 0.47160187031850714,
+      "max": 0.625157490352492
+    }
+  },
+  "config": {
+    "direct_pose": false,
+    "layout": false,
+    "compile_ops": false,
+    "prune_garment": false,
+    "quantize": true,
+    "pose_provider": "CPUExecutionProvider",
+    "yield_blocks": 4
+  },
+  "warm_seconds": 8.025665750261396,
+  "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "memory": {
+    "active_bytes": 1077707982,
+    "cache_bytes": 1327104,
+    "cache_limit_bytes": 536870912,
+    "peak_bytes": 1838466790
+  },
+  "pose_providers": [
+    "CPUExecutionProvider"
+  ],
+  "roi_hits": 0,
+  "roi_fallbacks": 0,
+  "face_alpha_max": 0.0,
+  "vm_pages_delta": {
+    "Pageouts": 4770,
+    "Swapins": 64256,
+    "Swapouts": 7120
+  }
+}

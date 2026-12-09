@@ -236,6 +236,12 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
         raise ValueError("Standalone LiveMirror needs FASHN weights or a keyframe worker")
     if garment_library is not None and getattr(keyframe_renderer, "hybrid_official", False):
         keyframe_renderer.garment_category = garment_library.category
+        if keyframe_renderer.mlx_options.get("garment_cache_dir"):
+            # The first page contains 12 previews. Uploads and evaluation
+            # garments are excluded from startup conditioning.
+            items = [(identifier, path) for identifier, (row, path) in garment_library.catalog.items()
+                     if row["split"] == "train"]
+            keyframe_renderer.prewarm_garments = tuple(reversed(items[:12]))
     @asynccontextmanager
     async def lifespan(app):
         if keyframe_renderer:
@@ -336,6 +342,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 "keyframe_backend": getattr(keyframe_renderer, "last_backend", None),
                 "keyframe_steps": getattr(keyframe_renderer, "steps", None),
                 "keyframe_recipe": "hybrid_official" if getattr(keyframe_renderer, "hybrid_official", False) else "legacy",
+                "keyframe_worker_pid": getattr(getattr(keyframe_renderer, "worker", None), "pid", None),
                 "keyframe_canvas_hw": getattr(keyframe_renderer, "shape", None),
                 "keyframe_mlx_rope_scale": getattr(keyframe_renderer, "mlx_rope_scale", None)
                 if getattr(keyframe_renderer, "device", None) == "mlx" else None,
@@ -354,10 +361,14 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
             report["fashn_keyframes"] = {"count": len(keyframes),
                                          "latest_ms": keyframes[-1][1] if keyframes else None,
                                          "seconds_since_last": perf_counter() - keyframes[-1][2] if keyframes else None,
-                                         "ready_timestamps_s": [entry[2] for entry in keyframes]}
+                                         "ready_timestamps_s": [entry[2] for entry in keyframes],
+                                         "face_alpha_max": max((entry[3] for entry in keyframes if entry[3] is not None),
+                                                               default=None)}
             report["garment_conditioning"] = list(getattr(keyframe_renderer, "garment_conditioning", ()))
             if hasattr(getattr(keyframe_renderer, "net", None), "memory_report"):
                 report["keyframe_memory"] = keyframe_renderer.net.memory_report()
+            elif getattr(keyframe_renderer, "keyframe_memory", None) is not None:
+                report["keyframe_memory"] = keyframe_renderer.keyframe_memory
             report["switch_trace"] = list(app.state.switch_trace)
             report["switch_trace_progress"] = list(app.state.switch_trace_progress)
         return report
@@ -486,7 +497,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                 if (mirror is not None and mirror.current is not None and mirror.current.generated
                         and mirror.current.sequence != recorded_key):
                     recorded_key = mirror.current.sequence
-                    app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at))
+                    app.state.keyframes.append((recorded_key, mirror.current.elapsed_ms, mirror.current.ready_at,
+                                                mirror.current.face_alpha))
                 version = 4 if semantic else VERSION
                 await socket.send_bytes(RESPONSE.pack(MAGIC, version, method, w, h, frame_id, sent, model_ms, server_ms) + patch)
                 if traced:
@@ -502,7 +514,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, raft_sca
                         "packet_to_pose_ms": (first_pose-first_received)*1000 if first_pose is not None else None,
                         "socket_to_queue_ms": (key.queued_at-opened_at)*1000,
                         "queue_ms": max(0., queue_ms), "make_keyframe_ms": key.elapsed_ms,
-                        "sample_ms": key.sample_ms, "ready_to_reply_ms": (perf_counter()-key.ready_at)*1000})
+                        "sample_ms": key.sample_ms, "face_alpha": key.face_alpha,
+                        "ready_to_reply_ms": (perf_counter()-key.ready_at)*1000})
 
         tasks = [asyncio.create_task(coro()) for coro in (receive, reply)]
         try:
@@ -543,6 +556,15 @@ if __name__ == "__main__":
     p.add_argument("--hybrid-official", action="store_true")
     p.add_argument("--mlx-cache-limit-mib", type=int)
     p.add_argument("--mlx-rope-scale", type=float, choices=(1., 1.5), default=1.)
+    p.add_argument("--keyframe-process", action="store_true", help="Isolate the single local MLX model in a child process")
+    p.add_argument("--mlx-yield-blocks", type=int, choices=(2, 4), default=4)
+    p.add_argument("--mlx-layout", action="store_true")
+    p.add_argument("--mlx-compile", action="store_true")
+    p.add_argument("--mlx-prune-garment", action="store_true")
+    p.add_argument("--mlx-int8", action="store_true")
+    p.add_argument("--mlx-direct-pose", action="store_true")
+    p.add_argument("--mlx-coreml-pose", action="store_true")
+    p.add_argument("--mlx-garment-cache", type=Path)
     p.add_argument("--keyframe-steps", type=int, choices=(3, 4))
     p.add_argument("--prepare-local-on-start", action="store_true")
     p.add_argument("--native-webcam", action="store_true", help="Use the native V5.0 LiveMirror adapter")
@@ -560,6 +582,8 @@ if __name__ == "__main__":
     renderer = None
     if args.livemirror or args.livemirror_standalone:
         from engine.livemirror_engine import KeyframeRenderer
+        if args.keyframe_process:
+            from engine.local_keyframe_worker import ProcessKeyframeRenderer as KeyframeRenderer
         timeout = args.remote_timeout
         if timeout is None and args.livemirror_standalone:
             timeout = 15.
@@ -570,12 +594,17 @@ if __name__ == "__main__":
         if args.agnostic_mode and (not args.livemirror_standalone or args.lora is None):
             p.error("--agnostic-mode requires standalone mode and an explicit V5.3 --lora")
         canvas = (576, 384) if args.fast_canvas else (864, 576) if args.local_backend == "mlx" else None
-        renderer = KeyframeRenderer(args.fashn_base, adapter, str(args.fashn_src), GARMENT,
+        mlx_options = dict(yield_blocks=args.mlx_yield_blocks, layout=args.mlx_layout, compile_ops=args.mlx_compile,
+            prune_garment=args.mlx_prune_garment, quantize=args.mlx_int8, direct_pose=args.mlx_direct_pose,
+            pose_provider="CoreMLExecutionProvider" if args.mlx_coreml_pose else "CPUExecutionProvider",
+            garment_cache_dir=args.mlx_garment_cache)
+        renderer = KeyframeRenderer(base_weights=args.fashn_base, lora=adapter, source=str(args.fashn_src), garment=GARMENT,
                                     remote_url=args.remote_gpu_url, shape=canvas,
                                     device=args.local_backend, steps=args.keyframe_steps, warm_on_start=args.prepare_local_on_start,
                                     anchor_near_top=False, remote_timeout=timeout, native_webcam=args.native_webcam,
                                     agnostic_mode=args.agnostic_mode, hybrid_official=args.hybrid_official,
-                                    mlx_cache_limit_mib=args.mlx_cache_limit_mib, mlx_rope_scale=args.mlx_rope_scale)
+                                    mlx_cache_limit_mib=args.mlx_cache_limit_mib, mlx_rope_scale=args.mlx_rope_scale,
+                                    mlx_options=mlx_options)
     weights = None if args.livemirror_standalone else args.weights
     library = None
     if args.garment_library is not None:

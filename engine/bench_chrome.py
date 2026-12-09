@@ -117,9 +117,12 @@ def frame_cadence(times, started, observed_ms):
         worst = int(counts.argmin())
         worst_fps = float(counts[worst] / 5)
         worst_start = float(starts[worst] / 1000)
-    gaps = np.diff(np.concatenate(([0.], stamps, [observed_ms])))
+    edges = np.concatenate(([0.], stamps, [observed_ms]))
+    gaps = np.diff(edges)
+    longest = int(gaps.argmax())
     return {"window_seconds": 5, "min_window_fps": worst_fps, "min_window_start_seconds": worst_start,
-            "longest_gap_ms": float(gaps.max())}
+            "p95_gap_ms": float(np.percentile(gaps, 95)), "longest_gap_ms": float(gaps[longest]),
+            "longest_gap_start_seconds": float(edges[longest] / 1000)}
 
 
 async def run_probe(debugger, frontend, seconds, mode="neural", require_keyframes=False, startup_timeout=None,

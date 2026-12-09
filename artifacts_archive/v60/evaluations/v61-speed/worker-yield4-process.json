@@ -1,0 +1,232 @@
+{
+  "yield_blocks": 4,
+  "vm_before_start": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   108372.\nPages active:                                 342810.\nPages inactive:                               339905.\nPages speculative:                              1834.\nPages throttled:                                   0.\nPages wired down:                             314681.\nPages purgeable:                                4592.\n\"Translation faults\":                    67666287049.\nPages copy-on-write:                      1711221235.\nPages zero filled:                       23506800934.\nPages reactivated:                       28025158753.\nPages purged:                             1975729831.\nFile-backed pages:                            205434.\nAnonymous pages:                              479115.\nPages stored in compressor:                  6701334.\nPages occupied by compressor:                 407736.\nDecompressions:                          33238114838.\nCompressions:                            35155450345.\nPageins:                                  1536648885.\nPageouts:                                   32073476.\nSwapins:                                   833880507.\nSwapouts:                                  881057533.\nPages tagged:                                 280708.\nPages tagged resident:                        153938.\nPages tagged compressed:                      126770.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 5997.\nPages tag-storage free:                         1285.\nPages tag-storage non-tag pageable:            41699.\nPages tag-storage non-tag wired:                 171.\nBytes of compressed tags:                   19179584.\nTagged compressions:                       594240178.\nTagged decompressions:                     581352571.\n",
+  "old_owner_pid": 11050,
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": "mlx",
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": 15479,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "owner_pid": 15479,
+  "service_pid": 15437,
+  "metrics": {
+    "fashn_keyframes": {
+      "count": 0,
+      "latest_ms": null,
+      "seconds_since_last": null,
+      "ready_timestamps_s": []
+    },
+    "garment_conditioning": [
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": false,
+        "conditioning_ms": 127.37762462347746
+      },
+      {
+        "garment_id": "a7f44d9c6b53906c1a870782a8de8072a8967b15c107fa394dffc4b2264795e5",
+        "cache_hit": false,
+        "conditioning_ms": 104.95649976655841
+      },
+      {
+        "garment_id": "a372c9a562a0baeab0f7c6d87f8c29693615a703b723ee85a781f03b1a99fafd",
+        "cache_hit": false,
+        "conditioning_ms": 221.73187509179115
+      },
+      {
+        "garment_id": "654a33e10b88b0dca59e290d4eee6917b25462aa55afeaac26e94dc3e754f8d2",
+        "cache_hit": false,
+        "conditioning_ms": 75.51216706633568
+      },
+      {
+        "garment_id": "1c05d0063d2735b7c8bfb5c1a812286173a82ec19be5071bdc5dc41f3f081024",
+        "cache_hit": false,
+        "conditioning_ms": 102.30300016701221
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": false,
+        "conditioning_ms": 223.86295814067125
+      },
+      {
+        "garment_id": "47d08c4b3072c3162dd273f80f43624ffff4ed0822d34af462d6759d50e01564",
+        "cache_hit": false,
+        "conditioning_ms": 19.192792009562254
+      },
+      {
+        "garment_id": "955da064d10d9841797f242a4579e3ddf2bc553d228ef8d58469b7d466160a67",
+        "cache_hit": false,
+        "conditioning_ms": 26.9230417907238
+      },
+      {
+        "garment_id": "497a456cbeedc0b3bdcc40aa4e0451eff3537ad39e9401fa13b8ccd163936bb3",
+        "cache_hit": false,
+        "conditioning_ms": 17.959999851882458
+      },
+      {
+        "garment_id": "730f2069634754797da095ce5ea15a47e4bf3f51e49f3d5363c9bd40c2444623",
+        "cache_hit": false,
+        "conditioning_ms": 18.74562492594123
+      },
+      {
+        "garment_id": "1db5f2dd8ac5fe608c9df9c0872e12c936b4c2836c9c59074ab7428e668fafea",
+        "cache_hit": false,
+        "conditioning_ms": 17.645500134676695
+      },
+      {
+        "garment_id": "8f116a04b7807908fdec03abfb04bf96390e7fb5690b938ce8579873e2f839dc",
+        "cache_hit": false,
+        "conditioning_ms": 22.030458319932222
+      }
+    ],
+    "keyframe_memory": {
+      "active_bytes": 1984050382,
+      "cache_bytes": 1327104,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 2705487600
+    },
+    "switch_trace": [],
+    "switch_trace_progress": []
+  },
+  "vm_before_bench": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    20333.\nPages active:                                 321001.\nPages inactive:                               295545.\nPages speculative:                             21832.\nPages throttled:                                   0.\nPages wired down:                             349144.\nPages purgeable:                                 211.\n\"Translation faults\":                    67667616307.\nPages copy-on-write:                      1711245775.\nPages zero filled:                       23507871802.\nPages reactivated:                       28025742523.\nPages purged:                             1975737677.\nFile-backed pages:                            200298.\nAnonymous pages:                              438080.\nPages stored in compressor:                  6878764.\nPages occupied by compressor:                 508804.\nDecompressions:                          33238717477.\nCompressions:                            35156256457.\nPageins:                                  1536994177.\nPageouts:                                   32073679.\nSwapins:                                   833886364.\nSwapouts:                                  881057533.\nPages tagged:                                 280590.\nPages tagged resident:                        152511.\nPages tagged compressed:                      128079.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 5992.\nPages tag-storage free:                          124.\nPages tag-storage non-tag pageable:            42865.\nPages tag-storage non-tag wired:                 171.\nBytes of compressed tags:                   19495040.\nTagged compressions:                       594248855.\nTagged decompressions:                     581359931.\n",
+  "vm_after_bench": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    20313.\nPages active:                                 320881.\nPages inactive:                               295668.\nPages speculative:                             21832.\nPages throttled:                                   0.\nPages wired down:                             349144.\nPages purgeable:                                 211.\n\"Translation faults\":                    67667616753.\nPages copy-on-write:                      1711245902.\nPages zero filled:                       23507871848.\nPages reactivated:                       28025742523.\nPages purged:                             1975737677.\nFile-backed pages:                            200298.\nAnonymous pages:                              438083.\nPages stored in compressor:                  6878763.\nPages occupied by compressor:                 508804.\nDecompressions:                          33238717483.\nCompressions:                            35156256457.\nPageins:                                  1536994178.\nPageouts:                                   32073679.\nSwapins:                                   833886364.\nSwapouts:                                  881057533.\nPages tagged:                                 280590.\nPages tagged resident:                        152511.\nPages tagged compressed:                      128079.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 5992.\nPages tag-storage free:                          124.\nPages tag-storage non-tag pageable:            42865.\nPages tag-storage non-tag wired:                 171.\nBytes of compressed tags:                   19495040.\nTagged compressions:                       594248855.\nTagged decompressions:                     581359931.\n",
+  "last_metrics": {
+    "fashn_keyframes": {
+      "count": 0,
+      "latest_ms": null,
+      "seconds_since_last": null,
+      "ready_timestamps_s": []
+    },
+    "garment_conditioning": [
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": false,
+        "conditioning_ms": 127.37762462347746
+      },
+      {
+        "garment_id": "a7f44d9c6b53906c1a870782a8de8072a8967b15c107fa394dffc4b2264795e5",
+        "cache_hit": false,
+        "conditioning_ms": 104.95649976655841
+      },
+      {
+        "garment_id": "a372c9a562a0baeab0f7c6d87f8c29693615a703b723ee85a781f03b1a99fafd",
+        "cache_hit": false,
+        "conditioning_ms": 221.73187509179115
+      },
+      {
+        "garment_id": "654a33e10b88b0dca59e290d4eee6917b25462aa55afeaac26e94dc3e754f8d2",
+        "cache_hit": false,
+        "conditioning_ms": 75.51216706633568
+      },
+      {
+        "garment_id": "1c05d0063d2735b7c8bfb5c1a812286173a82ec19be5071bdc5dc41f3f081024",
+        "cache_hit": false,
+        "conditioning_ms": 102.30300016701221
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": false,
+        "conditioning_ms": 223.86295814067125
+      },
+      {
+        "garment_id": "47d08c4b3072c3162dd273f80f43624ffff4ed0822d34af462d6759d50e01564",
+        "cache_hit": false,
+        "conditioning_ms": 19.192792009562254
+      },
+      {
+        "garment_id": "955da064d10d9841797f242a4579e3ddf2bc553d228ef8d58469b7d466160a67",
+        "cache_hit": false,
+        "conditioning_ms": 26.9230417907238
+      },
+      {
+        "garment_id": "497a456cbeedc0b3bdcc40aa4e0451eff3537ad39e9401fa13b8ccd163936bb3",
+        "cache_hit": false,
+        "conditioning_ms": 17.959999851882458
+      },
+      {
+        "garment_id": "730f2069634754797da095ce5ea15a47e4bf3f51e49f3d5363c9bd40c2444623",
+        "cache_hit": false,
+        "conditioning_ms": 18.74562492594123
+      },
+      {
+        "garment_id": "1db5f2dd8ac5fe608c9df9c0872e12c936b4c2836c9c59074ab7428e668fafea",
+        "cache_hit": false,
+        "conditioning_ms": 17.645500134676695
+      },
+      {
+        "garment_id": "8f116a04b7807908fdec03abfb04bf96390e7fb5690b938ce8579873e2f839dc",
+        "cache_hit": false,
+        "conditioning_ms": 22.030458319932222
+      }
+    ],
+    "keyframe_memory": {
+      "active_bytes": 1984050382,
+      "cache_bytes": 1327104,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 2705487600
+    },
+    "switch_trace": [],
+    "switch_trace_progress": []
+  },
+  "worker_reaped": true,
+  "restored": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  }
+}

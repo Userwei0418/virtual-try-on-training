@@ -1,0 +1,630 @@
+{
+  "yield_blocks": 2,
+  "vm_before_start": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   186158.\nPages active:                                 288338.\nPages inactive:                               279868.\nPages speculative:                              7359.\nPages throttled:                                   0.\nPages wired down:                             305671.\nPages purgeable:                                1336.\n\"Translation faults\":                    67753452301.\nPages copy-on-write:                      1712368557.\nPages zero filled:                       23595830821.\nPages reactivated:                       28057825582.\nPages purged:                             1977667083.\nFile-backed pages:                            205671.\nAnonymous pages:                              369894.\nPages stored in compressor:                  6618435.\nPages occupied by compressor:                 448780.\nDecompressions:                          33305483895.\nCompressions:                            35226877235.\nPageins:                                  1542651257.\nPageouts:                                   32095705.\nSwapins:                                   835444713.\nSwapouts:                                  882633349.\nPages tagged:                                 282085.\nPages tagged resident:                        152094.\nPages tagged compressed:                      129991.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 5923.\nPages tag-storage free:                          569.\nPages tag-storage non-tag pageable:            42498.\nPages tag-storage non-tag wired:                 162.\nBytes of compressed tags:                   19828160.\nTagged compressions:                       595037438.\nTagged decompressions:                     582140988.\n",
+  "old_owner_pid": 25864,
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": "mlx",
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": 25978,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "owner_pid": 25978,
+  "service_pid": 25967,
+  "metrics": {
+    "fashn_keyframes": {
+      "count": 0,
+      "latest_ms": null,
+      "seconds_since_last": null,
+      "ready_timestamps_s": [],
+      "face_alpha_max": null
+    },
+    "garment_conditioning": [
+      {
+        "garment_id": "8f116a04b7807908fdec03abfb04bf96390e7fb5690b938ce8579873e2f839dc",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 10.75187511742115
+      },
+      {
+        "garment_id": "1db5f2dd8ac5fe608c9df9c0872e12c936b4c2836c9c59074ab7428e668fafea",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.330833770334721
+      },
+      {
+        "garment_id": "730f2069634754797da095ce5ea15a47e4bf3f51e49f3d5363c9bd40c2444623",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.783749908208847
+      },
+      {
+        "garment_id": "497a456cbeedc0b3bdcc40aa4e0451eff3537ad39e9401fa13b8ccd163936bb3",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.438750308007002
+      },
+      {
+        "garment_id": "955da064d10d9841797f242a4579e3ddf2bc553d228ef8d58469b7d466160a67",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.9625829346477985
+      },
+      {
+        "garment_id": "47d08c4b3072c3162dd273f80f43624ffff4ed0822d34af462d6759d50e01564",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.007916759699583
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 42.76545811444521
+      },
+      {
+        "garment_id": "1c05d0063d2735b7c8bfb5c1a812286173a82ec19be5071bdc5dc41f3f081024",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 43.886457569897175
+      },
+      {
+        "garment_id": "654a33e10b88b0dca59e290d4eee6917b25462aa55afeaac26e94dc3e754f8d2",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 33.229249995201826
+      },
+      {
+        "garment_id": "a372c9a562a0baeab0f7c6d87f8c29693615a703b723ee85a781f03b1a99fafd",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 35.75512487441301
+      },
+      {
+        "garment_id": "a7f44d9c6b53906c1a870782a8de8072a8967b15c107fa394dffc4b2264795e5",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 36.48095903918147
+      },
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 33.34724996238947
+      }
+    ],
+    "keyframe_memory": {
+      "active_bytes": 1984050592,
+      "cache_bytes": 1327104,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 2493138340
+    },
+    "switch_trace": [],
+    "switch_trace_progress": []
+  },
+  "vm_before_bench": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    22366.\nPages active:                                 262194.\nPages inactive:                               249922.\nPages speculative:                             11125.\nPages throttled:                                   0.\nPages wired down:                             426828.\nPages purgeable:                                  18.\n\"Translation faults\":                    67754293169.\nPages copy-on-write:                      1712386599.\nPages zero filled:                       23596456343.\nPages reactivated:                       28058165731.\nPages purged:                             1977678744.\nFile-backed pages:                            181459.\nAnonymous pages:                              341782.\nPages stored in compressor:                  6730487.\nPages occupied by compressor:                 544300.\nDecompressions:                          33305898950.\nCompressions:                            35227419806.\nPageins:                                  1542800579.\nPageouts:                                   32096073.\nSwapins:                                   835465524.\nSwapouts:                                  882633349.\nPages tagged:                                 281708.\nPages tagged resident:                        152717.\nPages tagged compressed:                      128991.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 5921.\nPages tag-storage free:                          124.\nPages tag-storage non-tag pageable:            42943.\nPages tag-storage non-tag wired:                 164.\nBytes of compressed tags:                   19617920.\nTagged compressions:                       595044792.\nTagged decompressions:                     582149332.\n",
+  "vm_after_bench": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    20880.\nPages active:                                 323706.\nPages inactive:                               304510.\nPages speculative:                             17985.\nPages throttled:                                   0.\nPages wired down:                             335822.\nPages purgeable:                                 173.\n\"Translation faults\":                    67762561759.\nPages copy-on-write:                      1712471536.\nPages zero filled:                       23601885966.\nPages reactivated:                       28061587096.\nPages purged:                             1977877308.\nFile-backed pages:                            187177.\nAnonymous pages:                              459024.\nPages stored in compressor:                  6726865.\nPages occupied by compressor:                 513742.\nDecompressions:                          33312383450.\nCompressions:                            35234294902.\nPageins:                                  1543020876.\nPageouts:                                   32097545.\nSwapins:                                   835546608.\nSwapouts:                                  882765549.\nPages tagged:                                 283027.\nPages tagged resident:                        153609.\nPages tagged compressed:                      129418.\nPages tag-storage:                             49152.\nPages tag-storage holding tags:                 5973.\nPages tag-storage free:                          371.\nPages tag-storage non-tag pageable:            42647.\nPages tag-storage non-tag wired:                 161.\nBytes of compressed tags:                   19671808.\nTagged compressions:                       595124289.\nTagged decompressions:                     582228277.\n",
+  "last_metrics": {
+    "576x320 method=3": {
+      "count": 366,
+      "model_ms": {
+        "p50": 0.0,
+        "p95": 0.0
+      }
+    },
+    "576x320 method=1": {
+      "count": 600,
+      "model_ms": {
+        "p50": 9.526770561933517,
+        "p95": 48.44902639742935
+      }
+    },
+    "fashn_keyframes": {
+      "count": 11,
+      "latest_ms": 4297.982207965106,
+      "seconds_since_last": 0.541279667057097,
+      "ready_timestamps_s": [
+        2235285.420624125,
+        2235291.266218333,
+        2235297.988715291,
+        2235303.082857833,
+        2235309.558195833,
+        2235321.5280725,
+        2235335.653469958,
+        2235343.818545083,
+        2235350.034234083,
+        2235356.096979166,
+        2235363.991459333
+      ],
+      "face_alpha_max": 0.0
+    },
+    "garment_conditioning": [
+      {
+        "garment_id": "8f116a04b7807908fdec03abfb04bf96390e7fb5690b938ce8579873e2f839dc",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 10.75187511742115
+      },
+      {
+        "garment_id": "1db5f2dd8ac5fe608c9df9c0872e12c936b4c2836c9c59074ab7428e668fafea",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.330833770334721
+      },
+      {
+        "garment_id": "730f2069634754797da095ce5ea15a47e4bf3f51e49f3d5363c9bd40c2444623",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.783749908208847
+      },
+      {
+        "garment_id": "497a456cbeedc0b3bdcc40aa4e0451eff3537ad39e9401fa13b8ccd163936bb3",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.438750308007002
+      },
+      {
+        "garment_id": "955da064d10d9841797f242a4579e3ddf2bc553d228ef8d58469b7d466160a67",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.9625829346477985
+      },
+      {
+        "garment_id": "47d08c4b3072c3162dd273f80f43624ffff4ed0822d34af462d6759d50e01564",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 6.007916759699583
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 42.76545811444521
+      },
+      {
+        "garment_id": "1c05d0063d2735b7c8bfb5c1a812286173a82ec19be5071bdc5dc41f3f081024",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 43.886457569897175
+      },
+      {
+        "garment_id": "654a33e10b88b0dca59e290d4eee6917b25462aa55afeaac26e94dc3e754f8d2",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 33.229249995201826
+      },
+      {
+        "garment_id": "a372c9a562a0baeab0f7c6d87f8c29693615a703b723ee85a781f03b1a99fafd",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 35.75512487441301
+      },
+      {
+        "garment_id": "a7f44d9c6b53906c1a870782a8de8072a8967b15c107fa394dffc4b2264795e5",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 36.48095903918147
+      },
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 33.34724996238947
+      },
+      {
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "cache_hit": true,
+        "cache_source": "disk",
+        "conditioning_ms": 15.152458101511002
+      },
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 41.3355422206223
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 39.48358399793506
+      },
+      {
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 88.15412502735853
+      },
+      {
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 43.5547917149961
+      },
+      {
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "cache_hit": true,
+        "cache_source": "memory",
+        "conditioning_ms": 126.25912483781576
+      }
+    ],
+    "keyframe_memory": {
+      "active_bytes": 1984050592,
+      "cache_bytes": 1327104,
+      "cache_limit_bytes": 536870912,
+      "peak_bytes": 2493138340
+    },
+    "switch_trace": [
+      {
+        "trace_id": "3f797a54a3374fb79eb6d124d1b1d852",
+        "garment_id": null,
+        "capture_id": 6,
+        "input_rgb_sha256": "da131fb052f34c2574091f628d843955129ddd380fd15900dcec5039589abc8c",
+        "reply_id": 72,
+        "socket_to_packet_ms": 408.07629097253084,
+        "packet_to_pose_ms": 32.210459001362324,
+        "socket_to_queue_ms": 770.9865407086909,
+        "queue_ms": 11.362584307789803,
+        "make_keyframe_ms": 9114.830374717712,
+        "sample_ms": 6233.7666670791805,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 103.29500027000904
+      },
+      {
+        "trace_id": "29b4ee43de2648e1b6f3a42a53172621",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "capture_id": 77,
+        "input_rgb_sha256": "1ce408c0037bfa7c256e8757d1b3f96ac597ea8b9b16e00d78361d003f4ebf72",
+        "reply_id": 117,
+        "socket_to_packet_ms": 36.15862503647804,
+        "packet_to_pose_ms": 1.7176666297018528,
+        "socket_to_queue_ms": 170.69508275017142,
+        "queue_ms": 333.62233312800527,
+        "make_keyframe_ms": 5019.766333978623,
+        "sample_ms": 4098.436375148594,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 109.6948329359293
+      },
+      {
+        "trace_id": "9ca1857836a44076bfe12d4be36e66ba",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "capture_id": 147,
+        "input_rgb_sha256": "b0f5bed9ee10069855ff0ade76c74d859113576d93a783e7159321a11e3a5fce",
+        "reply_id": 187,
+        "socket_to_packet_ms": 61.827708035707474,
+        "packet_to_pose_ms": 1.6457922756671906,
+        "socket_to_queue_ms": 204.38400004059076,
+        "queue_ms": 156.65725013241172,
+        "make_keyframe_ms": 5221.239333041012,
+        "sample_ms": 4378.035333938897,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 45.86308402940631
+      },
+      {
+        "trace_id": "2d5a4ebdb7ce47c58c27d26c8b07ec83",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 202,
+        "input_rgb_sha256": "4ba50bfd24fd3d752a0d2589acb80a833a173f2697483ba98fab291bfe04ff5d",
+        "reply_id": 236,
+        "socket_to_packet_ms": 9.808040689677,
+        "packet_to_pose_ms": 1.356584019958973,
+        "socket_to_queue_ms": 167.20058303326368,
+        "queue_ms": 0.5378336645662785,
+        "make_keyframe_ms": 4449.895415920764,
+        "sample_ms": 3550.3893746063113,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 192.50925024971366
+      },
+      {
+        "trace_id": "21d571d3cf634caa9dd57dd3addec543",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "capture_id": 254,
+        "input_rgb_sha256": "3493c9b8dfecc8c5537c4526913cc633dd52f354ea81f7fc92af7e8f8bba7ec6",
+        "reply_id": 296,
+        "socket_to_packet_ms": 29.46895780041814,
+        "packet_to_pose_ms": 1.8574590794742107,
+        "socket_to_queue_ms": 222.0536251552403,
+        "queue_ms": 506.6704577766359,
+        "make_keyframe_ms": 5044.942167121917,
+        "sample_ms": 3814.3352079205215,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 46.5011247433722
+      },
+      {
+        "trace_id": "9dcea8ef215241eea1a03301a7e46976",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 311,
+        "input_rgb_sha256": "a617f2537f673f04c27835de4e0182041f8005ed77173bc40b9b1ddc8af8c8f0",
+        "reply_id": 392,
+        "socket_to_packet_ms": 10.257083922624588,
+        "packet_to_pose_ms": 1.9823326729238033,
+        "socket_to_queue_ms": 168.7099589034915,
+        "queue_ms": 142.80754188075662,
+        "make_keyframe_ms": 11149.441833142191,
+        "sample_ms": 10054.81708329171,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 99.05174979940057
+      },
+      {
+        "trace_id": "9dcea8ef215241eea1a03301a7e46976",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 393,
+        "input_rgb_sha256": "f066072f18bc93864ce0346f35275c698f64831ea92cac164737fda847298fdc",
+        "reply_id": 806,
+        "socket_to_packet_ms": 10.257083922624588,
+        "packet_to_pose_ms": 1.9823326729238033,
+        "socket_to_queue_ms": 11578.670624643564,
+        "queue_ms": 3.8503343239426613,
+        "make_keyframe_ms": 14003.835832700133,
+        "sample_ms": 11766.22841693461,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 68.98454204201698
+      },
+      {
+        "trace_id": "9dcea8ef215241eea1a03301a7e46976",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 806,
+        "input_rgb_sha256": "fc4d7505520bb1ebbe34f2093b728da4b55fa19972507d43b0514e93e86b79f4",
+        "reply_id": 1048,
+        "socket_to_packet_ms": 10.257083922624588,
+        "packet_to_pose_ms": 1.9823326729238033,
+        "socket_to_queue_ms": 25631.386416964233,
+        "queue_ms": 0.8152918890118599,
+        "make_keyframe_ms": 8119.23020798713,
+        "sample_ms": 5912.280458025634,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 38.87654189020395
+      },
+      {
+        "trace_id": "9dcea8ef215241eea1a03301a7e46976",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 1048,
+        "input_rgb_sha256": "6565242f938aaac790b442bc84ed8a845730ac955db6ff181576a94eea95afa0",
+        "reply_id": 1231,
+        "socket_to_packet_ms": 10.257083922624588,
+        "packet_to_pose_ms": 1.9823326729238033,
+        "socket_to_queue_ms": 33773.8578338176,
+        "queue_ms": 0.6309575401246548,
+        "make_keyframe_ms": 6192.632125224918,
+        "sample_ms": 4896.092541050166,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 61.47204199805856
+      },
+      {
+        "trace_id": "9dcea8ef215241eea1a03301a7e46976",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "capture_id": 1231,
+        "input_rgb_sha256": "6565242f938aaac790b442bc84ed8a845730ac955db6ff181576a94eea95afa0",
+        "reply_id": 1408,
+        "socket_to_packet_ms": 10.257083922624588,
+        "packet_to_pose_ms": 1.9823326729238033,
+        "socket_to_queue_ms": 40010.26999996975,
+        "queue_ms": 0.6781667470932007,
+        "make_keyframe_ms": 6018.917832989246,
+        "sample_ms": 5003.410041797906,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 32.61562529951334
+      },
+      {
+        "trace_id": "7de941a7073b4586857eb6ca1c4604e2",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "capture_id": 2,
+        "input_rgb_sha256": "1ce408c0037bfa7c256e8757d1b3f96ac597ea8b9b16e00d78361d003f4ebf72",
+        "reply_id": 62,
+        "socket_to_packet_ms": 1.799125224351883,
+        "packet_to_pose_ms": 2.006125170737505,
+        "socket_to_queue_ms": 69.03104111552238,
+        "queue_ms": 0.30195899307727814,
+        "make_keyframe_ms": 4297.982207965106,
+        "sample_ms": 3481.9842083379626,
+        "face_alpha": 0.0,
+        "ready_to_reply_ms": 8.698500227183104
+      }
+    ],
+    "switch_trace_progress": [
+      {
+        "trace_id": "3f797a54a3374fb79eb6d124d1b1d852",
+        "garment_id": null,
+        "received": 75,
+        "replied": 75,
+        "socket_to_packet_ms": 408.07629097253084,
+        "socket_to_pose_ms": 440.28674997389317,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 768.5094578191638,
+        "socket_to_queue_ms": 782.090624794364,
+        "first_capture_id": 6,
+        "socket_lifetime_ms": 10122.136207763106
+      },
+      {
+        "trace_id": "29b4ee43de2648e1b6f3a42a53172621",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "received": 65,
+        "replied": 64,
+        "socket_to_packet_ms": 36.15862503647804,
+        "socket_to_pose_ms": 37.876291666179895,
+        "latest_framing": {
+          "shoulder_span_px": 48.50493895863018,
+          "shoulder_y_px": 119.20642375946045,
+          "below_shoulder_spans": 4.139652178756399,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 38.07833278551698,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 168.87770779430866,
+        "socket_to_queue_ms": 171.63395788520575,
+        "first_capture_id": 77,
+        "socket_lifetime_ms": 6655.26970801875
+      },
+      {
+        "trace_id": "9ca1857836a44076bfe12d4be36e66ba",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "received": 55,
+        "replied": 55,
+        "socket_to_packet_ms": 61.827708035707474,
+        "socket_to_pose_ms": 63.473500311374664,
+        "latest_framing": {
+          "shoulder_span_px": 74.12946482110091,
+          "shoulder_y_px": 118.33539009094238,
+          "below_shoulder_spans": 2.7204379580473366,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 63.573083374649286,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 202.29679206386209,
+        "socket_to_queue_ms": 205.67208342254162,
+        "first_capture_id": 147,
+        "socket_lifetime_ms": 6053.675916977227
+      },
+      {
+        "trace_id": "2d5a4ebdb7ce47c58c27d26c8b07ec83",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 51,
+        "replied": 51,
+        "socket_to_packet_ms": 9.808040689677,
+        "socket_to_pose_ms": 11.164624709635973,
+        "latest_framing": {
+          "shoulder_span_px": 57.186413509922424,
+          "shoulder_y_px": 119.06842231750488,
+          "below_shoulder_spans": 3.5136243969493113,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 11.261624749749899,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 165.7419577240944,
+        "socket_to_queue_ms": 168.02791599184275,
+        "first_capture_id": 202,
+        "socket_lifetime_ms": 5313.95574985072
+      },
+      {
+        "trace_id": "21d571d3cf634caa9dd57dd3addec543",
+        "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+        "received": 57,
+        "replied": 56,
+        "socket_to_packet_ms": 29.46895780041814,
+        "socket_to_pose_ms": 31.32641687989235,
+        "latest_framing": {
+          "shoulder_span_px": 97.24895211280928,
+          "shoulder_y_px": 117.68867015838623,
+          "below_shoulder_spans": 2.0803445738616455,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 31.48862486705184,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 219.8649998754263,
+        "socket_to_queue_ms": 223.43525011092424,
+        "first_capture_id": 254,
+        "socket_lifetime_ms": 6273.921417072415
+      },
+      {
+        "trace_id": "9dcea8ef215241eea1a03301a7e46976",
+        "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+        "received": 952,
+        "replied": 950,
+        "socket_to_packet_ms": 10.257083922624588,
+        "socket_to_pose_ms": 12.239416595548391,
+        "latest_framing": {
+          "shoulder_span_px": 99.14398261014246,
+          "shoulder_y_px": 118.50843906402588,
+          "below_shoulder_spans": 2.0323125582748323,
+          "visible_elbows": 2,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 12.451874557882547,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 167.0394167304039,
+        "socket_to_queue_ms": 170.19491689279675,
+        "first_capture_id": 311,
+        "socket_lifetime_ms": 49296.63108382374
+      },
+      {
+        "trace_id": "7de941a7073b4586857eb6ca1c4604e2",
+        "garment_id": "4d7e777f04f69ae35f2f50b3ce8317b09b0cd55156c7690bef65840041646f2d",
+        "received": 62,
+        "replied": 62,
+        "socket_to_packet_ms": 1.799125224351883,
+        "socket_to_pose_ms": 3.805250395089388,
+        "latest_framing": {
+          "shoulder_span_px": 51.99929148347591,
+          "shoulder_y_px": 119.32401657104492,
+          "below_shoulder_spans": 3.8592061103895032,
+          "visible_elbows": 1,
+          "half_body_supported": true
+        },
+        "socket_to_half_body_ms": 3.9231660775840282,
+        "last_reply_method": 1,
+        "socket_to_parse_ms": 67.50258337706327,
+        "socket_to_queue_ms": 69.64429141953588,
+        "first_capture_id": 2,
+        "socket_lifetime_ms": 4376.823250204325
+      }
+    ]
+  },
+  "trial_flags": [
+    "--chrome",
+    "--layout-compile"
+  ],
+  "worker_reaped": true,
+  "restored": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v43",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ]
+    ],
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  }
+}

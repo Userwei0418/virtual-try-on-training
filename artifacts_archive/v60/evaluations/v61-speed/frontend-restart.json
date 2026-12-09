@@ -1,0 +1,10 @@
+{
+  "previous_pid": 31267,
+  "pid": 24091,
+  "http_status": 200,
+  "html_flags": {
+    "neural-version": "v43",
+    "neural-port": "8769",
+    "garment-picker": "enabled"
+  }
+}
