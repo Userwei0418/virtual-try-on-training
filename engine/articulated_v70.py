@@ -89,6 +89,10 @@ class SleeveGrid:
         if pose is None or min(pose[11:13, 3]) < .35:
             return ()
         xy, target = reference[:, :2] * np.float32(size), pose[:, :2] * np.float32(size)
+        predicted = xy[11:17] @ torso[:, :2].T + torso[:, 2]
+        seen = (pose[11:17, 3] >= .35) & (reference[11:17, 3] >= .35)
+        if np.max(np.sum((predicted[seen] - target[11:17][seen])**2, axis=1), initial=0.) <= 1.5**2:
+            return ()
         result = []
         for index, (weight, (a, b)) in enumerate(zip(self.weights, BONES, strict=True)):
             if weight is None or not visible(pose, a, b):
@@ -120,7 +124,8 @@ class SleeveGrid:
         gx0, gy0 = limits(bx, by, self.support)
         center = self.anchors[11:13].mean(0)
         axis = (self.anchors[11] - self.anchors[12]) / self.span
-        outside_torso = np.clip((np.abs((bx-center[0])*axis[0] + (by-center[1])*axis[1]) / self.span - .47) / .16, 0., 1.)
+        across_torso = np.abs((bx-center[0])*axis[0] + (by-center[1])*axis[1]) / self.span
+        outside_torso = np.clip((across_torso - .48) / .10, 0., 1.)
         for index, transform, confidence in transforms:
             back = cv2.invertAffineTransform(transform)
             sx = back[0,0]*x + back[0,1]*y + back[0,2]
@@ -135,15 +140,16 @@ class SleeveGrid:
             arrival = np.clip(weight * 4., 0., 1.)
             moved = np.clip((np.abs(sx-bx) + np.abs(sy-by) - 2.) / 14., 0., 1.)
             start,end = self.anchors[list(BONES[index])]
-            # A long sleeve leaves the old arm corridor even where the
-            # joint blend has a weak weight at the fabric's outer edge.
-            if index >= 2:
-                radius = (.32*self.span)**2
-                source_corridor = np.clip(2.-2.*segment_distance(bx,by,start,end)/radius,0.,1.)
-                live_start,live_end = np.stack((start,end)) @ transform[:,:2].T + transform[:,2]
-                target_corridor = np.clip(2.-2.*segment_distance(x,y,live_start,live_end)/radius,0.,1.)
-                departure = np.maximum(departure,source_corridor * outside_torso * confidence)
-                arrival = np.maximum(arrival,target_corridor * confidence)
+            # Clear vacated fabric beside the torso for both upper and lower arms.
+            source_radius = ((.31 if index < 2 else .32)*self.span)**2
+            source_corridor = np.clip(2.-2.*segment_distance(bx,by,start,end)/source_radius,0.,1.)
+            live_start,live_end = np.stack((start,end)) @ transform[:,:2].T + transform[:,2]
+            target_radius = (.20*self.span)**2 if index < 2 else source_radius
+            target_corridor = np.clip(2.-2.*segment_distance(x,y,live_start,live_end)/target_radius,0.,1.)
+            departure = np.maximum(departure,source_corridor * outside_torso * confidence)
+            if index < 2:
+                arrival *= 1. - outside_torso * (1. - target_corridor)
+            arrival = np.maximum(arrival,target_corridor * confidence)
             np.maximum(vacated, departure * moved, out=vacated)
             np.maximum(occupied, arrival, out=occupied)
             dx += weight * (sx-bx)

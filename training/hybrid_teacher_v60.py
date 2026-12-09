@@ -68,13 +68,12 @@ class HybridConditioner:
             erasure_pixels = int(contour.sum())
         if target_sleeve is not None:
             from training.experience_v70 import localized_erasure
-            sleeves, collar = localized_erasure(maps, local, exclude, target_sleeve, category)
-            localized = sleeves | collar
+            sleeves = localized_erasure(maps, local, exclude, target_sleeve)
             changed = official.copy()
-            changed[localized] = 127
-            erase = bool(localized.any())
-            erased |= localized
-            erasure_pixels = int(localized.sum())
+            changed[sleeves] = 127
+            erase = bool(sleeves.any())
+            erased |= sleeves
+            erasure_pixels = int(sleeves.sum())
             case["sleeve_erasure"] = restore(sleeves)
             case["bottom_anchor"] = bool(y1 >= height-6 and (
                 region_maps[4, -min(6,y1-y0):].mean() > .12 or
@@ -93,7 +92,7 @@ class HybridConditioner:
         if case.get("bottom_anchor"):
             from training.experience_v70 import BottomAlignedCanvas
             padding = BottomAlignedCanvas(padding.resize_fn, (width, height))
-            scene = padding.put(case["conditioned_rgb"], remember=True)
+            scene = padding.put(case["conditioned_rgb"], remember=True, replicate=True)
             pose = padding.put(case["person_pose"], interpolation=cv2.INTER_NEAREST_EXACT)
             return scene, pose[..., None], padding
         scene = padding(case["conditioned_rgb"], mem_padding=True)

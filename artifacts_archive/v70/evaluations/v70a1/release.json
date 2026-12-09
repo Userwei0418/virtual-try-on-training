@@ -1,0 +1,307 @@
+{
+  "health": {
+    "ready": true,
+    "device": "mlx",
+    "dtype": "float16",
+    "model_version": "v70",
+    "shapes": [
+      [
+        384,
+        576
+      ],
+      [
+        576,
+        320
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "hd_roi": true,
+    "hd_transport": "dual-rate-rgb-roi-jpeg",
+    "conditioning": "semantic",
+    "pretrained_feature_scales": null,
+    "student_sha256": null,
+    "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "keyframe_backend": null,
+    "keyframe_steps": 3,
+    "keyframe_recipe": "hybrid_official",
+    "keyframe_worker_pid": null,
+    "keyframe_mlx_options": {
+      "yield_blocks": 4,
+      "layout": true,
+      "compile_ops": false,
+      "quantize": true,
+      "detector_compute": "gpu",
+      "yield_sleep_ms": 1.0
+    },
+    "fast_tracking": true,
+    "pipelined_tracking": true,
+    "tracking_alpha16": false,
+    "parser_utility": false,
+    "keyframe_canvas_hw": [
+      576,
+      384
+    ],
+    "keyframe_mlx_rope_scale": 1.5,
+    "keyframe_warming": false,
+    "garment_library_available": true,
+    "remote_keyframes_configured": false,
+    "live_mirror": true
+  },
+  "load_before_evaluation": "18:54  up 30 days,  2:48, 4 users, load averages: 21.74 29.10 36.66",
+  "load_before_release": "22:41  up 30 days,  6:35, 4 users, load averages: 34.48 94.12 90.54",
+  "load_after_chrome": "22:48  up 30 days,  6:42, 4 users, load averages: 56.64 68.84 78.91",
+  "camera_input": [
+    1280,
+    720
+  ],
+  "overlay": [
+    1280,
+    720
+  ],
+  "foreground": true,
+  "complete_bench_revision": "published",
+  "published_bench": {
+    "switches_ms": [
+      76981.7999997139,
+      43403.5
+    ],
+    "initial_keyframe_ms": 95979.2000002861,
+    "completed_steady_window": true,
+    "completed_switches": 2
+  },
+  "display": {
+    "seconds": 38.216099999904635,
+    "count": 1126,
+    "fps": 29.464021708201773,
+    "window_seconds": 5,
+    "min_window_fps": 28.2,
+    "min_window_start_seconds": 11.002199999809266,
+    "p95_gap_ms": 42.30000019073486,
+    "longest_gap_ms": 169.59999990463257,
+    "longest_gap_start_seconds": 14.962
+  },
+  "effective": {
+    "seconds": 38.216099999904635,
+    "count": 313,
+    "fps": 8.190265359384686,
+    "window_seconds": 5,
+    "min_window_fps": 1.2,
+    "min_window_start_seconds": 25.64489999961853,
+    "p95_gap_ms": 539.3999999999988,
+    "longest_gap_ms": 2200.300000190735,
+    "longest_gap_start_seconds": 25.64489999961853
+  },
+  "keyframe_ms": 95979.2000002861,
+  "switches_ms": [
+    76981.7999997139,
+    43403.5
+  ],
+  "stale_frames": 0,
+  "face_alpha_max": 0.0,
+  "superseded": 0,
+  "switched_garments": 2,
+  "keyframe_memory": {
+    "active_bytes": 1079035086,
+    "cache_bytes": 0,
+    "cache_limit_bytes": 134217728,
+    "peak_bytes": 1799145200
+  },
+  "hd_capture_packets": 516,
+  "raw_track_packets": 1366,
+  "raw_track_packet_bytes": 173352,
+  "max_capture_packet_bytes": 173352,
+  "roi_jpeg_encode_sites": 1,
+  "compact_keyframe_bytes": [
+    813140,
+    889916,
+    858056
+  ],
+  "model_ms": {
+    "p50": 64.54797857441008,
+    "p95": 583.7919791461899
+  },
+  "reply_ms": {
+    "p50": 187.7328334376216,
+    "p95": 1492.6075786119327
+  },
+  "tracking_stages_ms": {
+    "warp_and_fade": {
+      "p50": 28.481082757934928,
+      "p95": 331.29072140436597
+    },
+    "protection": {
+      "p50": 8.942416403442621,
+      "p95": 96.75829804036766
+    },
+    "encode": {
+      "p50": 15.258291736245155,
+      "p95": 214.19625675771383
+    }
+  },
+  "motion": {
+    "setup": "90 frames, controlled HD elbow lift and return, same textured sleeve and ground-truth cuff marker",
+    "grid_p50_ms": 1.4485209248960018,
+    "vacated_upper_arm": {
+      "before": [
+        {
+          "frame": 23,
+          "pixels_gt_16": 3540,
+          "alpha_sum": 1677.5725490196078
+        },
+        {
+          "frame": 44,
+          "pixels_gt_16": 3972,
+          "alpha_sum": 1900.3607843137254
+        }
+      ],
+      "after": [
+        {
+          "frame": 23,
+          "pixels_gt_16": 2515,
+          "alpha_sum": 984.2588235294118
+        },
+        {
+          "frame": 44,
+          "pixels_gt_16": 707,
+          "alpha_sum": 189.77254901960785
+        }
+      ]
+    },
+    "p50_ms": {
+      "torso": 12.464895844459534,
+      "before": 15.507875010371208,
+      "articulated": 14.95314622297883
+    },
+    "p95_ms": {
+      "torso": 32.953189220279455,
+      "before": 46.79391668178139,
+      "articulated": 45.905195758678005
+    },
+    "cuff_error_px": {
+      "torso": 174.59561629954678,
+      "before": 4.049946750704454,
+      "articulated": 4.049946750704454
+    },
+    "missing_cuff_frames": {
+      "torso": 0,
+      "before": 0,
+      "articulated": 0
+    }
+  },
+  "hd": {
+    "size": [
+      1280,
+      720
+    ],
+    "face_alpha": 0.0,
+    "legacy_input": [
+      576,
+      320
+    ],
+    "source_blue_hem_pixels": {
+      "v70a": 11442,
+      "v70a1": 10918
+    }
+  },
+  "unit_tests": 46,
+  "identity_protected": true,
+  "desk": {
+    "shoulder_span_px": 218.94489639181734,
+    "shoulder_y_px": 267.8310284614563,
+    "below_shoulder_spans": 0.7498186723875571,
+    "chest_up_supported": true,
+    "visible_elbows": 0,
+    "half_body_supported": false,
+    "face_alpha": 0.0,
+    "bottom_anchor": true,
+    "bottom_alpha_pixels": 375,
+    "keyframe_ms": 8617.209375370294
+  },
+  "dev_02": {
+    "name": "dev-02",
+    "category": "tshirt",
+    "erasure_pixels": 19676,
+    "sleeve_erasure_pixels": 19676,
+    "old_sleeve_match": [
+      0.15607847123399066,
+      0.14713356373246594
+    ],
+    "face_alpha": 0.0,
+    "sleeve_fallback": false,
+    "sample_ms": 6347.5838750600815,
+    "keyframe_ms": 16305.111750029027
+  },
+  "cloud_gpu_requests": 0,
+  "sealed_garments_read": 0,
+  "gates": {
+    "effective_min_5s_at_least_24": false,
+    "tracking_p50_at_most_12ms": false
+  },
+  "previous_release": {
+    "effective": {
+      "seconds": 36.21340000009537,
+      "count": 276,
+      "fps": 7.621488178389026,
+      "window_seconds": 5,
+      "min_window_fps": 1.8,
+      "min_window_start_seconds": 17.1347999997139,
+      "p95_gap_ms": 465.3399999618527,
+      "longest_gap_ms": 1313.8999996185303,
+      "longest_gap_start_seconds": 18.85390000009537
+    },
+    "display": {
+      "seconds": 36.21340000009537,
+      "count": 1075,
+      "fps": 29.685144173073198,
+      "window_seconds": 5,
+      "min_window_fps": 28.8,
+      "min_window_start_seconds": 21.8082999997139,
+      "p95_gap_ms": 41.90000009536743,
+      "longest_gap_ms": 107.5,
+      "longest_gap_start_seconds": 26.7077999997139
+    },
+    "keyframe_ms": 62862.7999997139,
+    "switches_ms": [
+      70676.3,
+      62545.7
+    ],
+    "model_ms": {
+      "p50": 148.36654160171747,
+      "p95": 638.8027158565819
+    },
+    "tracking_stages_ms": {
+      "warp_and_fade": {
+        "p50": 70.72520768269897,
+        "p95": 414.85320031642874
+      },
+      "protection": {
+        "p50": 13.471624813973904,
+        "p95": 183.96934596821637
+      },
+      "encode": {
+        "p50": 18.075124826282263,
+        "p95": 291.56703725457135
+      }
+    }
+  },
+  "sha256": {
+    "hd-details.jpg": "e2eb546c945eec040b181012f3893b2b89b923f66e3a2d5de548c818d94b3109",
+    "desktop-chest-up.jpg": "d60ad1dbbaf49fdc65069337ef0a9041ae4e2b4a710d10b058cb60e66b525bd2",
+    "old-sleeves.jpg": "8a0ede0e0f886659353965f5718634c5c6ff284fb81920e2dadb04722d960426",
+    "model-quality.json": "0c3ba2b47e03e30c15f11c84bc0e1849388d97b8b87ed25812e414d949db9d5f",
+    "arm-follow.jpg": "10bfbea358a7442df60b48fd4f2e4194cc65dba53b268062d13080e704c3f61b",
+    "motion.json": "a07aa9c8ea55e5128910a2645d5c045c2b53396e9efd270fb8e4f24e62e7d863",
+    "recheck-timeout.json": "ba6a66d6dcd1dbc9f263a1bbd33c240133a5896e0abe81b4439c67cebb5a6145",
+    "live-deployment.json": "609e8763ff48f9ed74bcc6494c726bc795fc95ba7112aa9686cf20633061aa9f",
+    "chrome-720p.json": "f96c2bf57c93ded4afdc9da48ffb6fa71778d3649fa2dd1ecdfc780b144d494a",
+    "production-metrics.json": "0bce9b2ab06c1cb91f9ef83bb9256046ec4176dabaefd54f0e213882173e1698",
+    "first-chrome-pass.json": "7b66c0e8c9c14a9cb4a4357230093776e8c73856b0b817c854315f3647b1b13f"
+  }
+}

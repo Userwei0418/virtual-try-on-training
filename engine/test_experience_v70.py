@@ -7,20 +7,23 @@ from PIL import Image
 
 from engine.articulated_v70 import SleeveGrid
 from engine.livemirror_engine import Keyframe, LiveMirror, body_context, small_gray
-from engine.realtime_v30 import HD_ROI, LIVEMIRROR_HD_PROTO, MAGIC, REQUEST, decode_request
-from training.experience_v70 import BottomAlignedCanvas, garment_finish, localized_erasure, retained_sleeve, sleeve_type
+from engine.realtime_v30 import HD_ROI, LIVEMIRROR_HD_PROTO, MAGIC, REQUEST, decode_request, tracking_size
+from training.experience_v70 import BottomAlignedCanvas, clear_pale_collar, cover_old_hem, garment_finish, localized_erasure, retained_sleeve, sleeve_type
 
 
-def hd_packet(rgb, box):
+def hd_packet(rgb, box, *, raw_context=False):
     h,w=rgb.shape[:2]
     x,y,r,b=box
     context=(160,90) if w>=h else (90,160)
     crop=rgb[y:b,x:r]
     def encode(image):
         return cv2.imencode(".jpg",cv2.cvtColor(image,cv2.COLOR_RGB2BGR))[1].tobytes()
-    background=encode(cv2.resize(rgb,context)) if box!=(0,0,w,h) else b""
+    background=b""
+    if box!=(0,0,w,h):
+        thumbnail=cv2.resize(rgb,context)
+        background=thumbnail.tobytes() if raw_context else encode(thumbnail)
     image=encode(crop)
-    return (REQUEST.pack(MAGIC,4,2,w,h,1,1.) + bytes(33*16) +
+    return (REQUEST.pack(MAGIC,4,6 if raw_context else 2,w,h,1,1.) + bytes(33*16) +
             HD_ROI.pack(x,y,r-x,b-y,len(image),len(background)) + image + background)
 
 
@@ -66,16 +69,29 @@ class ExperienceTests(unittest.TestCase):
         for w,h in ((1280,720),(720,1280)):
             rgb=np.zeros((h,w,3),dtype=np.uint8)
             rgb[44:324,96:422]=(231,42,67)
-            packet=hd_packet(rgb,(96,44,422,324))
-            *_,pixels,pose,parse=decode_request(packet,LIVEMIRROR_HD_PROTO)
-            self.assertEqual(pixels.shape,rgb.shape)
-            np.testing.assert_allclose(pixels[80,135],(231,42,67),atol=2)
-            np.testing.assert_allclose(pixels[10,14],(0,0,0),atol=2)
-            self.assertIsNone(pose)
-            corrupt=bytearray(packet)
-            corrupt[552:554]=b"\xff\xff"
+            for raw_context in (False,True):
+                packet=hd_packet(rgb,(96,44,422,324),raw_context=raw_context)
+                *_,pixels,pose,parse=decode_request(packet,LIVEMIRROR_HD_PROTO)
+                self.assertEqual(pixels.shape,rgb.shape)
+                np.testing.assert_allclose(pixels[80,135],(231,42,67),atol=2)
+                np.testing.assert_allclose(pixels[10,14],(0,0,0),atol=2)
+                self.assertIsNone(pose)
+                corrupt=bytearray(packet)
+                corrupt[552:554]=b"\xff\xff"
+                with self.assertRaises(ValueError):
+                    decode_request(corrupt,LIVEMIRROR_HD_PROTO)
+
+    def test_raw_track_keeps_native_geometry_and_never_decodes_jpeg(self):
+        for w,h in ((1280,720),(720,1280)):
+            sw,sh=tracking_size(w,h)
+            rgb=np.full((sh,sw,3),153,np.uint8)
+            packet=REQUEST.pack(MAGIC,4,4,w,h,7,1.)+bytes(33*16)+rgb.tobytes()
+            width,height,sequence,_,pixels,_,_=decode_request(packet,LIVEMIRROR_HD_PROTO)
+            self.assertEqual((width,height,sequence),(w,h,7))
+            self.assertFalse(pixels.flags.owndata)
+            np.testing.assert_array_equal(pixels,rgb)
             with self.assertRaises(ValueError):
-                decode_request(corrupt,LIVEMIRROR_HD_PROTO)
+                decode_request(packet[:-1],LIVEMIRROR_HD_PROTO)
 
     def test_desktop_pose_and_bottom_padding(self):
         points=np.zeros((33,4),np.float32)
@@ -90,6 +106,7 @@ class ExperienceTests(unittest.TestCase):
         self.assertTrue((padded[0]==0).all())
         self.assertTrue((padded[-1,2:8]==180).all())
         np.testing.assert_array_equal(np.array(canvas.unpad(Image.fromarray(padded))),rgb)
+        self.assertTrue((canvas.put(rgb,replicate=True)==180).all())
 
     def test_short_sleeve_condition_protects_skin_face_and_chest(self):
         _,key,_=motion_fixture()
@@ -101,11 +118,13 @@ class ExperienceTests(unittest.TestCase):
         maps[4,445:535,874:930]=0.
         keepout=np.zeros((h,w),bool)
         keepout[210:245,607:677]=True
-        sleeves,collar=localized_erasure(maps,points,keepout,"short_sleeve","tshirt")
+        maps[4,205:245,607:677]=1.
+        sleeves=localized_erasure(maps,points,keepout,"short_sleeve")
         self.assertGreater(sleeves[353:428,842:888].sum(),300)
         self.assertFalse(sleeves[460:510,891:919].any())
         self.assertFalse(sleeves[277:420,570:690].any())
-        self.assertFalse((sleeves|collar)[keepout].any())
+        self.assertFalse(sleeves[205:245,607:677].any())
+        self.assertFalse(sleeves[keepout].any())
         self.assertEqual(sleeve_type(Image.new("RGBA",(8,8),(1,2,3,255)),"tank_top"),"sleeveless")
         self.assertTrue(retained_sleeve(maps.transpose(1,2,0),sleeves))
         maps[4,sleeves]=0.
@@ -117,7 +136,7 @@ class ExperienceTests(unittest.TestCase):
         pose=raised_pose(key.points_k,1.)
         key.articulation=SleeveGrid.from_keyframe(key.support,key.points_k,(1280,720),key.alpha,"long_sleeve")
         self.assertIsNotNone(key.articulation)
-        key.compact_for_tracking(rgb)
+        key.compact_for_tracking(rgb,crop=True)
         mirror=LiveMirror(None,0,fast_tracking=True,pipelined=True)
         layer,(x,y,_,_)=mirror.warp(key,small_gray(rgb),1280,720,pose,residual=False)
         marker_pixels=(layer[...,0]>145)&(layer[...,1]<50)&(layer[...,3]>155)
@@ -126,6 +145,79 @@ class ExperienceTests(unittest.TestCase):
         expected=pose[13,:2]*[1280,720]+(marker-key.points_k[13,:2]*[1280,720]) @ rotate(-1.75).T
         self.assertLess(np.linalg.norm((np.median(xx)+x,np.median(yy)+y)-expected),42.)
         self.assertFalse(marker_pixels[int(marker[1])-y,int(marker[0])-x])
+
+    def test_compact_layer_keeps_native_offsets_in_affine_and_fixed_maps(self):
+        rgb,packed,_=motion_fixture()
+        _,full,_=motion_fixture()
+        packed.compact_for_tracking(rgb,crop=True)
+        full.compact_for_tracking(rgb)
+        self.assertEqual(packed.frame_shape,(720,1280))
+        self.assertLess(packed.premultiplied_rgba.nbytes,full.premultiplied_rgba.nbytes/3)
+        self.assertEqual(packed.support,full.support)
+        xx, yy = np.meshgrid(np.arange(387,813,dtype=np.float32)+.37,np.arange(222,635,dtype=np.float32)+.6)
+        actual, reference = packed.remap_layer(cv2.merge((xx,yy))), full.remap_layer(xx,yy)
+        self.assertLessEqual(np.abs(actual.astype(np.int16)-reference).max(),2)
+        self.assertGreaterEqual(cv2.PSNR(actual,reference),60.)
+        transform = np.float32([[1,0,-366.375],[0,1,-220.25]])
+        np.testing.assert_array_equal(packed.affine_layer(transform,(494,403)),full.affine_layer(transform,(494,403)))
+
+    def test_raw_frame_renders_hd_without_queuing_a_new_keyframe(self):
+        rgb,key,_=motion_fixture()
+        renderer=Mock(experience_v70=True)
+        tracker=LiveMirror(renderer,0,fast_tracking=True,pipelined=True)
+        tracker.current=key.compact_for_tracking(rgb,crop=True)
+        preview=cv2.resize(rgb,(320,180))
+        maps=np.zeros((6,144,256),dtype=np.float32)
+        maps[4]=1
+        tracker.submit(preview,maps,key.points_k,2,frame_size=(1280,720),allow_keyframe=False)
+        renderer.ready.assert_not_called()
+        (layer,x,y),_=tracker.render(preview,maps,key.points_k,frame_size=(1280,720),compact=True)
+        self.assertGreater(x,320)
+        self.assertGreater(y,180)
+        self.assertGreater(layer.shape[0],180)
+
+    def test_old_hem_extension_uses_source_color_and_keeps_skin(self):
+        rgb=np.full((200,180,3),(9,89,215),np.uint8)
+        edited=np.full_like(rgb,(29,37,38))
+        edited[126:]=(9,89,215)
+        alpha=np.zeros(rgb.shape[:2],np.float32)
+        alpha[75:148,42:137]=1.
+        cloth=alpha>0
+        maps=np.zeros((*alpha.shape,6),np.float32)
+        maps[:157,:,4]=1.
+        maps[125:160,48:60,2]=1.
+        excluded=np.zeros(alpha.shape,bool)
+        excluded[137:151,112:121]=True
+        pose=np.zeros((33,4),np.float32)
+        pose[11:13]=((.75,.20,0.,1.),(.25,.20,0.,1.))
+        corrected=cover_old_hem(rgb,edited,alpha,maps,excluded,cloth,pose)
+        np.testing.assert_array_equal(corrected[140,90],(29,37,38))
+        np.testing.assert_array_equal(corrected[161,90],rgb[161,90])
+        np.testing.assert_array_equal(corrected[140,55],rgb[140,55])
+        np.testing.assert_array_equal(corrected[142,118],rgb[142,118])
+
+    def test_pale_collar_replacement_keeps_identity_and_intended_white_fabric(self):
+        rgb=np.full((180,200,3),(197,150,114),np.uint8)
+        rgb[56:65,90:108]=(245,242,235)
+        maps=np.zeros((*rgb.shape[:2],6),np.float32)
+        maps[56:65,90:108,4]=1
+        skin=np.zeros_like(maps)
+        skin[50:73,79:122,2]=.8
+        skin[80:118,58:142,4]=.8
+        skin[56:65,104:108,2]=0
+        exclusion=np.zeros(rgb.shape[:2],bool)
+        exclusion[56:65,91:94]=True
+        alpha=np.zeros(rgb.shape[:2],np.float32)
+        pose=np.zeros((33,4),np.float32)
+        pose[11:13]=((.75,.37,0.,1.),(.25,.37,0.,1.))
+        generated=rgb.copy()
+        generated[80:118,58:142]=(23,29,38)
+        generated[56:65,104:108]=(219,228,236)
+        edited=clear_pale_collar(rgb,generated,alpha,maps,skin,exclusion,pose)
+        np.testing.assert_array_equal(edited[60,99],(197,150,114))
+        self.assertEqual(alpha[60,99],1.)
+        self.assertEqual(alpha[60,92],0.)
+        self.assertEqual(alpha[60,106],0.)
 
     def test_ten_frame_easing_and_hard_identity(self):
         rgb,key,_=motion_fixture()

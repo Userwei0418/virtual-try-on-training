@@ -81,7 +81,7 @@ def desk_capture(rgb, points):
     return crop,pose
 
 
-def details(path, source, before, after, points, alpha):
+def details(path, source, before, after, points, alpha, *, prior=None):
     h,w=source.shape[:2]
     xy=points[:,:2]*np.float32((w,h))
     center=xy[11:13].mean(0)
@@ -95,22 +95,30 @@ def details(path, source, before, after, points, alpha):
     edge_y = int(np.clip(center[1]+.28*span,0,h-1))
     edge_cols=np.flatnonzero(alpha[edge_y] > .45)
     edge=(float(edge_cols[-1]), edge_y) if edge_cols.size else xy[11]
-    stops=(("Neckline", center-(0,.18*span)),("Chest texture / print",mark_point),("Sleeve edge",edge))
-    rows=[("Full 720p frame",(source,before,after))]
+    hem_y = min(h - .18 * span, center[1] + 1.55 * span)
+    stops=(("Neckline", center-(0,.18*span)),("Chest texture / print",mark_point),("Sleeve edge",edge),
+           ("Waist and hem", (center[0],hem_y)))
+    images = (source, before, after)
+    headings = ("Source detail","V6 576x320 enlarged","V7.0-A.1 native 1280x720")
+    if prior is not None:
+        images = (source,before,prior,after)
+        headings = (*headings[:2],"V7.0-A native 1280x720",headings[-1])
+    rows=[("Full 720p frame",images)]
     scores={}
     for name,(x,y) in stops:
         dx,dy=max(18,round(.27*span)),max(18,round(.18*span))
         left,right=sorted((max(0,round(x)-dx),min(w,round(x)+dx)))
         top,bottom=sorted((max(0,round(y)-dy),min(h,round(y)+dy)))
-        regions=[image[top:bottom,left:right] for image in (source,before,after)]
+        regions=[image[top:bottom,left:right] for image in images]
         rows.append((name,[cv2.resize(image,None,fx=4,fy=4,interpolation=cv2.INTER_NEAREST) for image in regions]))
-        scores[name]=[float(cv2.Laplacian(cv2.cvtColor(image,cv2.COLOR_RGB2GRAY),cv2.CV_32F).var()) for image in regions[1:]]
-    sheet(path,rows,("Source detail","V6 576x320 enlarged","V7 native 1280x720"))
+        scores[name]=[float(cv2.Laplacian(cv2.cvtColor(image,cv2.COLOR_RGB2GRAY),cv2.CV_32F).var())
+                      for image in (regions[1],regions[-1])]
+    sheet(path,rows,headings)
     return scores
 
 
 @torch.inference_mode()
-def evaluate(output, clip, only=None, with_hd=False):
+def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_only=False):
     cv2.setNumThreads(1)
     torch.set_num_threads(2)
     output.mkdir(parents=True,exist_ok=True)
@@ -134,7 +142,7 @@ def evaluate(output, clip, only=None, with_hd=False):
             return value
 
         renderer.net.hybrid.prepare=inspect
-        for n in (only or range(1,19)):
+        for n in (() if camera_only else (only or range(1,19))):
             name=f"dev-{n:02d}"
             item=DEV/name
             data=json.loads((item/"inputs.json").read_text())
@@ -165,21 +173,38 @@ def evaluate(output, clip, only=None, with_hd=False):
         if only and not with_hd:
             write_json(output/"targeted-quality.json", report)
             return
-        read_pose=PoseReader()
-        rgb,points=capture_frame(clip,read_pose)
+        prior = None
+        if hd_reference is None:
+            rgb,points=capture_frame(clip,PoseReader())
+            renderer.experience_v70=False
+            tiny=cv2.resize(rgb,(576,320),interpolation=cv2.INTER_AREA)
+            before=renderer.make(tiny,parser(tiny),points,90210,0)
+            enlarged=cv2.resize(composite(tiny,before),rgb.shape[:2][::-1],interpolation=cv2.INTER_LINEAR)
+            renderer.experience_v70=True
+        else:
+            with np.load(hd_reference,allow_pickle=False) as reference:
+                rgb,points,enlarged,prior=(reference[name] for name in ("rgb","points","old","new"))
         h,w=rgb.shape[:2]
-        renderer.experience_v70=False
-        tiny=cv2.resize(rgb,(576,320),interpolation=cv2.INTER_AREA)
-        before=renderer.make(tiny,parser(tiny),points,90210,0)
-        enlarged=cv2.resize(composite(tiny,before),(w,h),interpolation=cv2.INTER_LINEAR)
-        renderer.experience_v70=True
         after=renderer.make(rgb,parser(rgb),points,90210,1)
         high=composite(rgb,after)
         np.savez(output/"hd-source-layers.npz",rgb=rgb,old=enlarged,new=high,points=points,alpha=after.alpha)
-        report["detail_laplacian_variance"]=details(output/"hd-details.jpg",rgb,enlarged,high,points,after.alpha)
+        report["detail_laplacian_variance"]=details(output/"hd-details.jpg",rgb,enlarged,high,points,after.alpha,prior=prior)
         if rendered:
             sheet(output/"old-sleeves.jpg",list(rendered.values()),("Source","Garment","V6","V7"))
         report["hd"]={"size":[w,h],"face_alpha":after.face_alpha,"legacy_input":[576,320]}
+        if prior is not None:
+            xy = points[11:13,:2] * np.float32((w,h))
+            mid = xy.mean(0)
+            span = np.linalg.norm(xy[0]-xy[1])
+            y,x = np.ogrid[:h,:w]
+            lower_torso = (y >= mid[1]+1.38*span) & (np.abs(x-mid[0]) <= .57*span)
+            def cobalt(image):
+                r,g,b=image.astype(np.int16).transpose(2,0,1)
+                return (b-r >= 48) & (b-g >= 26)
+            source_strip = lower_torso & cobalt(rgb)
+            report["hd"]["source_blue_hem_pixels"] = {
+                "v70a":int((source_strip & cobalt(prior)).sum()),
+                "v70a1":int((source_strip & cobalt(high)).sum())}
 
         desk=desk_capture(rgb,points)
         if desk is None:
@@ -190,11 +215,12 @@ def evaluate(output, clip, only=None, with_hd=False):
             raise RuntimeError("Desktop crop had insufficient torso depth")
         crop,crop_points=desk
         key=renderer.make(crop,parser(crop),crop_points,90210,2)
+        scene, _, _=renderer.net.hybrid.scene_canvas(condition, (576,384))
         report["desk"]={**body_context(crop_points,crop.shape[1],crop.shape[0]),"face_alpha":key.face_alpha,
                         "bottom_anchor":condition["bottom_anchor"],"bottom_alpha_pixels":int((key.alpha[-1] > .2).sum()),
                         "keyframe_ms":key.elapsed_ms}
-        sheet(output/"desktop-chest-up.jpg",[("Elbows cropped",(crop,condition["conditioned_rgb"],composite(crop,key)))],
-              ("Input","Conditioning","V7 keyframe"))
+        sheet(output/"desktop-chest-up.jpg",[("Elbows cropped",(crop,scene,composite(crop,key)))],
+              ("Input","Conditioning canvas","V7.0-A.1 keyframe"))
         write_json(output/"model-quality.json",report)
         print("HD/Desktop",report["hd"],report["desk"],flush=True)
     finally:
@@ -207,5 +233,7 @@ if __name__=="__main__":
     ap.add_argument("--clip",type=Path,default=Path(".cache/v60/local-serving/half-body-flow-720p.y4m"))
     ap.add_argument("--only",type=int,nargs="+",choices=range(1,19),help="Refresh selected dev cases")
     ap.add_argument("--with-hd",action="store_true",help="Include camera-resolution and desktop checks with --only")
+    ap.add_argument("--hd-reference",type=Path,help="Reuse the pinned public fixture and V6 render")
+    ap.add_argument("--camera-only",action="store_true",help="Refresh only the HD and desktop comparisons")
     args=ap.parse_args()
-    evaluate(args.output,args.clip,args.only,args.with_hd)
+    evaluate(args.output,args.clip,args.only,args.with_hd,args.hd_reference,args.camera_only)

@@ -46,6 +46,9 @@ class Keyframe:
     sample_ms: float | None = None
     premultiplied_rgba: np.ndarray = field(init=False, repr=False)
     support: tuple[int, int, int, int] = field(init=False, repr=False)
+    frame_shape: tuple[int, int] = field(init=False, repr=False)
+    storage_origin: tuple[int, int] = field(default=(0, 0), init=False, repr=False)
+    cropped_storage: bool = field(default=False, init=False, repr=False)
     tracking_alpha16: np.ndarray | None = field(default=None, init=False, repr=False)
     articulation: object = field(default=None, init=False, repr=False)
     sleeve_fallback: bool = field(default=False, init=False)
@@ -58,17 +61,31 @@ class Keyframe:
                                    np.concatenate((self.premultiplied, self.alpha[..., None]), axis=2))
         self.premultiplied = self.premultiplied_rgba[..., :3]
         self.alpha = self.premultiplied_rgba[..., 3]
+        self.frame_shape = self.alpha.shape
         if bounds is None:
             x, y, width, height = cv2.boundingRect(cv2.compare(self.alpha, 0., cv2.CMP_GT))
             bounds = (x, y, x + width, y + height)
         self.support = bounds
 
-    def compact_for_tracking(self, background=None, *, alpha16=False):
+    def compact_for_tracking(self, background=None, *, alpha16=False, crop=False):
+        if self.premultiplied_rgba.dtype == np.uint8:
+            return self
+        x0, y0, x1, y1 = self.support
+        if crop:
+            region = np.s_[y0:y1, x0:x1]
+            self.premultiplied_rgba = self.premultiplied_rgba[region]
+            self.premultiplied = self.premultiplied[region]
+            self.alpha = self.alpha[region]
+            self.storage_origin = (x0, y0)
+            self.cropped_storage = True
+            if background is not None:
+                background = background[region]
         if alpha16:
-            x0, y0, x1, y1 = self.support
-            self.tracking_alpha16 = np.rint(self.alpha[y0:y1, x0:x1] * 65535.).astype(np.uint16)
-        packed = cv2.convertScaleAbs(self.premultiplied_rgba, alpha=255.)
-        if not alpha16 and background is not None:
+            coverage = self.alpha if crop else self.alpha[y0:y1, x0:x1]
+            self.tracking_alpha16 = np.rint(coverage * 65535.).astype(np.uint16)
+        pixels = self.premultiplied_rgba
+        packed = cv2.convertScaleAbs(pixels, alpha=255.) if pixels.size else np.empty(pixels.shape, np.uint8)
+        if packed.size and not alpha16 and background is not None:
             # Keep the visible color stable over the captured background
             # when coverage and premultiplied RGB round to byte values.
             adjustment = (packed[..., 3].astype(np.float32) / 255. - self.alpha)[..., None]
@@ -77,13 +94,17 @@ class Keyframe:
         self.premultiplied_rgba = packed
         self.premultiplied = packed[..., :3]
         self.alpha = packed[..., 3]
-        if not alpha16:
+        if packed.size and not alpha16:
             x, y, width, height = cv2.boundingRect(self.alpha)
+            x += self.storage_origin[0]
+            y += self.storage_origin[1]
             self.support = x, y, x + width, y + height
         return self
 
     def affine_layer(self, transform, size):
-        layer = cv2.warpAffine(self.premultiplied_rgba, transform, size)
+        local = transform.copy()
+        local[:, 2] += local[:, :2] @ self.storage_origin
+        layer = cv2.warpAffine(self.premultiplied_rgba, local, size)
         if self.tracking_alpha16 is not None and self.tracking_alpha16.size:
             local = transform.copy()
             local[:, 2] += local[:, :2] @ self.support[:2]
@@ -91,11 +112,25 @@ class Keyframe:
             cv2.insertChannel(cv2.convertScaleAbs(coverage, alpha=1. / 257.), layer, 3)
         return layer
 
-    def remap_layer(self, source_x, source_y):
-        layer = cv2.remap(self.premultiplied_rgba, source_x, source_y, cv2.INTER_LINEAR)
+    def remap_layer(self, source_x, source_y=None, *, local=False):
+        if self.cropped_storage:
+            if not local and source_y is None:
+                source_x = cv2.subtract(source_x, (*self.storage_origin, 0, 0))
+            elif not local:
+                ox, oy = self.storage_origin
+                source_x, source_y = source_x - ox, source_y - oy
+            fixed, fractions = cv2.convertMaps(source_x, source_y, cv2.CV_16SC2)
+            layer = cv2.remap(self.premultiplied_rgba, fixed, fractions, cv2.INTER_LINEAR)
+        else:
+            layer = cv2.remap(self.premultiplied_rgba, source_x, source_y, cv2.INTER_LINEAR)
         if self.tracking_alpha16 is not None and self.tracking_alpha16.size:
-            x0, y0, _, _ = self.support
-            coverage = cv2.remap(self.tracking_alpha16, source_x - x0, source_y - y0, cv2.INTER_LINEAR)
+            if self.cropped_storage:
+                coverage = cv2.remap(self.tracking_alpha16, fixed, fractions, cv2.INTER_LINEAR)
+            else:
+                x0, y0, _, _ = self.support
+                if source_y is None:
+                    source_x, source_y = cv2.split(source_x)
+                coverage = cv2.remap(self.tracking_alpha16, source_x - x0, source_y - y0, cv2.INTER_LINEAR)
             cv2.insertChannel(cv2.convertScaleAbs(coverage, alpha=1. / 257.), layer, 3)
         return layer
 
@@ -381,7 +416,7 @@ def map_coordinates(width, height):
 
 @lru_cache(maxsize=2)
 def coordinate_vectors(width, height):
-    return cv2.merge(map_coordinates(width,height))
+    return cv2.merge(map_coordinates(width, height))
 
 
 def parse_thumbnail(pixels):
@@ -408,20 +443,14 @@ class ParseSnapshot:
     fallback_pose: np.ndarray | None = None
 
 
-@lru_cache(maxsize=8)
-def mask_resize_grid(width, height, source_width, source_height):
-    xx, yy = map_coordinates(width, height)
-    return ((xx + .5) * (source_width / width) - .5,
-            (yy + .5) * (source_height / height) - .5)
-
-
 def resize_mask(mask, width, height, bounds=None):
     if bounds is None:
         return cv2.resize(mask, (width, height), interpolation=cv2.INTER_LINEAR)
     left, top, right, bottom = bounds
-    region = np.s_[top:bottom, left:right]
-    xx, yy = mask_resize_grid(width, height, mask.shape[1], mask.shape[0])
-    return cv2.remap(mask, xx[region], yy[region], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    xx, yy = map_coordinates(right - left, bottom - top)
+    mx = (xx + (left + .5)) * (mask.shape[1] / width) - .5
+    my = (yy + (top + .5)) * (mask.shape[0] / height) - .5
+    return cv2.remap(mask, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
 class NativeParseSession:
@@ -457,7 +486,7 @@ class NativeParseSession:
         """Make the first accepted frame eligible for a keyframe immediately."""
         now = perf_counter()
         self.input_shape = pixels.shape[:2]
-        if cached is None:
+        if cached is None or cached.shape != self.input_shape:
             cached = await asyncio.to_thread(self._parse, pixels, now)
         self.latest = cached
         self.last_result = perf_counter()
@@ -489,12 +518,12 @@ class NativeParseSession:
             return snapshot.maps
         return self.align_channels(snapshot.maps.transpose(1, 2, 0), displacement).transpose(2, 0, 1)
 
-    def tracking_masks(self, snapshot, pixels, bounds=None, *, flow=None, reuse_threshold=1.5):
+    def tracking_masks(self, snapshot, pixels, bounds=None, *, flow=None, reuse_threshold=1.5, frame_size=None):
+        width, height = frame_size or pixels.shape[:2][::-1]
         displacement = self.displacement(snapshot, pixels, flow=flow, reuse_threshold=reuse_threshold)
         if displacement is None:
             protection = snapshot.static_protection
-            if protection.shape != pixels.shape[:2]:
-                height, width = pixels.shape[:2]
+            if protection.shape != (height, width):
                 protection = resize_mask(protection,width,height,bounds)
                 protection[protection >= .95] = 1.
             elif bounds is not None:
@@ -502,7 +531,6 @@ class NativeParseSession:
                 protection = protection[top:bottom, left:right]
             return protection, snapshot.maps[2]
         masks = self.align_channels(snapshot.masks, displacement)
-        height, width = pixels.shape[:2]
         protection = resize_mask(masks[..., 0], width, height, bounds)
         # Keep the opaque part of the warped identity mask opaque.
         protection[protection >= .95] = 1.
@@ -903,21 +931,10 @@ class KeyframeRenderer:
         region = np.s_[top:bottom, left:right]
         old_crop = case["old_maps"][region].transpose(2, 0, 1)
         new_parse = self.semantic_parser(edited)
-        sleeve_fallback = False
+        new_maps = sized_maps(new_parse, (right-left, bottom-top))
         if self.experience_v70:
-            from training.experience_v70 import garment_finish, retained_sleeve
-            new_maps = sized_maps(new_parse, (right-left, bottom-top))
-            if retained_sleeve(new_maps, case["sleeve_erasure"]):
-                # Discard a failed gray-conditioned sleeve. One maskless
-                # retry keeps this failure from becoming a new gray artifact.
-                unmasked = {**case,"conditioned_rgb":case["official_rgb"]}
-                began = perf_counter()
-                edited = self.net.generate_hybrid(unmasked, seed, steps, cancelled=cancelled)
-                sample_ms += (perf_counter()-began)*1000
-                new_parse = self.semantic_parser(edited)
-                new_maps = sized_maps(new_parse, (right-left, bottom-top))
-                sleeve_fallback = True
-        target_cloth = sized_maps(new_parse, (right-left, bottom-top))[..., 4] >= .35
+            from training.experience_v70 import garment_finish
+        target_cloth = new_maps[..., 4] >= .35
         edit_mask = case["mask"] | (cv2.dilate(target_cloth.astype(np.uint8), np.ones((5, 5), np.uint8)) != 0)
         protection = None
         if self.experience_v70:
@@ -928,7 +945,7 @@ class KeyframeRenderer:
                                            background_max_edge=256 if self.experience_v70 else None)
         if self.experience_v70:
             color = garment_finish(rgb[region], color, patch, case["old_maps"][region], new_maps,
-                                   case["exclusion"], bottom_visible=case["bottom_anchor"])
+                                   case["exclusion"], bottom_visible=case["bottom_anchor"], points=case["roi_landmarks"])
             patch *= protection
         alpha = np.zeros(rgb.shape[:2], np.float32)
         rgba = np.zeros(rgb.shape, np.float32)
@@ -942,7 +959,6 @@ class KeyframeRenderer:
             key.articulation = SleeveGrid.from_keyframe(key.support, points, (rgb.shape[1], rgb.shape[0]),
                                                         new_maps[...,4], options["target_sleeve"],
                                                         cloth_origin=(left, top))
-            key.sleeve_fallback = sleeve_fallback
         return key
 
     def make_agnostic(self, rgb, parse, points, seed, sequence, start, *, garment=None, cancelled=None):
@@ -997,7 +1013,7 @@ class LiveMirror:
         self.current = Keyframe(small_gray(rgb), premultiplied, alpha, sequence, 0., perf_counter(), generated=False,
                                 points_k=points.copy() if points is not None else None)
         if self.pipelined:
-            self.current.compact_for_tracking(rgb, alpha16=self.tracking_alpha16)
+            self.current.compact_for_tracking(rgb, alpha16=self.tracking_alpha16, crop=self.experience_v70)
 
     def update_pose(self, points, size):
         if points is None:
@@ -1014,16 +1030,16 @@ class LiveMirror:
             new[visible, :2] = old[visible, :2] + weight[visible, None] * (new[visible, :2] - old[visible, :2])
         self.points = current
 
-    def submit(self, rgb, parse, points, sequence, *, gray=None, native=None):
+    def submit(self, rgb, parse, points, sequence, *, gray=None, native=None, frame_size=None, allow_keyframe=True):
         start = perf_counter()
-        h, w = rgb.shape[:2]
+        w, h = frame_size or rgb.shape[:2][::-1]
         self.update_pose(points, (w, h))
-        if self.current is not None and self.current.alpha.shape != rgb.shape[:2]:
+        if self.current is not None and self.current.frame_shape != (h, w):
             self.previous = self.current = None
         if self.task is not None and self.task.done():
             try:
                 newest = self.task.result()
-                if newest.alpha.shape == rgb.shape[:2]:
+                if newest.frame_shape == (h, w):
                     newest.queued_at = self.last_request
                     self.previous, self.current = self.current, newest
                     self.fade_frames = 0
@@ -1036,7 +1052,8 @@ class LiveMirror:
                 self.last_error = str(error)
             finally:
                 self.task = None
-        if points is None or not self.renderer.ready() or self.task is not None or start - self.last_request < self.min_interval:
+        if (not allow_keyframe or points is None or not self.renderer.ready()
+                or self.task is not None or start - self.last_request < self.min_interval):
             return
         if self.garment is not None or self.experience_v70:
             framing = body_context(points, w, h)
@@ -1062,7 +1079,9 @@ class LiveMirror:
                 maps = parser.aligned_maps(snapshot, frame, flow=flow)
             key = self.renderer.make(frame, maps, captured_pose, self.seed, sequence,
                                      garment=self.garment, cancelled=self.cancel_keyframe.is_set)
-            return key.compact_for_tracking(frame, alpha16=self.tracking_alpha16) if self.pipelined else key
+            if self.pipelined or self.experience_v70:
+                key.compact_for_tracking(frame, alpha16=self.tracking_alpha16, crop=self.experience_v70)
+            return key
         self.task = asyncio.get_running_loop().run_in_executor(self.renderer.executor, capture)
 
     def flow_worker(self, name):
@@ -1126,32 +1145,27 @@ class LiveMirror:
             layer = key.affine_layer(cropped, size)
             return layer, (x0, y0, x1, y1)
 
-        xx, yy = map_coordinates(width, height)
-        region = np.s_[y0:y1, x0:x1]
-        if flow is None:
-            mx, my = xx[region], yy[region]
-        elif self.fast_tracking:
-            # OpenCV resize uses pixel centers. Sampling the destination ROI
-            # with the full-frame scale preserves motion magnitude and origin.
-            moved = cv2.remap(flow, (xx[region] + .5) * thumb_scale[0] - .5,
-                              (yy[region] + .5) * thumb_scale[1] - .5, cv2.INTER_LINEAR,
-                              borderMode=cv2.BORDER_REPLICATE)
-            mx = xx[region] + moved[..., 0] / thumb_scale[0]
-            my = yy[region] + moved[..., 1] / thumb_scale[1]
-        else:
-            moved = cv2.resize(flow, (width, height), interpolation=cv2.INTER_LINEAR)[region]
-            mx = xx[region] + moved[..., 0] / thumb_scale[0]
-            my = yy[region] + moved[..., 1] / thumb_scale[1]
         # Compose the inverse maps and resample RGBA once to retain fine texture.
         inverse = cv2.invertAffineTransform(transform).astype(np.float32)
+        roi_inverse = inverse.copy()
+        roi_inverse[:, 2] += inverse[:, :2] @ (x0, y0) - np.float32(key.storage_origin)
+        vectors = coordinate_vectors(*size)
+        if flow is not None:
+            xx, yy = map_coordinates(*size)
+            if self.fast_tracking:
+                # Preserve the full-frame pixel-center scale in this patch.
+                moved = cv2.remap(flow, (xx + (x0 + .5)) * thumb_scale[0] - .5,
+                                  (yy + (y0 + .5)) * thumb_scale[1] - .5, cv2.INTER_LINEAR,
+                                  borderMode=cv2.BORDER_REPLICATE)
+            else:
+                moved = cv2.resize(flow, (width, height), interpolation=cv2.INTER_LINEAR)[y0:y1, x0:x1]
+            vectors = cv2.merge((xx + moved[..., 0] / thumb_scale[0], yy + moved[..., 1] / thumb_scale[1]))
+        maps = cv2.transform(vectors, roi_inverse)
         if bones:
             grid = key.articulation.inverse_grid((x0, y0, x1, y1), inverse, bones)
             delta = cv2.resize(grid, size, interpolation=cv2.INTER_LINEAR)
-            vectors = coordinate_vectors(width,height)[region] if flow is None else cv2.merge((mx,my))
-            maps = cv2.transform(vectors,inverse)
-            maps = cv2.add(maps,delta[...,:2])
-            rgba = (cv2.remap(key.premultiplied_rgba,maps,None,cv2.INTER_LINEAR)
-                    if key.tracking_alpha16 is None else key.remap_layer(maps[...,0],maps[...,1]))
+            np.add(maps, delta[..., :2], out=maps)
+            rgba = key.remap_layer(maps, local=True)
             # Remove the old sleeve footprint where that bone moved away.
             opacity = delta[...,2]
             if rgba.dtype == np.uint8:
@@ -1160,14 +1174,12 @@ class LiveMirror:
             else:
                 rgba *= opacity[...,None]
         else:
-            source_x = inverse[0, 0] * mx + inverse[0, 1] * my + inverse[0, 2]
-            source_y = inverse[1, 0] * mx + inverse[1, 1] * my + inverse[1, 2]
-            rgba = key.remap_layer(source_x, source_y)
+            rgba = key.remap_layer(maps, local=True)
         return rgba, (x0, y0, x1, y1)
 
     def prepare_render(self, shape, points):
         key = self.current
-        if key is None or key.alpha.shape != shape:
+        if key is None or key.frame_shape != shape:
             return None
         previous, blend, opacity = self.previous, 1., 1.
         if self.fade_frames < self.fade_length:
@@ -1186,18 +1198,19 @@ class LiveMirror:
         pose = self.points if self.points is not None else points
         return TrackingFrame(key, previous, blend, opacity, pose, self.pipelined and self.task is not None)
 
-    def render(self, rgb, parse, points=None, *, gray=None, compact=False, native=None):
+    def render(self, rgb, parse, points=None, *, gray=None, compact=False, native=None, frame_size=None):
         self.last_tracking_stages = None
-        job = self.prepare_render(rgb.shape[:2], points)
+        job = self.prepare_render(frame_size[::-1] if frame_size else rgb.shape[:2], points)
         if job is None:
             return None
-        patch, elapsed, stages = self.render_frame(job, rgb, parse, points, gray=gray, compact=compact, native=native)
+        patch, elapsed, stages = self.render_frame(job, rgb, parse, points, gray=gray, compact=compact, native=native,
+                                                   frame_size=frame_size)
         self.last_tracking_stages = stages
         return patch, elapsed
 
-    def render_frame(self, job, rgb, parse, points, *, gray=None, compact=False, native=None):
+    def render_frame(self, job, rgb, parse, points, *, gray=None, compact=False, native=None, frame_size=None):
         start = perf_counter()
-        h, w = rgb.shape[:2]
+        w, h = frame_size or rgb.shape[:2][::-1]
         if gray is None:
             gray = small_gray(rgb)
         layer, (x0, y0, x1, y1) = self.warp(job.key, gray, w, h, job.live_pose, one_way=job.refreshing)
@@ -1223,6 +1236,7 @@ class LiveMirror:
             parser, snapshot = native
             flow = self.flow_worker("parse") if self.pipelined else None
             protected, skin = parser.tracking_masks(snapshot, rgb, bounds, flow=flow,
+                                                     frame_size=(w, h),
                                                      reuse_threshold=2.5 if self.pipelined else 1.5)
             arms = forearm_keepout(skin, points, w, h, skin_only=True, bounds=bounds)
         else:

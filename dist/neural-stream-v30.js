@@ -10,13 +10,14 @@ const MAX_PREPARED_AGE_MS = 180;
 const MAX_QUEUED_PAINTS = 4;
 const MAX_PATCH_AGE_MS = 320;
 const MAX_QUEUED_PAINT_AGE_MS = MAX_PATCH_AGE_MS;
+const HD_CAPTURE_INTERVAL_MS = 320;
 
 export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   const semantic = ["v31", "v41", "v43", "v50", "v51", "v60"].includes(document.body.dataset.neuralVersion);
   const version = semantic ? 4 : 3;
 
   const view = (overlay || stage).getContext("2d");
-  const workerUrl = new URL("./neural-capture-worker-v30.js?v=70a", import.meta.url);
+  const workerUrl = new URL("./neural-capture-worker-v30.js?v=70a1", import.meta.url);
   const workerInit = {init: true, semantic, nativeSemantic: document.body.dataset.semanticEngine !== "browser"};
   const traceEnabled = new URLSearchParams(location.search).get("switchTrace") === "1";
   let stream, capture, latest, ready, mirror, status, id = 0;
@@ -26,6 +27,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
   let activeGarment = null;
   let cameraSession = null;
   let awaitingKeyframe = false, lastSubmit = -Infinity;
+  let lastHD = -Infinity;
   let inFlightLimit = MAX_IN_FLIGHT, captureSlots = 1;
   let painted = 0;
   let overlayActive = false;
@@ -120,7 +122,7 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     trace("connect");
     activeGarment = garmentId;
     awaitingKeyframe = photoreal;
-    lastSubmit = -Infinity;
+    lastSubmit = lastHD = -Infinity;
     const socket = new WebSocket(target, protocol);
     stream = socket;
     socket.binaryType = "arraybuffer";
@@ -312,10 +314,13 @@ export function createNeuralStreamV30(stage, onStatus, onFrame, overlay) {
     }
     const worker = capture;
     const socket = stream;
-    const job = {id: ++id, width, height, mirror: mirrored, sent: now, hd: offeredHD};
+    const trackOnly = offeredHD && now - lastHD < HD_CAPTURE_INTERVAL_MS;
+    if (offeredHD && !trackOnly) lastHD = now;
+    const job = {id: ++id, width, height, mirror: mirrored, sent: now, hd: offeredHD && !trackOnly, trackOnly};
     preparing++;
-    const bitmap = offeredHD && actualHD ? createImageBitmap(video) :
-      createImageBitmap(video, {resizeWidth: width, resizeHeight: height, resizeQuality: offeredHD ? "high" : "low"});
+    const [sampleWidth, sampleHeight] = trackOnly ? (landscape ? [320, 180] : [180, 320]) : [width, height];
+    const bitmap = job.hd && actualHD ? createImageBitmap(video) :
+      createImageBitmap(video, {resizeWidth: sampleWidth, resizeHeight: sampleHeight, resizeQuality: job.hd ? "high" : "low"});
     bitmap.then(bitmap => {
       if (worker !== capture || socket !== stream) {
         bitmap.close();

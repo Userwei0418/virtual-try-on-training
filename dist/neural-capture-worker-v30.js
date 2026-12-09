@@ -125,6 +125,19 @@ function drawCrop(canvas, context, bitmap, fullWidth, mirror, x, y, w, h, outW, 
   context.drawImage(bitmap, mirror ? fullWidth - x - w : x, y, w, h, 0, 0, outW, outH);
 }
 
+function copyRGB(rgba, rgb, width, height, flip = false) {
+  let to = 0;
+  for (let row = 0; row < height; row++) {
+    let from = (row * width + (flip ? width - 1 : 0)) * 4;
+    for (let column = 0; column < width; column++) {
+      rgb[to++] = rgba[from];
+      rgb[to++] = rgba[from + 1];
+      rgb[to++] = rgba[from + 2];
+      from += flip ? -4 : 4;
+    }
+  }
+}
+
 async function captureHD({id, bitmap, sent, width, height, mirror}) {
   try {
     if (mirrorMode !== mirror) roiWindow = undefined;
@@ -139,24 +152,22 @@ async function captureHD({id, bitmap, sent, width, height, mirror}) {
     const rw = right - left, rh = bottom - top;
     const full = rw === width && rh === height;
     drawCrop(roiImage, roiContext, bitmap, width, mirror, left, top, rw, rh, rw, rh);
-    const scene = full ? null : (() => {
-      drawCrop(sceneImage, sceneContext, bitmap, width, mirror, 0, 0, width, height,
-        width >= height ? 160 : 90, width >= height ? 90 : 160);
-      return sceneImage.convertToBlob({type: "image/jpeg", quality: .70});
-    })();
-    let image = await roiImage.convertToBlob({type: "image/jpeg", quality: .94});
-    const background = await scene;
-    const contextBytes = background?.size ?? 0;
-    if (image.size + contextBytes + 568 > 665600) {
-      image = await roiImage.convertToBlob({type: "image/jpeg", quality: .84});
+    let background;
+    if (!full) {
+      const [sw, sh] = width >= height ? [160, 90] : [90, 160];
+      drawCrop(sceneImage, sceneContext, bitmap, width, mirror, 0, 0, width, height, sw, sh);
+      background = new Uint8Array(sw * sh * 3);
+      copyRGB(sceneContext.getImageData(0, 0, sw, sh).data, background, sw, sh);
     }
+    const image = await roiImage.convertToBlob({type: "image/jpeg", quality: .94});
+    const contextBytes = background?.byteLength ?? 0;
     const header = 24 + 33 * 16;
     const packet = new ArrayBuffer(header + 16 + image.size + contextBytes);
     if (packet.byteLength > 665600) throw new Error("HD frame exceeds loopback packet limit");
     const meta = new DataView(packet);
     meta.setUint32(0, 0x56544f4e);
     meta.setUint8(4, 4);
-    meta.setUint8(5, 2);
+    meta.setUint8(5, 6);
     meta.setUint16(6, width, true);
     meta.setUint16(8, height, true);
     meta.setUint32(12, id, true);
@@ -170,7 +181,7 @@ async function captureHD({id, bitmap, sent, width, height, mirror}) {
     meta.setUint32(header + 12, contextBytes, true);
     const payload = new Uint8Array(packet, header + 16);
     payload.set(new Uint8Array(await image.arrayBuffer()));
-    if (background) payload.set(new Uint8Array(await background.arrayBuffer()), image.size);
+    if (background) payload.set(background, image.size);
     self.postMessage({id, packet, capturePath: "hd-roi-jpeg"}, [packet]);
   } catch (error) {
     self.postMessage({id, error: error.message});
@@ -225,43 +236,44 @@ async function frameBytes(bitmap, width, height, sent) {
 
 async function capture(data, readback) {
   const {id, bitmap, sent, width, height, mirror} = data;
+  const trackOnly = Boolean(data.trackOnly);
+  const sampleWidth = bitmap.width;
+  const sampleHeight = bitmap.height;
   let copied;
   try {
-    if (source.width !== width || source.height !== height) {
-      source.width = width;
-      source.height = height;
+    if (!trackOnly && (source.width !== width || source.height !== height)) {
       previous = latest = newestParse = undefined;
     }
     const drawSource = () => {
-      sourceContext.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? width : 0, 0);
-      sourceContext.drawImage(bitmap, 0, 0, width, height);
+      drawCrop(source, sourceContext, bitmap, sampleWidth, mirror, 0, 0,
+        sampleWidth, sampleHeight, sampleWidth, sampleHeight);
     };
     const sourceNeeded = !byteCopy || mirrorMode !== mirror || sent - lastPoseAt >= interval
-      || (segmenter && sent - lastParseAt >= interval);
+      || (!trackOnly && segmenter && sent - lastParseAt >= interval);
     if (sourceNeeded) drawSource();
     updatePose(sent, mirror);
-    updateParse(sent);
+    if (!trackOnly) updateParse(sent);
     const points = framePoints(sent);
     const canUsePose = points && points[11][3] >= .35 && points[12][3] >= .35;
     copied = await readback;
-    if (!canUsePose && modelVersion === 3) {
+    if (!trackOnly && !canUsePose && modelVersion === 3) {
       self.postMessage({id, acquiringPose: true});
       return;
     }
-    if (segmenter && !newestParse) {
+    if (!trackOnly && segmenter && !newestParse) {
       self.postMessage({id, acquiringParse: true});
       return;
     }
     if (!copied && !sourceNeeded) drawSource();
-    const rgba = copied ?? sourceContext.getImageData(0, 0, width, height).data;
+    const rgba = copied ?? sourceContext.getImageData(0, 0, sampleWidth, sampleHeight).data;
     const pixelOffset = 24 + 33 * 16;
-    const rgbLength = width * height * 3;
-    const parseLength = newestParse?.byteLength ?? 0;
+    const rgbLength = sampleWidth * sampleHeight * 3;
+    const parseLength = trackOnly ? 0 : (newestParse?.byteLength ?? 0);
     const packet = new ArrayBuffer(pixelOffset + rgbLength + parseLength);
     const meta = new DataView(packet);
     meta.setUint32(0, 0x56544f4e);
-    meta.setUint8(4, modelVersion);
-    meta.setUint8(5, segmenter ? 1 : 0);
+    meta.setUint8(4, trackOnly ? 4 : modelVersion);
+    meta.setUint8(5, trackOnly ? 4 : (segmenter ? 1 : 0));
     meta.setUint16(6, width, true);
     meta.setUint16(8, height, true);
     meta.setUint32(12, id, true);
@@ -271,19 +283,10 @@ async function capture(data, readback) {
       for (let j = 0; j < 4; j++) pose[i * 4 + j] = Number.isFinite(point[j]) ? clip(point[j], -9, 9) : 0;
     });
     const rgb = new Uint8Array(packet, pixelOffset, rgbLength);
-    const flip = Boolean(copied) && mirror;
-    let to = 0;
-    for (let row = 0; row < height; row++) {
-      let from = (row * width + (flip ? width - 1 : 0)) * 4;
-      for (let column = 0; column < width; column++) {
-        rgb[to++] = rgba[from];
-        rgb[to++] = rgba[from + 1];
-        rgb[to++] = rgba[from + 2];
-        from += flip ? -4 : 4;
-      }
-    }
+    copyRGB(rgba, rgb, sampleWidth, sampleHeight, Boolean(copied) && mirror);
     if (parseLength) new Uint8Array(packet, pixelOffset + rgbLength).set(newestParse);
-    self.postMessage({id, packet, capturePath: copied ? "webcodecs" : "canvas"}, [packet]);
+    const path = copied ? "webcodecs" : "canvas";
+    self.postMessage({id, packet, capturePath: trackOnly ? "raw-track-" + path : path}, [packet]);
   } catch (error) {
     self.postMessage({id, error: error.message});
   } finally {
@@ -296,7 +299,7 @@ self.onmessage = ({data}) => {
   if (data.init) init(data.semantic, data.nativeSemantic).catch(error => self.postMessage({error: error.message}));
   else if (data.hd) captures = captures.then(() => captureHD(data));
   else {
-    const readback = frameBytes(data.bitmap, data.width, data.height, data.sent);
+    const readback = frameBytes(data.bitmap, data.bitmap.width, data.bitmap.height, data.sent);
     // Prepare pixels while the previous frame finishes, but feed PoseLandmarker in timestamp order.
     captures = captures.then(() => capture(data, readback));
   }

@@ -90,7 +90,7 @@ def metrics(base):
 def report_frame(packet):
     _, _, flags, width, height, sequence, _ = REQUEST.unpack_from(packet)
     rgb = (decode_request(packet, LIVEMIRROR_HD_PROTO)[4].tobytes()
-           if flags == 2 else packet[PIXELS:PIXELS+width*height*3])
+           if flags in (2, 4, 6) else packet[PIXELS:PIXELS+width*height*3])
     return {"frame_id": sequence, "size": [width, height],
             "rgb_sha256": sha256(rgb).hexdigest(), "packet_bytes": len(packet),
             "conditioning_sha256": sha256(packet[REQUEST.size:]).hexdigest()}
@@ -107,10 +107,12 @@ async def direct_replay(args, packet, garment, origin):
     trace_id = uuid4().hex
     uri = args.engine.replace("http://", "ws://", 1) + f"/ws?garment_id={garment}&trace_id={trace_id}"
     magic, version, flags, width, height, _, _ = REQUEST.unpack_from(packet)
+    if flags == 4:
+        raise ValueError("Direct keyframe replay requires an HD capture packet")
     payload = packet[REQUEST.size:]
     counts = Counter()
     start = perf_counter()
-    protocol = LIVEMIRROR_HD_PROTO if flags == 2 else LIVEMIRROR_PROTO
+    protocol = LIVEMIRROR_HD_PROTO if flags in (2, 6) else LIVEMIRROR_PROTO
     async with connect(uri, origin=origin, subprotocols=[protocol], open_timeout=6) as socket:
         for seq in range(1, 1500):
             if perf_counter()-start > args.timeout:

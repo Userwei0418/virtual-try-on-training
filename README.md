@@ -77,8 +77,10 @@ curl -fsS http://127.0.0.1:8769/health
 
 在低外部换页干扰窗口下，纯 8 位 `single-yield4` 前台 Chrome 720p 实测显示 **29.85 / 29.0 FPS**、有效试衣更新 **28.54 / 25.8 FPS**（越过 24.0 FPS 目标），五次连续换衣稳定在 **4.25–4.68 秒**，旧衣帧、脸部 alpha 与淘汰帧均为 0。单轮复核期间因外部并行任务触发整机高换页（换入 1.39 GiB / 换出 2.22 GiB），采样受系统换页拉长至 7.12–8.61 秒，故暂保留 `--v613-test` 候选与全部真实回执供低负载切换或 V7.0 画质升级衔接。24 件留出服饰继续封存，41 项单元测试通过。 [V6.1.3 完整验收](artifacts_archive/v60/evaluations/v613-speed/release-decision.json) · [纯 8 位 single-yield4 实测](artifacts_archive/v60/evaluations/v613-speed/single-yield4.json) · [单轮换页复核回执](artifacts_archive/v60/evaluations/v613-release/release-decision.json) · [像素核验](artifacts_archive/v60/evaluations/v613-speed/tracking-coverage16-parity.json)
 
-## V7.0-A 本机高清试衣
+## V7.0-A.1 本机高清试衣
 
 [打开本机试衣镜](http://127.0.0.1:8768/?garments=preview)。默认快速配置使用原像素 720p ROI 和叠加画布、五段肩臂随动、局部旧袖擦除和桌面胸肩姿态，沿用本机单进程 Eager INT8。使用 `engine/run_local_tryon.sh --v6-fp16` 可恢复 V6，`--rollback` 可恢复旧快画布 Step-1250。
 
-前台 Chrome 的公开 Flow 回放确认输入和叠加层均为 1280×720，一次上传和一次样衣切换均成功，旧衣帧与脸部覆盖为 0。当前 M5 实测有效更新平均 7.62 FPS，上传和样衣切换分别耗时 70.68 秒和 62.55 秒。该版本供画质试穿，动态流畅度仍有明显缺口。[V7.0-A 规范](ALGORITHM_SPEC_V7_0_EXPERIENCE.md) · [验收回执](artifacts_archive/v70/evaluations/v70a/release.json)
+实时追踪直接发送 320×180 RGB，原生高清 ROI 只在首次连接及之后每 320 ms 抓拍。服务端仅用高清抓拍生成关键帧，跟踪使用局部 8 位图层并返回原生 720p 坐标。实时换衣每个关键帧只执行一次三步扩散。[体验规范](ALGORITHM_SPEC_V7_0_EXPERIENCE.md)
+
+正式端口的前台 Chrome 公开 720p 回放中，追帧 p50 从 148.4 ms 降至 64.5 ms。最终轮显示 29.46 FPS、有效试衣 8.19 FPS，最慢五秒分别为 28.2 和 1.2 FPS。首轮有效试衣为 13.72 FPS，最慢五秒 5.2 FPS。最终轮两次换衣均生成新衣，旧衣回闪、脸部 alpha 与主动淘汰帧均为 0。12 ms 和 24 FPS 目标仍未达到，桌面样片的白领和站姿样片的蓝色下摆也仍有残留。[发布回执](artifacts_archive/v70/evaluations/v70a1/release.json)

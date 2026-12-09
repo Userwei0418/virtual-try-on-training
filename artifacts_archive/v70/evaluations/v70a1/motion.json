@@ -1,0 +1,50 @@
+{
+  "setup": "90 frames, controlled HD elbow lift and return, same textured sleeve and ground-truth cuff marker",
+  "grid_p50_ms": 1.4485209248960018,
+  "vacated_upper_arm": {
+    "before": [
+      {
+        "frame": 23,
+        "pixels_gt_16": 3540,
+        "alpha_sum": 1677.5725490196078
+      },
+      {
+        "frame": 44,
+        "pixels_gt_16": 3972,
+        "alpha_sum": 1900.3607843137254
+      }
+    ],
+    "after": [
+      {
+        "frame": 23,
+        "pixels_gt_16": 2515,
+        "alpha_sum": 984.2588235294118
+      },
+      {
+        "frame": 44,
+        "pixels_gt_16": 707,
+        "alpha_sum": 189.77254901960785
+      }
+    ]
+  },
+  "p50_ms": {
+    "torso": 12.464895844459534,
+    "before": 15.507875010371208,
+    "articulated": 14.95314622297883
+  },
+  "p95_ms": {
+    "torso": 32.953189220279455,
+    "before": 46.79391668178139,
+    "articulated": 45.905195758678005
+  },
+  "cuff_error_px": {
+    "torso": 174.59561629954678,
+    "before": 4.049946750704454,
+    "articulated": 4.049946750704454
+  },
+  "missing_cuff_frames": {
+    "torso": 0,
+    "before": 0,
+    "articulated": 0
+  }
+}

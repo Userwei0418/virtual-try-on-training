@@ -236,24 +236,37 @@ def decode_request(packet, protocol=PROTO, *, copy_pixels=True):
     return w, h, frame_id, sent, pixels.copy() if copy_pixels else pixels, coords.copy() if coords is not None else None, parse
 
 
+def tracking_size(width, height):
+    return (320, 180) if width >= height else (180, 320)
+
+
 def decode_hd_request(packet):
     import cv2
 
     first_image = PIXELS + HD_ROI.size
-    if not first_image < len(packet) <= MAX_HD_BYTES:
+    if not PIXELS < len(packet) <= MAX_HD_BYTES:
         raise ValueError("Invalid HD packet size")
     magic, version, flags, w, h, frame_id, sent = REQUEST.unpack_from(packet)
-    if (magic != MAGIC or version != 4 or flags != 2 or not np.isfinite(sent)
+    if (magic != MAGIC or version != 4 or flags not in (2, 4, 6) or not np.isfinite(sent)
             or min(w,h) < 320 or max(w,h) > 1280 or w*h > 1280*720):
         raise ValueError("Invalid HD frame")
+    coords = np.frombuffer(packet,dtype="<f4",count=POSE_FLOATS,offset=REQUEST.size).reshape(33,4)
+    if not np.isfinite(coords).all() or np.abs(coords).max() > 9:
+        raise ValueError("Invalid HD pose")
+    points = coords.copy() if (coords[11:13,3] >= .35).all() else None
+    if flags == 4:
+        sw, sh = tracking_size(w, h)
+        if len(packet) != PIXELS + sw * sh * 3:
+            raise ValueError("Invalid raw tracking raster")
+        pixels = np.frombuffer(packet, dtype=np.uint8, offset=PIXELS).reshape(sh, sw, 3)
+        return w, h, frame_id, sent, pixels, points, None
+    if len(packet) <= first_image:
+        raise ValueError("Missing HD payload")
     left, top, rw, rh, jpeg_bytes, context_bytes = HD_ROI.unpack_from(packet, PIXELS)
     full = (left, top, rw, rh) == (0, 0, w, h)
     if (not rw or not rh or left+rw > w or top+rh > h or not jpeg_bytes
             or first_image+jpeg_bytes+context_bytes != len(packet) or full == bool(context_bytes)):
         raise ValueError("Invalid HD ROI")
-    coords = np.frombuffer(packet,dtype="<f4",count=POSE_FLOATS,offset=REQUEST.size).reshape(33,4)
-    if not np.isfinite(coords).all() or np.abs(coords).max() > 9:
-        raise ValueError("Invalid HD pose")
 
     def jpeg(offset, length, size):
         encoded = memoryview(packet)[offset:offset+length]
@@ -271,11 +284,23 @@ def decode_hd_request(packet):
     pixels = jpeg(first_image, jpeg_bytes, (rw,rh))
     if not full:
         context_size = (160,90) if w >= h else (90,160)
-        context = jpeg(first_image+jpeg_bytes,context_bytes,context_size)
+        if flags == 6:
+            if context_bytes != context_size[0] * context_size[1] * 3:
+                raise ValueError("Invalid raw HD context raster")
+            context = np.frombuffer(packet, dtype=np.uint8, offset=first_image+jpeg_bytes).reshape(*context_size[::-1], 3)
+        else:
+            context = jpeg(first_image+jpeg_bytes,context_bytes,context_size)
         native = cv2.resize(context,(w,h),interpolation=cv2.INTER_LINEAR)
         native[top:top+rh,left:left+rw] = pixels
         pixels = native
-    return w, h, frame_id, sent, pixels, coords.copy() if (coords[11:13,3] >= .35).all() else None, None
+    return w, h, frame_id, sent, pixels, points, None
+
+
+def decode_hd_capture(packet):
+    import cv2
+
+    frame = decode_hd_request(packet)
+    return frame, cv2.resize(frame[4], tracking_size(*frame[:2]), interpolation=cv2.INTER_AREA)
 
 
 PARSE_REUSE_SECONDS = 2.5
@@ -428,7 +453,8 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
         return {"ready": True, "device": getattr(keyframe_renderer, "device", "mps") if standalone else "mps", "dtype": "float16",
                 "model_version": live_version if standalone else ("v31" if engine.semantic else "v30"),
                 "shapes": sorted(SHAPES | ({(1280,720),(720,1280)} if experience_v70 else set())),
-                "hd_roi": bool(experience_v70), "conditioning": "semantic" if standalone else engine.condition_mode,
+                "hd_roi": bool(experience_v70), "hd_transport": "dual-rate-rgb-roi-jpeg" if experience_v70 else None,
+                "conditioning": "semantic" if standalone else engine.condition_mode,
                 "pretrained_feature_scales": None if standalone else engine.scales,
                 "student_sha256": None if standalone else engine.weights_sha256,
                 "lora_sha256": getattr(keyframe_renderer, "loaded_lora_sha256", None),
@@ -542,11 +568,15 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
             while True:
                 packet = await socket.receive_bytes()
                 begin = perf_counter()
+                hd_capture = hd and packet[5:6] in (b"\x02", b"\x06")
+                decode_ms = None
                 try:
-                    if hd:
-                        frame = await asyncio.to_thread(decode_hd_request, packet)
+                    if hd_capture:
+                        frame, preview = await asyncio.to_thread(decode_hd_capture, packet)
+                        decode_ms = (perf_counter()-begin)*1000
                     else:
                         frame = decode_request(packet, protocol, copy_pixels=not fast_mirror)
+                        preview = frame[4]
                 except ValueError:
                     await socket.close(code=1007)
                     return
@@ -555,19 +585,23 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     trace_progress.setdefault("socket_to_packet_ms", (begin-opened_at)*1000)
                     trace_progress.setdefault("first_frame_id", frame[2])
                     if hd:
-                        trace_progress["hd_frames"] = trace_progress.get("hd_frames", 0) + 1
+                        lane = "hd_frames" if hd_capture else "raw_track_frames"
+                        trace_progress[lane] = trace_progress.get(lane, 0) + 1
                         trace_progress["max_capture_packet_bytes"] = max(
                             len(packet), trace_progress.get("max_capture_packet_bytes", 0))
+                        if not hd_capture:
+                            trace_progress["raw_track_packet_bytes"] = len(packet)
                 if frame[2] <= last:
                     await socket.close(code=1008)
                     return
                 last = frame[2]
-                roi = HD_ROI.unpack_from(packet, PIXELS)[:4] if hd else None
-                if hd and traced:
+                if hd_capture and traced:
+                    roi = HD_ROI.unpack_from(packet, PIXELS)[:4]
                     trace_progress["cropped_hd_frames"] = trace_progress.get("cropped_hd_frames", 0) + (
                         roi != (0,0,frame[0],frame[1]))
                     trace_progress["last_hd_roi"] = roi
-                await pending.put((frame, begin, roi))
+                    trace_progress["max_hd_decode_ms"] = max(decode_ms, trace_progress.get("max_hd_decode_ms", 0.))
+                await pending.put((frame, begin, preview, hd_capture))
 
         recorded_key = traced_key = None
         first_received = first_pose = None
@@ -577,7 +611,7 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
         async def prepare_frame():
             nonlocal first_received, first_pose, first_native
             gray = None
-            frame, begin, roi = await pending.get()
+            frame, begin, preview, hd_capture = await pending.get()
             w, h, frame_id, sent, pixels, points, parse = frame
             native = None
             if parser is not None and parse is None:
@@ -586,18 +620,20 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     if first_native:
                         first_native = False
                         cached = recent_parse(app.state.recent_parses, cache_key, perf_counter()) if camera_session else None
-                        snapshot = await parser.bootstrap(pixels, cached)
+                        if cached is not None and cached.shape != preview.shape[:2]:
+                            cached = None
+                        snapshot = await parser.bootstrap(preview, cached)
                         if traced:
                             trace_progress["first_parse"] = "cached" if cached is not None else "fresh"
                     else:
-                        snapshot = parser.snapshot(pixels)
+                        snapshot = parser.snapshot(preview)
                     if snapshot is not None:
                         if camera_session:
                             remember_parse(app.state.recent_parses, cache_key, snapshot, perf_counter())
                         native = parser, snapshot
                         parse = snapshot.maps
                 else:
-                    parse = parser.submit(pixels)
+                    parse = parser.submit(preview)
             if points is None and parse is not None:
                 points = native[1].fallback_pose if native is not None else semantic_pose(parse)
             if traced:
@@ -616,31 +652,23 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     elif experience_v70 and crop["chest_up_supported"]:
                         trace_progress.setdefault("socket_to_chest_up_ms", (perf_counter()-opened_at)*1000)
             if mirror is not None and parse is not None:
-                gray = small_gray(pixels)
+                gray = small_gray(preview)
                 previous_task = mirror.task if traced else None
-                mirror.submit(pixels, parse, points, frame_id, gray=gray, native=native)
+                mirror.submit(pixels, parse, points, frame_id, gray=gray, native=native,
+                              frame_size=(w, h), allow_keyframe=not hd or hd_capture)
                 if traced and mirror.task is not None and mirror.task is not previous_task:
                     capture_hashes[frame_id] = digest(memoryview(pixels)).hexdigest()
                     trace_progress.setdefault("socket_to_queue_ms", (perf_counter()-opened_at)*1000)
                     trace_progress.setdefault("first_capture_id", frame_id)
                     if len(capture_hashes) > 8:
                         del capture_hashes[next(iter(capture_hashes))]
-            return (w, h, frame_id, sent, pixels, points, parse), begin, gray, native, roi
+            return (w, h, frame_id, sent, preview, points, parse), begin, gray, native
 
-        async def send_frame(frame, begin, key, tracked, stages, roi):
+        async def send_frame(frame, begin, key, tracked, stages):
             nonlocal recorded_key, traced_key
             w, h, frame_id, sent, pixels, points, parse = frame
             if tracked is not None:
                 (layer, x, y), model_ms = tracked
-                if roi is not None and layer.size:
-                    left, top, rw, rh = roi
-                    xmin, ymin = max(x, left), max(y, top)
-                    xmax = min(x+layer.shape[1],left+rw)
-                    ymax = min(y+layer.shape[0],top+rh)
-                    if xmin < xmax and ymin < ymax:
-                        layer, x, y = layer[ymin-y:ymax-y,xmin-x:xmax-x], xmin, ymin
-                    else:
-                        layer, x, y = layer[:0,:0], 0, 0
                 patch = bounded_patch_payload(layer, w, h, x, y)
                 method = 1 if key.generated else 2
                 if fast_mirror and stages is not None:
@@ -678,19 +706,20 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                     "socket_to_queue_ms": (key.queued_at-opened_at)*1000,
                     "queue_ms": max(0., queue_ms), "make_keyframe_ms": key.elapsed_ms,
                     "sample_ms": key.sample_ms, "face_alpha": key.face_alpha,
+                    "stored_rgba_bytes": key.premultiplied_rgba.nbytes,
                     "sleeve_fallback": key.sleeve_fallback,
                     "ready_to_reply_ms": (perf_counter()-key.ready_at)*1000})
 
         async def reply():
             while True:
-                frame, begin, gray, native, roi = await prepare_frame()
+                frame, begin, gray, native = await prepare_frame()
                 tracked = stages = key = None
                 if mirror is not None and mirror.current is not None and frame[6] is not None:
                     key = mirror.current
                     tracked = await asyncio.to_thread(mirror.render, frame[4], frame[6], frame[5],
-                                                      gray=gray, compact=True, native=native)
+                                                      gray=gray, compact=True, native=native, frame_size=frame[:2])
                     stages = mirror.last_tracking_stages
-                await send_frame(frame, begin, key, tracked, stages, roi)
+                await send_frame(frame, begin, key, tracked, stages)
 
         renders = set()
         if mirror is not None and pipelined_tracking:
@@ -701,25 +730,25 @@ def create_service(weights, origins=ORIGINS, keyframe_renderer=None, *, fast_tra
                 loop = asyncio.get_running_loop()
                 while True:
                     await slots.acquire()
-                    frame, begin, gray, native, roi = await prepare_frame()
-                    job = mirror.prepare_render(frame[4].shape[:2], frame[5]) if frame[6] is not None else None
+                    frame, begin, gray, native = await prepare_frame()
+                    job = mirror.prepare_render(frame[:2][::-1], frame[5]) if frame[6] is not None else None
                     task = None
                     if job is not None:
                         task = loop.run_in_executor(app.state.render_executor, partial(
                             mirror.render_frame, job, frame[4], frame[6], frame[5],
-                            gray=gray, compact=True, native=native))
+                            gray=gray, compact=True, native=native, frame_size=frame[:2]))
                         renders.add(task)
-                    ordered.put_nowait((frame, begin, job, task, roi))
+                    ordered.put_nowait((frame, begin, job, task))
 
             async def send_in_order():
                 while True:
-                    frame, begin, job, task, roi = await ordered.get()
+                    frame, begin, job, task = await ordered.get()
                     tracked = stages = None
                     if task is not None:
                         patch, elapsed, stages = await asyncio.shield(task)
                         tracked = (patch, elapsed)
                         renders.remove(task)
-                    await send_frame(frame, begin, job.key if job is not None else None, tracked, stages, roi)
+                    await send_frame(frame, begin, job.key if job is not None else None, tracked, stages)
                     slots.release()
 
             tasks = [asyncio.create_task(coro()) for coro in (receive, render_ahead, send_in_order)]
