@@ -940,18 +940,22 @@ class KeyframeRenderer:
         target_cloth = new_maps[..., 4] >= .35
         edit_mask = case["mask"] | (cv2.dilate(target_cloth.astype(np.uint8), np.ones((5, 5), np.uint8)) != 0)
         protection = None
+        exclusion = case["exclusion"]
         if self.experience_v70:
-            if case["virtual_extension"]:
-                edit_mask |= neckline_alpha_support(rgb[region], case["old_maps"][region], new_maps,
-                                                     case["roi_landmarks"], case["exclusion"])
             protection = keyframe_protection_v70(parse, case["identity"], new_maps, rgb.shape[:2], region)
+            if case["virtual_extension"]:
+                collar = neckline_alpha_support(rgb[region], case["old_maps"][region], new_maps,
+                                                case["roi_landmarks"], exclusion, case["identity"])
+                exclusion = exclusion & ~collar
+                edit_mask |= collar
+                protection[collar] = 1.
             edit_mask &= protection > .01
         matte = agnostic_edit_matte(rgb[region], edited, old_crop, new_parse, edit_mask,
-                                   case["exclusion"], return_rgb=not self.experience_v70)
+                                   exclusion, return_rgb=not self.experience_v70)
         if self.experience_v70:
             patch = matte
             color = garment_finish(rgb[region], edited, patch, case["old_maps"][region], new_maps,
-                                   case["exclusion"], bottom_visible=case["virtual_extension"] > 0)
+                                   exclusion, bottom_visible=case["virtual_extension"] > 0)
             patch *= protection
         else:
             patch, color = matte

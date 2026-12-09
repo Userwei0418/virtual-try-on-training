@@ -1,0 +1,21 @@
+{
+  "count": 116,
+  "training_catalog_size": 324,
+  "by_category": {
+    "tshirt": 25,
+    "polo": 18,
+    "tank_top": 14,
+    "shirt_blouse": 16,
+    "long_sleeve_tee": 13,
+    "knitwear": 12,
+    "hoodie_sweatshirt": 9,
+    "jacket_coat": 9
+  },
+  "unique_source_groups": 116,
+  "outerwear_title_matches": 0,
+  "source_forearm_or_collar_challenges": 46,
+  "explicit_print_matches": 2,
+  "known_development_ids_excluded": 18,
+  "heldout_metadata_excluded": 44,
+  "candidates_sha256": "6b7c6f9c9a0b0f6674c165e30fb375ccb3fddfc8a8899061c27ccaca0dc11ab3"
+}

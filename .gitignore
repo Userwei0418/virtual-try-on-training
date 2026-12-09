@@ -12,6 +12,9 @@ __pycache__/
 **/private-replay*/
 **/private_replay*/
 **/user_webcam*
+artifacts_archive/v70/m5-v70b-overnight/pipeline-status.json
+artifacts_archive/v70/m5-v70b-overnight/labels/v70b-*/
+artifacts_archive/v70/m5-v70b-overnight/**/hd-source-layers.npz
 artifacts_archive/v60/evaluations/glanceai*/
 artifacts_archive/datasets/teacher_pairs/
 artifacts_archive/datasets/rejected_qc/*/

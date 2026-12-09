@@ -81,7 +81,7 @@ def desk_capture(rgb, points):
     return crop,pose
 
 
-def details(path, source, before, after, points, alpha, *, prior=None):
+def details(path, source, before, after, points, alpha, *, prior=None, revision="V7.0-A.3", prior_revision="V7.0-A.2"):
     h,w=source.shape[:2]
     xy=points[:,:2]*np.float32((w,h))
     center=xy[11:13].mean(0)
@@ -99,10 +99,10 @@ def details(path, source, before, after, points, alpha, *, prior=None):
     stops=(("Neckline", center-(0,.18*span)),("Chest texture / print",mark_point),("Sleeve edge",edge),
            ("Waist and hem", (center[0],hem_y)))
     images = (source, before, after)
-    headings = ("Source detail","V6 576x320 enlarged","V7.0-A.3 native 1280x720")
+    headings = ("Source detail","V6 576x320 enlarged",f"{revision} native 1280x720")
     if prior is not None:
         images = (source,before,prior,after)
-        headings = (*headings[:2],"V7.0-A.2 native 1280x720",headings[-1])
+        headings = (*headings[:2],f"{prior_revision} native 1280x720",headings[-1])
     rows=[("Full 720p frame",images)]
     scores={}
     for name,(x,y) in stops:
@@ -127,18 +127,19 @@ def framing_metrics(case, padding, canvas_width):
 
 
 @torch.inference_mode()
-def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_only=False):
+def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_only=False, *,
+             adapter=FAST_ADAPTER, cache_limit_mib=128, revision="V7.0-A.3", prior_revision="V7.0-A.2"):
     cv2.setNumThreads(1)
     torch.set_num_threads(2)
     output.mkdir(parents=True,exist_ok=True)
-    renderer=KeyframeRenderer(".cache/v4-fashn-weights",FAST_ADAPTER,".cache/fashn-src/src/fashn_vton",GARMENT,
-        shape=(576,384),steps=3,device="mlx",hybrid_official=True,mlx_cache_limit_mib=128,mlx_rope_scale=1.5,
+    renderer=KeyframeRenderer(".cache/v4-fashn-weights",adapter,".cache/fashn-src/src/fashn_vton",GARMENT,
+        shape=(576,384),steps=3,device="mlx",hybrid_official=True,mlx_cache_limit_mib=cache_limit_mib,mlx_rope_scale=1.5,
         mlx_options={"layout":True,"quantize":True,"detector_compute":"gpu","yield_blocks":4,"yield_sleep_ms":1.},
         experience_v70=True)
     parser=renderer.semantic_parser=SemanticParser()
     rows=[]
     rendered={}
-    report={"adapter_sha256":sha256(FAST_ADAPTER),"fixture":clip.name,"fixture_sha256":sha256(clip),"dev":rows}
+    report={"adapter_sha256":sha256(adapter),"fixture":clip.name,"fixture_sha256":sha256(clip),"dev":rows}
     try:
         renderer.warm_local()
         condition={}
@@ -206,7 +207,8 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
         after=renderer.make(rgb,parser(rgb),points,90210,1)
         high=composite(rgb,after)
         np.savez(output/"hd-source-layers.npz",rgb=rgb,old=enlarged,new=high,points=points,alpha=after.alpha)
-        report["detail_laplacian_variance"]=details(output/"hd-details.jpg",rgb,enlarged,high,points,after.alpha,prior=prior)
+        report["detail_laplacian_variance"]=details(output/"hd-details.jpg",rgb,enlarged,high,points,after.alpha,
+                                                   prior=prior, revision=revision, prior_revision=prior_revision)
         if rendered:
             sheet(output/"old-sleeves.jpg",list(rendered.values()),("Source","Garment","V6","V7"))
         _, _, hd_pad = renderer.net.hybrid.scene_canvas(condition, renderer.shape)
@@ -224,8 +226,8 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
             source_strip = lower_torso & cobalt(rgb)
             report["hd"]["source_blue_hem_pixels"] = {
                 "v6":int((source_strip & cobalt(enlarged)).sum()),
-                "v70a2":int((source_strip & cobalt(prior)).sum()),
-                "v70a3":int((source_strip & cobalt(high)).sum())}
+                prior_revision:int((source_strip & cobalt(prior)).sum()),
+                revision:int((source_strip & cobalt(high)).sum())}
 
         desk=desk_capture(rgb,points)
         if desk is None:
@@ -255,7 +257,7 @@ def evaluate(output, clip, only=None, with_hd=False, hd_reference=None, camera_o
                         "source_pale_neck_pixels":int(pale.sum()),"raw_pale_neck_pixels":int(raw_pale.sum()),
                         "retained_pale_neck_pixels":int(pale_remaining.sum())}
         sheet(output/"desktop-chest-up.jpg",[("Elbows cropped",(crop,scene,raw_frame,desk_out))],
-              ("Input","Wide centered canvas","Raw generated ROI","V7.0-A.3 composite"))
+              ("Input","Wide centered canvas","Raw generated ROI",f"{revision} composite"))
         write_json(output/"model-quality.json",report)
         print("HD/Desktop",report["hd"],report["desk"],flush=True)
     finally:
@@ -270,5 +272,11 @@ if __name__=="__main__":
     ap.add_argument("--with-hd",action="store_true",help="Include camera-resolution and desktop checks with --only")
     ap.add_argument("--hd-reference",type=Path,help="Reuse the pinned public fixture and V6 render")
     ap.add_argument("--camera-only",action="store_true",help="Refresh only the HD and desktop comparisons")
+    ap.add_argument("--adapter", type=Path, default=FAST_ADAPTER)
+    ap.add_argument("--cache-limit-mib", type=int, default=128)
+    ap.add_argument("--revision", default="V7.0-A.3")
+    ap.add_argument("--prior-revision", default="V7.0-A.2")
     args=ap.parse_args()
-    evaluate(args.output,args.clip,args.only,args.with_hd,args.hd_reference,args.camera_only)
+    evaluate(args.output,args.clip,args.only,args.with_hd,args.hd_reference,args.camera_only,
+             adapter=args.adapter, cache_limit_mib=args.cache_limit_mib,
+             revision=args.revision,prior_revision=args.prior_revision)

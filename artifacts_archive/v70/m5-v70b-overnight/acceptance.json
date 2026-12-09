@@ -1,0 +1,30 @@
+{
+  "accepted": 48,
+  "reclaimed": 36,
+  "new_accepted": 12,
+  "new_attempted": 116,
+  "new_candidates": 116,
+  "new_rejected": 104,
+  "ready_for_training": false,
+  "target_reached": false,
+  "min_train_pairs": 70,
+  "by_category": {
+    "long_sleeve_tee": 5,
+    "tshirt": 10,
+    "knitwear": 4,
+    "polo": 8,
+    "jacket_coat": 5,
+    "shirt_blouse": 8,
+    "hoodie_sweatshirt": 6,
+    "tank_top": 2
+  },
+  "rejection_reasons": {
+    "disocclusion_seam": 85,
+    "severe_structured_old_clothes": 28,
+    "sleeve_type_mismatch": 8,
+    "black_padding_spill": 2,
+    "composited_background_psnr": 10,
+    "structured_old_clothing_residue": 9
+  },
+  "accepted_manifest_sha256": "9fc6abd5f2b49dacbcded5c422344c6cf2502c1dabcb60341703babbcecdb928"
+}

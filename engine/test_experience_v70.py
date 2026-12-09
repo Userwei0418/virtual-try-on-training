@@ -236,12 +236,18 @@ class ExperienceTests(unittest.TestCase):
         points[11:13] = ((.75,.55,0.,1.),(.25,.55,0.,1.))
         exclusion = np.zeros(rgb.shape[:2], bool)
         exclusion[75:90, 90:95] = True
-        support = neckline_alpha_support(rgb, old, new, points, exclusion)
+        identity = exclusion.copy()
+        old[75:90, 66:70, 0] = .85
+        new[75:90, 66:70, 2] = .95
+        exclusion[75:90, 66:70] = True
+        identity[75, 69] = True
+        support = neckline_alpha_support(rgb, old, new, points, exclusion, identity)
         self.assertTrue(support[80, 80])
         self.assertFalse(support[:68].any())
         self.assertFalse(support[80, 104])
         self.assertFalse(support[80, 140])
-        self.assertFalse(support[exclusion].any())
+        self.assertTrue(support[80, 69])
+        self.assertFalse(support[identity].any())
 
     def test_garment_finish_preserves_non_cloth_and_uses_one_gain(self):
         original = np.full((40, 60, 3), (165, 140, 130), np.uint8)

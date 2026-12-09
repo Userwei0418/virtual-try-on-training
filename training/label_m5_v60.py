@@ -4,7 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, time
 
 import cv2
 import numpy as np
@@ -55,9 +55,13 @@ class EulerTargets:
         return np.stack([*self.states, np.array(value)[0].astype(np.float16)])
 
 
-def conditioned(prep, case, cloth, shape):
+def conditioned(prep, case, cloth, shape, *, replicate_scene=False):
     scene, pose, garment, garment_pose, padding = prep.canvas(case, cloth, shape)
-    return dict(zip(CANVAS_FIELDS, (scene, pose, garment, garment_pose, np.array(padding.pad_fn.padding_mem)), strict=True)), padding
+    pads = padding.pad_fn.padding_mem
+    if replicate_scene and any(pads):
+        left, top, right, bottom = pads
+        scene = cv2.copyMakeBorder(padding.unpad(scene), top, bottom, left, right, cv2.BORDER_REPLICATE)
+    return dict(zip(CANVAS_FIELDS, (scene, pose, garment, garment_pose, np.array(pads)), strict=True)), padding
 
 
 def waist_up_window(image, points):
@@ -229,7 +233,8 @@ def label(args, candidates):
     composer = HybridConditioner(parser, local_pose_detector(pose, args.weights), str(args.source))
     poses = {row["sample_id"]: path for row, _, path in source_crops(Path("artifacts_archive")) if path is not None}
     default = open_image(args.garments / candidates[0]["garment_path"], "RGBA")
-    runtime = MlxFashn(args.weights, default, str(args.source), shape=NATIVE, load_pose_detector=False, cache_limit_mib=768)
+    runtime = MlxFashn(args.weights, default, str(args.source), shape=NATIVE, load_pose_detector=False,
+                       cache_limit_mib=args.cache_limit_mib)
     schedule = runtime.utils.get_rf_schedule(20, mu=1.5)
     student_times = runtime.utils.get_rf_schedule(3, mu=1.5)
     records = []
@@ -243,22 +248,26 @@ def label(args, candidates):
             receipt = json.loads(receipt_path.read_text())
             if receipt["sample_id"] != row["sample_id"] or any(sha256(folder / key) != value for key, value in receipt["files"].items()):
                 raise ValueError(f"Cached Teacher assets changed: {name}")
-        elif args.limit is None or counts["new"] < args.limit:
-            files = {Path(row["parent_path"]): row["parent_sha256"], poses[row["person_id"]]: row["pose_sha256"],
-                     args.garments / row["garment_path"]: row["garment_sha256"]}
-            if any(sha256(path) != checksum for path, checksum in files.items()):
-                raise ValueError(f"Curated input changed: {name}")
+        elif ((args.limit is None or counts["new"] < args.limit)
+              and (args.deadline is None or time() < args.deadline)):
             sample_started = perf_counter()
             print(f"START {name} {row['garment_category']}", flush=True)
             try:
+                files = {Path(row["parent_path"]): row["parent_sha256"], poses[row["person_id"]]: row["pose_sha256"],
+                         args.garments / row["garment_path"]: row["garment_sha256"]}
+                if any(sha256(path) != checksum for path, checksum in files.items()):
+                    raise ValueError(f"Curated input changed: {name}")
                 original = open_image(Path(row["parent_path"]), "RGB")
                 garment = open_image(args.garments / row["garment_path"], "RGBA")
                 points = crop_points(np.load(poses[row["person_id"]], allow_pickle=False), row["parent_content_ltrb"], *original.size)
                 original = original.crop(row["parent_content_ltrb"])
                 original, points, waist_window = waist_up_window(original, points)
-                case = composer.prepare(np.asarray(original), points, row["garment_category"], repair_shape=True, preserve_hem=True,
+                case = composer.prepare(np.asarray(original), points, row["garment_category"], repair_shape=not args.maskless, preserve_hem=True,
                                         known_outerwear=row["outerwear_title"], sleeveless=row.get("sleeveless_target", False))
-                data, padding = conditioned(composer, case, garment, NATIVE)
+                if args.maskless:
+                    case["conditioned_rgb"] = case["official_rgb"]
+                    case["contour_erasure"] = False
+                data, padding = conditioned(composer, case, garment, NATIVE, replicate_scene=args.maskless)
                 tokens = runtime.patch(runtime.pixels(np.concatenate((data["garment"], data["garment_pose"]), axis=-1)[None]),
                                        "garment_embedder")
                 noise = pack_noise([row["seed"]], NATIVE, "cpu", torch.float32).permute(0, 2, 3, 1).numpy()
@@ -293,7 +302,7 @@ def label(args, candidates):
                     old = (case["old_maps"][crop][..., 4] >= .44) & case["mask"]
                     logo = print_mask(np.asarray(generated), fabric)
                     masks = padding(np.stack((fabric, logo, old & skin & ~fabric), -1).astype(np.uint8), interpolation=cv2.INTER_NEAREST_EXACT)
-                    fast, _ = conditioned(composer, case, garment, FAST)
+                    fast, _ = conditioned(composer, case, garment, FAST, replicate_scene=args.maskless)
                     np.savez_compressed(folder / "trajectory.npz", **data, student_states=trajectory.finish(value),
                                         student_times=np.array(student_times), masks=masks)
                     np.savez_compressed(folder / "fast-condition.npz", **fast)
@@ -302,9 +311,10 @@ def label(args, candidates):
                            "seed": row["seed"], "roi_ltrb": case["roi"], "framing": case["framing"],
                            "waist_window_ltrb": waist_window, "base_sha256": BASE_SHA256,
                            "model": "M5 MLX FP16 native 20-step Hybrid Official", "model_seconds": elapsed,
+                           "segmentation_free": args.maskless, "replicate_scene_padding": args.maskless,
                            "contour_erasure": case["contour_erasure"], "qc": evidence,
                            "files": {file: sha256(folder / file) for file in names}}
-            except (ValueError, FloatingPointError, cv2.error) as error:
+            except (ValueError, KeyError, OSError, RuntimeError, FloatingPointError, cv2.error) as error:
                 receipt = {"name": name, "sample_id": row["sample_id"], "garment_category": row["garment_category"],
                            "model_seconds": perf_counter()-sample_started, "files": {},
                            "qc": {"rejections": ["sample_processing_error"], "error": str(error)}}
@@ -326,6 +336,9 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--mode", choices=("label", "sheets", "review"), required=True)
     cli.add_argument("--limit", type=int)
+    cli.add_argument("--cache-limit-mib", type=int, default=768)
+    cli.add_argument("--deadline", type=float, help="Stop starting new labels at this Unix timestamp")
+    cli.add_argument("--maskless", action="store_true", help="Render unmasked Native Teacher with replicated scene padding")
     for name, path in {"weights": ".cache/v4-fashn-weights", "source": ".cache/fashn-src/src/fashn_vton",
                        "garments": "data/garments_v60"}.items():
         cli.add_argument(f"--{name}", type=Path, default=Path(path))

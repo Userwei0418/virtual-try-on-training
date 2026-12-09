@@ -79,7 +79,7 @@ def retained_sleeve(new_maps, erased):
     return bool((visible[:, 4] >= .40).mean() > .52 and (visible[:, 2] >= .45).mean() < .24)
 
 
-def neckline_alpha_support(source, old_maps, new_maps, points, exclusion):
+def neckline_alpha_support(source, old_maps, new_maps, points, exclusion, identity):
     """Admit generated neck skin where the source parser split a pale collar."""
     height, width = source.shape[:2]
     if points[[9, 10, 11, 12], 3].min() < .35:
@@ -93,7 +93,16 @@ def neckline_alpha_support(source, old_maps, new_maps, points, exclusion):
             & (y <= sy + .02 * span))
     pale = (source.min(axis=2) > 160) & (np.ptp(source, axis=2) < 42)
     apparel = (old_maps[..., 4] >= .22) | (old_maps[..., 5] >= .18)
-    return neck & pale & apparel & (old_maps[..., 2] < .25) & (new_maps[..., 2] >= .65) & ~exclusion
+    candidate = neck & pale & (old_maps[..., 2] < .25) & (new_maps[..., 2] >= .65) & ~identity
+    confirmed = candidate & apparel & ~exclusion
+    # A narrow connected collar edge can be misread as background above the
+    # shoulders. Keep hard face protection and actual source skin intact.
+    radius = max(2, round(.05 * span))
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * radius + 1, 2 * radius + 1))
+    connected = cv2.dilate(confirmed.astype(np.uint8), kernel) != 0
+    rim = (candidate & connected & (old_maps[..., 0] >= .60)
+           & (old_maps[..., 1] < .15) & (old_maps[..., 3] < .15))
+    return confirmed | rim
 
 
 def garment_finish(original, edited, alpha, old_maps, new_maps, exclusion, *, bottom_visible):

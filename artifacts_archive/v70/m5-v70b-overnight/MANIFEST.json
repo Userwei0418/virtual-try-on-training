@@ -1,0 +1,28 @@
+{
+  "files": {
+    "acceptance.json": "e5d56f4a6248de26d2f7dd3c398988450c814f3307f0a15b091e7f37bb5609a3",
+    "accepted.jsonl": "9fc6abd5f2b49dacbcded5c422344c6cf2502c1dabcb60341703babbcecdb928",
+    "evaluations/alpha-gate/desktop-chest-up.jpg": "4127555baf256215abb2fdb6a0414275cc38b73f320abe845a49d0d11b8259c5",
+    "evaluations/alpha-gate/hd-details.jpg": "5f0564093043f45aa61387245d52e6167ad23ef207fb6725a58076f24faeb5bf",
+    "evaluations/alpha-gate/model-quality.json": "db1443060448759e16c5cac34547c2d3e44a2792cf6083ee7666cd3aff55a052",
+    "labels/candidate-summary.json": "f9d513c2073b1d1bf3735976507fd27c1c404659b7cabfcd2f83c406d1385a6a",
+    "labels/candidates.jsonl": "6b7c6f9c9a0b0f6674c165e30fb375ccb3fddfc8a8899061c27ccaca0dc11ab3",
+    "labels/teacher-progress.json": "5b964f51df3a9a59491a0cb4314dba0510f5a56a3d6a6df94ed616bcbd66360b",
+    "rejected.jsonl": "523a48b432a50e4811c196bd12449d4e087341d81ad9f60e5c706f65ac4b1f12",
+    "release.json": "4d47b0d33bb257fb870c56dbf9fc0ad4657b57179b777c66a0a8079359d43630",
+    "run-window.json": "693251db4a9855d03c8d1be3d4402ee9d1edcdee1d5e468d78fcf0115c65e4d7",
+    "service-restored.json": "b0f9560729c4a3eff5ada61345adb06ac945e818657932f0a3ede258aafc5422",
+    "teacher-pairs/teacher-001-012.tar.zst": "417e86fbdf2e43a72b38257119955580a18da8a1f8839855e8475a0a5cf7cb0b",
+    "teacher-pairs/teacher-013-024.tar.zst": "ec59d91fb931d7cbf0b83c3eea78e3cd662a01cf7db63a602450956031b4808a",
+    "teacher-pairs/teacher-025-036.tar.zst": "e12f7d2e0d02896e7f10d2e1923c5d265714e372d8dafe8e471d4505f03a911d",
+    "teacher-pairs/teacher-037-048.tar.zst": "489df32911c5c466c0d9c3d4a44be8102981ef38f5404dba4edafb58edbeeae1",
+    "teacher-pairs/teacher-049-060.tar.zst": "d51acb10da576b0c3a781e54c8967264fdc0bbd74c00a2194f8bb320d2c82620",
+    "teacher-pairs/teacher-061-072.tar.zst": "4cc06d1a474b9de4287a4ff75314e0f9cf5928b59f3a0aa676fe5f09b44cd514",
+    "teacher-pairs/teacher-073-084.tar.zst": "9adc850c8dd60de6ae1f5d609272466f62394786a47b34ab1095aff12d73f09d",
+    "teacher-pairs/teacher-085-096.tar.zst": "1dcc81679db0c9bdd9487ab72cfebb528d3dca989fc82f19f3e3caab8f451e18",
+    "teacher-pairs/teacher-097-108.tar.zst": "2be0ac8b9bf0c64a8c8cfa214f4c71e846267e563f03e27e0d055d272f174bd0",
+    "teacher-pairs/teacher-109-116.tar.zst": "9a5ea3b941d21ae742bbda890bb26a47184e7d75aa855c2fb539888e1989c804",
+    "teacher-stage-complete.json": "5b964f51df3a9a59491a0cb4314dba0510f5a56a3d6a6df94ed616bcbd66360b",
+    "training-result.json": "02fb56540c45e92f7af9b04f6c0773d6f27e02e59c7c04d886696d69224d0e12"
+  }
+}

@@ -72,7 +72,7 @@ def model_and_preprocessor(args, garment, canvas, adapter, *, rope_scale=1.):
     parser = SemanticParser()
     prep = HybridConditioner(parser, local_pose_detector(pose, args.weights), str(args.source))
     runtime = MlxFashn(args.weights, garment, str(args.source), lora=adapter, load_pose_detector=False,
-                       shape=canvas, cache_limit_mib=768, rope_scale=rope_scale)
+                       shape=canvas, cache_limit_mib=getattr(args, "cache_limit_mib", 768), rope_scale=rope_scale)
     return runtime, prep, parser
 
 
@@ -192,6 +192,7 @@ if __name__ == "__main__":
     cli.add_argument("--adapter", type=Path, default=BASELINE)
     cli.add_argument("--steps", type=int, choices=(3, 4), default=3)
     cli.add_argument("--rope-scale", type=float, choices=(1., 1.5), default=1.)
+    cli.add_argument("--cache-limit-mib", type=int, default=768)
     cli.add_argument("--preserve-hem", action="store_true", help="Use the current serving ROI with the frozen comparison region")
     for name, path in {"weights": ".cache/v4-fashn-weights", "source": ".cache/fashn-src/src/fashn_vton",
                        "archive": "artifacts_archive/v60", "garments": "data/garments_v60", "people": "artifacts_archive/v53"}.items():

@@ -22,12 +22,12 @@ REPORTS = {"candidate-summary.json", "portrait-replacement-review.json", "sleeve
            "environment.json", "teacher-summary.json", "source-run.json", "raw-review.jsonl"}
 
 
-def package_pairs(output, rows, target):
+def package_pairs(output, rows, target, *, name_pattern=r"train-\d{3}"):
     pending = target.with_name(f".{target.name}.pending")
     records = []
     files = []
     for row in rows:
-        if (not re.fullmatch(r"train-\d{3}", row["name"]) or row["split"] != "train"
+        if (not re.fullmatch(name_pattern, row["name"]) or row["split"] != "train"
                 or row["source_kind"] != "licensed_photo" or row["license"] not in PHOTOGRAPH_LICENSES):
             raise ValueError("Unexpected portrait or split in the tops release")
         directory = output / row["name"]

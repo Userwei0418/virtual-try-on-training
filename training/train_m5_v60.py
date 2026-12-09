@@ -158,51 +158,85 @@ def checkpoint(output, update, parameters, ema, optimizer, metadata):
         "files": {file: sha256(folder / file) for file in ("adapter.safetensors", "ema.safetensors", "adamw.safetensors")}})
 
 
-def approved_rows(labels):
+def example_path(labels, row):
+    return Path(row.get("source_archive", labels)) / row["name"]
+
+
+def approved_rows(labels, min_pairs=MIN_TRAIN_PAIRS):
     source = labels / "accepted.jsonl"
     rows = read_lines(source)
     approval = json.loads((labels / "acceptance.json").read_text())
-    if (not approval["ready_for_training"] or len(rows) < MIN_TRAIN_PAIRS
+    if (not approval["ready_for_training"] or len(rows) < min_pairs
             or sha256(source) != approval["accepted_manifest_sha256"]):
-        raise ValueError(f"Training requires at least {MIN_TRAIN_PAIRS} clean, hash-verified pairs")
+        raise ValueError(f"Training requires at least {min_pairs} clean, hash-verified pairs")
     for row in rows:
-        folder = labels / row["name"]
+        folder = example_path(labels, row)
         if (row["split"] != "train" or sha256(folder / "teacher.json") != row["teacher_sha256"]
                 or any(sha256(folder / name) != row["artifacts"][name] for name in ("trajectory.npz", "fast-condition.npz"))):
             raise ValueError(f"Invalid approved example {row['name']}")
     return rows, approval["accepted_manifest_sha256"]
 
 
+def supervised_gradients(runtime, parameters, batch, metric, labels):
+    truth = (batch["target"] - batch["start"]) / batch["delta"]
+    latent = batch["start"].astype(mx.bfloat16)
+    image_loss = image_objective(batch, metric) if batch["image_term"] else None
+
+    def objective(adapter):
+        runtime.adapters = adapter
+        slope = runtime.velocity(latent, batch["time"], batch["body"], batch["pose"], batch["tokens"],
+                                 labels, None).astype(mx.float32)
+        loss = mx.sum(mx.square(slope-truth)*batch["include"])/(3.*mx.sum(batch["include"])+1.)
+        if image_loss is not None:
+            loss = loss + image_loss(batch["start"]+batch["delta"]*slope)
+        return loss
+
+    try:
+        loss, gradients = mx.value_and_grad(objective)(parameters)
+    finally:
+        runtime.adapters = {}
+    norm = mx.sqrt(sum(mx.sum(mx.square(value)) for value in gradients.values()))
+    mx.eval(loss, norm)
+    value, magnitude = float(loss), float(norm)
+    if not isfinite(value) or not isfinite(magnitude) or magnitude <= 0:
+        raise FloatingPointError("Non-finite loss or invalid gradient")
+    return gradients, norm, value, magnitude, image_loss is not None
+
+
 def run(args):
-    rows, accepted_hash = approved_rows(args.labels)
+    rows, accepted_hash = approved_rows(args.labels, args.min_pairs)
     if sha256(args.weights / "model.safetensors") != BASE_SHA256:
         raise ValueError("Unexpected FASHN base model")
-    if args.until < 100 or args.until % 100 or args.until > args.total:
-        raise ValueError("Set --until to the next 100-update checkpoint")
+    if args.interval < 1 or args.until < args.interval or args.until % args.interval or args.until > args.total:
+        raise ValueError("Set --until to the next checkpoint interval")
     import lpips
 
     cv2.setNumThreads(1)
     torch.set_num_threads(2)
-    mx.set_cache_limit(768*(1 << 20))
+    mx.set_cache_limit(args.cache_limit_mib * (1 << 20))
     initial, meta = mx.load(str(args.initial), return_metadata=True)
     if (meta.get("rank"), meta.get("alpha"), meta.get("base_sha256"), meta.get("guidance")) != ("32", "32", BASE_SHA256, "1.0"):
-        raise ValueError("Expected the original rank-32, CFG-free Step-1250 adapter")
+        raise ValueError("Expected a rank-32 CFG-free adapter for the pinned base")
     initial_sha256 = sha256(args.initial)
     meta |= {"milestone_accepted_sha256": accepted_hash, "milestone_initial_sha256": initial_sha256,
              "milestone_total_updates": str(args.total), "milestone_schedule": "teacher_interval_velocity_distillation_v1"}
+    if args.fast_only:
+        meta |= {"training_canvas": "576x384", "rope_scale": str(args.rope_scale),
+                 "training_update_offset": str(args.offset), "training_ema_decay": str(args.ema_decay)}
     args.output.mkdir(parents=True, exist_ok=True)
-    folder = args.output / f"update-{args.until:04d}"
+    absolute = args.offset + args.until
+    folder = args.output / f"update-{absolute:04d}"
     folder.mkdir(exist_ok=True)
     if (folder / "checkpoint.json").is_file():
         raise ValueError(f"Training interval {args.until} already completed")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     attempt_log = folder / f"metrics-{stamp}.jsonl"
     optimizer = AdamW(learning_rate=3e-5, weight_decay=.01, bias_correction=True)
-    if args.until == 100:
+    if args.until == args.interval:
         parameters = {key: value.astype(mx.float32) for key, value in initial.items()}
         ema = dict(parameters)
     else:
-        folder = args.output / f"update-{args.until-100:04d}"
+        folder = args.output / f"update-{absolute-args.interval:04d}"
         previous = json.loads((folder / "checkpoint.json").read_text())
         if any(previous["metadata"].get(key) != value for key, value in meta.items()):
             raise ValueError("Cannot resume with different data, initializer or schedule")
@@ -214,55 +248,51 @@ def run(args):
         optimizer.state = {"step": state["step"], "learning_rate": state["learning_rate"],
             **{key: {field: state[f"{key}.{field}"] for field in ("m", "v")} for key in parameters}}
     initial.clear()
-    default = open_image(args.labels / rows[0]["name"] / "garment.png", "RGBA")
-    fast = CheckpointedMlxFashn(args.weights, default, str(args.source), FAST, mx.bfloat16)
-    native = CheckpointedMlxFashn(args.weights, default, str(args.source), NATIVE, mx.bfloat16, base_weights=fast.weights)
+    default = open_image(example_path(args.labels, rows[0]) / "garment.png", "RGBA")
+    fast = CheckpointedMlxFashn(args.weights, default, str(args.source), FAST, mx.bfloat16, rope_scale=args.rope_scale)
+    native = None if args.fast_only else CheckpointedMlxFashn(
+        args.weights, default, str(args.source), NATIVE, mx.bfloat16, base_weights=fast.weights)
     metric = AlexPerceptual(lpips.LPIPS(net="alex", verbose=False).eval().requires_grad_(False))
     labels = mx.array([1], dtype=mx.int32)
     orders = {}
     mx.eval(parameters, ema)
-    for step in range(args.until-99, args.until+1):
+    for step in range(args.until-args.interval+1, args.until+1):
         epoch, position = divmod(step-1, len(rows))
         if epoch not in orders:
             orders[epoch] = Random(6032+epoch).sample(rows, len(rows))
-        row = orders[epoch][position]
-        runtime = native if step % 4 == 0 else fast
-        batch = examples(args.labels / row["name"], step, runtime)
-        truth = (batch["target"]-batch["start"])/batch["delta"]
-        latent = batch["start"].astype(mx.bfloat16)
-        image_loss = image_objective(batch, metric) if batch["image_term"] else None
-
-        def objective(adapter):
-            runtime.adapters = adapter
-            slope = runtime.velocity(latent, batch["time"], batch["body"], batch["pose"], batch["tokens"], labels, None).astype(mx.float32)
-            loss = mx.sum(mx.square(slope-truth)*batch["include"])/(3.*mx.sum(batch["include"])+1.)
-            if image_loss is not None:
-                loss = loss + image_loss(batch["start"]+batch["delta"]*slope)
-            return loss
-
+        runtime = native if native is not None and step % 4 == 0 else fast
         start = perf_counter()
         mx.reset_peak_memory()
-        loss, gradients = mx.value_and_grad(objective)(parameters)
-        runtime.adapters = {}
-        norm = mx.sqrt(sum(mx.sum(mx.square(value)) for value in gradients.values()))
-        mx.eval(loss, norm)
-        value, magnitude = float(loss), float(norm)
-        if not isfinite(value) or not isfinite(magnitude) or magnitude <= 0:
-            raise FloatingPointError(f"Invalid gradient at update {step}")
+        attempts = 5 if args.fast_only else 1
+        for attempt in range(attempts):
+            row = orders[epoch][(position + attempt) % len(rows)]
+            try:
+                batch = examples(example_path(args.labels, row), step, runtime)
+                gradients, norm, value, magnitude, has_image_loss = supervised_gradients(
+                    runtime, parameters, batch, metric, labels)
+                break
+            except (ValueError, OSError, RuntimeError, FloatingPointError) as error:
+                if not args.fast_only:
+                    raise
+                append_record(args.output / "skipped-samples.jsonl", {"update": step + args.offset,
+                              "name": row["name"], "error": f"{type(error).__name__}: {error}"})
+                mx.clear_cache()
+        else:
+            raise RuntimeError(f"No usable gradient for update {step+args.offset} after {attempts} samples")
         learning_rate = schedule(step, args.total)
         optimizer.learning_rate = learning_rate
         scale = mx.minimum(1., 1./(norm+1e-6))
         parameters = optimizer.apply_gradients({key: value*scale for key, value in gradients.items()}, parameters)
-        ema = {key: ema[key] + .02*(parameters[key]-ema[key]) for key in parameters}
+        ema = {key: ema[key] + (1. - args.ema_decay)*(parameters[key]-ema[key]) for key in parameters}
         mx.eval(parameters, optimizer.state, ema)
         elapsed = perf_counter()-start
-        append_record(attempt_log, {"update": step, "shape_hw": runtime.shape, "category": row["garment_category"],
+        append_record(attempt_log, {"update": step + args.offset, "shape_hw": runtime.shape, "category": row["garment_category"],
             "name": row["name"], "learning_rate": learning_rate, "loss": value, "gradient_norm": magnitude,
-            "update_seconds": elapsed, "image_loss_active": image_loss is not None, "peak_bytes": mx.get_peak_memory()})
-        print(f"{step}/{args.total} {runtime.shape} {value:.5f} {elapsed:.1f}s", flush=True)
-        if step % 4 == 0:
+            "update_seconds": elapsed, "image_loss_active": has_image_loss, "peak_bytes": mx.get_peak_memory()})
+        print(f"{step+args.offset}/{args.total+args.offset} {runtime.shape} {value:.5f} {elapsed:.1f}s", flush=True)
+        if step % args.clear_every == 0:
             mx.clear_cache()
-    checkpoint(args.output, args.until, parameters, ema, optimizer, {**meta, "milestone_update": str(args.until)})
+    checkpoint(args.output, absolute, parameters, ema, optimizer, {**meta, "milestone_update": str(absolute)})
 
 
 if __name__ == "__main__":
@@ -270,7 +300,15 @@ if __name__ == "__main__":
     cli.add_argument("--labels", type=Path, required=True)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--until", type=int, required=True)
-    cli.add_argument("--total", type=int, default=400, choices=(400, 500, 600))
+    cli.add_argument("--total", type=int, default=400, choices=(400, 500, 600, 800))
+    cli.add_argument("--fast-only", action="store_true")
+    cli.add_argument("--rope-scale", type=float, default=1., choices=(1., 1.5))
+    cli.add_argument("--interval", type=int, default=100)
+    cli.add_argument("--offset", type=int, default=0)
+    cli.add_argument("--min-pairs", type=int, default=MIN_TRAIN_PAIRS)
+    cli.add_argument("--ema-decay", type=float, default=.98)
+    cli.add_argument("--cache-limit-mib", type=int, default=768)
+    cli.add_argument("--clear-every", type=int, default=4)
     for name, path in {"weights": ".cache/v4-fashn-weights", "source": ".cache/fashn-src/src/fashn_vton",
                        "initial": "artifacts_archive/v40/checkpoints/fashn_v15_fast_lora.safetensors"}.items():
         cli.add_argument(f"--{name}", type=Path, default=Path(path))

@@ -1,0 +1,189 @@
+{
+  "updated_at": "2026-12-10T04:32:01.520549+08:00",
+  "labels": {
+    "accepted": 48,
+    "reclaimed": 36,
+    "new_accepted": 12,
+    "new_attempted": 116,
+    "new_candidates": 116,
+    "new_rejected": 104,
+    "ready_for_training": false,
+    "target_reached": false,
+    "min_train_pairs": 70,
+    "by_category": {
+      "long_sleeve_tee": 5,
+      "tshirt": 10,
+      "knitwear": 4,
+      "polo": 8,
+      "jacket_coat": 5,
+      "shirt_blouse": 8,
+      "hoodie_sweatshirt": 6,
+      "tank_top": 2
+    },
+    "rejection_reasons": {
+      "disocclusion_seam": 85,
+      "severe_structured_old_clothes": 28,
+      "sleeve_type_mismatch": 8,
+      "black_padding_spill": 2,
+      "composited_background_psnr": 10,
+      "structured_old_clothing_residue": 9
+    },
+    "accepted_manifest_sha256": "9fc6abd5f2b49dacbcded5c422344c6cf2502c1dabcb60341703babbcecdb928"
+  },
+  "training": {
+    "training_started": false,
+    "accepted": 48,
+    "reason": "verified_pair_floor_missed"
+  },
+  "quality": {
+    "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+    "fixture": "half-body-flow-720p.y4m",
+    "fixture_sha256": "7243f6314da988f830b6e00f234de358698c4edd6cd70bb8be1c452db57f6024",
+    "dev": [],
+    "detail_laplacian_variance": {
+      "Neckline": [
+        31.96310043334961,
+        178.500732421875
+      ],
+      "Chest texture / print": [
+        37.103336334228516,
+        100.31148529052734
+      ],
+      "Sleeve edge": [
+        46.87775802612305,
+        20.914310455322266
+      ],
+      "Waist and hem": [
+        18.690744400024414,
+        85.83377075195312
+      ]
+    },
+    "hd": {
+      "size": [
+        1280,
+        720
+      ],
+      "face_alpha": 0.0,
+      "legacy_input": [
+        576,
+        320
+      ],
+      "roi": [
+        292,
+        0,
+        859,
+        720
+      ],
+      "virtual_extension_px": 0,
+      "canvas_padding_ltrb": [
+        0,
+        44,
+        0,
+        45
+      ],
+      "canvas_shoulder_span_px": 148.28014911960832,
+      "source_blue_hem_pixels": {
+        "v6": 8578,
+        "V7.0-A.3": 11266,
+        "alpha-gate": 11266
+      }
+    },
+    "desk": {
+      "shoulder_span_px": 218.94489639181734,
+      "shoulder_y_px": 267.8310284614563,
+      "below_shoulder_spans": 0.7498186723875571,
+      "chest_up_supported": true,
+      "visible_elbows": 0,
+      "half_body_supported": false,
+      "face_alpha": 0.0,
+      "roi": [
+        384,
+        0,
+        919,
+        432
+      ],
+      "virtual_extension_px": 219,
+      "canvas_padding_ltrb": [
+        0,
+        54,
+        1,
+        55
+      ],
+      "canvas_shoulder_span_px": 156.73999594141924,
+      "bottom_alpha_pixels": 373,
+      "keyframe_ms": 4147.712332662195,
+      "source_pale_neck_pixels": 3934,
+      "raw_pale_neck_pixels": 985,
+      "retained_pale_neck_pixels": 1413
+    }
+  },
+  "dev18": {},
+  "disposition": {
+    "serving": "Update-400",
+    "reason": "Retained until a complete visual review passes"
+  },
+  "service": {
+    "ports": [
+      8768,
+      8769
+    ],
+    "health": {
+      "ready": true,
+      "device": "mlx",
+      "dtype": "float16",
+      "model_version": "v70",
+      "shapes": [
+        [
+          384,
+          576
+        ],
+        [
+          576,
+          320
+        ],
+        [
+          720,
+          1280
+        ],
+        [
+          1280,
+          720
+        ]
+      ],
+      "hd_roi": true,
+      "hd_transport": "dual-rate-rgb-roi-jpeg",
+      "hd_framing": "wide-centered-desktop-extension",
+      "conditioning": "semantic",
+      "pretrained_feature_scales": null,
+      "student_sha256": null,
+      "lora_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "keyframe_backend": null,
+      "keyframe_steps": 3,
+      "keyframe_recipe": "hybrid_official",
+      "keyframe_worker_pid": null,
+      "keyframe_mlx_options": {
+        "yield_blocks": 4,
+        "layout": true,
+        "compile_ops": false,
+        "quantize": true,
+        "detector_compute": "gpu",
+        "yield_sleep_ms": 1.0
+      },
+      "fast_tracking": true,
+      "pipelined_tracking": true,
+      "tracking_alpha16": false,
+      "parser_utility": false,
+      "keyframe_canvas_hw": [
+        576,
+        384
+      ],
+      "keyframe_mlx_rope_scale": 1.5,
+      "keyframe_warming": false,
+      "garment_library_available": true,
+      "remote_keyframes_configured": false,
+      "live_mirror": true
+    }
+  },
+  "heldout_garment_reads": 0,
+  "cloud_gpu_requests": 0
+}

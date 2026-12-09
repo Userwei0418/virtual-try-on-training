@@ -1,0 +1,104 @@
+{"name": "v70b-001", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-002", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-003", "reasons": ["disocclusion_seam", "severe_structured_old_clothes", "sleeve_type_mismatch"]}
+{"name": "v70b-004", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-005", "reasons": ["disocclusion_seam", "sleeve_type_mismatch"]}
+{"name": "v70b-006", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-009", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-011", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-012", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-013", "reasons": ["severe_structured_old_clothes"]}
+{"name": "v70b-014", "reasons": ["black_padding_spill", "composited_background_psnr", "disocclusion_seam"]}
+{"name": "v70b-015", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-016", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-018", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-019", "reasons": ["sleeve_type_mismatch"]}
+{"name": "v70b-020", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-021", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-023", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-024", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-025", "reasons": ["severe_structured_old_clothes"]}
+{"name": "v70b-026", "reasons": ["composited_background_psnr", "disocclusion_seam"]}
+{"name": "v70b-027", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-028", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-029", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-030", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-031", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-032", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-033", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-034", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-035", "reasons": ["disocclusion_seam", "sleeve_type_mismatch"]}
+{"name": "v70b-036", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-037", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-038", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-039", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-040", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-041", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-043", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-044", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-045", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-046", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-047", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-048", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-049", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-050", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-051", "reasons": ["disocclusion_seam", "severe_structured_old_clothes", "sleeve_type_mismatch"]}
+{"name": "v70b-052", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-053", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-054", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-055", "reasons": ["composited_background_psnr", "disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-057", "reasons": ["composited_background_psnr"]}
+{"name": "v70b-058", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-060", "reasons": ["composited_background_psnr", "disocclusion_seam"]}
+{"name": "v70b-061", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-062", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-063", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-064", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-066", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-067", "reasons": ["sleeve_type_mismatch"]}
+{"name": "v70b-069", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-070", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-071", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-072", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-073", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-074", "reasons": ["composited_background_psnr", "disocclusion_seam"]}
+{"name": "v70b-075", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-076", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-077", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-078", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-080", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-081", "reasons": ["disocclusion_seam", "sleeve_type_mismatch"]}
+{"name": "v70b-082", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-083", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-084", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-085", "reasons": ["composited_background_psnr", "disocclusion_seam"]}
+{"name": "v70b-086", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-087", "reasons": ["severe_structured_old_clothes", "sleeve_type_mismatch"]}
+{"name": "v70b-088", "reasons": ["composited_background_psnr", "disocclusion_seam"]}
+{"name": "v70b-089", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-091", "reasons": ["black_padding_spill", "disocclusion_seam"]}
+{"name": "v70b-092", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-093", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-094", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-095", "reasons": ["severe_structured_old_clothes"]}
+{"name": "v70b-096", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-097", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-098", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-099", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-100", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-101", "reasons": ["severe_structured_old_clothes"]}
+{"name": "v70b-102", "reasons": ["composited_background_psnr", "disocclusion_seam"]}
+{"name": "v70b-103", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-104", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-105", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-106", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-107", "reasons": ["structured_old_clothing_residue"]}
+{"name": "v70b-108", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-109", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-110", "reasons": ["severe_structured_old_clothes"]}
+{"name": "v70b-111", "reasons": ["disocclusion_seam"]}
+{"name": "v70b-112", "reasons": ["composited_background_psnr", "disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-113", "reasons": ["severe_structured_old_clothes"]}
+{"name": "v70b-114", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-115", "reasons": ["disocclusion_seam", "severe_structured_old_clothes"]}
+{"name": "v70b-116", "reasons": ["disocclusion_seam"]}

@@ -24,9 +24,22 @@ case $profile in
     candidate)
         set -- "${local_settings[@]}" --fast-canvas
         ;;
-    --fast-canvas|--v6-fp16|--fp16|--v61-test|--v611-test|--v612-test|--v613-test)
+    --fast-canvas|--update-400|--v6-fp16|--fp16|--v61-test|--v611-test|--v612-test|--v613-test)
         adapter=$fast_adapter
         expected_sha=$fast_sha
+        if [[ "$profile" == --fast-canvas && -f engine/default_fast_adapter.json ]]; then
+            selected=$(.venv/bin/python -c '
+import json
+import re
+from pathlib import Path
+config = json.loads(Path("engine/default_fast_adapter.json").read_text())
+path, digest = config["adapter"], config["sha256"]
+assert re.fullmatch(r"artifacts_archive/v70/m5-v70b-overnight/checkpoints/update-[0-9]{4}/ema.safetensors", path)
+assert re.fullmatch(r"[0-9a-f]{64}", digest)
+print(path, digest)
+')
+            read -r adapter expected_sha <<< "$selected"
+        fi
         set -- "${local_settings[@]}" --fast-canvas --mlx-rope-scale 1.5
         if [[ "$profile" == --v61-test ]]; then
             set -- "$@" --keyframe-process --mlx-layout --mlx-compile --mlx-yield-blocks 4
@@ -44,7 +57,7 @@ case $profile in
             if [[ "${VTON_PARSER_UTILITY:-0}" == 1 ]]; then
                 set -- "$@" --parser-utility
             fi
-        elif [[ "$profile" == --fast-canvas || "$profile" == --v613-test ]]; then
+        elif [[ "$profile" == --fast-canvas || "$profile" == --update-400 || "$profile" == --v613-test ]]; then
             yield_blocks=4
             if [[ "$profile" == --v613-test ]]; then
                 yield_blocks=${VTON_MLX_YIELD_BLOCKS:-4}
@@ -53,7 +66,7 @@ case $profile in
             set -- "$@" --mlx-yield-blocks "$yield_blocks" --mlx-yield-sleep-ms 1
             set -- "$@" --mlx-garment-cache .cache/v61/garment-tokens --mlx-detector-compute gpu
             set -- "$@" --mlx-cache-limit-mib 128
-            if [[ "$profile" == --fast-canvas ]]; then
+            if [[ "$profile" != --v613-test ]]; then
                 set -- "$@" --experience-v70
             elif [[ "${VTON_TRACKING_ALPHA16:-0}" == 1 ]]; then
                 set -- "$@" --tracking-alpha16
@@ -76,7 +89,7 @@ case $profile in
         set --
         ;;
     *)
-        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|--fast-canvas|--v6-fp16|--fp16|--v61-test|--v611-test|--v612-test|--v613-test|--native|--rollback|rollback] [port] [adapter]' >&2
+        printf '%s\n' 'Usage: engine/run_local_tryon.sh [serve|candidate|--fast-canvas|--update-400|--v6-fp16|--fp16|--v61-test|--v611-test|--v612-test|--v613-test|--native|--rollback|rollback] [port] [adapter]' >&2
         exit 2
         ;;
 esac
