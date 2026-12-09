@@ -1,0 +1,214 @@
+{
+  "baseline": {
+    "native": {
+      "count": 18,
+      "lpips": 0.1567671149969101,
+      "psnr_db": 23.588365701827634,
+      "ssim": 0.8513457644292028,
+      "garment_lpips": 0.5609879195690155,
+      "garment_delta_e": 7.404948465339683,
+      "model_seconds": 10.60114285396412,
+      "fabric_metric_cases": 18,
+      "face_alpha_nonzero": 0,
+      "black_wedge_nonzero": 1,
+      "strong_structure_failures": 1
+    },
+    "serving": {
+      "count": 18,
+      "lpips": 0.38636136054992676,
+      "psnr_db": 15.380293377169409,
+      "ssim": 0.6004555051708512,
+      "garment_lpips": 0.5744711458683014,
+      "garment_delta_e": 7.34137685772629,
+      "model_seconds": 3.7557398958597332,
+      "fabric_metric_cases": 18,
+      "face_alpha_nonzero": 0,
+      "black_wedge_nonzero": 1,
+      "strong_structure_failures": 2
+    }
+  },
+  "native_four_step": {
+    "count": 18,
+    "lpips": 0.1313118189573288,
+    "psnr_db": 24.85310617921936,
+    "ssim": 0.8660782022962643,
+    "garment_lpips": 0.5553794801235199,
+    "garment_delta_e": 7.832960900544576,
+    "model_seconds": 14.41423493786715,
+    "fabric_metric_cases": 18,
+    "face_alpha_nonzero": 0,
+    "black_wedge_nonzero": 1,
+    "strong_structure_failures": 2
+  },
+  "complete_checkpoints": 4,
+  "checkpoints": [
+    {
+      "update": 100,
+      "aggregate_median": {
+        "native": {
+          "count": 18,
+          "lpips": 0.1801726594567299,
+          "psnr_db": 23.582468225605886,
+          "ssim": 0.8321235278494423,
+          "garment_lpips": 0.5839470624923706,
+          "garment_delta_e": 7.571697004507607,
+          "model_seconds": 12.780208333628252,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 1
+        },
+        "serving": {
+          "count": 18,
+          "lpips": 0.3642853796482086,
+          "psnr_db": 16.3147203428579,
+          "ssim": 0.6267007283248198,
+          "garment_lpips": 0.5882235765457153,
+          "garment_delta_e": 7.282437235131399,
+          "model_seconds": 4.179768813075498,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 2
+        }
+      },
+      "checks": {
+        "native": {
+          "lpips_improved": false,
+          "garment_color_improved": false
+        },
+        "serving": {
+          "lpips_improved": true,
+          "garment_color_improved": true
+        }
+      },
+      "eligible_for_visual_review": false
+    },
+    {
+      "update": 200,
+      "aggregate_median": {
+        "native": {
+          "count": 18,
+          "lpips": 0.1892177239060402,
+          "psnr_db": 22.96589156767083,
+          "ssim": 0.819503239778179,
+          "garment_lpips": 0.5833741426467896,
+          "garment_delta_e": 7.344773950504776,
+          "model_seconds": 10.952881145989522,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 1
+        },
+        "serving": {
+          "count": 18,
+          "lpips": 0.33937229216098785,
+          "psnr_db": 17.12889702713894,
+          "ssim": 0.6401443152828494,
+          "garment_lpips": 0.5765066742897034,
+          "garment_delta_e": 7.318175630296224,
+          "model_seconds": 2.9601230421103537,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 2
+        }
+      },
+      "checks": {
+        "native": {
+          "lpips_improved": false,
+          "garment_color_improved": true
+        },
+        "serving": {
+          "lpips_improved": true,
+          "garment_color_improved": true
+        }
+      },
+      "eligible_for_visual_review": false
+    },
+    {
+      "update": 300,
+      "aggregate_median": {
+        "native": {
+          "count": 18,
+          "lpips": 0.19203917682170868,
+          "psnr_db": 22.81332300066092,
+          "ssim": 0.8176730600997999,
+          "garment_lpips": 0.5750708878040314,
+          "garment_delta_e": 6.9264284049901175,
+          "model_seconds": 11.105312125058845,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 1
+        },
+        "serving": {
+          "count": 18,
+          "lpips": 0.32933489978313446,
+          "psnr_db": 17.074898027183316,
+          "ssim": 0.6402747912003934,
+          "garment_lpips": 0.5794735252857208,
+          "garment_delta_e": 7.349136504828089,
+          "model_seconds": 2.9500608956441283,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 2
+        }
+      },
+      "checks": {
+        "native": {
+          "lpips_improved": false,
+          "garment_color_improved": true
+        },
+        "serving": {
+          "lpips_improved": true,
+          "garment_color_improved": false
+        }
+      },
+      "eligible_for_visual_review": false
+    },
+    {
+      "update": 400,
+      "aggregate_median": {
+        "native": {
+          "count": 18,
+          "lpips": 0.1921374276280403,
+          "psnr_db": 22.943992628513556,
+          "ssim": 0.8179364434998285,
+          "garment_lpips": 0.5754701495170593,
+          "garment_delta_e": 6.843100855416161,
+          "model_seconds": 9.02083483338356,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 1
+        },
+        "serving": {
+          "count": 18,
+          "lpips": 0.32745493948459625,
+          "psnr_db": 17.068961579293592,
+          "ssim": 0.6410316911572319,
+          "garment_lpips": 0.5806770324707031,
+          "garment_delta_e": 7.474557144693134,
+          "model_seconds": 3.3715027710422873,
+          "fabric_metric_cases": 18,
+          "face_alpha_nonzero": 0,
+          "black_wedge_nonzero": 1,
+          "strong_structure_failures": 2
+        }
+      },
+      "checks": {
+        "native": {
+          "lpips_improved": false,
+          "garment_color_improved": true
+        },
+        "serving": {
+          "lpips_improved": true,
+          "garment_color_improved": false
+        }
+      },
+      "eligible_for_visual_review": false
+    }
+  ]
+}

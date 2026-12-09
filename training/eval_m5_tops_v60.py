@@ -76,7 +76,7 @@ def model_and_preprocessor(args, garment, canvas, adapter):
     return runtime, prep, parser
 
 
-def generate(runtime, prep, case, cloth, seed, shape):
+def generate(runtime, prep, case, cloth, seed, shape, *, steps=3):
     scene, hint, cloth_pixels, cloth_hint, padding = prep.canvas(case, cloth, shape)
     noise = pack_noise([seed], shape, "cpu", torch.float32).numpy()
     fingerprint = digest()
@@ -85,7 +85,7 @@ def generate(runtime, prep, case, cloth, seed, shape):
     tokens = runtime.patch(runtime.pixels(np.concatenate((cloth_pixels, cloth_hint), -1)[None]), "garment_embedder")
     start = perf_counter()
     result = runtime.euler(mx.array(noise.transpose(0, 2, 3, 1), dtype=mx.float16), runtime.pixels(scene[None]),
-                           runtime.pixels(hint[None]), runtime.utils.get_rf_schedule(3, mu=1.5), garment=tokens, guidance=1.)
+                           runtime.pixels(hint[None]), runtime.utils.get_rf_schedule(steps, mu=1.5), garment=tokens, guidance=1.)
     seconds = perf_counter()-start
     left, top, right, bottom = case["roi"]
     roi, _ = model_image(runtime, result, padding, (right-left, bottom-top))
@@ -124,6 +124,7 @@ def eval_dev(args, jobs):
         if receipt_path.is_file():
             receipt = read(receipt_path)
             if (receipt["adapter_sha256"] != adapter_hash or receipt["canvas_hw"] != list(shape)
+                    or receipt.get("steps", 3) != args.steps
                     or receipt["teacher_raw_sha256"] != teacher_receipt["raw_sha256"]):
                 raise ValueError(f"Cached eval has different provenance: {receipt_path}")
         else:
@@ -132,28 +133,30 @@ def eval_dev(args, jobs):
             teacher = np.asarray(open_image(reference / "teacher-raw.png", "RGB"))
             cloth = open_image(garment_path, "RGBA")
             if cached_native:
-                recorded = read(reference / "student3.json")
+                recorded = read(reference / f"student{args.steps}.json")
                 for kind in ("raw", "composite"):
-                    if sha256(reference / f"student3-{kind}.png") != recorded[f"{kind}_sha256"]:
+                    if sha256(reference / f"student{args.steps}-{kind}.png") != recorded[f"{kind}_sha256"]:
                         raise ValueError(f"Changed frozen native baseline {name} {kind}")
-                raw = np.asarray(open_image(reference / "student3-raw.png", "RGB"))
-                final = np.asarray(open_image(reference / "student3-composite.png", "RGB"))
+                raw = np.asarray(open_image(reference / f"student{args.steps}-raw.png", "RGB"))
+                final = np.asarray(open_image(reference / f"student{args.steps}-composite.png", "RGB"))
                 qc, model_seconds = recorded["qc"], recorded["model_seconds"]
                 condition, structure = recorded["conditioning_sha256"], recorded["shape"]["composite"]
                 maps = sized_maps(parser(raw), source.size)
             else:
                 points = np.load(reference / "source-pose33.npy", allow_pickle=False)
-                case = prep.prepare(rgb, points, row["garment_category"], known_outerwear=metadata["known_old_outerwear"])
+                # Keep the held-out reference conditioning fixed across adapters.
+                case = prep.prepare(rgb, points, row["garment_category"], known_outerwear=metadata["known_old_outerwear"],
+                                    preserve_hem=False)
                 if list(case["roi"]) != teacher_receipt["roi_ltrb"]:
                     raise ValueError(f"Teacher and student ROI differ for {name}")
-                roi, model_seconds, condition = generate(runtime, prep, case, cloth, row["seed"], shape)
+                roi, model_seconds, condition = generate(runtime, prep, case, cloth, row["seed"], shape, steps=args.steps)
                 if shape == NATIVE and condition != teacher_receipt["conditioning_sha256"]:
                     raise ValueError(f"Native baseline conditioning differs for {name}")
                 raw = paste_raw(case, roi)
                 maps = sized_maps(parser(raw), source.size)
                 final, _, _, qc = composite_for_reference("R4" if case["contour_erasure"] else "R1", case, raw, roi, parser, maps)
                 structure = garment_shape(case, sized_maps(parser(final), source.size), row["garment_category"])
-            receipt = {"name": name, "category": row["garment_category"], "seed": row["seed"], "canvas_hw": shape,
+            receipt = {"name": name, "category": row["garment_category"], "seed": row["seed"], "canvas_hw": shape, "steps": args.steps,
                        "adapter_sha256": adapter_hash, "teacher_raw_sha256": teacher_receipt["raw_sha256"],
                        "conditioning_sha256": condition, "model_seconds": model_seconds,
                        "face_alpha": qc["face_alpha"], "top_black_wedge_pixels": qc["top_black_wedge_pixels"],
@@ -169,13 +172,13 @@ def eval_dev(args, jobs):
             if not cached_native:
                 mx.clear_cache()
         results.append(receipt)
-        write_json(args.output / "metrics.json", {"canvas_hw": shape, "adapter_sha256": adapter_hash,
+        write_json(args.output / "metrics.json", {"canvas_hw": shape, "adapter_sha256": adapter_hash, "steps": args.steps,
             "complete": len(results) == len(jobs), "aggregate_median": aggregate(results), "cases": results})
         print(f"{args.canvas} {name}: LPIPS {receipt['lpips']:.4f} in {receipt['model_seconds']:.2f}s", flush=True)
     for first in range(0, len(jobs), 6):
         panel(args.output, [name for name, *_ in jobs[first:first+6]], f"dev-{first+1:02d}-{first+6:02d}.jpg",
               (("Garment", "garment.png"), ("Source", "person.png"), ("Native Teacher raw", "teacher.png"),
-               ("3-step raw", "student-raw.png"), ("3-step composite", "student.png")))
+               (f"{args.steps}-step raw", "student-raw.png"), (f"{args.steps}-step composite", "student.png")))
 
 
 if __name__ == "__main__":
@@ -183,6 +186,7 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--canvas", choices=tuple(CANVASES), required=True)
     cli.add_argument("--adapter", type=Path, default=BASELINE)
+    cli.add_argument("--steps", type=int, choices=(3, 4), default=3)
     for name, path in {"weights": ".cache/v4-fashn-weights", "source": ".cache/fashn-src/src/fashn_vton",
                        "archive": "artifacts_archive/v60", "garments": "data/garments_v60", "people": "artifacts_archive/v53"}.items():
         cli.add_argument(f"--{name}", type=Path, default=Path(path))

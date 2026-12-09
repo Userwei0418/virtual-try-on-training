@@ -1,0 +1,16 @@
+{
+  "phase": "local_verification_complete",
+  "updated_utc": "2026-12-09T04:32:12.818358+00:00",
+  "accepted": 36,
+  "optimizer_updates": 400,
+  "candidates_for_visual_review": [],
+  "step1250_restored": false,
+  "fast_updates": 300,
+  "native_updates": 100,
+  "opened_holdout_garments": 0,
+  "sealed_holdout_garments": 44,
+  "serving_adapter": "artifacts_archive/v40/checkpoints/fashn_v15_fast_lora.safetensors",
+  "serving_adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "foreground_gate_passed": true,
+  "promotion": false
+}

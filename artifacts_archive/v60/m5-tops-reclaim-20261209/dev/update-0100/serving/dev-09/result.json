@@ -1,0 +1,25 @@
+{
+  "name": "dev-09",
+  "category": "shirt_blouse",
+  "seed": 7529989171031983660,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "steps": 3,
+  "adapter_sha256": "a73c4928d8cc0bdd3b2a966cb8991c592a64bfed9dafd1ab6e59339f0e8c5e44",
+  "teacher_raw_sha256": "159b3599d9500c1f5ff393d9d72ae8ec7820b553b63bdbc1ae5e4dea716f5230",
+  "conditioning_sha256": "0c788a66c129be78fd8425046f0d3713e90a985471524fe6df0b4b55338fa89e",
+  "model_seconds": 4.562404500320554,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": false,
+  "garment_lpips": 0.5864237546920776,
+  "garment_delta_e": 7.121174825252314,
+  "visible_cloth_pixels": 122046,
+  "lpips": 0.4027835726737976,
+  "psnr_db": 14.570693737111942,
+  "ssim": 0.550482042713202,
+  "output_sha256": "62ffdb05617a4af44e676b5cf775ef80ceed5b2036b35bc8a1cce165dce92d2c"
+}

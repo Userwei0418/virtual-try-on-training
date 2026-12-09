@@ -1,0 +1,27 @@
+{
+  "name": "dev-18",
+  "category": "tank_top",
+  "seed": 4350923235253638941,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "steps": 3,
+  "adapter_sha256": "47a5eeea5c4942498468b0edfb34808b7f4cbd780763d0d4c5a9ce14584c6aec",
+  "teacher_raw_sha256": "d1e9ecda0497a1a8cfccc2780505351c194ee4cffffe7c11351b9e322a6c1de9",
+  "conditioning_sha256": "32174bc5136872666b6b016af3ad6b1cfa5742f5641adc05d4eb6f2bd0991dae",
+  "model_seconds": 5.637545292265713,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [
+    "sleeve_type_mismatch"
+  ],
+  "baseline_cached": false,
+  "garment_lpips": 0.5867387056350708,
+  "garment_delta_e": 16.099981811957935,
+  "visible_cloth_pixels": 88756,
+  "lpips": 0.3609350919723511,
+  "psnr_db": 13.118482127156383,
+  "ssim": 0.6072140989158997,
+  "output_sha256": "cec91f0a023261497ef6e814078cbb20e8298240d335a96bd748074413f4b772"
+}

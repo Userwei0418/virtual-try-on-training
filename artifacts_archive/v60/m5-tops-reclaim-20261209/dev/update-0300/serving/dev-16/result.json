@@ -1,0 +1,25 @@
+{
+  "name": "dev-16",
+  "category": "knitwear",
+  "seed": 3378677815070505397,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "steps": 3,
+  "adapter_sha256": "897ce2bc913ed088542d3791e5ea02a755661208919f04ab2cacd55bfc1c384d",
+  "teacher_raw_sha256": "6f1f58a93fa81c4fd034953cf1479eb4ef9a711556ea25395a626ec5d5adb7c5",
+  "conditioning_sha256": "6dc0e5f2ed8351f4af0066777333d43eef0787238329e87f946f5d04592529f3",
+  "model_seconds": 3.5806767917238176,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": false,
+  "garment_lpips": 0.5297849178314209,
+  "garment_delta_e": 7.320891011656188,
+  "visible_cloth_pixels": 178011,
+  "lpips": 0.27094975113868713,
+  "psnr_db": 18.262077284785654,
+  "ssim": 0.6897956637831775,
+  "output_sha256": "380fba0a5c490a6fd4ec6d489b0897756136023b8b6bbe3921706938048c8ab5"
+}

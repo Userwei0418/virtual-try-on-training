@@ -1,0 +1,2480 @@
+{
+  "created_utc": "2026-12-09T04:35:29.690572+00:00",
+  "teacher_pairs_archived": 93,
+  "inherited_pair_count": 84,
+  "teacher_receipts": [
+    {
+      "name": "train-001",
+      "person_id": "oi-99baa6740383bab7",
+      "garment_id": "117d70a4b5797327c1bf9f1beac9497c471e5e803be1fe6496410dfef5a9ab82",
+      "category": "tank_top",
+      "teacher_sha256": "494f0cf5415b84b13b77b7594b7ba1707513401fc29649db7a44d370fe5f9899",
+      "model_seconds": 134.51749758422375,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-002",
+      "person_id": "oi-9bd150e2ccda6c57",
+      "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+      "category": "tshirt",
+      "teacher_sha256": "befea7892c53948991d2c3109dbeb5c0f3e52e202a60e891c8a5cfa8e111ece2",
+      "model_seconds": 144.16950966697186,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-003",
+      "person_id": "oi-df60618211f8bdc8",
+      "garment_id": "1e4cee3595bbd280dc274173bbb1b6476dc9db13c253bdb37a15a974b0b3d534",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "7a2c7385cb9bac57c5469d1232e4174563cea7cc03d0496a501857bb2cd4c10e",
+      "model_seconds": 201.63882749993354,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-004",
+      "person_id": "oi-3f9b012936cc0cda",
+      "garment_id": "65366894e0c7c0ee5852d2d174a11881bee55e792a85b9bb6eb519c3c212c91d",
+      "category": "shirt_blouse",
+      "teacher_sha256": "e32f162b50a467afe282c1cda5c34022cacb0b63f5ac7ee9bec033a7628ba686",
+      "model_seconds": 177.03710608417168,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-005",
+      "person_id": "oi-5e7ad61ddad7844d",
+      "garment_id": "a7f44d9c6b53906c1a870782a8de8072a8967b15c107fa394dffc4b2264795e5",
+      "category": "polo",
+      "teacher_sha256": "ad0c82056e978854c8fdb5f80e035b92e3556b851a27181f8cc2d42ae875966f",
+      "model_seconds": 159.8555855420418,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-006",
+      "person_id": "oi-b0eee599415b9b53",
+      "garment_id": "485dd2338cd0996c5f83f275cc5c4283f3de46b8081460d8278becc269d3aff4",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "6cf1741a9a790938c52a3210691a080448b370b101cff9767f116a040a5dab17",
+      "model_seconds": 133.62227183301002,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-007",
+      "person_id": "oi-43ffca98cc58c86f",
+      "garment_id": "3cbb71870aa3b6a1b3292a1425110c37aec8c89bf479e0d64b4958abdcbc7da2",
+      "category": "knitwear",
+      "teacher_sha256": "15a4ea826b3ca98ac9fcc692c4c7d29c7d9f3033f0f7b5d89f8c9a76d77884c1",
+      "model_seconds": 142.91923899995163,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-008",
+      "person_id": "oi-bb74b42dde4157d4",
+      "garment_id": "148408e05553d573894a38f8676bce873deaa9b79bf8121afbab6feebe39961c",
+      "category": "jacket_coat",
+      "teacher_sha256": "513a1cec9aa2db8d57a5d27ca9611fcce1b877eebf6ebb0909232f6929b8af71",
+      "model_seconds": 143.49887670809403,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-009",
+      "person_id": "oi-760f8849e4f5f0e1",
+      "garment_id": "2cc6e09f4f4b2ee826dd3cb5100dd4dff3c8fcd9cdf47038ac625ef8fc2e79bf",
+      "category": "tank_top",
+      "teacher_sha256": "3a8feaa618864478ebe042fc2a378c7be9a0035a29727be8332904ad198bde51",
+      "model_seconds": 154.713810457848,
+      "rejections": [
+        "severe_structured_old_clothes",
+        "sleeve_type_mismatch"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-010",
+      "person_id": "oi-60d0e7bcf9260749",
+      "garment_id": "c89d5bb145951eecfa83d3f217596699faaff0e8a79b35a7f5ddcea1ac5feaa1",
+      "category": "tshirt",
+      "teacher_sha256": "b36b6b3a178355736fb2e740406462210e1c2d39d4db94009f3083b3fb97594e",
+      "model_seconds": 143.0123175419867,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-011",
+      "person_id": "oi-af6aca13fa5669ab",
+      "garment_id": "7b0215a5121dc53dd55f2e912ddc5878be0b94ef47a11818b056d8c741f57db6",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "98ed3916f4806c4e09d234b69395f8601ec4e36f6f0f033280235718340e5544",
+      "model_seconds": 137.6778970840387,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-012",
+      "person_id": "oi-6c3abe69835b34ba",
+      "garment_id": "d84d620cf6093747d3850b05bfbce75da94dd06a51d434230f27d195fdfbab5a",
+      "category": "shirt_blouse",
+      "teacher_sha256": "9c4b6c4bd2961bffdfa0ec1bfdae256a6d9797f478e5219786025aa42cecb58c",
+      "model_seconds": 196.45907566696405,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-013",
+      "person_id": "oi-a4c3a01fe94b06d7",
+      "garment_id": "70e343de2c951a3216fbef4a9f1f8babd8a47a7bba25c2d2dd472eda6a480366",
+      "category": "polo",
+      "teacher_sha256": "9ed32088d40ec3c106f12257c5889825188a9ffff0bb471e2a5b304a44dc85c1",
+      "model_seconds": 151.18429820798337,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-014",
+      "person_id": "oi-c8067add5d300d5a",
+      "garment_id": "4933951e247eb34d772c3d9cc9a1b1a87543ca01768c36f9f8ed1dc9086d018b",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "e3cefbdebf9c6ea4fad62870d438b56666e0e2cd12b4f720622d62f44593cf40",
+      "model_seconds": 143.09708425030112,
+      "rejections": [
+        "composited_background_psnr",
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-015",
+      "person_id": "oi-d4dffcaa7ad7308b",
+      "garment_id": "434272f52628498696ec5fbc47d9a134fe9c0851bf696851ce80427089ee1e95",
+      "category": "knitwear",
+      "teacher_sha256": "9e83d92dafa6a87b4d06de348a5375cd79b3856369854fa259a7139de7545236",
+      "model_seconds": 162.19428770942613,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-016",
+      "person_id": "oi-67ef65e629f8aa56",
+      "garment_id": "169f4c7f73365410d130129d966e3367762b229fb598cc93de6092890f5e2fd4",
+      "category": "jacket_coat",
+      "teacher_sha256": "db128800d599a1f10f2b330811dcc4746532208dfaa5553e95882547b6a64dd3",
+      "model_seconds": 148.23754741577432,
+      "rejections": [
+        "disocclusion_seam",
+        "sleeve_type_mismatch"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-017",
+      "person_id": "oi-2ea6f187300a16a1",
+      "garment_id": "2d6a7372afde382baf8bca9ae327ce5995cc7e1810d20b52d1ffeaff7a1e89fc",
+      "category": "tank_top",
+      "teacher_sha256": "0709afc12bed47d09c76a43c2e0715470e53268904abfa33baa745ada6fef1e3",
+      "model_seconds": 159.90754066687077,
+      "rejections": [
+        "severe_structured_old_clothes",
+        "sleeve_type_mismatch"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-018",
+      "person_id": "oi-8a5fe511cbc1c3a6",
+      "garment_id": "2b514347d522e71d5072a9c31502fa17ae2e08bb83084db459d04817afe8f001",
+      "category": "tshirt",
+      "teacher_sha256": "3ff1368c914e17b38645df9668b1f627693cced444ec98d4b4f5365f2e943687",
+      "model_seconds": 145.42264833301306,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-019",
+      "person_id": "oi-462590f62601a88c",
+      "garment_id": "e77e7b9d564ee4095da86445e507aa9586fd0f4820fae5d8296cabc403e93c34",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "377338c31f8deaf0f7d0a7cbb32d0ce4c1aa2b3ec858b87c043e26e84a7c5cda",
+      "model_seconds": 147.82229791674763,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-020",
+      "person_id": "oi-170926848366ffb8",
+      "garment_id": "54f0e54b316d13a79d85fb61873378b6463defb6a66617339f6014063f127de9",
+      "category": "shirt_blouse",
+      "teacher_sha256": "aecce5bc13d5ab306a6cc869e5989f213fff20a0be98ec8e8170014a3595361f",
+      "model_seconds": 142.5538616660051,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-021",
+      "person_id": "oi-41ff463f87bc1aaa",
+      "garment_id": "79e90421d0b703831fdd63a5dd30bde66b6444bb506b7d8f3e3da64f2c32cd96",
+      "category": "polo",
+      "teacher_sha256": "43d9c82836a772fb2ed0635447ef2509a96399a65203c6020997184266e7f6f9",
+      "model_seconds": 128.96167595824227,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-022",
+      "person_id": "oi-7ff1bdf52516327d",
+      "garment_id": "60ec886c4547d4fbda05e18686a031a85891a4b340202df1e26530df2904d7fd",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "361823797b2f61042467af6f860471737a7c96913220ba96221ba0313cd248d3",
+      "model_seconds": 156.385224792175,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-023",
+      "person_id": "oi-09101bfc3510e002",
+      "garment_id": "507fb97e6272c8406122d6061df10e68c2e21de248ac0d7e2e5566518f13e30a",
+      "category": "knitwear",
+      "teacher_sha256": "70accedbd6aa61fc3a7c841f490c7cecf0cfe632e98f7cb0e6c3af8b3ed42c67",
+      "model_seconds": 163.80820583272725,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-024",
+      "person_id": "oi-d5a68775d8dde186",
+      "garment_id": "2c5b49aa6dc9623d22750b0c6b1e30b6b670d5c72ef5c42b8af612cecfb9bcad",
+      "category": "jacket_coat",
+      "teacher_sha256": "e684f518227d707aa542de11b451a7938383638ead54711c0ab56f97e14040fb",
+      "model_seconds": 183.20815133396536,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-025",
+      "person_id": "oi-c141797d4f19c4d0",
+      "garment_id": "316277684e0f184f1fa4b4e3421595d5b1b1a307fc7278907cc60e6144868622",
+      "category": "tank_top",
+      "teacher_sha256": "395ca7a346f43fb9e4bf9723345ae2d03a1957efc628a05a8db1722b133c6dcb",
+      "model_seconds": 145.65303187491372,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-026",
+      "person_id": "oi-9b18348746afdc4c",
+      "garment_id": "4aa713b7ac838fcf5225c52d63d80e9d3470fe372661ca166e5aa663803f9380",
+      "category": "tshirt",
+      "teacher_sha256": "d0c606017016a4a9eee586da39ecfb8a2da73e87043f46b904319c1b1734a4c6",
+      "model_seconds": 137.4960197499022,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-027",
+      "person_id": "oi-5932ce064f641132",
+      "garment_id": "81edaad93b3f33b9594c79238c9dc9e9453575936ae3ea25af32700543c2fa30",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "6e13d52648800bd1b81cd961d559c317451511c7224a5812d85448a24f4dbde4",
+      "model_seconds": 149.4476325409487,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-028",
+      "person_id": "oi-b4776e2511ae7156",
+      "garment_id": "407221ecb3c0bc501b42662fa1dd3b0abd2dcfb3284a64d62479c3b0971c3a1a",
+      "category": "shirt_blouse",
+      "teacher_sha256": "4b1b59c88122705be4c1ec4d336c8a79759c3dce9c3e2e0d2313be15bc6c7494",
+      "model_seconds": 150.07226612512022,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-029",
+      "person_id": "oi-d6bab2e11ce74ab2",
+      "garment_id": "ab74a1108da2911c8b403a4b7c84565e6c18344bd31ac25f088a4a4fdcb761b1",
+      "category": "polo",
+      "teacher_sha256": "968e36719c9ed829a100c96616da68c68ec49049bf9ba70f0ccd83964acb486f",
+      "model_seconds": 142.91283279191703,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-030",
+      "person_id": "oi-d7a749d6cb1281a2",
+      "garment_id": "654a33e10b88b0dca59e290d4eee6917b25462aa55afeaac26e94dc3e754f8d2",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "e02d7527b52314b2aa148ae6b90ed22990feda66728b479318beb360c53f0496",
+      "model_seconds": 142.35521549964324,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-031",
+      "person_id": "oi-cd2ab8122e1e1d55",
+      "garment_id": "5ca0dec34fcd2c719862909ef1d7cff7cdb2bf6cffc1e54be5083c98e00c8787",
+      "category": "knitwear",
+      "teacher_sha256": "59450e9d163fbd4001f388384af178205d2a97c95e46d01e2c83ddf1d3ebb6c6",
+      "model_seconds": 134.54896275000647,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-032",
+      "person_id": "oi-15e477b7c5ed3a46",
+      "garment_id": "3861795d39776cc3507d620a0b7d013f5408a4ad2026f210a9cdc7e614153ff2",
+      "category": "jacket_coat",
+      "teacher_sha256": "db8b2723d1f8819c8deec89d8e66f55b9c62afe6c5a4f87893a275f91730a1e9",
+      "model_seconds": 134.27586541697383,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-033",
+      "person_id": "oi-693a240002d9f02a",
+      "garment_id": "34888a4db044bf72c7e3b0b9108e505ed45c703f84f21d1c4e76932c65e44760",
+      "category": "tank_top",
+      "teacher_sha256": "76706ddaa668c537e76657ca6ae939b40a398fb0dc1b8db5de9b4b5464923309",
+      "model_seconds": 132.34648104198277,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-034",
+      "person_id": "oi-24656f08cdaa4a59",
+      "garment_id": "ee9ffb6efb5d03aafbd8e5d9b3bd75d28d9ec761d684331c3c59079d003a4b36",
+      "category": "tshirt",
+      "teacher_sha256": "97299f150c0c710c00682bbab3b7ee7ba8222387ffd61fef760ea0c14809516a",
+      "model_seconds": 150.7944379169494,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-035",
+      "person_id": "oi-4578df876b2b46d3",
+      "garment_id": "53599496a3e8ed30eef9778c0ed8f28e077ab43818f63904feb68d2e309a1dde",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "c62ca86ff18b6c5a546914a329389f2b429391c4d70d60bc6b6b34bffff6035c",
+      "model_seconds": 141.84082354186103,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-036",
+      "person_id": "oi-42a482dae7518c5d",
+      "garment_id": "11221fdcf8f6cf5e68669b3917cb5d722911aa6fd2b8f8a8f4190d286cc5f022",
+      "category": "shirt_blouse",
+      "teacher_sha256": "aa55f145a6b096a70abd3a52ec5faced9626b8d0f9afda940959fe41a0cedb0c",
+      "model_seconds": 154.41329020820558,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-037",
+      "person_id": "oi-ee4496ab8a98f2d5",
+      "garment_id": "bd8a3642c8e2a6bee7c9f5e83495708c40b1d894af00c03c27559e00485dbaf9",
+      "category": "polo",
+      "teacher_sha256": "841190921d17b8647b1de6e5b7cacd341e169e1099fa1f936df452d673bb6ece",
+      "model_seconds": 152.52398695843294,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-038",
+      "person_id": "oi-60f46d5444ed693c",
+      "garment_id": "b1fb494f52dee58a931668c80bb032531e6d5a5993c7a807fd8191b694434be8",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "7815616d2bcc1aa6160aa333c55e070046a62b89e62a304a8085f546670c6a60",
+      "model_seconds": 166.37955887522548,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-039",
+      "person_id": "oi-22026776c2d1679c",
+      "garment_id": "6e64179c321c09ea0e38976382c78ac1e73d470d61bb57bbb25ffd8cad777bd6",
+      "category": "knitwear",
+      "teacher_sha256": "182eccd473c035e89ccd8d6236345d51415067fa3284a2fef9bde9d3414eadb3",
+      "model_seconds": 156.047817917075,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-040",
+      "person_id": "oi-198ee842291cb23b",
+      "garment_id": "38f57561b7de8789d76a974b091967f39a705ba5d5c7edaf70d7497ec0121edf",
+      "category": "jacket_coat",
+      "teacher_sha256": "0d1df1e67d9f53dae9f576ebf19ef0610146aea4a091a7f8f518fdafbc2fbbc5",
+      "model_seconds": 141.99034687504172,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-041",
+      "person_id": "oi-0c03de190fab4379",
+      "garment_id": "34a5b75a7945cc959f420f4c0669b483f0190f1402a287685cdd6fdcd4bb77cb",
+      "category": "tank_top",
+      "teacher_sha256": "6c99dc7e8c6c61c54fdf9f6717979dbf1f90f861ab8e135ab91a4bbec477d3b6",
+      "model_seconds": 143.72329841693863,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-042",
+      "person_id": "oi-e29b000e965a9304",
+      "garment_id": "983aa53a602971268558923262bdc15b7066f8c92ccd6998cb72e03b22e29120",
+      "category": "tshirt",
+      "teacher_sha256": "14b978d551c74713e0bef29298e801cee6a81c3066a891cadbb3765844e57f6a",
+      "model_seconds": 131.50145058287308,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-043",
+      "person_id": "oi-4370eff3258bbf5f",
+      "garment_id": "b75436644d32be8ae851bd5f0e77da6c485a09c021d317bc96fc898ad5e37aef",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "bc814162077cc41997d9f4dd5cefd71b64996c275502d9e095c00bd03323c56e",
+      "model_seconds": 152.6394825419411,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-044",
+      "person_id": "oi-2c534242f687a87d",
+      "garment_id": "c2859611a13003bf750d6550a07c620c9ce1da57877fddd6ab59875b3b6b6942",
+      "category": "shirt_blouse",
+      "teacher_sha256": "841a448a683a7cc915fe76740694b5429b30825d10ae8c61710db0af93d24ffe",
+      "model_seconds": 139.41351216705516,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-045",
+      "person_id": "oi-f12587a834b22b46",
+      "garment_id": "cf4eb65eabf62be2bfef7911972f7864acf9ee0d52006c89319e08b5930c372e",
+      "category": "polo",
+      "teacher_sha256": "9c06bce41459e24af8b9f9abbbc03149878b8f7ecf3356cd63dc4fcda2f760cc",
+      "model_seconds": 135.6585620418191,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-046",
+      "person_id": "oi-38fd5f5bc51840c1",
+      "garment_id": "d44a2ad9578a93e6d8876d238156c04c70d4ac046a72a0d52e964cd0a86f7f34",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "dd12ba522aeb6c47ed9bfcf26b2883b6a5a99d93f2ddca69fd7a7aba9215b2f8",
+      "model_seconds": 151.36189529206604,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-047",
+      "person_id": "oi-c5138b2f361f5760",
+      "garment_id": "7bbb1e0cbb7e2d22b5319efbef509e46334118e0d7156071aa6fcbc903806191",
+      "category": "knitwear",
+      "teacher_sha256": "cb566169a6c693e5b81f81bf4cd5d8c2ba8c5fac39c017c67fe00526fc39aa1a",
+      "model_seconds": 143.66158491605893,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-048",
+      "person_id": "oi-ad42ebce8a58a135",
+      "garment_id": "39213935d60034a855fce9fafa16f87cc16f026608ea6b4421a5b3e99f27004f",
+      "category": "jacket_coat",
+      "teacher_sha256": "f010edec7b6a43d202f87cb88c1edcdc7650e231c8d2ebd82f8205cb336a43e5",
+      "model_seconds": 141.3456680830568,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-049",
+      "person_id": "oi-6bb222d75cf18d8c",
+      "garment_id": "3c7b5695d334c103c76a8eb821adc3abd5ff9ae932be47e75a8af737c9b732e4",
+      "category": "tank_top",
+      "teacher_sha256": "b6925af5c1dc4dbcd3f9f31c052ee417c1b4d80ba90fd6cbdedce486c974bcab",
+      "model_seconds": 164.71376337483525,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-050",
+      "person_id": "oi-f0c55b69944cd1f8",
+      "garment_id": "1aa626ca096047560cd9977b6a3f45fb893c3a71add88683d2c3c70a8465fefe",
+      "category": "tshirt",
+      "teacher_sha256": "c0f8f2ad3d87ee947d8b52c0c0046e5390078db0d20cd772366d3a66e22c05c0",
+      "model_seconds": 182.3763022501953,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-051",
+      "person_id": "oi-82b3c47f1ddbefdd",
+      "garment_id": "7066ce3d20505021f7fa329eec5dfeddcfe8c037fdf77412207bddc2dbfb4d68",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "00780c2ed50106f33d5c9d99e806c420e12c828a88c20c62e6d95497ec1072cc",
+      "model_seconds": 139.2480420828797,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-052",
+      "person_id": "oi-a2fcd379b806ecd7",
+      "garment_id": "2c19d1b062354b28222f96e42ee0f644672ee1ebd57119b5787134b8e4dd8b0f",
+      "category": "shirt_blouse",
+      "teacher_sha256": "18e08fb4ed3d697eb256fe05d358a563c3240ed8f3be6064b2d86d9a6d8ce135",
+      "model_seconds": 154.73331458400935,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-053",
+      "person_id": "oi-243a02237019aa5c",
+      "garment_id": "d905575eeccc5bb67ef810a1be648bef50edfb47374f00d4d9ea3f711306ba0d",
+      "category": "polo",
+      "teacher_sha256": "d3b1588ada7557fbda774f4bd8bfb0fb1461c572ca5733c1ddefb0576bf6ad85",
+      "model_seconds": 155.40077575016767,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-054",
+      "person_id": "oi-c8c31ae4b3acaca3",
+      "garment_id": "db46cc8e8696015320f74543f9ba62300a7295e5074632d3ad8eac4d9c656de0",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "8bfda2efbd70bd6db9dab90269805c984c3d3389b405e75a89eaf3355ffdb9f7",
+      "model_seconds": 170.97281091706827,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-055",
+      "person_id": "oi-cfbe58648157aea9",
+      "garment_id": "8ffbbf5093d6c2b016a43164a77ae97d9ececf8ccc777eda12c04acc41a3ffc4",
+      "category": "knitwear",
+      "teacher_sha256": "0771438fa2b4dda45351e1d12ae7a19a496886d770cb09d0a067fc0abebc08c1",
+      "model_seconds": 199.17421591700986,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-056",
+      "person_id": "oi-7ad544270102e177",
+      "garment_id": "3c54110ecdb4212861d0fd68afe7d3b6c2f3a335017f8d45a6ebd17cb0854cea",
+      "category": "jacket_coat",
+      "teacher_sha256": "f028419dc315c08f631b2869cf0c2127089bd290d0875c4148c9e80528b2e430",
+      "model_seconds": 159.08322362508625,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-057",
+      "person_id": "oi-1777dfdcdf3b4045",
+      "garment_id": "5343ed63e1954b69ae5087a6c03e0f47d955f16fd41720f8ae3ffb16bc8f3cb3",
+      "category": "tank_top",
+      "teacher_sha256": "20cfccb58225ff8b7db905845e8191c2428481dd0a3afd2c5178f5b66f135538",
+      "model_seconds": 151.89726545894518,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-058",
+      "person_id": "oi-341243ddbc8da322",
+      "garment_id": "7ff2fce1b167ed52c628f36d9433f694e686e827d40001cdabea1a7ad528c0dd",
+      "category": "tshirt",
+      "teacher_sha256": "0330e4ea31c1d51e009722869713c26cb7fc50f5676e936d89fd877f5d58be42",
+      "model_seconds": 150.82247204193845,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-059",
+      "person_id": "oi-1dbae2b5d66a5b18",
+      "garment_id": "79439f48e471cbd970dcbbd20faf24bb4d9d4282d4d1a33b17c339e46b028845",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "112da58566c36db67d48a833d72ad998c398f2696b71da8ace67f2d3bfbf6620",
+      "model_seconds": 142.54052591696382,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-060",
+      "person_id": "oi-cc75d46994d575f9",
+      "garment_id": "53e4773bfef2ddad2ffc780b2adc498866b1e1d0c4972162b8c353a3528bdf41",
+      "category": "shirt_blouse",
+      "teacher_sha256": "836dc681edba556254a546d5d8d4c67b822c3407b10bf91f8c4ac76e03cd3a48",
+      "model_seconds": 141.4474634998478,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-061",
+      "person_id": "oi-c6d58411d47dfb26",
+      "garment_id": "2be37b7439beda2ed063aa8a75dc52e10512ab04da7cad3324416b885b9b8a4f",
+      "category": "polo",
+      "teacher_sha256": "a32974d97c5d7c812ad5a24bbcb37146220ad5ed0fbb260e62b0a83fbb7f1fd8",
+      "model_seconds": 136.11144041689113,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-062",
+      "person_id": "oi-caf9111a709c5d89",
+      "garment_id": "e002b026470524025a00bf4949fcff34e7a2c1ccfecee43c2efb2f379da54e1b",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "a6601ecbe7b7c702df47bb7d35ad68078bd65f35933fe828b0917d158f3ed16d",
+      "model_seconds": 139.20019583404064,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-063",
+      "person_id": "oi-f80461e7623b718c",
+      "garment_id": "95562a37720b5729d09eb613184e9bcd70e3010deab988cb02c9d0065905c472",
+      "category": "knitwear",
+      "teacher_sha256": "7d8be1e8c7a67db1b04b536b97a928a3fae38d53fc23506706d3531ffe8fb372",
+      "model_seconds": 140.215548875276,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-064",
+      "person_id": "oi-bc4a2c21df481f7a",
+      "garment_id": "471c26fc3adbd5b2399386763fd7162e10f56b39324c3d18df4f32ccc14cccc0",
+      "category": "jacket_coat",
+      "teacher_sha256": "45d26aeee28349aa9ca8f7009bc69d9ff2afd46c0750add185fa2da6ad8ad0fa",
+      "model_seconds": 140.9917578753084,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-065",
+      "person_id": "oi-35924ef46568c7de",
+      "garment_id": "5c82be38b2fc3a0e568f119c4328d3e0de195946ae7d6ed99776bb788455b9cb",
+      "category": "tank_top",
+      "teacher_sha256": "405db19fe3d6c9cc4326ca6007671cbc1ff36a5796868a645271c9b3b1c4edd5",
+      "model_seconds": 137.7408306254074,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-066",
+      "person_id": "oi-44a6ab9940d9daab",
+      "garment_id": "c86d6e5dbebe165d21c92a66c259949cb959fa4eb76221f7be1ebb5cf4fd90be",
+      "category": "tshirt",
+      "teacher_sha256": "3b5f7831f5a510c89c76ca7c8c1914ea296591f6174eb24f1a5928499e77e1cd",
+      "model_seconds": 148.09268941683695,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-067",
+      "person_id": "oi-d073e94b8c8cef66",
+      "garment_id": "b874d179ef3e8371089cf042cdef09cd63548b03859a4c975ba9c80b406e1f49",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "3987616fce573c7c0e1ea07e92d7dfd5d6aed84bc4af007841c46a43e35cc8cc",
+      "model_seconds": 139.23084766697139,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-068",
+      "person_id": "oi-8000c9bdfff5d2b2",
+      "garment_id": "1d6d43afb0c13b8bf35b9012d56f7bf3782d08c12a85db127185a24e0125841c",
+      "category": "shirt_blouse",
+      "teacher_sha256": "120330033d9d25bf2ee6ec78c209ae6aa30dc3d138961860d1f1c97a4f42065f",
+      "model_seconds": 139.64747224980965,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-069",
+      "person_id": "oi-41e42642d501701e",
+      "garment_id": "82e606556cd61f975ac985405a144144a16bd6a66f187282ae27cb62319a70ca",
+      "category": "polo",
+      "teacher_sha256": "8ab99fb3b8b56517e13ce032918410dad77b76ae5629c29a396662b73cc1db63",
+      "model_seconds": 157.0035212910734,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-070",
+      "person_id": "oi-5a5f0035426a1811",
+      "garment_id": "f2c042ab5d6a5da7c70d87a539553a487937c61dc2079d609bcf9c558b34f266",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "b1a3a0ac98d17d7989efaa6690b534eeda06b9fbe829c36e7cadc85340a5372c",
+      "model_seconds": 171.22866229200736,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-071",
+      "person_id": "oi-7368401832d772b7",
+      "garment_id": "5e1f0ca3212fe6330f930289c90abf7b2b8a25bad76f8fac7c443a4ab16d0d58",
+      "category": "tank_top",
+      "teacher_sha256": "7d056c0c6ce8a8b534edbddd042f537099a43b760318d1871c1de691ae47db01",
+      "model_seconds": 164.40276587521657,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-072",
+      "person_id": "oi-5f8ee04e2937934d",
+      "garment_id": "cf225a27865795ba1634d1115f7ba21728384450f852b452dd16642511c3395b",
+      "category": "tshirt",
+      "teacher_sha256": "515dd04265df4790bd8bd364aeef2a5cf977685ec0878a87c3ddf2091eca87aa",
+      "model_seconds": 128.04811070812866,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-073",
+      "person_id": "oi-8cdbb5c3366cdf74",
+      "garment_id": "e7a06037d46e659770e97ed97fb014ae72ecfbb75e09eadeba1eaaa4b0269857",
+      "category": "shirt_blouse",
+      "teacher_sha256": "2fa3c7a3c82efd32bc768c98a07ab49f432db59035a50bf9ffbf5d1447371fd3",
+      "model_seconds": 124.0671216249466,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-074",
+      "person_id": "oi-44167c4929b0d06a",
+      "garment_id": "5c9e875a81cde76c5fb2459e4050b09b8bdd30c8df2d91af65bb4be5dea48d2e",
+      "category": "polo",
+      "teacher_sha256": "6e60f1bd2d548c3f2921ea1942c0a9e8d32960341820a6ea01c928b1816007f3",
+      "model_seconds": 123.89350066706538,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-075",
+      "person_id": "oi-62f94bdfce21466a",
+      "garment_id": "f40a7d360e9105168bf4950700dddda478b3c285a0982633ebe78b6b779e0597",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "3080c4a8f5d6a96e8646fa31f21272a8bd071d203a95a81ec927638206e80d70",
+      "model_seconds": 127.12425462529063,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-076",
+      "person_id": "oi-27a38c8d09145ce7",
+      "garment_id": "698b0615a4c81e7f3a8be1a10b1afb86a12d79f5dbb5d44d24bda02da416d35b",
+      "category": "tank_top",
+      "teacher_sha256": "1e7d5dfdb718e18edfd5cbc9d359e8eed9e697f6ae015f9d99334388fd4a0714",
+      "model_seconds": 126.20615783380345,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-077",
+      "person_id": "oi-b136ed5cae047d44",
+      "garment_id": "8e2202cd7af9723ef490020f5227afe87e70eafd7ab9c1ea6f8bee813fc1d099",
+      "category": "tshirt",
+      "teacher_sha256": "1e117fc0054fb2fe924e69eca11f85ec815aa9237d8178569c2580f910f16d5c",
+      "model_seconds": 128.50625145900995,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-078",
+      "person_id": "oi-b8feb030f31d6703",
+      "garment_id": "e1ae9bcd4f4905a30fdc63537195350c1e759806d16f87f359a6ca2c2f612035",
+      "category": "shirt_blouse",
+      "teacher_sha256": "5d01eaf087b76e3a2e57c04b175eadf064be7419866172d87a6e986a4a71ee1a",
+      "model_seconds": 125.87238166620955,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-079",
+      "person_id": "oi-5888867958e39c38",
+      "garment_id": "a369d033693d8c6f23e4813fc9b23801cf16e2370609ad073f9187b0fd80c932",
+      "category": "polo",
+      "teacher_sha256": "1edb1d8a819f1ba75658583300178f557e286a131ed9022a356ae4c6b22f3859",
+      "model_seconds": 132.2754263333045,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-080",
+      "person_id": "oi-1c93f3ab8dea1050",
+      "garment_id": "6eb0a6a0d031737d3f897a2f7a80b4327f8d53a5b7417a8df3cf0905fe59a81f",
+      "category": "tshirt",
+      "teacher_sha256": "84cafb8bea213db1896d2f8be5b285c04bc902a2dc45b91e961bd1c5ee54a82c",
+      "model_seconds": 137.55818433267996,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-081",
+      "person_id": "oi-78925168d29d0ace",
+      "garment_id": "7c799682342af3764b8f2ba9df1fc2e739efb0d6d350d6b3cf12daad60d4a985",
+      "category": "shirt_blouse",
+      "teacher_sha256": "59c224e766d8beca6175af5b7317d9d457a1baeada031f4ee0efc003495aa647",
+      "model_seconds": 126.13523454219103,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-082",
+      "person_id": "oi-c82f95cddccef16f",
+      "garment_id": "5d2600149c822978f1f0a3ede21e2cc0934a85cad64e30b4e1b0e907c8265fba",
+      "category": "tshirt",
+      "teacher_sha256": "6d4354883bb00aebdef4c342a284418f0f7b86d39bcbcb969608eebeff5d5ca7",
+      "model_seconds": 119.52535366592929,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-083",
+      "person_id": "oi-a8ba8bb1c700dfdc",
+      "garment_id": "9530ca9fa4707d0e777ddeeae6fa0e5c1c3167530d301b3f5d0e5a9dcf159295",
+      "category": "shirt_blouse",
+      "teacher_sha256": "7430ba35bfd80891b969fbec0e444e96706a4baccc4e11fd5eb14d53e791a878",
+      "model_seconds": 117.09332545800135,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-084",
+      "person_id": "oi-81726d954b134684",
+      "garment_id": "be775609fc06a5c40a172cc6dbc277eabdd06eadc7ae1fbfd2a6300394db62dd",
+      "category": "tshirt",
+      "teacher_sha256": "ced58660e3b46f5a4fdf7a4187a37dc325d9af52b918398bd3db378cd31a1150",
+      "model_seconds": 120.80652633309364,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-085",
+      "person_id": "oi-9bd150e2ccda6c57",
+      "garment_id": "61757c4bffa0af3d8afa8becde31882a60a24a6ecf0664f27c0b0d6b446fff78",
+      "category": "tshirt",
+      "teacher_sha256": "f3e351c238efc5562e10a89b79dd0a28928f901870ce85f6c8b0b5dc3d8a5853",
+      "model_seconds": 153.10497358301654,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-086",
+      "person_id": "oi-b4776e2511ae7156",
+      "garment_id": "79439f48e471cbd970dcbbd20faf24bb4d9d4282d4d1a33b17c339e46b028845",
+      "category": "long_sleeve_tee",
+      "teacher_sha256": "41189c5402bbc2178eb2e67d24205f4cfb4f9822ed61f2ab32d90b16711b0dbc",
+      "model_seconds": 128.59993887506425,
+      "rejections": [
+        "disocclusion_seam",
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-087",
+      "person_id": "oi-24656f08cdaa4a59",
+      "garment_id": "5d2600149c822978f1f0a3ede21e2cc0934a85cad64e30b4e1b0e907c8265fba",
+      "category": "tshirt",
+      "teacher_sha256": "74212b7fdcc1294639bc632574091ed6c462cd8d7bbe9d333b06e59d5e53a720",
+      "model_seconds": 133.10793108306825,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-088",
+      "person_id": "oi-44a6ab9940d9daab",
+      "garment_id": "be775609fc06a5c40a172cc6dbc277eabdd06eadc7ae1fbfd2a6300394db62dd",
+      "category": "tshirt",
+      "teacher_sha256": "48300be54b1c839295036e8d2595fc266fe8072cb085e7fe7c959e6e89338edc",
+      "model_seconds": 128.17173920897767,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-089",
+      "person_id": "oi-d7a749d6cb1281a2",
+      "garment_id": "471c26fc3adbd5b2399386763fd7162e10f56b39324c3d18df4f32ccc14cccc0",
+      "category": "jacket_coat",
+      "teacher_sha256": "22430da77f754e85dd4a3a6a031546ed0f4b574107e37e40df697bdafe5c7ea4",
+      "model_seconds": 146.78649970889091,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-090",
+      "person_id": "oi-c6d58411d47dfb26",
+      "garment_id": "82e606556cd61f975ac985405a144144a16bd6a66f187282ae27cb62319a70ca",
+      "category": "polo",
+      "teacher_sha256": "a040ed444d169c44bd1797535d2d3a68f6aca94055ef70e2990c9f3e9372116f",
+      "model_seconds": 145.15046908380464,
+      "rejections": [
+        "severe_structured_old_clothes"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-091",
+      "person_id": "oi-f80461e7623b718c",
+      "garment_id": "b1fb494f52dee58a931668c80bb032531e6d5a5993c7a807fd8191b694434be8",
+      "category": "hoodie_sweatshirt",
+      "teacher_sha256": "db88668770ce92894093d0788b220e38691266ea8e949c98240f2cbed6a3b80c",
+      "model_seconds": 121.07338674971834,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-092",
+      "person_id": "oi-ee4496ab8a98f2d5",
+      "garment_id": "4aa713b7ac838fcf5225c52d63d80e9d3470fe372661ca166e5aa663803f9380",
+      "category": "tshirt",
+      "teacher_sha256": "114c013afb685b74fe61f3c1d8041d00a4108129b5c3733d4682ad7c9377692b",
+      "model_seconds": 131.86667716735974,
+      "rejections": [],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    },
+    {
+      "name": "train-093",
+      "person_id": "oi-243a02237019aa5c",
+      "garment_id": "e1ae9bcd4f4905a30fdc63537195350c1e759806d16f87f359a6ca2c2f612035",
+      "category": "shirt_blouse",
+      "teacher_sha256": "d04f590f4ce4cbdaeef7b42241acaa5afd35bbf633195dcb640c35bc7ea34b21",
+      "model_seconds": 163.15373662486672,
+      "rejections": [
+        "disocclusion_seam"
+      ],
+      "face_alpha": 0.0,
+      "black_padding_spill_pixels": 0,
+      "top_black_wedge_pixels": 0
+    }
+  ],
+  "teacher_bundles": {
+    "teacher-pairs-hoodie_sweatshirt.tar.zst": 1,
+    "teacher-pairs-jacket_coat.tar.zst": 1,
+    "teacher-pairs-long_sleeve_tee.tar.zst": 1,
+    "teacher-pairs-polo.tar.zst": 1,
+    "teacher-pairs-shirt_blouse.tar.zst": 1,
+    "teacher-pairs-tshirt.tar.zst": 4
+  },
+  "files": {
+    "acceptance.json": {
+      "sha256": "8b472773acbc622e6ff8ea907ff2fef50c9de1c6d06070c2244b56642bd30169",
+      "bytes": 494
+    },
+    "accepted.jsonl": {
+      "sha256": "1c1dc379e56996218a7637832fd5c57eb10dc8224a437977bd446dc8a6463884",
+      "bytes": 143309
+    },
+    "baseline/native/dev-01/result.json": {
+      "sha256": "75d251f24b3c9552fa8f2c6b790df14659884a85e04192f5fbf956e10c5009d3",
+      "bytes": 835
+    },
+    "baseline/native/dev-01-06.jpg": {
+      "sha256": "3ed03848f69051183b1db9d1201b8a695923452b40a649878af3e116f0b7e524",
+      "bytes": 210122
+    },
+    "baseline/native/dev-02/result.json": {
+      "sha256": "d19670b22ceed67b7ec464fa0aaaec60b9921af2bf5b9b5151d0931769e77751",
+      "bytes": 843
+    },
+    "baseline/native/dev-03/result.json": {
+      "sha256": "7b0d2370309f173287cdb80aa19047d3215055b78b5db17270e919a1f03e277e",
+      "bytes": 843
+    },
+    "baseline/native/dev-04/result.json": {
+      "sha256": "5c42c66209c9171b0fdcd14aa560a78717a14c1d7c759396a37bc485496dde58",
+      "bytes": 849
+    },
+    "baseline/native/dev-05/result.json": {
+      "sha256": "b74634b1f2b249509bcb09029d76b4bc2c8f3719442b24d5062aedeb2f6f9170",
+      "bytes": 847
+    },
+    "baseline/native/dev-06/result.json": {
+      "sha256": "691490d49dc9685d24e2f5fdf055da087ab435e54ff734ce8bf793bbbe86b2bb",
+      "bytes": 848
+    },
+    "baseline/native/dev-07/result.json": {
+      "sha256": "e345b00b5379cfb88d8d7ab6a2dffe7950caf816f152d37fe12c8a229a414ef2",
+      "bytes": 848
+    },
+    "baseline/native/dev-07-12.jpg": {
+      "sha256": "e0f6456f1267b876c0980a357be7632d293e35980e885b083ccbdb4b2d8065cf",
+      "bytes": 200139
+    },
+    "baseline/native/dev-08/result.json": {
+      "sha256": "3403e9c7e21dfad4ebdcd3b5c2f97855512212465d7b0b6b96c0d366ded874cb",
+      "bytes": 847
+    },
+    "baseline/native/dev-09/result.json": {
+      "sha256": "4fc02fd607234f089c28b5464b5c7054d7f8be70dd87a1abd5e76e7a18637690",
+      "bytes": 849
+    },
+    "baseline/native/dev-10/result.json": {
+      "sha256": "13965b9b09f945ade108eb5373969b1a527e8ddc60203ce37e2e41b2226cc812",
+      "bytes": 850
+    },
+    "baseline/native/dev-11/result.json": {
+      "sha256": "6721dedf1ca2dbb637605bc1ea6d97b8966a16e807f766d79f5b41fecb9bfdab",
+      "bytes": 843
+    },
+    "baseline/native/dev-12/result.json": {
+      "sha256": "8e92b11a4466b6c549c86b8729d80bb6ea1664f4c4268ad7852c9c767ee2f7cc",
+      "bytes": 848
+    },
+    "baseline/native/dev-13/result.json": {
+      "sha256": "43d6bbb56213c5fceec054af15985e0e95a95a7146bff5eda633d8c676fed5a6",
+      "bytes": 854
+    },
+    "baseline/native/dev-13-18.jpg": {
+      "sha256": "d958c975716289787ffb8837280152688a45d3f28a744a18bd534677000c2fc6",
+      "bytes": 230415
+    },
+    "baseline/native/dev-14/result.json": {
+      "sha256": "2fdd494c89f2446a5ea791338c89cb8629ca6a8c6fb85a8a9b6fafb03d73c41f",
+      "bytes": 851
+    },
+    "baseline/native/dev-15/result.json": {
+      "sha256": "c9d48ec96936a0e6427dcd7c8a32a4f3be690b4a9bccdc3d8dc5c29c13a304f2",
+      "bytes": 850
+    },
+    "baseline/native/dev-16/result.json": {
+      "sha256": "c882aa4cbcb2e83eab581852b661b47e6780d094713df6b61d90c08251722817",
+      "bytes": 844
+    },
+    "baseline/native/dev-17/result.json": {
+      "sha256": "b915832557670ca504a37df406713e68f21072d2b29506398c4c6b0a701147e9",
+      "bytes": 854
+    },
+    "baseline/native/dev-18/result.json": {
+      "sha256": "13598b8e0296b79e35f0c42725455a117d3f10091b504f47329669b714fe8c16",
+      "bytes": 875
+    },
+    "baseline/native/metrics.json": {
+      "sha256": "e49ca06976fdc5ce63ea85b492e4b19883793aff30380a70734b8cfe479ec3ea",
+      "bytes": 17679
+    },
+    "baseline/native-4step/dev-01/result.json": {
+      "sha256": "fc51c2fe171c0d7f9b46c807f78eeaa6546f7b1ba5973c8dba0c901f20901a60",
+      "bytes": 837
+    },
+    "baseline/native-4step/dev-01-06.jpg": {
+      "sha256": "1cb596635aa9c3cdc084e6eca6d007d4e1ef4d2fb116324bace7e15e32522519",
+      "bytes": 212036
+    },
+    "baseline/native-4step/dev-02/result.json": {
+      "sha256": "80f9519c963804dfe8a25fa12f1e0fec344a4c9dbb546a7b45cdb786a3694f13",
+      "bytes": 842
+    },
+    "baseline/native-4step/dev-03/result.json": {
+      "sha256": "761e868a722103b2bf5d82c8d006892f76cdb9792efa6d25d905c6cb4cca23b7",
+      "bytes": 842
+    },
+    "baseline/native-4step/dev-04/result.json": {
+      "sha256": "fd38bdc7aeb444a58c3afef9da5b267cd2efa29965da3eb616ed2e4d173e7646",
+      "bytes": 850
+    },
+    "baseline/native-4step/dev-05/result.json": {
+      "sha256": "344a518c28f70bb3d4e79adea5bf29badaf740b6a5bfddcfe1fe690dfbd73b6b",
+      "bytes": 878
+    },
+    "baseline/native-4step/dev-06/result.json": {
+      "sha256": "e7b1a297b5602ab76e3fd4a624a6752767c908c72f354dc2ba7295111b8d5934",
+      "bytes": 846
+    },
+    "baseline/native-4step/dev-07/result.json": {
+      "sha256": "47b2f40d0246236853dc25f688b9346cb4c4f242ace191f410260f04f3d7bc8f",
+      "bytes": 849
+    },
+    "baseline/native-4step/dev-07-12.jpg": {
+      "sha256": "b6a4dafd625302cf4f78241bec90c6f4f9c4954064044a33eb822381e114f7c0",
+      "bytes": 202008
+    },
+    "baseline/native-4step/dev-08/result.json": {
+      "sha256": "29c99683ac23c88d3f42751253886569588564fe6ca3f0208a45c697dd488b4c",
+      "bytes": 850
+    },
+    "baseline/native-4step/dev-09/result.json": {
+      "sha256": "abd138d011108746f07c5d1c23023d3d1ff7e3ef68a6372d3c32eb10b3749e57",
+      "bytes": 851
+    },
+    "baseline/native-4step/dev-10/result.json": {
+      "sha256": "7990bc0a2b361bf91aca93027222cad3bb7b904097d91fa8372e5caf1a1efcce",
+      "bytes": 855
+    },
+    "baseline/native-4step/dev-11/result.json": {
+      "sha256": "44c701b7327c6768f2ec216feb811db24ca6cf4297873616e7971dd580f554df",
+      "bytes": 844
+    },
+    "baseline/native-4step/dev-12/result.json": {
+      "sha256": "f00423c6125a6277042c1563638f76d550849cbe1f10948a8656a302fc118ac3",
+      "bytes": 850
+    },
+    "baseline/native-4step/dev-13/result.json": {
+      "sha256": "f4720124e2bdccb23e40d1b84fce245187061cad6d1f1a4e269beac4f93313c2",
+      "bytes": 854
+    },
+    "baseline/native-4step/dev-13-18.jpg": {
+      "sha256": "4bd9b43876d05190ce5b24ed7b7b4e8750611190a3da9323af8aed623e3636bf",
+      "bytes": 231726
+    },
+    "baseline/native-4step/dev-14/result.json": {
+      "sha256": "42b03bab2d938ec1cf5f9ae8854019ef0f2dc7ec8678c95947c2e360eb1ab371",
+      "bytes": 853
+    },
+    "baseline/native-4step/dev-15/result.json": {
+      "sha256": "ef11aba1fd20c8a17e1f206b8d0d1eb511ab2b8e7563ffdb002172788e2f4941",
+      "bytes": 845
+    },
+    "baseline/native-4step/dev-16/result.json": {
+      "sha256": "0c5ba231c96e5c1af2f9e7585be0cf9b1e0c6c6865f3861bcc96c9173c5eee82",
+      "bytes": 846
+    },
+    "baseline/native-4step/dev-17/result.json": {
+      "sha256": "35e466038b867aff0f2c440c5c697ed83bdbaf8c6e8d25544bafe12ba833a29f",
+      "bytes": 854
+    },
+    "baseline/native-4step/dev-18/result.json": {
+      "sha256": "9aedaed4220654a7a54e64dc717fda2bbf1a18c9ce1cebc1332f49183e98dbd1",
+      "bytes": 875
+    },
+    "baseline/native-4step/metrics.json": {
+      "sha256": "ad306957777cbded9185c616aa8839d2756a373e00cab9987810f97d715165d1",
+      "bytes": 17729
+    },
+    "baseline/serving/dev-01/result.json": {
+      "sha256": "40fd520d808fe34cd5aa8204086160da71edd55c28c765da9167ae3ccfdfac32",
+      "bytes": 841
+    },
+    "baseline/serving/dev-01-06.jpg": {
+      "sha256": "190a8c3c3bd6827109e2719a8633ad7fcd965051a7d0b3852c8562b875568fd5",
+      "bytes": 211282
+    },
+    "baseline/serving/dev-02/result.json": {
+      "sha256": "61c99955101cd105bf230ea55255079b1b13ac5029881b9dff7f7830d793ee10",
+      "bytes": 843
+    },
+    "baseline/serving/dev-03/result.json": {
+      "sha256": "bf0e5eb9f7e2b5ff28e34a8584c1e5e925ebe5e9fbc01feb76ffd6952a1dbaf2",
+      "bytes": 840
+    },
+    "baseline/serving/dev-04/result.json": {
+      "sha256": "b8ea8c1df8dc4b883419bce01c94f22bf1768b0e69ec353d886f2735493df45f",
+      "bytes": 849
+    },
+    "baseline/serving/dev-05/result.json": {
+      "sha256": "fc9ac4acef707a10e5a735a64735ee7facf5031c3f35c9b8fb984b3089f44b47",
+      "bytes": 848
+    },
+    "baseline/serving/dev-06/result.json": {
+      "sha256": "4d6bfe88f0426838b0cb066cfff605176ce4ea61386a31eaefdbcec78452dacb",
+      "bytes": 847
+    },
+    "baseline/serving/dev-07/result.json": {
+      "sha256": "b1a558972e8307e9a04e34b32e232eb03eb918ef70585b0995aabe61aa1dedc2",
+      "bytes": 849
+    },
+    "baseline/serving/dev-07-12.jpg": {
+      "sha256": "09520f6921cf8523d5e7f2d6a244735e4fbf8d870282e6fdb7fe8c39697a02f1",
+      "bytes": 201498
+    },
+    "baseline/serving/dev-08/result.json": {
+      "sha256": "3403f8b0d8c3712dd68c5bff5ca414ac9e678b1e2345786396f255b3fd6dd1a5",
+      "bytes": 848
+    },
+    "baseline/serving/dev-09/result.json": {
+      "sha256": "f2fd5fff84dcd0a835c2dd7fe08d1d549af0099af65c992ca32d36c0c3e611db",
+      "bytes": 851
+    },
+    "baseline/serving/dev-10/result.json": {
+      "sha256": "513f4b8184383c3bd35796869c5e27afe999cf4f79b1870f9505476f840d7482",
+      "bytes": 856
+    },
+    "baseline/serving/dev-11/result.json": {
+      "sha256": "92562545baa99659527813a782f7101bed5bf38457278477afb572ca17752477",
+      "bytes": 842
+    },
+    "baseline/serving/dev-12/result.json": {
+      "sha256": "8d68a5a03999f6a8b420468a328ed43c9dc3c434283b443eaf3c92f775ef57df",
+      "bytes": 851
+    },
+    "baseline/serving/dev-13/result.json": {
+      "sha256": "dc824a92a071d9d0efc29120ba59b4c6ba08b2b6470830bea79b21746634d752",
+      "bytes": 851
+    },
+    "baseline/serving/dev-13-18.jpg": {
+      "sha256": "3712cd84f0a1792f722ff03d6bb190613649150c4bc41dea67c235ca7c64aa04",
+      "bytes": 230650
+    },
+    "baseline/serving/dev-14/result.json": {
+      "sha256": "ea0523bbd948c6d9f6306c01dc80e5b32ac29865310e1a1b1aa03cb68a2bdf00",
+      "bytes": 882
+    },
+    "baseline/serving/dev-15/result.json": {
+      "sha256": "d4e0854720af8c55b23bdf232ae705c55e8e37274ff8f203111718a5bfea3250",
+      "bytes": 850
+    },
+    "baseline/serving/dev-16/result.json": {
+      "sha256": "867daa8763be96df73827531cf5ddf2007105c628a1a59c02fde20c1b085ac29",
+      "bytes": 845
+    },
+    "baseline/serving/dev-17/result.json": {
+      "sha256": "9dc9b230639398f271610ec747e6c8b7d6a496a2d119f6af3ba83066892ddc87",
+      "bytes": 855
+    },
+    "baseline/serving/dev-18/result.json": {
+      "sha256": "6c6e92a2c1faed2cc2986e0426ff50acb624aba7294a01353047cec62d1fc525",
+      "bytes": 878
+    },
+    "baseline/serving/metrics.json": {
+      "sha256": "9a1dcf144e347d172bea4e73ffb19b0ec009c01d825c9cf22f6243f478b88fe4",
+      "bytes": 17736
+    },
+    "candidate-summary.json": {
+      "sha256": "e729ffafd30d1fd53722f1deb2aa317b12056ce2960d5185a942ed0d276889dc",
+      "bytes": 423
+    },
+    "candidates.jsonl": {
+      "sha256": "ca3b79198088b9fbe21bf0e5907d92dd43d80d401a0cd8224dbabc93c03d5238",
+      "bytes": 309401
+    },
+    "checkpoints/update-0100/adamw.safetensors": {
+      "sha256": "99d1a25580bfb164643d76e210825cf06893dfd819484ecba48c31281407bdb0",
+      "bytes": 175680552
+    },
+    "checkpoints/update-0100/adapter.safetensors": {
+      "sha256": "e5265c0c7ca19872589c9cc5a3447c15da4da3704ab35c1882082dea78429103",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0100/checkpoint.json": {
+      "sha256": "60fae87257a2ea66348e9d8c88368ecef0df1922fc9f6ce3551c948d5016d20e",
+      "bytes": 987
+    },
+    "checkpoints/update-0100/ema.safetensors": {
+      "sha256": "a73c4928d8cc0bdd3b2a966cb8991c592a64bfed9dafd1ab6e59339f0e8c5e44",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0100/metrics-20261209T025756925991Z.jsonl": {
+      "sha256": "e98e7db975be68e383580db5d2da0fba7bc849ead882f944ad5b6e01cb32a9da",
+      "bytes": 28168
+    },
+    "checkpoints/update-0200/adamw.safetensors": {
+      "sha256": "6df858dd126e46b33f20127674284bd5843cbb3aac8fd357dff1fef124038f59",
+      "bytes": 175680552
+    },
+    "checkpoints/update-0200/adapter.safetensors": {
+      "sha256": "0182173bcb9d7b560df2b003179d0e945df2a5390e301e674ba88b4e4a2b43b0",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0200/checkpoint.json": {
+      "sha256": "c6939b6cc4457577f9cf1fc3b8aabe600ca8e292fca256ac0be94a3bbbe5a253",
+      "bytes": 987
+    },
+    "checkpoints/update-0200/ema.safetensors": {
+      "sha256": "47a5eeea5c4942498468b0edfb34808b7f4cbd780763d0d4c5a9ce14584c6aec",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0200/metrics-20261209T032412547904Z.jsonl": {
+      "sha256": "724e50aaa97783c2b74995b3e325411b8ebd64c3483aad1c1ed5dfcab9e3338b",
+      "bytes": 28595
+    },
+    "checkpoints/update-0300/adamw.safetensors": {
+      "sha256": "b963dfb2b35ef485638c9b2e94f7b528c7711db41a0c52b9c553c9cc0275217b",
+      "bytes": 175680552
+    },
+    "checkpoints/update-0300/adapter.safetensors": {
+      "sha256": "3f49192e55232ba6d4d9563d94ffb3d7bdea01ad0faefec5762979105e26be72",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0300/checkpoint.json": {
+      "sha256": "9188ccc1a0ee9d66abdb2429c6290d09b9ea64b66bdebf07eeb4ff364b3ca0d6",
+      "bytes": 987
+    },
+    "checkpoints/update-0300/ema.safetensors": {
+      "sha256": "897ce2bc913ed088542d3791e5ea02a755661208919f04ab2cacd55bfc1c384d",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0300/metrics-20261209T034828102812Z.jsonl": {
+      "sha256": "462a5367dfafc8a600b12da1922ab1dd39cfa78209f8d7f6f4fb712a2cc686c3",
+      "bytes": 28603
+    },
+    "checkpoints/update-0400/adamw.safetensors": {
+      "sha256": "9f51cd993e7e3807389243b95e7f9cbef5baad8067d59ea42079ed2736fe5217",
+      "bytes": 175680552
+    },
+    "checkpoints/update-0400/adapter.safetensors": {
+      "sha256": "564bb548ec87fd8ab9ad1559e3889879f1cb1289f8869b294063add09a0dc433",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0400/checkpoint.json": {
+      "sha256": "5c06a53f189ed370b9559fa97ad29be74e75a494915ab8aa00e321f41bbe96bc",
+      "bytes": 987
+    },
+    "checkpoints/update-0400/ema.safetensors": {
+      "sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+      "bytes": 87839872
+    },
+    "checkpoints/update-0400/metrics-20261209T041215344383Z.jsonl": {
+      "sha256": "cad9198ddc17202a4afe68eb3442f06a24517195601311f9a9afa45793833497",
+      "bytes": 28594
+    },
+    "dev/update-0100/native/dev-01/result.json": {
+      "sha256": "a1ecfe40c1fe63fdbf80118ef249b446b19bb0aa73067f20619d95a0248ce7c7",
+      "bytes": 841
+    },
+    "dev/update-0100/native/dev-01-06.jpg": {
+      "sha256": "d2f18d782df1709b9d6ed1095e45ab53722787980d1474eff07b0afb2ae4e9c4",
+      "bytes": 208664
+    },
+    "dev/update-0100/native/dev-02/result.json": {
+      "sha256": "d1086b9ed69b309d5f402a3c43a20b21c8d9a58428f20a12ea7100af384f6fcb",
+      "bytes": 845
+    },
+    "dev/update-0100/native/dev-03/result.json": {
+      "sha256": "c453f60d03b11db8777efdf57490ca1c31be874248ab657a467736ecba8ef370",
+      "bytes": 844
+    },
+    "dev/update-0100/native/dev-04/result.json": {
+      "sha256": "185dd158733f6b706b2fcab7439649ccd11b0a583cbb927c15cf24747dcff17e",
+      "bytes": 849
+    },
+    "dev/update-0100/native/dev-05/result.json": {
+      "sha256": "c62ab4bbf7190d41815f6d892eeaf90ec48d193527b7924ecb081550c15bffc9",
+      "bytes": 847
+    },
+    "dev/update-0100/native/dev-06/result.json": {
+      "sha256": "68e8534db6b60fabf40cddbcfbad6b07c612ab2a4184bd66820dc58024447490",
+      "bytes": 849
+    },
+    "dev/update-0100/native/dev-07/result.json": {
+      "sha256": "aceea5ae5673b602354eb4a0632226c83a0fa076b24b0c7441c4fc688b23ce93",
+      "bytes": 851
+    },
+    "dev/update-0100/native/dev-07-12.jpg": {
+      "sha256": "79ba95a097dea1772a41a8cbc8a76356e6411fd9828d3075f407e108cd4d2f51",
+      "bytes": 198872
+    },
+    "dev/update-0100/native/dev-08/result.json": {
+      "sha256": "86410aa42a21bee87897a8f21186ab68de8145a244201e5b94589ee9ef04e5f3",
+      "bytes": 848
+    },
+    "dev/update-0100/native/dev-09/result.json": {
+      "sha256": "e8881a4f145b3d814686b07aaad69ccc51f130e627bda5e2b951517089143d83",
+      "bytes": 852
+    },
+    "dev/update-0100/native/dev-10/result.json": {
+      "sha256": "f283c8641c0cf4cb569e58eef1389af887bd069b68e1b54208eda3b9dd619cf8",
+      "bytes": 855
+    },
+    "dev/update-0100/native/dev-11/result.json": {
+      "sha256": "6a7636436a0b9a0d600c2ff1b24911d9e83c575988dc7ef251ff3f0bef2b329c",
+      "bytes": 845
+    },
+    "dev/update-0100/native/dev-12/result.json": {
+      "sha256": "227d2ef31ba3a6f86b5d5352a1a340a9bfd151e6855ccb0b474420894e8d5ffb",
+      "bytes": 847
+    },
+    "dev/update-0100/native/dev-13/result.json": {
+      "sha256": "8beaf71658e8e9c2610a402686c507c10eb0f8a54883c906349fdf430e37d0a5",
+      "bytes": 853
+    },
+    "dev/update-0100/native/dev-13-18.jpg": {
+      "sha256": "af340ba768990e44963b972468da26f6847923b449af31e320550ef0e114d5c5",
+      "bytes": 229386
+    },
+    "dev/update-0100/native/dev-14/result.json": {
+      "sha256": "2093c7b65f6b679156c3bd5dbf7001c324fa2ea000058aa89331b5455bafe0d2",
+      "bytes": 854
+    },
+    "dev/update-0100/native/dev-15/result.json": {
+      "sha256": "5f04ab4a8254d3003081eb3948b1a370ae257c397541152ba797992e67117898",
+      "bytes": 852
+    },
+    "dev/update-0100/native/dev-16/result.json": {
+      "sha256": "2d24eb4892885681da80fda3be956fd190cf1576ee51d362f284822c783f42cc",
+      "bytes": 849
+    },
+    "dev/update-0100/native/dev-17/result.json": {
+      "sha256": "52d3172d643dae29153cca79f6611989370dc13c94542d048cc8044174c1ec70",
+      "bytes": 853
+    },
+    "dev/update-0100/native/dev-18/result.json": {
+      "sha256": "9ed090f68b58e87c0aee58e05628978018e2cc177ee1edce6f7a304950d24835",
+      "bytes": 876
+    },
+    "dev/update-0100/native/metrics.json": {
+      "sha256": "a6354136948f3e602b257ea7df7ed8bd5cb3021cb39a3c6b0f555c4fefc4fcf5",
+      "bytes": 17712
+    },
+    "dev/update-0100/serving/dev-01/result.json": {
+      "sha256": "28066fefcc12e172b490cb278619fb778b2f872225365c35f866d7f7b2b37448",
+      "bytes": 839
+    },
+    "dev/update-0100/serving/dev-01-06.jpg": {
+      "sha256": "aeb3823897e81d9e2166cac7d4f1f1850e256ba9e4c3ea08dd4525831b6184a9",
+      "bytes": 209266
+    },
+    "dev/update-0100/serving/dev-02/result.json": {
+      "sha256": "8f5503556f2f3c7b11b7e29e3c342717f111a8f2b1b13e769b57d8e39754c5f8",
+      "bytes": 845
+    },
+    "dev/update-0100/serving/dev-03/result.json": {
+      "sha256": "618906cc4b30c1bcfd5387edf2c9d6c22a8d35f3c318a05b9ab83f198ec8a1cf",
+      "bytes": 843
+    },
+    "dev/update-0100/serving/dev-04/result.json": {
+      "sha256": "330c45e605105d73ddb469ef91815c25df89f4f5ef5941a419ed7e03efdaf2cb",
+      "bytes": 848
+    },
+    "dev/update-0100/serving/dev-05/result.json": {
+      "sha256": "7671d5bb66068b081d2ffc05bda7cbc9267c7595ff66a55e843b7ece839f3956",
+      "bytes": 845
+    },
+    "dev/update-0100/serving/dev-06/result.json": {
+      "sha256": "62d1eeaf42374a51608d31b487e4de8576b6f2993f2d461d18c7592f5c093732",
+      "bytes": 849
+    },
+    "dev/update-0100/serving/dev-07/result.json": {
+      "sha256": "f43287991f891b9fe2b91ba0f2980e6bac4f3eb96dcab2d8ca8b4ef556206e1c",
+      "bytes": 848
+    },
+    "dev/update-0100/serving/dev-07-12.jpg": {
+      "sha256": "96fec52abb4442a3419a8fe2e65975ea38f1aa186e0fb5dd282ad1fa44945742",
+      "bytes": 198964
+    },
+    "dev/update-0100/serving/dev-08/result.json": {
+      "sha256": "5abfc4e416b771f432b7d7ef4d4af9ff83d37dc6e6cf7bf49a67e34ed32fb81e",
+      "bytes": 848
+    },
+    "dev/update-0100/serving/dev-09/result.json": {
+      "sha256": "f84d38863699878acf4609cf56e327b66c895911f84e9d6af1bec31faf98220f",
+      "bytes": 849
+    },
+    "dev/update-0100/serving/dev-10/result.json": {
+      "sha256": "c5beb6b7814f6920f3e586dfd504b2280ab3d297158f94dc52682ba5d2cb03bb",
+      "bytes": 856
+    },
+    "dev/update-0100/serving/dev-11/result.json": {
+      "sha256": "dc002fd5bb3fc89406be1f19ed48a2ad49fb723bd5524bfbf770b02bf69975b2",
+      "bytes": 845
+    },
+    "dev/update-0100/serving/dev-12/result.json": {
+      "sha256": "17032e4ac52a8de3330a9ae375bbe8497865477aba3dae4c43e1230a35a303d3",
+      "bytes": 851
+    },
+    "dev/update-0100/serving/dev-13/result.json": {
+      "sha256": "ca049b69f8dbff234585f0420465e424cdf49880bd5147a2f2130866a6b80878",
+      "bytes": 850
+    },
+    "dev/update-0100/serving/dev-13-18.jpg": {
+      "sha256": "395da8918f9793d7615b8a86d5f9b1ac4800a14ad590a7545e9a245e65e9482c",
+      "bytes": 228929
+    },
+    "dev/update-0100/serving/dev-14/result.json": {
+      "sha256": "cf43ca410cee5e6c7d1e293f4d379fda40b0936d2d925ce064f40cba5ca6e780",
+      "bytes": 883
+    },
+    "dev/update-0100/serving/dev-15/result.json": {
+      "sha256": "50b8a087feff76114111108f4aedf036a2144e059fb96ab38c23d7c192f718fc",
+      "bytes": 851
+    },
+    "dev/update-0100/serving/dev-16/result.json": {
+      "sha256": "8e03ccc903d45586a437c3278c42d437d103335dda26efa735e6a550ae79161f",
+      "bytes": 846
+    },
+    "dev/update-0100/serving/dev-17/result.json": {
+      "sha256": "72ed74a04671e19111d72c4a54bae8049f7c9187279bb2985e0a8bbbd02872a3",
+      "bytes": 854
+    },
+    "dev/update-0100/serving/dev-18/result.json": {
+      "sha256": "ac8459b96f1639d777bf8a6b6cb3b2499018ee0e62d2c6ebd968da12bde495de",
+      "bytes": 876
+    },
+    "dev/update-0100/serving/metrics.json": {
+      "sha256": "4943f701bc3e921f5d523e48c7c9e31030fece62c61f5069003bec27fec6f1b3",
+      "bytes": 17733
+    },
+    "dev/update-0200/native/dev-01/result.json": {
+      "sha256": "9dd4fd20f7d5e1c00f0721e3f8b81cff932390efb81bcd9aed812283dc575bd6",
+      "bytes": 840
+    },
+    "dev/update-0200/native/dev-01-06.jpg": {
+      "sha256": "00fcba511ee24dd677e3e10bce9b5249097b4dbe56d95518c69593c86dbab037",
+      "bytes": 208259
+    },
+    "dev/update-0200/native/dev-02/result.json": {
+      "sha256": "3c215ef79ce4c7f96f89218516921f42c26f7ba2b9e2bca54f7a9272449991dd",
+      "bytes": 844
+    },
+    "dev/update-0200/native/dev-03/result.json": {
+      "sha256": "9bcf93c22877a30ecafa36fc151358e2cef405307b2235ff184ae216e4180cdd",
+      "bytes": 844
+    },
+    "dev/update-0200/native/dev-04/result.json": {
+      "sha256": "55a3382663d8e7487a66f145f324767005e05f54ea042c00f9ddda285362dcb7",
+      "bytes": 851
+    },
+    "dev/update-0200/native/dev-05/result.json": {
+      "sha256": "9d2a1f0c7bbd84d221b9cb268829a2b525462dbc096ca0fb9f99f0058eb8a0fb",
+      "bytes": 849
+    },
+    "dev/update-0200/native/dev-06/result.json": {
+      "sha256": "5f4bcc7043d368fc6b9a2b19fb0acd5d295d7f25253e91515de26b08f19fcccd",
+      "bytes": 848
+    },
+    "dev/update-0200/native/dev-07/result.json": {
+      "sha256": "254951a3287c49190b126f6f75dd391a69740c554dea79e411b2ce250b2fa4f7",
+      "bytes": 851
+    },
+    "dev/update-0200/native/dev-07-12.jpg": {
+      "sha256": "060181b0fd1675f9770f1934509994bd8a968e993c4084debf0cc88dcd464f89",
+      "bytes": 198412
+    },
+    "dev/update-0200/native/dev-08/result.json": {
+      "sha256": "17552ea7b2cd637b9e8c8ace6fbea33cd660efa64cb3410805a73f3bca7cb25f",
+      "bytes": 849
+    },
+    "dev/update-0200/native/dev-09/result.json": {
+      "sha256": "3990661844e823a640976e8085bb0070bf52150ce53a2c3beb45a25bf0601993",
+      "bytes": 851
+    },
+    "dev/update-0200/native/dev-10/result.json": {
+      "sha256": "f4fcc1c7d04abbb65d93c0935031d12097c7aa5de52cd4f73cd55211e10a3867",
+      "bytes": 856
+    },
+    "dev/update-0200/native/dev-11/result.json": {
+      "sha256": "7dd776b45cb55ce5044123e7b7bcd00cf3a99e00619b5ef877e0cc4d24ac5160",
+      "bytes": 844
+    },
+    "dev/update-0200/native/dev-12/result.json": {
+      "sha256": "7a60af834c052c7d76ff9122e1193d48a9f612ea085fa2d9e01f1f3ebb696436",
+      "bytes": 851
+    },
+    "dev/update-0200/native/dev-13/result.json": {
+      "sha256": "f9dcf097c9095e566abfd98c8771d873ed51a9acab5b2ffd978ca4ec8c0b2d7b",
+      "bytes": 852
+    },
+    "dev/update-0200/native/dev-13-18.jpg": {
+      "sha256": "c7c03b47c175ad0218e478066544f165d1930a6d59fa04f5ccbae898be31b825",
+      "bytes": 229089
+    },
+    "dev/update-0200/native/dev-14/result.json": {
+      "sha256": "2c802c9ec9caa019f70e55401b69aa8d79fab8ad2a16905a9860b8af506b4937",
+      "bytes": 851
+    },
+    "dev/update-0200/native/dev-15/result.json": {
+      "sha256": "5a67bd5bd574f1b0d4ebb008dc0737de7e6a27b5a028ff595e41add6403ef60f",
+      "bytes": 850
+    },
+    "dev/update-0200/native/dev-16/result.json": {
+      "sha256": "3ba52bff5c7a30f2e847979f70032bc90373f676f8c4ff52501b18db6dba67cc",
+      "bytes": 849
+    },
+    "dev/update-0200/native/dev-17/result.json": {
+      "sha256": "647dde93d124c40bdd5e5ef4644d564f4810624ae21628391f8a0e256c3a3e48",
+      "bytes": 856
+    },
+    "dev/update-0200/native/dev-18/result.json": {
+      "sha256": "15c094455aa587124307a568c81c4c9cb10b12cc24e0427f84aef526085a2eee",
+      "bytes": 875
+    },
+    "dev/update-0200/native/metrics.json": {
+      "sha256": "6516423cab5b99faba7732509544bcf039c843c2ae5916b4e7ea7092a30717bc",
+      "bytes": 17711
+    },
+    "dev/update-0200/serving/dev-01/result.json": {
+      "sha256": "4aefbfee201434a4417205ab3969281cb3c5d35655f6537265e209e769089971",
+      "bytes": 839
+    },
+    "dev/update-0200/serving/dev-01-06.jpg": {
+      "sha256": "fd42d815721c2eb408d0d61db59cde8f76cacd2dbee8ed816de63e2af0d9e117",
+      "bytes": 208774
+    },
+    "dev/update-0200/serving/dev-02/result.json": {
+      "sha256": "18b095872d7f1b887bffb3a6f6fdd1ae0076cb3ddd2c7324129d874aa6b8b67b",
+      "bytes": 845
+    },
+    "dev/update-0200/serving/dev-03/result.json": {
+      "sha256": "8f1bb335c68478a05bd997138bf664f3a2a098885cad57d92817ebf214fd90ab",
+      "bytes": 843
+    },
+    "dev/update-0200/serving/dev-04/result.json": {
+      "sha256": "f3940efaf7cc647fc76a2f49ac309315fcc52faaa1067801662c69eb4a59529b",
+      "bytes": 849
+    },
+    "dev/update-0200/serving/dev-05/result.json": {
+      "sha256": "322542a055d231c56440fc00a4c587c580a3a746e8befe71952455bb5b55ee91",
+      "bytes": 845
+    },
+    "dev/update-0200/serving/dev-06/result.json": {
+      "sha256": "77c9477d9168151811fed984964965c4afcb303096b1161220ab7c1339a51273",
+      "bytes": 848
+    },
+    "dev/update-0200/serving/dev-07/result.json": {
+      "sha256": "96493da7ed3b18439f78c92319c5fc7841ff9d9252af74b16a1483283d9558de",
+      "bytes": 848
+    },
+    "dev/update-0200/serving/dev-07-12.jpg": {
+      "sha256": "2c9fa2b32cab3f15f2e793b7cfdb7e1cbd492b9c11d51b1768a3352f5ee77afa",
+      "bytes": 198188
+    },
+    "dev/update-0200/serving/dev-08/result.json": {
+      "sha256": "f2373e4a68eb0ad9d49a29eb995bf7f8eaa343545a07f17b2b242cec956c78e2",
+      "bytes": 848
+    },
+    "dev/update-0200/serving/dev-09/result.json": {
+      "sha256": "56950a4b30cf85a960730619723b561ce168ab405dd0b365f0a8b2d130d3e17d",
+      "bytes": 850
+    },
+    "dev/update-0200/serving/dev-10/result.json": {
+      "sha256": "d1a7e0f630d13c93d498b1e8ed513a46f816e6e0329cb601ca3d3be8bee0521d",
+      "bytes": 854
+    },
+    "dev/update-0200/serving/dev-11/result.json": {
+      "sha256": "0a594dd2b2b70b678974b32cfc9980f4868af1ac72ded514224bc6fa958b6fcd",
+      "bytes": 845
+    },
+    "dev/update-0200/serving/dev-12/result.json": {
+      "sha256": "399ef528941b5e287ab852c530d19eda13214f7013193fa26e5ed5d7e435b3d7",
+      "bytes": 851
+    },
+    "dev/update-0200/serving/dev-13/result.json": {
+      "sha256": "e7bb677e4030255d9cd136a5fa9038f3a8f88d8d31f250f770c5388e4596768f",
+      "bytes": 853
+    },
+    "dev/update-0200/serving/dev-13-18.jpg": {
+      "sha256": "1e3e3d75c95ce59f8866123f34155817ae86b30abe7566c61dbb067973091873",
+      "bytes": 228346
+    },
+    "dev/update-0200/serving/dev-14/result.json": {
+      "sha256": "8ec1d683c63b31b14bd70b75d3ca65336fb6d2b32d8304334881f5066ffafe2f",
+      "bytes": 881
+    },
+    "dev/update-0200/serving/dev-15/result.json": {
+      "sha256": "a3fd50cb14fabee828096c1e18390b6ffcfe62b6515751c0f3315ed0c0dd47fa",
+      "bytes": 851
+    },
+    "dev/update-0200/serving/dev-16/result.json": {
+      "sha256": "34e590b0d7826ca1e6e632d33e263a06f9f1be2a2a95ae9c3cf71ad8d117bc41",
+      "bytes": 846
+    },
+    "dev/update-0200/serving/dev-17/result.json": {
+      "sha256": "a6e9b658241d0545f82383f9ec0324ba2b8a653179bd352fb7fc0e78e12acede",
+      "bytes": 852
+    },
+    "dev/update-0200/serving/dev-18/result.json": {
+      "sha256": "01b783773a39620133f3e3c371bc9388662d9b93c50438b6c80824623e754836",
+      "bytes": 876
+    },
+    "dev/update-0200/serving/metrics.json": {
+      "sha256": "c1662d50f64e8fdcaeb724d67873e805ce1b22904226411c959b25c18e7f3a76",
+      "bytes": 17734
+    },
+    "dev/update-0300/native/dev-01/result.json": {
+      "sha256": "2bd53b8c006971fe0f8ba40a5ac90c94e9379adb5b7ec875d29aa8faff08d24d",
+      "bytes": 839
+    },
+    "dev/update-0300/native/dev-01-06.jpg": {
+      "sha256": "6e0c2d08e6a9821e3379ab06c62893260bc29730f664818c555bd497dd03305d",
+      "bytes": 208094
+    },
+    "dev/update-0300/native/dev-02/result.json": {
+      "sha256": "72ae0d35e44f929cb68bb6f80f0957fbc8f7c0d67fc8574bf459a71c2cbb1f35",
+      "bytes": 843
+    },
+    "dev/update-0300/native/dev-03/result.json": {
+      "sha256": "80d5a4dc18e754011073646d1ebae14325ed141284cee02954c18223383281e1",
+      "bytes": 842
+    },
+    "dev/update-0300/native/dev-04/result.json": {
+      "sha256": "f5651646ed5b631211325d8f3db340160db57a6230e254cc8859583d762b379e",
+      "bytes": 851
+    },
+    "dev/update-0300/native/dev-05/result.json": {
+      "sha256": "54a15cd9752258102d4b390f3b08914b2e5e59bfaccf4b70eaebc4ef196db006",
+      "bytes": 849
+    },
+    "dev/update-0300/native/dev-06/result.json": {
+      "sha256": "ae4c533d5bb9b393259ff31b6e7f11ce8c0be732d0275bc7dca1760f66fb7fe8",
+      "bytes": 847
+    },
+    "dev/update-0300/native/dev-07/result.json": {
+      "sha256": "814b92bfd36dd58d401dbd536086d9203f72cda6b6316d4f1466422d9ec5c49e",
+      "bytes": 849
+    },
+    "dev/update-0300/native/dev-07-12.jpg": {
+      "sha256": "9363c5913ee55664fea982b04064b78ee3a9f9523e5b8363436693dd9a778fe8",
+      "bytes": 198085
+    },
+    "dev/update-0300/native/dev-08/result.json": {
+      "sha256": "62f46c9b726b7b25750623dd3f27557e7b7248b6f56ee9a407418974878273c8",
+      "bytes": 849
+    },
+    "dev/update-0300/native/dev-09/result.json": {
+      "sha256": "b20ba28ddc082062713bfdfdc711152e4b8ede6197b0ed0984010efa8d1a0b46",
+      "bytes": 853
+    },
+    "dev/update-0300/native/dev-10/result.json": {
+      "sha256": "8b5b4b7c9bef8b185d9fde4bf1f598cc7bcac0b857949e8f223758dc7b8fbe72",
+      "bytes": 855
+    },
+    "dev/update-0300/native/dev-11/result.json": {
+      "sha256": "89fc0a8b972be8054a175dfd479df1135806a13847e3af61340c5306f1b08278",
+      "bytes": 846
+    },
+    "dev/update-0300/native/dev-12/result.json": {
+      "sha256": "0f8862c2b447e48cef7e20e5fbdc4034d2a717ba79c0a508fb2c54f4b4df47d3",
+      "bytes": 850
+    },
+    "dev/update-0300/native/dev-13/result.json": {
+      "sha256": "d20707471dc3bd732679c58b5b9eb3fc9feabce806ad38a557b7253f238d92e2",
+      "bytes": 850
+    },
+    "dev/update-0300/native/dev-13-18.jpg": {
+      "sha256": "09db48f4d806377c8bd7f9e91e44f13fc0bb697557617a41a2a62afb48c5c6da",
+      "bytes": 228929
+    },
+    "dev/update-0300/native/dev-14/result.json": {
+      "sha256": "c7116936b1c368f6786555208ca1d8503c756b665ff67c0e92a220f9fad7c1df",
+      "bytes": 853
+    },
+    "dev/update-0300/native/dev-15/result.json": {
+      "sha256": "6ac11ee689db338c8c51d5c31bd205b6d0b7185f9d36d16b5c914c63dc2643c1",
+      "bytes": 848
+    },
+    "dev/update-0300/native/dev-16/result.json": {
+      "sha256": "b25390680e3bb9d45d7903e478a3e45a1bfd07f34089f9fda959c444ff7dc3b8",
+      "bytes": 848
+    },
+    "dev/update-0300/native/dev-17/result.json": {
+      "sha256": "d3838a1bdcfa7832e953f87d99cc374bd22e627d2cabccc6563c71e6d07a0ef5",
+      "bytes": 855
+    },
+    "dev/update-0300/native/dev-18/result.json": {
+      "sha256": "64d6b42ac400c49834bd1a6af0bbc9cb5aa0b12ea055646728159ddbb801e285",
+      "bytes": 874
+    },
+    "dev/update-0300/native/metrics.json": {
+      "sha256": "643a140c678a74205889993fb22afdf3ff873127d321590bcd88e9bed1d56508",
+      "bytes": 17704
+    },
+    "dev/update-0300/serving/dev-01/result.json": {
+      "sha256": "7d72bd25f6921ba9342e5a13c51153b7f9654a6cd6641c8779f7398e6dff262b",
+      "bytes": 842
+    },
+    "dev/update-0300/serving/dev-01-06.jpg": {
+      "sha256": "0381214dcf745b985366427b9716c9d6c479af241b5a3f63e5281bd42e35173d",
+      "bytes": 208804
+    },
+    "dev/update-0300/serving/dev-02/result.json": {
+      "sha256": "e0967af57380b0b75c758081969cf3a614470e4651332072299c587013348990",
+      "bytes": 845
+    },
+    "dev/update-0300/serving/dev-03/result.json": {
+      "sha256": "72df95cf01575d2f90143e31af9e8bd3a348ee3de7d7287c0b1cefc105affa11",
+      "bytes": 844
+    },
+    "dev/update-0300/serving/dev-04/result.json": {
+      "sha256": "3d3e0cbe230e43a8c83fb1c8ac73880922b5f67015e5522f2df5a617cb523ac2",
+      "bytes": 848
+    },
+    "dev/update-0300/serving/dev-05/result.json": {
+      "sha256": "922df9c733a5829e208d494866c34bd96b052aab3d9e3fa3402050d2042a2095",
+      "bytes": 848
+    },
+    "dev/update-0300/serving/dev-06/result.json": {
+      "sha256": "6612cbad798dc485d913f5eec9525c13137cd9ba829737ee46f4e12dedbba1d6",
+      "bytes": 848
+    },
+    "dev/update-0300/serving/dev-07/result.json": {
+      "sha256": "50e8a266e74adfe6f9583a3fa6e2520376bc5e6f701bc8d303155fe2cb672829",
+      "bytes": 849
+    },
+    "dev/update-0300/serving/dev-07-12.jpg": {
+      "sha256": "1e5cda6abea981ae078cbb0d7b454f86df2aa983d893005dd43d72c675342343",
+      "bytes": 198064
+    },
+    "dev/update-0300/serving/dev-08/result.json": {
+      "sha256": "7ff9c0983c2b557e7fb2b925b29d274597edbae7ce086de9c2fc9201437378f3",
+      "bytes": 849
+    },
+    "dev/update-0300/serving/dev-09/result.json": {
+      "sha256": "3223b73344831892fcdfae3288e149bbc7504519719fffeee73a79f872aa1c11",
+      "bytes": 851
+    },
+    "dev/update-0300/serving/dev-10/result.json": {
+      "sha256": "753bbb235632204b4526f62da920bcde6443964aaa9bdc82bffc2bd5d0577ced",
+      "bytes": 856
+    },
+    "dev/update-0300/serving/dev-11/result.json": {
+      "sha256": "97e7ffdaa24ca37320936a12808a9658523471c6df44582158fd59ee4bf3893e",
+      "bytes": 844
+    },
+    "dev/update-0300/serving/dev-12/result.json": {
+      "sha256": "496b45914ebc045661f215b4db899ced0a607a6aa3fed6a4df0a6450ca75b164",
+      "bytes": 850
+    },
+    "dev/update-0300/serving/dev-13/result.json": {
+      "sha256": "db49ea0a0debb69a05baa22187bd6a15a738eab60c4f271ba5a25b6d974fbcab",
+      "bytes": 855
+    },
+    "dev/update-0300/serving/dev-13-18.jpg": {
+      "sha256": "b2d063843fa3a6376a72a8698cb29dbde557e93a789dc2f3d0826990e218d69d",
+      "bytes": 228201
+    },
+    "dev/update-0300/serving/dev-14/result.json": {
+      "sha256": "6997037c20a5f7a4ffbd7ba28a467b16826e4d81f0d7641b2868f1bc10f2e998",
+      "bytes": 882
+    },
+    "dev/update-0300/serving/dev-15/result.json": {
+      "sha256": "177795355bf577c16777ccee48f2fffc95073ebf47db6b7235eb3950ae66a465",
+      "bytes": 848
+    },
+    "dev/update-0300/serving/dev-16/result.json": {
+      "sha256": "30d0e9afb2b4692c9533cce5172863e900802731f539cd4227a237dd58abb7a6",
+      "bytes": 848
+    },
+    "dev/update-0300/serving/dev-17/result.json": {
+      "sha256": "a149e59c210697936a5be9b4eb2fec48c420e243ac2987d745112c92b09ffd99",
+      "bytes": 856
+    },
+    "dev/update-0300/serving/dev-18/result.json": {
+      "sha256": "0441124cdec855c8efdd01ad54779f6babdb3c825ff2cb9259b8c05f355e09f2",
+      "bytes": 875
+    },
+    "dev/update-0300/serving/metrics.json": {
+      "sha256": "4db2026a51f51b97f1fce699bdd6c9ea4433b6a9d9f5eb3150b449c7bf3f8498",
+      "bytes": 17749
+    },
+    "dev/update-0400/native/dev-01/result.json": {
+      "sha256": "70ea5c3d1c7c6ea682f22fa5ad829bcaba7fa4b1a5040670224096d793e5639a",
+      "bytes": 839
+    },
+    "dev/update-0400/native/dev-01-06.jpg": {
+      "sha256": "bacdf4b8ba047d1995a90d94e28a123e4ecccacc9ce7b28673fd2e7d03030943",
+      "bytes": 208148
+    },
+    "dev/update-0400/native/dev-02/result.json": {
+      "sha256": "b4406afe105884db7b9be5345d766957aa67f463239f53844ccabb158efb9c4b",
+      "bytes": 845
+    },
+    "dev/update-0400/native/dev-03/result.json": {
+      "sha256": "4630d0bdcebfed99a28172154ba2cd16277ddb7618a3592f69b429eb11b2c27a",
+      "bytes": 843
+    },
+    "dev/update-0400/native/dev-04/result.json": {
+      "sha256": "5c1d0df2d45cdd6bacd662653e38fcfdfdaa80782e738020961e84ccbc3394dd",
+      "bytes": 849
+    },
+    "dev/update-0400/native/dev-05/result.json": {
+      "sha256": "ce3d66a754a63c6db184dfc60ad22003156f08dbe11fac8b70c87241dfef7efc",
+      "bytes": 848
+    },
+    "dev/update-0400/native/dev-06/result.json": {
+      "sha256": "c7b15008b8b684fb735cf087da922b4d6ca339eee7099bee285492e9c7deeb83",
+      "bytes": 846
+    },
+    "dev/update-0400/native/dev-07/result.json": {
+      "sha256": "7cebc67641e15922f7bee86f2c6ed71cf47a2b5c3f7ce41f986e45cb7335e8d0",
+      "bytes": 850
+    },
+    "dev/update-0400/native/dev-07-12.jpg": {
+      "sha256": "479e16b34c0ba1f7c712a4f9d6a7d6fbfa3ca701d61da7c3ed7a31ae8178214f",
+      "bytes": 198170
+    },
+    "dev/update-0400/native/dev-08/result.json": {
+      "sha256": "a817cbc0842be0296377ddf8e2f24f78142b1abb57ad200e1876b5d81087348a",
+      "bytes": 849
+    },
+    "dev/update-0400/native/dev-09/result.json": {
+      "sha256": "0550661c233a866a5fd09f975a8c8f34ccc20de8bd0fd80237673b3eb76b777f",
+      "bytes": 851
+    },
+    "dev/update-0400/native/dev-10/result.json": {
+      "sha256": "2de56e0da111802465f842e149b89c677837dd74262d5249b9f3e92febecb2f4",
+      "bytes": 854
+    },
+    "dev/update-0400/native/dev-11/result.json": {
+      "sha256": "9defb5c0e1f42874a15c70e5f1b64d643fdf7ff311592560362dea8737fad20b",
+      "bytes": 844
+    },
+    "dev/update-0400/native/dev-12/result.json": {
+      "sha256": "0e6e80f190a6e9e64ffd80ce7d474585367c728dd7e4448d65944fb94be251fa",
+      "bytes": 848
+    },
+    "dev/update-0400/native/dev-13/result.json": {
+      "sha256": "bc4cea387a6c5cbb871d9f54dfd37152a76c3d618e189f19366f9f80afca5458",
+      "bytes": 853
+    },
+    "dev/update-0400/native/dev-13-18.jpg": {
+      "sha256": "2c0b18ded1dbe07afbd0bcf816058e57726df72ad608f2579cdd51cf10a77694",
+      "bytes": 228937
+    },
+    "dev/update-0400/native/dev-14/result.json": {
+      "sha256": "8c7d10e089c1d88838405d4961964a9e584551e84757399cff2a1efce6de00e9",
+      "bytes": 852
+    },
+    "dev/update-0400/native/dev-15/result.json": {
+      "sha256": "63e23cb932139455c695eb621a57b42e44507986971ce26313f95b234062ab4e",
+      "bytes": 849
+    },
+    "dev/update-0400/native/dev-16/result.json": {
+      "sha256": "50cb1df0beef176d9f3e5a0698a67c8b1e40a55047b3c32713b6e84b2d8629ac",
+      "bytes": 846
+    },
+    "dev/update-0400/native/dev-17/result.json": {
+      "sha256": "85d9584ef9c5294ca5efbfb370ca777d349ff320190b74fcb4deb7afdd248a5d",
+      "bytes": 855
+    },
+    "dev/update-0400/native/dev-18/result.json": {
+      "sha256": "9ea6fb03855061da4a867da69df927b4fc969f592582ae70b2575da6dd81ee01",
+      "bytes": 877
+    },
+    "dev/update-0400/native/metrics.json": {
+      "sha256": "668d58abbf64aece4b0b89efe2eb0fe65b15a9e9d18673d7fce27a5746ae4f84",
+      "bytes": 17698
+    },
+    "dev/update-0400/serving/dev-01/result.json": {
+      "sha256": "0a47b78f03028e4887740460e50f6f047ab1e30fa6b692a1888a246d43bff44c",
+      "bytes": 840
+    },
+    "dev/update-0400/serving/dev-01-06.jpg": {
+      "sha256": "11d98ac8e0fd6b91d1e71ea80c9e6cf6e1c4efcb458d1078d76178dddd22f734",
+      "bytes": 208737
+    },
+    "dev/update-0400/serving/dev-02/result.json": {
+      "sha256": "ab75f07e70a7d5590069c867908b554cc56f4dd46271c03b3c16515fe1c44215",
+      "bytes": 840
+    },
+    "dev/update-0400/serving/dev-03/result.json": {
+      "sha256": "c9489fac2a6e1d5910344453d79cb2b5274f9930039f903b16ede20b3c3efab3",
+      "bytes": 841
+    },
+    "dev/update-0400/serving/dev-04/result.json": {
+      "sha256": "33369b3ba3eee9af9d6d6a51630203bb751ecaa92a588438e503de9005d0ca46",
+      "bytes": 849
+    },
+    "dev/update-0400/serving/dev-05/result.json": {
+      "sha256": "2ca54dde3a6ba8342c93d747194d85ead7890dcfe9a4cba4c0f888278e375d36",
+      "bytes": 848
+    },
+    "dev/update-0400/serving/dev-06/result.json": {
+      "sha256": "d208c965b615d22ebc733f791ba8a679d73096c4bc71519bed4e5450ad6f0416",
+      "bytes": 848
+    },
+    "dev/update-0400/serving/dev-07/result.json": {
+      "sha256": "a852af352804c86e2ef29b94ac90d9d939f9554191d205c6402bdfdf75dd2d6e",
+      "bytes": 848
+    },
+    "dev/update-0400/serving/dev-07-12.jpg": {
+      "sha256": "9b73edb0d87da4e3ea3680cbf6d87fd0b0680b268c09c8fa31b7ce791275ff3a",
+      "bytes": 198066
+    },
+    "dev/update-0400/serving/dev-08/result.json": {
+      "sha256": "4824ff2b9585e5c8e6a3ae3fe438e590c112f640515ba2a3d30f9a4a94b4440f",
+      "bytes": 848
+    },
+    "dev/update-0400/serving/dev-09/result.json": {
+      "sha256": "03ccb7de689424db2fa926256bfa426f4c9f8e1b571b56e800639a3f8d8b8f59",
+      "bytes": 849
+    },
+    "dev/update-0400/serving/dev-10/result.json": {
+      "sha256": "843c9422d01a66cd240397d82f78b99818fd8dbada860c6b472b21e6d138436b",
+      "bytes": 855
+    },
+    "dev/update-0400/serving/dev-11/result.json": {
+      "sha256": "4742290774a96f86e2b4894a78072e50c2dfcea973c87ade7263436f61765658",
+      "bytes": 843
+    },
+    "dev/update-0400/serving/dev-12/result.json": {
+      "sha256": "f79f80b805b9fd7d4e64f2529ebf73401c9a74ebd30d6dcd049aefd718401154",
+      "bytes": 852
+    },
+    "dev/update-0400/serving/dev-13/result.json": {
+      "sha256": "a3ae896a68def423aba85d70b616080fb2a2fc1358744ceb48674a41a0a917e9",
+      "bytes": 852
+    },
+    "dev/update-0400/serving/dev-13-18.jpg": {
+      "sha256": "0547faa2d14c6bae291c2ebc8df12bb6c856f980ae529e53e01324d49d0cc5d4",
+      "bytes": 228183
+    },
+    "dev/update-0400/serving/dev-14/result.json": {
+      "sha256": "1bfd0f7dc2361cc438121b69bb53238164965eaf159ac062eda71102b2d6c71f",
+      "bytes": 882
+    },
+    "dev/update-0400/serving/dev-15/result.json": {
+      "sha256": "44bdede4c6ac473a8d1a7fdc9b54a7eeb1813b12507b3266aff186d279e1addd",
+      "bytes": 851
+    },
+    "dev/update-0400/serving/dev-16/result.json": {
+      "sha256": "15601a2ea6403d43898e052f352fb09647f1aab17d65b7b5ab8bebda46346508",
+      "bytes": 845
+    },
+    "dev/update-0400/serving/dev-17/result.json": {
+      "sha256": "8c8a7408b3f519bce91ce58d9afb2a1ea30adc88d44e40cc1a17798aead05908",
+      "bytes": 853
+    },
+    "dev/update-0400/serving/dev-18/result.json": {
+      "sha256": "72a2688cb1fbc4960ad56d6b8793aa4fe0b10617e34f3de74d01c3969d71d364",
+      "bytes": 876
+    },
+    "dev/update-0400/serving/metrics.json": {
+      "sha256": "4acb92eb04f0a60e71f7cd32054969cad93d0ee3cd4486e526e36cf27c47df70",
+      "bytes": 17731
+    },
+    "dev-comparison.json": {
+      "sha256": "1e5501a20547dfc419f13e680b0db685db40cbf60efd6842d5cc2bc32d66857c",
+      "bytes": 6405
+    },
+    "dev-promotion.json": {
+      "sha256": "471b7eb5989d85e578c0eee8c42a622b631aafb8ed7b22f34ebeddcd25a365b5",
+      "bytes": 345
+    },
+    "environment.json": {
+      "sha256": "fded336404ffc84bc659282202456214aac7007a5682d315acb97414c0a8ba6b",
+      "bytes": 456
+    },
+    "hem-check/evidence.json": {
+      "sha256": "37454edd164eed34fbe6e8742c535fa6416761bdd993e8f947bd2da9486186b2",
+      "bytes": 13335
+    },
+    "hem-check/hem-regression.jpg": {
+      "sha256": "d7ccb49789b9cb9ab413e68f20de7511aecafefa9e2859a6770814ab297401bd",
+      "bytes": 144779
+    },
+    "hem-check/visual-result.json": {
+      "sha256": "7b71dacb200c2a137c039df2e41b51d62ef3dffc0831fc649cb1e9ff7299aaaa",
+      "bytes": 940
+    },
+    "loss-curves.png": {
+      "sha256": "81ce1cf34ad1471b3b5659c45fb5f17bb8ec0bcb9080cafc1dbe7a24604a43d0",
+      "bytes": 102258
+    },
+    "pending-visual.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "pipeline-status.json": {
+      "sha256": "488d03be099e450a4b9a688d996d41e7439302ef3876dcd3bf173f9157cb05ee",
+      "bytes": 567
+    },
+    "raw-review.jsonl": {
+      "sha256": "38a452d4874f8801ef115164482ab75363e97f9deb5540c6ad004461e576323f",
+      "bytes": 7507
+    },
+    "rejected.jsonl": {
+      "sha256": "bd0136d4430236e4cbec403801f746afce241da1684c792db70a768dfeeaefe8",
+      "bytes": 9343
+    },
+    "release/release.json": {
+      "sha256": "47a7f3dcd6691414d4843308757ee894a0bef928e48f4210c6280a7cb1dcf905",
+      "bytes": 254
+    },
+    "release/step1250-chrome-five-switches.json": {
+      "sha256": "c80c1eab83fbe75bd74045f65a2ec44ace357c2d55c57da7d634c17fe389b89d",
+      "bytes": 35190
+    },
+    "release/step1250-health.json": {
+      "sha256": "115d6a59d7c070dfdd4e90916e8143b4e0fd5bd763d5e95846bcdc135f3e5d1c",
+      "bytes": 619
+    },
+    "review-raw-01.jpg": {
+      "sha256": "24a22016806b8fdd0f1058378b864b56b86ca7b0f5f4b1a01782fd6421afda2e",
+      "bytes": 312643
+    },
+    "review-raw-02.jpg": {
+      "sha256": "c695009c72f3170ce768db9bde699d193bd8192fb13bc4fc3c575de1f4e2310e",
+      "bytes": 259714
+    },
+    "review-raw-03.jpg": {
+      "sha256": "0512667d406b54f2517e039b271c59fbb16cd79442bb62f99cf9c48e5aa9733f",
+      "bytes": 266999
+    },
+    "review-raw-04.jpg": {
+      "sha256": "7b08bd8756dddc5af653190b57c03ea946bc60c6832af0a4c46c7bf64006865a",
+      "bytes": 236806
+    },
+    "review-raw-05.jpg": {
+      "sha256": "ef4ad5555b76aab8b6e508621386584f3baef328500732077302a8bffa2e9fb0",
+      "bytes": 258665
+    },
+    "review-raw-06.jpg": {
+      "sha256": "f6a78111db3bb339f7fcbf4e3cae8b217fbd69903a11f9c94c7c5d2626b35d64",
+      "bytes": 69598
+    },
+    "source-run.json": {
+      "sha256": "4d282f865707b3295ffe0832d5a43fc8493b0ee8fdf9f05b189ca7b31cf8c081",
+      "bytes": 250
+    },
+    "teacher-pairs-hoodie_sweatshirt.tar.zst": {
+      "sha256": "e8be0530fa5d11768247a6c075beb4450082e2720ef41092209f41a03b22e505",
+      "bytes": 13602887
+    },
+    "teacher-pairs-jacket_coat.tar.zst": {
+      "sha256": "f505adab36ab5326f4f76cadd6c22db7bceace6fe44eee55d972906eaab32f15",
+      "bytes": 13037242
+    },
+    "teacher-pairs-long_sleeve_tee.tar.zst": {
+      "sha256": "e6400afeb1901929a0f36ba39416d616f104734a8797f0ba76ee21225311382c",
+      "bytes": 13270899
+    },
+    "teacher-pairs-polo.tar.zst": {
+      "sha256": "792ca99f821d4ee4f631933acf1982c2b5957f08af2ac98a50aeacb387767776",
+      "bytes": 13633958
+    },
+    "teacher-pairs-shirt_blouse.tar.zst": {
+      "sha256": "e2740b191699a6312f3838a2c0dee9b83b4cc9281692320f9b5d40fb4d328e73",
+      "bytes": 13965934
+    },
+    "teacher-pairs-tshirt.tar.zst": {
+      "sha256": "9650a2083271218c76371bab98ffa4021216929a466eec4463503cd89b147c3d",
+      "bytes": 57288021
+    },
+    "teacher-progress.json": {
+      "sha256": "09c309e09f9c73f9c25826332b471a04972b4524c7e283cc57ba6152f9bb3d57",
+      "bytes": 131
+    },
+    "teacher-summary.json": {
+      "sha256": "a80f46d1d5b6533d2620152680bd7b1f665a70e0456ef2f7586f3646b89bff3d",
+      "bytes": 834
+    },
+    "visual-review.jsonl": {
+      "sha256": "f4190d9b1bd19c73a0a66509d8b39d887766e2eda6cc086fe80f79a904d50eb5",
+      "bytes": 36724
+    }
+  }
+}

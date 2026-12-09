@@ -1,0 +1,18 @@
+{
+  "count": 94,
+  "by_category": {
+    "tank_top": 11,
+    "tshirt": 19,
+    "long_sleeve_tee": 10,
+    "shirt_blouse": 14,
+    "polo": 12,
+    "hoodie_sweatshirt": 11,
+    "knitwear": 8,
+    "jacket_coat": 9
+  },
+  "candidates_sha256": "ca3b79198088b9fbe21bf0e5907d92dd43d80d401a0cd8224dbabc93c03d5238",
+  "original_candidates": 84,
+  "new_candidates": 10,
+  "development_excluded": 18,
+  "sealed_heldout_excluded": 44
+}

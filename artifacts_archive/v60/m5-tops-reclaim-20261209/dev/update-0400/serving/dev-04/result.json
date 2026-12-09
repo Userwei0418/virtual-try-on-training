@@ -1,0 +1,25 @@
+{
+  "name": "dev-04",
+  "category": "dress_upper",
+  "seed": 7334382110346282187,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "steps": 3,
+  "adapter_sha256": "f136a2933590b2c070cea50e6b3f4fd0567665d6a8a3b60a0067319eb6866a29",
+  "teacher_raw_sha256": "c4f66d220163e5226955bf4d420480c0227035ae42132ef592b339e6a4a9a3f7",
+  "conditioning_sha256": "da56f7e08c2238e335d21e294b23fd00e8a8346987dd7dd4d33feb659b09b8f2",
+  "model_seconds": 3.2818661662749946,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": false,
+  "garment_lpips": 0.6197371482849121,
+  "garment_delta_e": 7.477339499698127,
+  "visible_cloth_pixels": 39533,
+  "lpips": 0.2497348189353943,
+  "psnr_db": 16.879638801195437,
+  "ssim": 0.7133661330976587,
+  "output_sha256": "cfd9445c38e0461a962bcf4186be9ce7766782c0f45810ee93c58b0c71cd8ed5"
+}

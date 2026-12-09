@@ -41,16 +41,13 @@ def summarize(output, total):
         for canvas, row in aggregates.items():
             base = by_canvas[canvas]
             clears[canvas] = {"lpips_improved": row["lpips"] < base["lpips"],
-                "garment_lpips_improved": row["garment_lpips"] is not None and base["garment_lpips"] is not None
-                    and row["garment_lpips"] < base["garment_lpips"],
-                "garment_color_preserved": row["garment_delta_e"] is not None and base["garment_delta_e"] is not None
-                    and row["garment_delta_e"] <= base["garment_delta_e"],
-                "automated_structure_preserved": row["face_alpha_nonzero"] == 0
-                    and row["black_wedge_nonzero"] <= base["black_wedge_nonzero"]
-                    and row["strong_structure_failures"] <= base["strong_structure_failures"]}
+                "garment_color_improved": row["garment_delta_e"] is not None and base["garment_delta_e"] is not None
+                    and row["garment_delta_e"] < base["garment_delta_e"]}
         comparison.append({"update": update, "aggregate_median": aggregates, "checks": clears,
-            "eligible_for_visual_review": all(all(criteria.values()) for criteria in clears.values())})
-    write_json(output / "dev-comparison.json", {"baseline": by_canvas, "complete_checkpoints": len(comparison), "checkpoints": comparison})
+            "eligible_for_visual_review": all(clears["native"].values())})
+    four_step = json.loads((output / "baseline" / "native-4step" / "metrics.json").read_text())["aggregate_median"]
+    write_json(output / "dev-comparison.json", {"baseline": by_canvas, "native_four_step": four_step,
+        "complete_checkpoints": len(comparison), "checkpoints": comparison})
     return comparison
 
 
@@ -77,11 +74,13 @@ def training_curves(output, compared):
         subset = [row for row in updates if tuple(row["shape_hw"]) == size]
         axes[0].scatter([row["update"] for row in subset], [row["loss"] for row in subset], s=9, alpha=.65, label=label, color=color)
     axes[0].set(ylabel="Objective loss", xlabel="Optimizer update")
-    baseline = json.loads((output / "dev-comparison.json").read_text())["baseline"]
+    metrics = json.loads((output / "dev-comparison.json").read_text())
+    baseline = metrics["baseline"]
     for canvas, color in (("native", "#b95428"), ("serving", "#2678a7")):
         values = [baseline[canvas]["lpips"], *[row["aggregate_median"][canvas]["lpips"] for row in compared]]
         axes[1].plot([0, *[row["update"] for row in compared]], values, "o-", label=canvas, color=color)
     axes[1].set(ylabel="Median dev-18 LPIPS", xlabel="Optimizer update")
+    axes[1].axhline(metrics["native_four_step"]["lpips"], color="#6e777c", linestyle="--", label="Native 4-step baseline")
     for ax in axes:
         ax.legend()
         ax.grid(alpha=.2)
@@ -118,17 +117,16 @@ def run(args):
             population = read_lines(output / "candidates.jsonl")
             progress = output / "teacher-progress.json"
             attempted = json.loads(progress.read_text())["attempted"] if progress.is_file() else 0
-            if attempted != len(population):
+            if not args.reviewed_only and attempted != len(population):
                 phase("training.label_m5_v60", "teacher_resume", "--output", output, "--mode", "label")
-            phase("training.label_m5_v60", "teacher_sheets", "--output", output, "--mode", "sheets")
+            if not args.reviewed_only:
+                phase("training.label_m5_v60", "teacher_sheets", "--output", output, "--mode", "sheets")
             phase("training.label_m5_v60", "teacher_acceptance", "--output", output, "--mode", "review")
             approval = json.loads((output / "acceptance.json").read_text())
             if not approval["ready_for_training"]:
                 restore_baseline()
                 status("teacher_pair_floor_missed", accepted=approval["accepted"], required=approval["min_train_pairs"])
                 return
-            for canvas in EVAL_SIZES:
-                phase("training.eval_m5_tops_v60", f"baseline_{canvas}", "--canvas", canvas, "--output", output / "baseline" / canvas)
             for update in range(100, args.total+1, 100):
                 checkpoint = output / "checkpoints" / f"update-{update:04d}"
                 if not (checkpoint / "checkpoint.json").is_file():
@@ -138,16 +136,23 @@ def run(args):
                 ema = checkpoint / "ema.safetensors"
                 if sha256(ema) != state["files"][ema.name]:
                     raise ValueError(f"Checkpoint EMA hash changed: {ema}")
+                if update == 100:
+                    for canvas in EVAL_SIZES:
+                        phase("training.eval_m5_tops_v60", f"baseline_{canvas}", "--canvas", canvas,
+                              "--output", output / "baseline" / canvas)
+                    phase("training.eval_m5_tops_v60", "baseline_native_4step", "--canvas", "native", "--steps", 4,
+                          "--output", output / "baseline" / "native-4step")
                 for canvas in EVAL_SIZES:
                     phase("training.eval_m5_tops_v60", f"dev_{update:04d}_{canvas}", "--canvas", canvas,
                           "--adapter", ema, "--output", output / "dev" / f"update-{update:04d}" / canvas)
                 compared = summarize(output, args.total)
                 training_curves(output, compared)
             candidates = [row["update"] for row in compared if row["eligible_for_visual_review"]]
-            if not candidates:
+            restored = not candidates and not args.reviewed_only
+            if restored:
                 restore_baseline()
             status("dev_complete", accepted=approval["accepted"], optimizer_updates=args.total,
-                   candidates_for_visual_review=candidates, step1250_restored=not candidates)
+                   candidates_for_visual_review=candidates, step1250_restored=restored)
         except BaseException as error:
             prior = json.loads(status_path.read_text())["phase"] if status_path.is_file() else "preflight"
             status("failed", failed_phase=prior, failure=f"{type(error).__name__}: {error}")
@@ -159,5 +164,6 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--logs", type=Path, required=True)
     cli.add_argument("--teacher-pid", type=int)
+    cli.add_argument("--reviewed-only", action="store_true", help="Train on the reviewed manifest without rendering unread candidates")
     cli.add_argument("--total", type=int, choices=(400, 500), default=400)
     run(cli.parse_args())

@@ -1,0 +1,23 @@
+{
+  "update": 200,
+  "metadata": {
+    "rank": "32",
+    "training_weight_step": "1250",
+    "noise_version": "torch_cpu_float32_nchw_per_sample_v1",
+    "steps": "4",
+    "guidance": "1.0",
+    "base_sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a",
+    "architecture": "FASHN-VTON-1.5-Fast-LoRA",
+    "alpha": "32",
+    "milestone_accepted_sha256": "1c1dc379e56996218a7637832fd5c57eb10dc8224a437977bd446dc8a6463884",
+    "milestone_initial_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+    "milestone_total_updates": "400",
+    "milestone_schedule": "teacher_interval_velocity_distillation_v1",
+    "milestone_update": "200"
+  },
+  "files": {
+    "adapter.safetensors": "0182173bcb9d7b560df2b003179d0e945df2a5390e301e674ba88b4e4a2b43b0",
+    "ema.safetensors": "47a5eeea5c4942498468b0edfb34808b7f4cbd780763d0d4c5a9ce14584c6aec",
+    "adamw.safetensors": "6df858dd126e46b33f20127674284bd5843cbb3aac8fd357dff1fef124038f59"
+  }
+}

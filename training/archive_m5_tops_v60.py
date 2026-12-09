@@ -19,7 +19,7 @@ REPORTS = {"candidate-summary.json", "portrait-replacement-review.json", "sleeve
            "initial-candidates.jsonl", "pre-coverage-candidates.jsonl",
            "teacher-progress.json", "acceptance.json", "accepted.jsonl", "rejected.jsonl", "pending-visual.jsonl", "visual-review.jsonl",
            "pipeline-status.json", "dev-comparison.json", "dev-promotion.json", "loss-curves.png",
-           "environment.json", "teacher-summary.json"}
+           "environment.json", "teacher-summary.json", "source-run.json", "raw-review.jsonl"}
 
 
 def package_pairs(output, rows, target):
@@ -66,10 +66,29 @@ def package_pairs(output, rows, target):
 def package(output):
     rows = read_lines(output / "candidates.jsonl")
     summary = json.loads((output / "candidate-summary.json").read_text())
-    if len(rows) != 84 or summary["candidates_sha256"] != sha256(output / "candidates.jsonl"):
-        raise ValueError("Expected the verified 84-pair input split")
+    if len(rows) != summary["count"] or summary["candidates_sha256"] != sha256(output / "candidates.jsonl"):
+        raise ValueError("Expected the verified input split")
+    source_path = output / "source-run.json"
+    inherited = {}
+    if source_path.is_file():
+        source = json.loads(source_path.read_text())
+        if Path(source["run"]).name != source["run"]:
+            raise ValueError("An inherited archive must come from a sibling run")
+        manifest = output.parent / source["run"] / "MANIFEST.json"
+        if sha256(manifest) != source["manifest_sha256"]:
+            raise ValueError("Inherited Teacher archive has changed")
+        inherited = {row["name"]: row for row in json.loads(manifest.read_text())["teacher_receipts"]}
+        if len(inherited) != source["preserved_receipts"]:
+            raise ValueError("Inherited Teacher count has changed")
     categories = defaultdict(list)
     for row in rows:
+        if row["name"] in inherited:
+            prior = inherited[row["name"]]
+            if row["person_id"] != prior["person_id"] or row["garment_id"] != prior["garment_id"]:
+                raise ValueError(f"Inherited Teacher pair changed: {row['name']}")
+            if sha256(output / row["name"] / "teacher.json") != prior["teacher_sha256"]:
+                raise ValueError(f"Inherited Teacher receipt changed: {row['name']}")
+            continue
         category = row["garment_category"]
         if not re.fullmatch(r"[a-z_]+", category):
             raise ValueError(f"Unexpected garment category: {category}")
@@ -82,12 +101,14 @@ def package(output):
         if bundle is not None:
             bundles[bundle] = len(records)
             pairs.extend(records)
-    pairs.sort(key=lambda row: row["name"])
+    pairs = sorted([*inherited.values(), *pairs], key=lambda row: row["name"])
     accepted = read_lines(output / "accepted.jsonl")
     rejected = read_lines(output / "rejected.jsonl")
     times = [row["model_seconds"] for row in pairs if "sample_processing_error" not in row["rejections"]]
     write_json(output / "teacher-summary.json", {"attempted": len(pairs), "total_candidates": len(rows),
         "accepted": len(accepted), "rejected": len(rejected), "pending_visual": len(read_lines(output / "pending-visual.jsonl")),
+        "raw_reclaimed": sum(row.get("qc_approval") == "raw_canvas_visual" for row in accepted),
+        "inherited_pairs": len(inherited), "new_pairs_archived": len(pairs) - len(inherited),
         "accepted_by_category": dict(Counter(row["garment_category"] for row in accepted)),
         "rejection_reasons": dict(Counter(reason for row in rejected for reason in row["reasons"])),
         "measured_model_seconds_total": sum(times), "model_seconds_median": median(times) if times else None,
@@ -96,7 +117,7 @@ def package(output):
     allowed = [path for path in output.iterdir() if path.name in REPORTS and path.is_file()]
     allowed.extend(bundles)
     allowed.extend(path for path in output.glob("review-*.jpg") if path.is_file())
-    for directory in ("baseline", "dev", "blind", "release"):
+    for directory in ("baseline", "dev", "blind", "release", "hem-check"):
         allowed.extend(path for path in (output / directory).rglob("*")
                        if path.is_file() and path.suffix in (".jpg", ".json", ".jsonl"))
     for checkpoint in sorted((output / "checkpoints").glob("update-*")):
@@ -106,7 +127,7 @@ def package(output):
         raise ValueError("The release cannot resolve symlinks")
     files = {str(path.relative_to(output)): {"sha256": sha256(path), "bytes": path.stat().st_size} for path in sorted(set(allowed))}
     write_json(output / "MANIFEST.json", {"created_utc": datetime.now(timezone.utc).isoformat(),
-        "teacher_pairs_archived": len(pairs), "teacher_receipts": pairs,
+        "teacher_pairs_archived": len(pairs), "inherited_pair_count": len(inherited), "teacher_receipts": pairs,
         "teacher_bundles": {path.name: count for path, count in bundles.items()}, "files": files})
     print(f"Archived {len(pairs)} teacher receipts and {len(files)} release files", flush=True)
 

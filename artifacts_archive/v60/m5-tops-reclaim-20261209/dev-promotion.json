@@ -1,0 +1,13 @@
+{
+  "promoted": false,
+  "checked_checkpoints": [
+    100,
+    200,
+    300,
+    400
+  ],
+  "reason": "No checkpoint improves both native dev-18 LPIPS and garment Delta E over the pinned 3-step baseline.",
+  "dev_comparison_sha256": "1e5501a20547dfc419f13e680b0db685db40cbf60efd6842d5cc2bc32d66857c",
+  "blind_opened": 0,
+  "blind_sealed": 44
+}

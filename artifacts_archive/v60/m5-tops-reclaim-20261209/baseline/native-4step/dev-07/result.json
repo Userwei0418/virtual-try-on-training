@@ -1,0 +1,25 @@
+{
+  "name": "dev-07",
+  "category": "jacket_coat",
+  "seed": 1519490813839231757,
+  "canvas_hw": [
+    864,
+    576
+  ],
+  "steps": 4,
+  "adapter_sha256": "84c890a8b679a73ea87dd33d5563cca50b7e6b0e240716556ec94e8f10874816",
+  "teacher_raw_sha256": "050d34199553efc6eb4662c511dbd669ede7f26eb626b4aca4ec77bb823ebedb",
+  "conditioning_sha256": "b47bf243bcdb009d10bba077d81ff2caed99ab85909161988221e94c0b9376a3",
+  "model_seconds": 14.608279374893755,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": true,
+  "garment_lpips": 0.5255025029182434,
+  "garment_delta_e": 3.0284183145510264,
+  "visible_cloth_pixels": 102414,
+  "lpips": 0.3024381995201111,
+  "psnr_db": 14.99877355097274,
+  "ssim": 0.8037117260479323,
+  "output_sha256": "2714695ed6b0d5697c50e79c8a3ed58582e4d862b69521e94356efc20aa1ba4d"
+}

@@ -92,9 +92,10 @@ def strict_identity_keepout(hair, skin, face, clothes, dwpose_dict, shoulder_y, 
     return core | (expanded & (clothes < .25)) | (face_hull & ((clothes < .30) | (face > clothes))) | upper_throat
 
 
-def apache2_clothing_agnostic_v53(rgb, parse, dwpose_dict, points33, *, source):
+def apache2_clothing_agnostic_v53(rgb, parse, dwpose_dict, points33, *, source, hem_margin=.12):
     return apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33,
-                                     source=source, identity_keepout=strict_identity_keepout, protect_clipped_frame=True)
+                                     source=source, identity_keepout=strict_identity_keepout,
+                                     protect_clipped_frame=True, hem_margin=hem_margin)
 
 
 def agnostic_edit_matte(old_rgb, new_rgb, old_parse, new_parse, erased_mask, exclusion_mask, *, return_rgb=False):

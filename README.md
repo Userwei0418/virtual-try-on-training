@@ -6,7 +6,7 @@
 
 V4.3.1 LiveMirror 异步生成 FASHN VTON v1.5 关键帧。M5 优先使用 MLX，也支持 PyTorch MPS。已有远程 CUDA worker 时可以显式连接。浏览器保留 720p 原视频，使用 MediaPipe 姿态、局部光流、RGBA 遮挡和前后关键帧过渡追踪衣服。30 FPS 是光流显示目标。独立 M5 回放实测显示 29.19 FPS，试衣更新平均 27.33 FPS，最慢五秒 22.60 FPS。
 
-V6.0 样衣接口按图片哈希缓存服饰条件。浏览器复用姿态 Worker，以服饰会话隔离旧帧。严格符合纯色棚拍条件的图片使用快速去背，复杂背景走本机 BiRefNet。保留 Step-1250 并重启本机端口后，前台 Chrome 720p 回放五次换衣耗时 7.13、5.24、4.85、4.77、5.54 秒，其中第一项为上传，旧衣帧 0。显示平均 29.58 FPS，最慢五秒 28.6 FPS。有效试衣更新最慢五秒 20.4 FPS。 [Chrome 实测](artifacts_archive/v60/m5-tops-overnight-20261208/release/step1250-chrome-five-switches.json)
+V6.0 样衣接口按图片哈希缓存服饰条件。浏览器复用姿态 Worker，以服饰会话隔离旧帧。严格符合纯色棚拍条件的图片使用快速去背，复杂背景走本机 BiRefNet。本机加载 Step-1250 并重启服务。前台 Chrome 720p 回放五次换衣共 0 张旧衣帧，上传选衣到上屏 5.42 秒，四次缓存换衣 4.15–4.65 秒。首帧 5.94 秒。显示均值 29.75 FPS、最慢五秒 29.2 FPS。神经更新最慢五秒 20.6 FPS。 [Chrome 实测](artifacts_archive/v60/m5-tops-reclaim-20261209/release/step1250-chrome-five-switches.json)
 
 ## M5 启动
 
@@ -43,5 +43,7 @@ curl -fsS http://127.0.0.1:8769/health
 - 100 张原生 R1–R5 对照中，官方无灰遮罩改善 23 号袖型及 32 号印花。六张正常半身照上，官方配方通过 4/6，灰遮罩通过 3/6。Hybrid 默认 864×576、20 步、无灰遮罩，针对长袖外套换无袖启用轮廓擦除。MLX 对官方 PyTorch 的原始 ROI PSNR 中位数为 46.85 dB。最初的宽画面难例通过 1/6。夜间试验完成了 84 对逐样本质检，合格 25 对、拒绝 59 对。训练要求 50 对，实际更新 0 次。 [Teacher 汇总](artifacts_archive/v60/m5-tops-overnight-20261208/teacher-summary.json) [原生对照](artifacts_archive/v60/evaluations/teacher-native-reference/summary.json) · [难例](artifacts_archive/v60/evaluations/hybrid-official-wider/wider-comparison.jpg)
 - Step-1250 在 18 件开发样衣上，四步和三步各通过 4/18。相对同一 Teacher 的 LPIPS 中位数分别为 0.1313 和 0.1568，耗时分别为 14.41 和 10.60 秒。 [开发集对照](artifacts_archive/v60/evaluations/hybrid-dev18/teacher-student-overview.jpg)
 - M5 MLX BF16 的 rank-32 单次速度监督更新在 576×384 为 8.58 秒、2.96 GiB，在 864×576 为 26.04 秒、3.78 GiB。完整三步与感知损失的训练吞吐单独测量。 [训练实测](artifacts_archive/v60/evaluations/hybrid-dev18/smd-paired-summary.json)
+
+- 36 对 M5 多衣继续训练完成 400 次更新。原生 LPIPS 最低的候选为 100 步，LPIPS 0.18017、ΔE00 7.572。本机加载 Step-1250，打开 0 件最终留出服饰，剩余 44 件封存。 [训练曲线](artifacts_archive/v60/m5-tops-reclaim-20261209/loss-curves.png) · [dev-18 评测](artifacts_archive/v60/m5-tops-reclaim-20261209/dev-comparison.json)
 
 早期 PF-WarpTryOn-Lite 和单件山峰 T 恤训练的设计与盲测入口见 [V1.1 规范](ALGORITHM_SPEC_V1_1_PATCH.md)。本机多衣训练的标签、上线与留出验收见 [V6.0 规范](ALGORITHM_SPEC_V6_0_ANY_GARMENT.md)。

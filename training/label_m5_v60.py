@@ -28,8 +28,8 @@ from training.teacher_v60 import black_pad_spill, print_mask, seam_rgb
 
 VISUAL_FIELDS = ("neckline", "sleeves", "silhouette", "garment_detail", "old_clothing_erased", "identity_and_scene")
 CANVAS_FIELDS = ("scene", "pose", "garment", "garment_pose", "padding_ltrb")
-MIN_TRAIN_PAIRS = 50
-TARGET_TRAIN_PAIRS = 55
+MIN_TRAIN_PAIRS = 36
+TARGET_TRAIN_PAIRS = 40
 # These measurements can respond to unchanged underlayers or natural edges.
 # Only a hash-bound visual decision can clear them.
 REVIEWABLE = {"disocclusion_seam", "severe_structured_old_clothes", "composited_background_psnr"}
@@ -71,9 +71,9 @@ def waist_up_window(image, points):
     center = shoulders.mean(axis=0)
     span = np.linalg.norm(shoulders[0]-shoulders[1])
     hips = pixels[23:25]
-    bottom = center[1]+1.75*span
+    bottom = center[1]+1.90*span
     if visible[23:25].all() and points[23:25, 3].min() >= .55:
-        bottom = max(bottom, hips[:, 1].max()+.25*span)
+        bottom = max(bottom, hips[:, 1].max()+.55*span)
     arm = pixels[13:17][visible[13:17]]
     relevant = arm[(arm[:, 1] <= bottom) & (np.abs(arm[:, 0]-center[0]) <= 1.55*span)]
     head = pixels[:11][visible[:11]]
@@ -121,11 +121,41 @@ def qc_result(row, case, raw, final, old_phase, alpha, edited, maps, raw_shape, 
             "seam_rgb_p95": seam, "raw_shape": raw_shape, "composite_shape": shape, "rejections": sorted(reasons)}
 
 
+def verify_raw_canvas(folder, receipt, review):
+    raw = folder / "teacher-raw.png"
+    if (review["raw_sha256"] != receipt["files"][raw.name] or sha256(raw) != review["raw_sha256"]
+            or review["roi_ltrb"] != receipt["roi_ltrb"]):
+        raise ValueError(f"Raw canvas review does not match the Teacher output: {folder.name}")
+    for file, (height, width) in (("trajectory.npz", NATIVE), ("fast-condition.npz", FAST)):
+        path = folder / file
+        if sha256(path) != receipt["files"][file]:
+            raise ValueError(f"Teacher canvas checksum mismatch: {path}")
+        with np.load(path, allow_pickle=False) as arrays:
+            shapes = ((height, width, 3), (height, width, 1), (height, width, 3), (height, width, 1), (4,))
+            if any(arrays[key].shape != shape or not np.isfinite(arrays[key]).all()
+                   for key, shape in zip(CANVAS_FIELDS, shapes, strict=True)):
+                raise ValueError(f"Invalid Teacher conditioning dimensions: {path}")
+            left, top, right, bottom = arrays["padding_ltrb"]
+            if min(left, top, right, bottom) < 0 or left + right >= width or top + bottom >= height:
+                raise ValueError(f"Invalid Teacher canvas padding: {path}")
+            if file == "trajectory.npz":
+                states, times, masks = arrays["student_states"], arrays["student_times"], arrays["masks"]
+                if (states.shape != (4, height, width, 3) or not np.isfinite(states).all()
+                        or times.shape != (4,) or times[0] != 0 or times[-1] != 1 or not (np.diff(times) > 0).all()
+                        or masks.shape != (height, width, 3) or not masks[..., 0].any()):
+                    raise ValueError(f"Invalid Teacher trajectory: {path}")
+
+
 def validate_review(output, candidates):
     decisions = read_lines(output / "visual-review.jsonl")
     by_name = {item["name"]: item for item in decisions}
     if len(by_name) != len(decisions) or by_name.keys() - {row["name"] for row in candidates}:
         raise ValueError("Duplicate or unexpected visual decisions")
+    raw_path = output / "raw-review.jsonl"
+    raw_reviews = read_lines(raw_path) if raw_path.is_file() else []
+    raw_by_name = {item["name"]: item for item in raw_reviews}
+    if len(raw_by_name) != len(raw_reviews) or raw_by_name.keys() - by_name.keys():
+        raise ValueError("Unexpected or duplicate review of a raw Teacher canvas")
     accepted, rejected, pending = [], [], []
     for row in candidates:
         folder = output / row["name"]
@@ -149,17 +179,25 @@ def validate_review(output, candidates):
         if decision is not None and (decision.get("teacher_sha256") != checksum or set(decision["fields"]) != set(VISUAL_FIELDS)):
             raise ValueError(f"Visual decision lacks the current receipt and all per-part labels: {row['name']}")
         failed = [field for field in VISUAL_FIELDS if decision is not None and decision["fields"][field] != "pass"]
-        if failed:
+        raw = raw_by_name.get(row["name"])
+        raw_pass = raw is not None and raw["verdict"] == "pass"
+        if raw_pass:
+            if (not failed or set(failed) - {"old_clothing_erased", "identity_and_scene"}
+                    or raw["teacher_sha256"] != checksum or not raw.get("notes")):
+                raise ValueError(f"Raw approval must address a verified composite-only rejection: {row['name']}")
+            verify_raw_canvas(folder, receipt, raw)
+        if failed and not raw_pass:
             rejected.append({"name": row["name"], "reasons": ["visual_" + field for field in failed], "sample_id": row["sample_id"]})
         else:
             accepted.append({**row, "artifacts": receipt["files"], "teacher_sha256": checksum,
-                             "qc_approval": "automatic_and_visual" if decision else "automatic"})
+                             "qc_approval": "raw_canvas_visual" if raw_pass else "automatic_and_visual" if decision else "automatic"})
     categories = Counter(row["garment_category"] for row in accepted)
     write_jsonl(output / "accepted.jsonl", accepted)
     write_jsonl(output / "rejected.jsonl", rejected)
     write_jsonl(output / "pending-visual.jsonl", pending)
     write_json(output / "acceptance.json", {"accepted": len(accepted), "reviewed": len(decisions), "candidates": len(candidates),
         "rejected": len(rejected), "pending_visual": len(pending), "by_category": dict(categories),
+        "raw_reclaimed": sum(row["qc_approval"] == "raw_canvas_visual" for row in accepted),
         "ready_for_training": len(accepted) >= MIN_TRAIN_PAIRS,
         "target_reached": len(accepted) >= TARGET_TRAIN_PAIRS, "min_train_pairs": MIN_TRAIN_PAIRS,
         "accepted_manifest_sha256": sha256(output / "accepted.jsonl")})

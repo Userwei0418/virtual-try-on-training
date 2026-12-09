@@ -1,0 +1,25 @@
+{
+  "name": "dev-03",
+  "category": "polo",
+  "seed": 4443066379357144931,
+  "canvas_hw": [
+    864,
+    576
+  ],
+  "steps": 3,
+  "adapter_sha256": "897ce2bc913ed088542d3791e5ea02a755661208919f04ab2cacd55bfc1c384d",
+  "teacher_raw_sha256": "2595420c4de256a2429e27d08910e319759db68a50a36f7df1257d89a92ddfe7",
+  "conditioning_sha256": "fee6745b35bf1315931e25c66405f3cc7774edc5e58afd3bb187c86e1e23c62d",
+  "model_seconds": 12.282663374673575,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": false,
+  "garment_lpips": 0.5076002478599548,
+  "garment_delta_e": 6.8791223306689755,
+  "visible_cloth_pixels": 225551,
+  "lpips": 0.175336554646492,
+  "psnr_db": 23.64605833386275,
+  "ssim": 0.8938742085387896,
+  "output_sha256": "b96c3b884452d7e174f8ce0e3b43d61e6bd8802e514776e166a56e997b464fa6"
+}

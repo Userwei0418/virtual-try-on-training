@@ -1,0 +1,17 @@
+{
+  "architecture": "arm64",
+  "macos": "26.5.1",
+  "mlx": "0.32.5",
+  "pytorch": "2.15.0",
+  "chip": "Apple M5",
+  "physical_memory_bytes": 25769803776,
+  "training_device": "MLX",
+  "training_dtype": "bfloat16",
+  "teacher_dtype": "float16",
+  "cloud_gpu_used": false,
+  "updated_steps": 400,
+  "model_update_wall_seconds": 3903.519265075214,
+  "mlx_peak_bytes": 4548852394,
+  "native_topup_count": 9,
+  "native_topup_model_seconds": 1251.015352084767
+}

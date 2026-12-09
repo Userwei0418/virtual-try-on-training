@@ -1,0 +1,11 @@
+{
+  "summary_cn": "保留下摆的取景使 dev-05/11/16 的 ROI 到达原图底边，三张原来的紫色横条均消失。dev-05 仍有原始生成中的衣料与手臂变形。train-002 的旧衣残留指标从 15.88% 降到 5.09%，下摆仍有白色和深色碎片。四张脸部 alpha 均为 0。",
+  "evidence_sha256": "37454edd164eed34fbe6e8742c535fa6416761bdd993e8f947bd2da9486186b2",
+  "sheet_sha256": "d7ccb49789b9cb9ab413e68f20de7511aecafefa9e2859a6770814ab297401bd",
+  "review": {
+    "train-002": "Wide old hem band is reduced; small old white/dark fragments and a lower raw color step remain.",
+    "dev-05": "Horizontal violet source band is gone. The generated vest remains distorted beside the hands.",
+    "dev-11": "The full hem is covered and the original purple strip at the bottom is gone.",
+    "dev-16": "The original purple strip at the bottom is gone; the generated garment extends to the visible bottom."
+  }
+}

@@ -1,0 +1,57 @@
+{"name": "train-001", "reasons": ["missing_teacher_trajectory"], "sample_id": "815d8b3edca62dbfec5e7513f83c2df1a2a8fa90ff1006dd5ca51b33fb2eeabb"}
+{"name": "train-002", "reasons": ["missing_teacher_trajectory"], "sample_id": "78f170aa249eb16a5337539e4e3452ab7bcc5cec9f441fe5d35741765c2e45a0"}
+{"name": "train-004", "reasons": ["missing_teacher_trajectory"], "sample_id": "d61d6719563f96efbc31ad7eb345b16c2ee75b70c27324ec43e93cd0b9208c8a"}
+{"name": "train-005", "reasons": ["visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "7d6e67c0ad0f960eb3391e5528dcd72ab686742e3c3ebdaadfd5c414727fe753"}
+{"name": "train-006", "reasons": ["visual_sleeves", "visual_old_clothing_erased"], "sample_id": "0907c4e5b19d032dc83d6cfb3022c13846a224627d86601efbfdd02d223f5f55"}
+{"name": "train-007", "reasons": ["visual_sleeves", "visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "96e692fe62000f5b4c4c7927bd95a290e9c4198787bc9c0db5f2d64eee37ab0b"}
+{"name": "train-008", "reasons": ["visual_neckline", "visual_silhouette"], "sample_id": "c4f6799edda2393e8368f0c6e2bd7cb1151fd592534b2896813e7dedb6cfe2fb"}
+{"name": "train-009", "reasons": ["sleeve_type_mismatch"], "sample_id": "497c06d402aaad44c9ef6f84310b4a81f1b76173745c66290c4fc3eea69b1e08"}
+{"name": "train-011", "reasons": ["visual_sleeves", "visual_old_clothing_erased"], "sample_id": "84f1924f8786624faf884ee9ca7397c5380c7a32f72836e611868483f715de18"}
+{"name": "train-012", "reasons": ["visual_sleeves", "visual_old_clothing_erased"], "sample_id": "1da74e37628b2187479727797c5fe9f93945e41eee0cc9fbc9e075440bcd5f9d"}
+{"name": "train-013", "reasons": ["visual_old_clothing_erased"], "sample_id": "b8ae97736d8c7afef62944cba364d7059a3f6eb5ef9f3871b19473519798444a"}
+{"name": "train-014", "reasons": ["visual_garment_detail", "visual_identity_and_scene"], "sample_id": "137596aa00dce36e0d20a3d4736d43fb5736725f4ef158110eadf04d07feeabb"}
+{"name": "train-016", "reasons": ["sleeve_type_mismatch"], "sample_id": "1c86125049f4eaea60dbe585094064def64f7a78c75de9fed9e4464ba1ce2ec0"}
+{"name": "train-017", "reasons": ["sleeve_type_mismatch"], "sample_id": "d3aed39aaaac3dd1fcee5b795db860c14aaa81cc667e26578ac5857f52bbe886"}
+{"name": "train-018", "reasons": ["visual_sleeves", "visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "99a9ca5b2169757562b9de0627cc5f7bad98e8ca257a09c9bf170d62ff3df771"}
+{"name": "train-019", "reasons": ["visual_garment_detail", "visual_old_clothing_erased"], "sample_id": "b8ba15a84c1a30d0d4483283899826198227fb2590ea6cef0924e975e625f02a"}
+{"name": "train-020", "reasons": ["visual_old_clothing_erased"], "sample_id": "d684c75e4bd3165bb2fbb10a1179fe33b1e67ca87287686f7360fc7d92283683"}
+{"name": "train-022", "reasons": ["visual_neckline", "visual_garment_detail", "visual_old_clothing_erased"], "sample_id": "0c4bd75086360d916f44ed2b0e78636380b45083a0317d1749912f1691559aa9"}
+{"name": "train-023", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "4c63f038a9a266b19ab0f4222510a39596ba630a42a71e84c1d931f7a4cd43aa"}
+{"name": "train-025", "reasons": ["visual_neckline", "visual_garment_detail", "visual_old_clothing_erased"], "sample_id": "a1a568d73f64ce1b4ce6e62db2daf7e14a42a50f90d1d8703a87069a0adfcaa7"}
+{"name": "train-026", "reasons": ["visual_old_clothing_erased"], "sample_id": "13064c155dd49b37569ba195e8cbd0d91507fdce0678254b89cd816ca8bb661a"}
+{"name": "train-029", "reasons": ["visual_sleeves", "visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "19ade78b2f09937e6975ef712d70422d3b20a1e4eb06b49dd8a67a543662b84a"}
+{"name": "train-031", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "5e09b58cd899f2089692bc3b3ba392f5e0704b63dd8d085371913b5871dc996b"}
+{"name": "train-033", "reasons": ["visual_silhouette", "visual_old_clothing_erased"], "sample_id": "8bc4989bca63ba396df891a048e726fdf4c26225f5e5b03093a7e0bd749fbcb9"}
+{"name": "train-035", "reasons": ["visual_sleeves", "visual_old_clothing_erased"], "sample_id": "dfd055160a6f37e1c71db9071a0e6d3e65dd609e37d1601ffc52521d7880a7b1"}
+{"name": "train-036", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "d3757d2800733922535f45f4f40b93f0bb621c2aa944dbfddaf4bfa4ea4812bb"}
+{"name": "train-039", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "accbf609a6cacedd7ad38e7536487cb201019968bd8c87997356852e59ae33a2"}
+{"name": "train-040", "reasons": ["visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "4b0357cb84f5a033a4bcaeee6926b6b77b6a0dd93f707d4ca25940688211928b"}
+{"name": "train-041", "reasons": ["visual_old_clothing_erased"], "sample_id": "64abbec31ff861b3d47f7f832301d2256c2721e281eb302ed2710115ffa5db64"}
+{"name": "train-042", "reasons": ["visual_identity_and_scene"], "sample_id": "77df8f0ad7f5efb350283ac588bec5a6ad35cf5d60eefaedf2a8ee653262bf02"}
+{"name": "train-047", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "db61339406f699285a2a6fa7832739b4cdc4d909da4045fbb80924128b1cc70c"}
+{"name": "train-048", "reasons": ["visual_sleeves", "visual_old_clothing_erased"], "sample_id": "68630a774987faf0e8dccc6ddfdd670ef21ea1be5bce455ae222c072397a3cbd"}
+{"name": "train-049", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "2410a15b41ebf31ec77f86301296441cee24714542644d0262d7be9d0335cdb6"}
+{"name": "train-051", "reasons": ["visual_garment_detail", "visual_old_clothing_erased"], "sample_id": "06fc3fa18bd9da0ccfaf4ba45c9f94185a02a147ac6c2bb5bb0b320056161deb"}
+{"name": "train-055", "reasons": ["visual_silhouette", "visual_old_clothing_erased"], "sample_id": "bf9f1aa527d444066d4a4e7c2344a4048d2a4a161d34176c6e96f079e554df8a"}
+{"name": "train-056", "reasons": ["visual_identity_and_scene"], "sample_id": "488c73d629f2c38f3034f608913d93374288741274d6561743d968ce55008b33"}
+{"name": "train-057", "reasons": ["visual_neckline", "visual_silhouette"], "sample_id": "84194d8d631f6d6d2ea6cabe573015837b6f4bae390835f6f3ece7d94ce54c26"}
+{"name": "train-058", "reasons": ["visual_garment_detail", "visual_old_clothing_erased"], "sample_id": "c5e4537b54fc94b9f9cf6265ca6a653e9ba56a6fb7d7911413eba1ee039e54be"}
+{"name": "train-059", "reasons": ["visual_old_clothing_erased"], "sample_id": "6ff60a2c7e93af1eed403ecc9d69c6b364fcf5b8028291dd39ef084b56b1ac22"}
+{"name": "train-062", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "875d0ae4002b7bf4078f55ad30941bfca550ecb3333d8cd38456ee8b1cd2795c"}
+{"name": "train-064", "reasons": ["visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "bc472027fb55cbaabf2603ce6030c366ae8c8ef67e707fda15b833aa30b40123"}
+{"name": "train-065", "reasons": ["visual_neckline", "visual_old_clothing_erased"], "sample_id": "ad2ff01b17d3594e0c4cd7772e7adb70c8968fb4bac3cceff6a5bb53ccb6e571"}
+{"name": "train-069", "reasons": ["visual_old_clothing_erased"], "sample_id": "d0c85aa98e3fea9607661f950284207be6bcd2b1e8f52af6e7ef74487682b365"}
+{"name": "train-070", "reasons": ["visual_silhouette", "visual_garment_detail"], "sample_id": "0f28c832cfb28d6cc590707e2870c82bb4275b84a55beaa560e419ddc9ab43b1"}
+{"name": "train-071", "reasons": ["visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "30beedc17962350cf440a3370675b3487e35aa1a7e9c6290182134d4dc357712"}
+{"name": "train-072", "reasons": ["visual_identity_and_scene"], "sample_id": "b069965512b31f1965867ada9f30d1efbf8922116188a116f7b3f9294c397aae"}
+{"name": "train-074", "reasons": ["visual_silhouette", "visual_old_clothing_erased"], "sample_id": "7985dc3576d91dcaebdaca297fee182f9954165e2244038b97099a1e3f74e432"}
+{"name": "train-075", "reasons": ["visual_garment_detail", "visual_identity_and_scene"], "sample_id": "0d34f797c4141466523e283d5f1af43d8c8e6b14cf0f3a7a1f99d09b2694d939"}
+{"name": "train-078", "reasons": ["visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "60bc58fbeba914a478606bfe49e10f1aa82930cb737c6cec066fdd4d98ce904b"}
+{"name": "train-079", "reasons": ["visual_garment_detail", "visual_identity_and_scene"], "sample_id": "c5e4d4d9078d40e6e16c93d4504cd6155e855b3468e33f2e921c73d2fa1edc58"}
+{"name": "train-080", "reasons": ["visual_sleeves", "visual_identity_and_scene"], "sample_id": "f22feb2d3479470b23e920d0ddf9ef2224492ebb2c4a90d46a239edea6850704"}
+{"name": "train-081", "reasons": ["visual_sleeves", "visual_old_clothing_erased"], "sample_id": "31fa2ebfa85f7ff949499d8abc4be57568f514ef19e546a55dd7ed2b3adb7098"}
+{"name": "train-082", "reasons": ["visual_identity_and_scene"], "sample_id": "16b567d02d9f21d07f19ea1b8803e988edc47c84b12846e5b01f3519c150ebb5"}
+{"name": "train-083", "reasons": ["visual_neckline", "visual_silhouette", "visual_garment_detail", "visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "5836419e711a9bfeea487e1d79484880c21c941240ce202b56098a9d3143cf78"}
+{"name": "train-084", "reasons": ["visual_identity_and_scene"], "sample_id": "803798ccb8c456fc4f3beea4bebef453d160a59e09400dbea95b9f50a82cab09"}
+{"name": "train-085", "reasons": ["visual_old_clothing_erased", "visual_identity_and_scene"], "sample_id": "3c90bf60729061e680345cc22e2c85e1efb47f691c5501154db0946a23f0b84d"}
+{"name": "train-092", "reasons": ["visual_garment_detail", "visual_identity_and_scene"], "sample_id": "cc56948293a0a64b76c4e9caff70110655b96b6d2a6009e99bc5781230affe55"}

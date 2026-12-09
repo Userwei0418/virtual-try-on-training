@@ -25,7 +25,7 @@ class HybridConditioner:
         self.transforms = module_from_spec(spec)
         spec.loader.exec_module(self.transforms)
 
-    def prepare(self, rgb, points, category, *, known_outerwear=False, parse=None, preserve_hem=False,
+    def prepare(self, rgb, points, category, *, known_outerwear=False, parse=None, preserve_hem=True,
                 repair_shape=False, sleeveless=False, erase_neckline=False, scene_keepout=None):
         height, width = rgb.shape[:2]
         if parse is None:
@@ -47,7 +47,8 @@ class HybridConditioner:
         erase = category == "tank_top" and (known_outerwear or any(value >= .48 for value in covered))
         region_maps = old_maps[y0:y1, x0:x1].transpose(2, 0, 1)
         maps = sized_maps(region_maps, (official.shape[1], official.shape[0])).transpose(2, 0, 1)
-        changed, erased, identity, exclude = apache2_clothing_agnostic_v53(official, maps, dwpose, local, source=self.source)
+        changed, erased, identity, exclude = apache2_clothing_agnostic_v53(
+            official, maps, dwpose, local, source=self.source, hem_margin=.42 if preserve_hem else .12)
         if scene_keepout is not None:
             visible_scene = cv2.resize(scene_keepout[y0:y1, x0:x1].astype(np.uint8),
                                        official.shape[1::-1], interpolation=cv2.INTER_NEAREST) != 0

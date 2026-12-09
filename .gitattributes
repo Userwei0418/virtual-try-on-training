@@ -15,3 +15,5 @@ artifacts_archive/v51/**/*.npy filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v60/evaluations/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v60/m5-tops-overnight-*/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 artifacts_archive/v60/m5-tops-overnight-*/loss-curves.png filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v60/m5-tops-reclaim-*/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+artifacts_archive/v60/m5-tops-reclaim-*/loss-curves.png filter=lfs diff=lfs merge=lfs -text

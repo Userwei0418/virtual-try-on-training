@@ -1,0 +1,25 @@
+{
+  "name": "dev-11",
+  "category": "tshirt",
+  "seed": 4030741595136888841,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "steps": 3,
+  "adapter_sha256": "897ce2bc913ed088542d3791e5ea02a755661208919f04ab2cacd55bfc1c384d",
+  "teacher_raw_sha256": "ba7c4199b86bc1d0b4a9ca32a51cfc1aaf9211f23ed32c1dc8f346b71b036ef8",
+  "conditioning_sha256": "ef554a4a4fe2867b127d4d9ed4a69129e303c853413a20371af4d996f283a377",
+  "model_seconds": 2.7930205003358424,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": false,
+  "garment_lpips": 0.5516303181648254,
+  "garment_delta_e": 5.725350078437605,
+  "visible_cloth_pixels": 213511,
+  "lpips": 0.2549290359020233,
+  "psnr_db": 17.890076851076877,
+  "ssim": 0.613297237389761,
+  "output_sha256": "ea15ad5ad8628f03ec0019de3420a5e18a200d90d0dbf4685eb34b1564105ae1"
+}

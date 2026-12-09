@@ -62,7 +62,7 @@ def identity_keepout_v52(hair, skin, face, clothes, dwpose_dict, shoulder_y, spa
 
 
 def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, identity_keepout=identity_keepout_v52,
-                               protect_clipped_frame=False):
+                               protect_clipped_frame=False, hem_margin=.12):
     """Return gray RGB, the exact erased mask, and the identity/lower-body keepout."""
     height, width = rgb.shape[:2]
     background, hair, skin, face, clothes, _ = sized_maps(parse, (width, height)).transpose(2, 0, 1)
@@ -89,7 +89,7 @@ def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, iden
         lower = coords[23:25] if hips else shoulder_line + (0, 1.45 * span)
         polygon = np.rint(np.vstack((shoulder_line, lower[::-1]))).astype(np.int32)
         cv2.fillConvexPoly(corridors, polygon, 1)
-    base = ((clothes >= .35) & (y <= hip_y + .10 * span)) | (corridors.astype(bool) & (background <= .70))
+    base = ((clothes >= .35) & (y <= hip_y + max(.10, hem_margin - .02) * span)) | (corridors.astype(bool) & (background <= .70))
 
     identity = identity_keepout(hair, skin, face, clothes, dwpose_dict, shoulder_y, span)
     hands = np.asarray(dwpose_dict.get("hands", []), dtype=np.float32).reshape(-1, 21, 2)
@@ -101,7 +101,7 @@ def apache2_clothing_agnostic(rgb, parse, dwpose_dict, points33, *, source, iden
             indices = np.arange(15 + side, 23, 2)
             hand = points[indices[valid[indices]], :2]
         hand_keepout |= hull_mask(hand, height, width, max(4, round(.055 * span)))
-    exclusion = identity | (hand_keepout & ((skin >= .30) | (clothes < .35))) | (y > hip_y + .12 * span)
+    exclusion = identity | (hand_keepout & ((skin >= .30) | (clothes < .35))) | (y > hip_y + hem_margin * span)
     if protect_clipped_frame:
         top = (y < shoulder_y) | (y < max(8, round(.03 * height)))
         exclusion |= (background >= .60) & (clothes < .18) & top

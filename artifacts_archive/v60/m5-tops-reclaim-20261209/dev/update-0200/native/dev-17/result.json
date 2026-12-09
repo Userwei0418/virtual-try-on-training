@@ -1,0 +1,25 @@
+{
+  "name": "dev-17",
+  "category": "hoodie_sweatshirt",
+  "seed": 1445709917320932110,
+  "canvas_hw": [
+    864,
+    576
+  ],
+  "steps": 3,
+  "adapter_sha256": "47a5eeea5c4942498468b0edfb34808b7f4cbd780763d0d4c5a9ce14584c6aec",
+  "teacher_raw_sha256": "80b2ab76ca4353111b13fbc3b23859f68c719660a93f179246d0fbf9c4bfb843",
+  "conditioning_sha256": "e3ad6d71df40d3d55d86ed17306a690a2da2f50832fd2f0129112e844ff2d796",
+  "model_seconds": 9.123500666115433,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": false,
+  "garment_lpips": 0.6171056628227234,
+  "garment_delta_e": 5.4137395894243365,
+  "visible_cloth_pixels": 82634,
+  "lpips": 0.15907038748264313,
+  "psnr_db": 24.008165667413436,
+  "ssim": 0.8441514691664187,
+  "output_sha256": "28cdabb0003248a881bdbbf82e75d94251cbd52f3905b34aefd77ab67bd9ab50"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "dev-13",
+  "category": "long_sleeve_tee",
+  "seed": 8613447615831625474,
+  "canvas_hw": [
+    576,
+    384
+  ],
+  "steps": 3,
+  "adapter_sha256": "897ce2bc913ed088542d3791e5ea02a755661208919f04ab2cacd55bfc1c384d",
+  "teacher_raw_sha256": "4a538c3e1d3d5721df33c5b10efb376d06c64cfe2f8648309c286eee076ac4ad",
+  "conditioning_sha256": "10907d409c67f0ae95b4fc717461d8c4a1ba6774f1ab1fc0252e60e7fdf944c9",
+  "model_seconds": 2.981967917177826,
+  "face_alpha": 0.0,
+  "top_black_wedge_pixels": 0,
+  "structure_failures": [],
+  "baseline_cached": false,
+  "garment_lpips": 0.47440457344055176,
+  "garment_delta_e": 3.1022098927951127,
+  "visible_cloth_pixels": 55559,
+  "lpips": 0.31132397055625916,
+  "psnr_db": 18.218422044524118,
+  "ssim": 0.7040006424423672,
+  "output_sha256": "65eec753dae5d443d023180a111f9322ccf18acce9774f35d4f48a815db64691"
+}

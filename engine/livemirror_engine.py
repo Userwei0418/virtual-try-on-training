@@ -97,7 +97,7 @@ def body_context(points, width, height):
                                                                      and depth >= .85 and elbows >= 1)}
 
 
-def half_body_roi(parse, points, width, height, *, preserve_hem=False):
+def half_body_roi(parse, points, width, height, *, preserve_hem=True):
     from training.agnostic_v53 import visible_roi_v53
 
     left, top, right, bottom = visible_roi_v53(parse, points, width, height)
@@ -120,7 +120,7 @@ def half_body_roi(parse, points, width, height, *, preserve_hem=False):
     if preserve_hem:
         reliable_hips = visible[23:25].all() and points[23:25, 3].min() >= .65 and (
             xy[23:25, 1].mean() - context["shoulder_y_px"] >= 1.05*span)
-        torso_bottom = max(torso_bottom, float(xy[23:25, 1].max()) + .29*span) if reliable_hips else height
+        torso_bottom = max(torso_bottom, float(xy[23:25, 1].max()) + .50*span) if reliable_hips else height
     return max(0, left), max(0, top), min(width, right), min(height, int(np.ceil(torso_bottom)))
 
 
