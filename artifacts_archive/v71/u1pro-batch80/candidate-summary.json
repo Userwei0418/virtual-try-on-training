@@ -1,0 +1,26 @@
+{
+  "pairs": 80,
+  "distinct_person_groups": 80,
+  "dev_metadata_records": 18,
+  "heldout_metadata_records": 44,
+  "heldout_image_reads": 0,
+  "person_phash_max_excluded": 8,
+  "garment_phash_max_excluded": 5,
+  "focus_counts": {
+    "long_to_short": 30,
+    "high_to_crew": 20,
+    "print": 30
+  },
+  "categories": {
+    "polo": 13,
+    "tshirt": 45,
+    "long_sleeve_tee": 5,
+    "shirt_blouse": 10,
+    "hoodie_sweatshirt": 4,
+    "knitwear": 2,
+    "tank_top": 1
+  },
+  "chest_up": 12,
+  "visual_input_review": true,
+  "manifest_sha256": "d3f2e37183d251a5d149353643285ebfc73d4f6f31381126403ecc80c2a55184"
+}

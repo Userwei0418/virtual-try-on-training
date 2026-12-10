@@ -1,0 +1,1237 @@
+{
+  "status": "checkpoint",
+  "requested": 80,
+  "completed": 40,
+  "passed": 29,
+  "by_focus": {
+    "long_to_short": {
+      "total": 14,
+      "passed": 13
+    },
+    "high_to_crew": {
+      "total": 13,
+      "passed": 10
+    },
+    "print": {
+      "total": 13,
+      "passed": 6
+    }
+  },
+  "editor": "sensenova-u1-pro",
+  "judge": "sensenova-6.8-flash",
+  "gate": {
+    "anchor_indices": [
+      2,
+      5,
+      0
+    ],
+    "similarity_scale": [
+      0.92,
+      1.08
+    ],
+    "mean_residual_max_px": 4.0,
+    "max_residual_max_px": 6.5,
+    "face_alpha_max": 0.0,
+    "foreground_dilation_px": 24,
+    "background_feather_px": 10,
+    "flash_fields": [
+      "old_garment_erased",
+      "sleeve_and_collar_match",
+      "print_and_text_faithful",
+      "identity_and_pose_intact",
+      "natural_lighting_and_seam"
+    ]
+  },
+  "cases": [
+    {
+      "name": "batch-001",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 265.8251725840382,
+      "face_psnr_db": 20.176745940828383,
+      "face_lpips": 0.06579873710870743,
+      "raw_background_psnr_db": 20.603910050168103,
+      "mean_keypoint_error_px": 0.8060538105195295,
+      "max_keypoint_error_px": 1.0133820720745088,
+      "translation_xy_px": [
+        0.5407333374023438,
+        3.1421070098876953
+      ],
+      "similarity_scale": 0.99557684242892,
+      "similarity_rotation_deg": -3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "d74dcc23798bc1c2b7302565e0c582e75e124c6c18d5c019ffeeeea18d4ee492",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 19.101100250147283
+    },
+    {
+      "name": "batch-002",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 78.8598342500627,
+      "face_psnr_db": 19.107830998699175,
+      "face_lpips": 0.05829643830657005,
+      "raw_background_psnr_db": 18.694299391780916,
+      "mean_keypoint_error_px": 0.6045279439351877,
+      "max_keypoint_error_px": 0.7477743049966231,
+      "translation_xy_px": [
+        2.8060054779052734,
+        2.073969841003418
+      ],
+      "similarity_scale": 1.0360784832942824,
+      "similarity_rotation_deg": -0.22316557261104975,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "2c71b0c287f3799f96369a959a81d68934bf82cdb1a3580275380fa39b21558c",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 17.355104541871697
+    },
+    {
+      "name": "batch-003",
+      "focus": "print",
+      "passed": false,
+      "rejections": [
+        "flash_old_garment_erased",
+        "flash_print_and_text_faithful",
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 137.23527425015345,
+      "face_psnr_db": 18.25212147980063,
+      "face_lpips": 0.1323775351047516,
+      "raw_background_psnr_db": 20.34668710837878,
+      "mean_keypoint_error_px": 0.6347883825202799,
+      "max_keypoint_error_px": 0.942442173626214,
+      "translation_xy_px": [
+        0.6508769989013672,
+        6.758977890014648
+      ],
+      "similarity_scale": 1.0044336910028293,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "10e5ed9dc8d5296e3bb956c4f9c58e045497d3a6a27683c348e97ac516d33ba0",
+      "judge": {
+        "old_garment_erased": false,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": false,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "原图的绿叶项链（含粉色球）未被清除，仍叠加在新的灰色上衣胸前，属于旧衣物/配饰残留；该项链与长发遮挡了胸前印花，导致'BRKLN'字样仅可见'BRKE'等部分字母，无法确认完整拼写、末尾字母N及印花位置的一致性；项链与衣服交界处接缝不自然，光影融合存在瑕疵。"
+      },
+      "judge_seconds": 14.701683458406478
+    },
+    {
+      "name": "batch-004",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 65.1079380409792,
+      "face_psnr_db": 24.66113378262437,
+      "face_lpips": 0.07298440486192703,
+      "raw_background_psnr_db": 19.13302058401205,
+      "mean_keypoint_error_px": 0.7191124632035932,
+      "max_keypoint_error_px": 0.9177565598761633,
+      "translation_xy_px": [
+        0.17067718505859375,
+        1.5590269565582275
+      ],
+      "similarity_scale": 1.0459714654202472,
+      "similarity_rotation_deg": 0.32950957599083786,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "5ab6e116b717342ef4388164b6b53ec1e7301813e2777ee9facb710c15e13f8f",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 16.201865250244737
+    },
+    {
+      "name": "batch-005",
+      "focus": "high_to_crew",
+      "passed": false,
+      "rejections": [
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 76.81146704172716,
+      "face_psnr_db": 23.61139733083916,
+      "face_lpips": 0.03840041905641556,
+      "raw_background_psnr_db": 16.21047293935364,
+      "mean_keypoint_error_px": 0.9527516609165696,
+      "max_keypoint_error_px": 1.1183632269102346,
+      "translation_xy_px": [
+        -0.7180137634277344,
+        0.8695347706476753
+      ],
+      "similarity_scale": 1.0579432861599696,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "72c5e2fc150ada40f343bc6f32e228666063f062e28b9034444eabd593ddf45f",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "胸部条纹区域出现数处矩形浅色斑块，条纹连续性被打破，呈合成拼接/光照不一致的痕迹；其余项（旧西装、白衬衫、领结已清除，短袖圆领与图二一致，无凭空内搭，身份姿态背景保持）通过。"
+      },
+      "judge_seconds": 29.131816040724516
+    },
+    {
+      "name": "batch-006",
+      "focus": "print",
+      "passed": false,
+      "rejections": [
+        "flash_identity_and_pose_intact"
+      ],
+      "render_seconds": 68.83177166711539,
+      "face_psnr_db": 25.169511011801493,
+      "face_lpips": 0.20034748315811157,
+      "raw_background_psnr_db": 15.126795192237514,
+      "mean_keypoint_error_px": 1.130614324396163,
+      "max_keypoint_error_px": 1.668962056636205,
+      "translation_xy_px": [
+        -2.8816795349121094,
+        1.1106388171514254
+      ],
+      "similarity_scale": 1.070422973335964,
+      "similarity_rotation_deg": -3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "71a5cf36412b35d0fa3548d0bebc05a68f3bc9f3cb417505aaec5b6001beaf2d",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": false,
+        "natural_lighting_and_seam": true,
+        "failure_reason": "姿态被改变：原图人物双臂交叉、双手被和服遮挡隐藏，合成图中手臂变为向两侧下垂并露出桌面，属于无中生有的肢体与姿态不一致。"
+      },
+      "judge_seconds": 40.371829291339964
+    },
+    {
+      "name": "batch-007",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 67.83067037491128,
+      "face_psnr_db": 17.64738575544591,
+      "face_lpips": 0.07470360398292542,
+      "raw_background_psnr_db": 20.163659768837764,
+      "mean_keypoint_error_px": 1.0446451777881385,
+      "max_keypoint_error_px": 1.3089896830531629,
+      "translation_xy_px": [
+        1.2947273254394531,
+        5.544297695159912
+      ],
+      "similarity_scale": 1.0115154305525353,
+      "similarity_rotation_deg": 0.5091672114225587,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "7a9310456b018f843cb79bc07ce2b6b00c4e2d9cc3ef8f511a0d8351f74c9e8d",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 15.45730208279565
+    },
+    {
+      "name": "batch-008",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 74.39963908307254,
+      "face_psnr_db": 16.742209244494205,
+      "face_lpips": 0.17121484875679016,
+      "raw_background_psnr_db": 18.855957121810295,
+      "mean_keypoint_error_px": 0.4316193748110441,
+      "max_keypoint_error_px": 0.5242964324129508,
+      "translation_xy_px": [
+        14.066505432128906,
+        30.67610764503479
+      ],
+      "similarity_scale": 0.9685741514322902,
+      "similarity_rotation_deg": 2.183097221075989,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "9f7cc7e412d213955fd030c4fe838f06f275162316a21be13487464c3c8ff8c4",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 19.457806250080466
+    },
+    {
+      "name": "batch-009",
+      "focus": "print",
+      "passed": false,
+      "rejections": [
+        "flash_print_and_text_faithful"
+      ],
+      "render_seconds": 64.382758541964,
+      "face_psnr_db": 19.421654382873616,
+      "face_lpips": 0.16857214272022247,
+      "raw_background_psnr_db": 21.35444284581704,
+      "mean_keypoint_error_px": 0.9480949072347699,
+      "max_keypoint_error_px": 1.086969421539827,
+      "translation_xy_px": [
+        -3.6282405853271484,
+        -4.400776743888855
+      ],
+      "similarity_scale": 0.9864635630913117,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "ad236597021ab46355c0d679475c5505512d78d621922df8407c1e7fc837a35f",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": false,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": "胸前印花与图二不一致：图二 \"CARHARTT\" 为明显向上拱起的弧形排列，而合成图中该文字被拉成近乎水平的直线排列，弧度/方向失真；其余项（旧紫色开衫与白色内搭已去除、连帽领型与长袖一致、CARHARTT 拼写与字母数量正确且未被手臂遮挡、身份姿态背景保留、接缝与光照基本自然）通过。"
+      },
+      "judge_seconds": 40.95563883287832
+    },
+    {
+      "name": "batch-010",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 77.52709800004959,
+      "face_psnr_db": 18.318306080807552,
+      "face_lpips": 0.1497301161289215,
+      "raw_background_psnr_db": 18.385335327125965,
+      "mean_keypoint_error_px": 1.264059729608698,
+      "max_keypoint_error_px": 1.6165407233184834,
+      "translation_xy_px": [
+        4.286853790283203,
+        -3.6147594451904297
+      ],
+      "similarity_scale": 1.0047486177981757,
+      "similarity_rotation_deg": 1.9401879257706842,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "5a61fc6ae5d326fbf7f924883a6e97e15fda9d0e0aea46c94fed53cd68da23ea",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 19.494980041868985
+    },
+    {
+      "name": "batch-011",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 69.44024016615003,
+      "face_psnr_db": 17.818885948898533,
+      "face_lpips": 0.11660980433225632,
+      "raw_background_psnr_db": 17.050760667959832,
+      "mean_keypoint_error_px": 1.5275592281901684,
+      "max_keypoint_error_px": 2.031109569061905,
+      "translation_xy_px": [
+        3.894533157348633,
+        4.023114939530672
+      ],
+      "similarity_scale": 1.0229665883934875,
+      "similarity_rotation_deg": -3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "9ed2b6e97b2e8987f0d903c26b29f649aaa04402db7304595011c6b2e6415dfe",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 31.885359708219767
+    },
+    {
+      "name": "batch-012",
+      "focus": "print",
+      "passed": false,
+      "rejections": [
+        "flash_old_garment_erased",
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 73.11502720834687,
+      "face_psnr_db": 19.668806776247308,
+      "face_lpips": 0.1950436383485794,
+      "raw_background_psnr_db": 17.000125067311803,
+      "mean_keypoint_error_px": 2.5127350136261777,
+      "max_keypoint_error_px": 3.76300949906801,
+      "translation_xy_px": [
+        0.740478515625,
+        10.777045408884703
+      ],
+      "similarity_scale": 1.041301362760967,
+      "similarity_rotation_deg": -3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "3bf1387bfe48edae340b2a2525a91def691e1e0ac0f3f7632bb95ba1edece8df",
+      "judge": {
+        "old_garment_erased": false,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "合成图中右侧头发/肩部区域仍透出原青绿色（turquoise）旧上衣的残留色块，旧衣未被完全擦除；同时头发边缘存在明显的抠图硬边与接缝，与新衣及背景的光照过渡不自然。"
+      },
+      "judge_seconds": 19.588241999968886
+    },
+    {
+      "name": "batch-013",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 67.92986958427355,
+      "face_psnr_db": 19.131619195888923,
+      "face_lpips": 0.09580539911985397,
+      "raw_background_psnr_db": 18.727402517113077,
+      "mean_keypoint_error_px": 1.3532008141286773,
+      "max_keypoint_error_px": 1.753130447995342,
+      "translation_xy_px": [
+        -3.920591354370117,
+        1.1487670739491875
+      ],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": -1.9813709678721474,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "816c9cd1f8d60eaedeef011f56f3e9e19d6acd2080fdaf3f89b6b8c7b90ee484",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 10.396666917018592
+    },
+    {
+      "name": "batch-014",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 130.2741239578463,
+      "face_psnr_db": 14.142652235173966,
+      "face_lpips": 0.11207139492034912,
+      "raw_background_psnr_db": 20.981119805153877,
+      "mean_keypoint_error_px": 1.5620161458087107,
+      "max_keypoint_error_px": 1.8461405168837992,
+      "translation_xy_px": [
+        2.5206069946289062,
+        8.602011680603027
+      ],
+      "similarity_scale": 1.0003980278148301,
+      "similarity_rotation_deg": -0.5104871119055349,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "b8c466ed3e35affcdd3db9719f7a9267200c00dd2f889e5e8a8ee214f40ec8b0",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 12.069200167432427
+    },
+    {
+      "name": "batch-015",
+      "focus": "print",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 66.11178870778531,
+      "face_psnr_db": 23.318112012841844,
+      "face_lpips": 0.07784131914377213,
+      "raw_background_psnr_db": 14.76171043079719,
+      "mean_keypoint_error_px": 0.7074748981804193,
+      "max_keypoint_error_px": 0.9563623094714166,
+      "translation_xy_px": [
+        -1.7630081176757812,
+        -1.5024819374084473
+      ],
+      "similarity_scale": 1.0165932113491907,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "8e30f7a8b72c2603a4405dd56313f96905321ad1d16127761de430bc5cc64b0e",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 16.51701849978417
+    },
+    {
+      "name": "batch-016",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 151.16253675008193,
+      "face_psnr_db": 18.985160651216876,
+      "face_lpips": 0.1240450069308281,
+      "raw_background_psnr_db": 14.220018366886913,
+      "mean_keypoint_error_px": 0.7771499802162142,
+      "max_keypoint_error_px": 1.1115178875205631,
+      "translation_xy_px": [
+        -1.5583820343017578,
+        -2.236069679260254
+      ],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": -1.5406768200652585,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "c19e7a33314c397720f5b5bbe236b990fa1a162eed14d3962d887fc705dbeb08",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 14.919021625071764
+    },
+    {
+      "name": "batch-017",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 129.98995254188776,
+      "face_psnr_db": 17.94714327382812,
+      "face_lpips": 0.1880907565355301,
+      "raw_background_psnr_db": 17.91832497387582,
+      "mean_keypoint_error_px": 0.8425565750619445,
+      "max_keypoint_error_px": 1.069291138460081,
+      "translation_xy_px": [
+        2.392026901245117,
+        4.102411548296615
+      ],
+      "similarity_scale": 0.92,
+      "similarity_rotation_deg": -0.7306409943144218,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "21de8f42b68313fd9de26775c7cfbaf2ef99239c4a88df9a22c3162b84ffe1e5",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 12.33361241593957
+    },
+    {
+      "name": "batch-018",
+      "focus": "print",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 89.13714595790952,
+      "face_psnr_db": 29.442942986696682,
+      "face_lpips": 0.05359898880124092,
+      "raw_background_psnr_db": 18.4919881752119,
+      "mean_keypoint_error_px": 0.4764863526451271,
+      "max_keypoint_error_px": 0.5825033253170565,
+      "translation_xy_px": [
+        -1.0559005737304688,
+        0.7067692279815674
+      ],
+      "similarity_scale": 0.9936993275498457,
+      "similarity_rotation_deg": 0.14380358406404153,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "c5fd76b14e04e87db099b0b82031552d82a14691c2e3a7db9ce205fea10b6f28",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 16.839571750257164
+    },
+    {
+      "name": "batch-019",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 143.61567495809868,
+      "face_psnr_db": 16.242247309230436,
+      "face_lpips": 0.12291869521141052,
+      "raw_background_psnr_db": 12.61430591975824,
+      "mean_keypoint_error_px": 1.8136662213529549,
+      "max_keypoint_error_px": 2.528028467139412,
+      "translation_xy_px": [
+        2.5685348510742188,
+        -1.6861181259155273
+      ],
+      "similarity_scale": 0.9693733233890983,
+      "similarity_rotation_deg": -3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "f4169ed7b1480e293fc2cbfb896e0d7225d7beb35a0de3fc532d43a6cb9cac2d",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 18.310051000211388
+    },
+    {
+      "name": "batch-020",
+      "focus": "high_to_crew",
+      "passed": false,
+      "rejections": [
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 139.30300037469715,
+      "face_psnr_db": 12.693984030792757,
+      "face_lpips": 0.2443515658378601,
+      "raw_background_psnr_db": 21.189426100604702,
+      "mean_keypoint_error_px": 1.0548208930218606,
+      "max_keypoint_error_px": 1.221890942687843,
+      "translation_xy_px": [
+        8.374637603759766,
+        8.946475744247437
+      ],
+      "similarity_scale": 0.9615767154865832,
+      "similarity_rotation_deg": 1.882837197819106,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "c2bcc9cd3103373034ba29d2869a4bbac417843425138dd4985d58cbbe79a4b3",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "下颌与颈部交界处可见明显的合成接缝与肤色断层，面部边缘存在轻微描边痕迹，与颈部/衣领过渡不自然，光线衔接欠佳。"
+      },
+      "judge_seconds": 19.14426895789802
+    },
+    {
+      "name": "batch-021",
+      "focus": "print",
+      "passed": false,
+      "rejections": [
+        "flash_print_and_text_faithful"
+      ],
+      "render_seconds": 116.27490495843813,
+      "face_psnr_db": 18.746169519405335,
+      "face_lpips": 0.08810112625360489,
+      "raw_background_psnr_db": 16.953064067905807,
+      "mean_keypoint_error_px": 0.2576975643320951,
+      "max_keypoint_error_px": 0.3152330933660188,
+      "translation_xy_px": [
+        0.3376293182373047,
+        5.898317873477936
+      ],
+      "similarity_scale": 0.9414446936508408,
+      "similarity_rotation_deg": 1.302723786278237,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "8175bc1ed29eae21343ec6441b37616d1c3c3c7d50061229a15540d85a0e9505",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": false,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": "合成图中胸前印花底部被笔记本电脑遮挡，目标上衣的'BEACH'及'GALLOP ON THE'部分文字无法确认，拼写、数量与印花完整位置无法核验，按遮挡不可确认判为不通过。"
+      },
+      "judge_seconds": 14.693866916932166
+    },
+    {
+      "name": "batch-022",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 72.78825987456366,
+      "face_psnr_db": 19.049330968829427,
+      "face_lpips": 0.054728519171476364,
+      "raw_background_psnr_db": 18.28222972542423,
+      "mean_keypoint_error_px": 0.7968343022623504,
+      "max_keypoint_error_px": 1.0244996048822792,
+      "translation_xy_px": [
+        -2.767759323120117,
+        0.20846593379974365
+      ],
+      "similarity_scale": 1.0306434230758694,
+      "similarity_rotation_deg": -0.3788136936706261,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "cc0394d589a560d76eb2481a1eceb9dcbf6f96020e7f5253539c99d349f8e625",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 17.29056499991566
+    },
+    {
+      "name": "batch-023",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 128.64959012530744,
+      "face_psnr_db": 23.303435202946822,
+      "face_lpips": 0.10006802529096603,
+      "raw_background_psnr_db": 15.128582082703756,
+      "mean_keypoint_error_px": 1.4872250955924609,
+      "max_keypoint_error_px": 1.839078951541372,
+      "translation_xy_px": [
+        1.091989517211914,
+        -1.147452036539704
+      ],
+      "similarity_scale": 1.0185669302205038,
+      "similarity_rotation_deg": 2.8027796094792885,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "cb597a34f8c2114cc1c873cca26e35385b4227359a30153d40ecadfea7c7e986",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 11.393348792102188
+    },
+    {
+      "name": "batch-024",
+      "focus": "print",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 79.32509508309886,
+      "face_psnr_db": 18.85236259379677,
+      "face_lpips": 0.06703195720911026,
+      "raw_background_psnr_db": 15.05769390691893,
+      "mean_keypoint_error_px": 0.17235718058686397,
+      "max_keypoint_error_px": 0.2102424668135495,
+      "translation_xy_px": [
+        0.3559741973876953,
+        3.2473398745059967
+      ],
+      "similarity_scale": 0.9786596467823644,
+      "similarity_rotation_deg": 1.0559510027977907,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "7e2b8da0ef6cf2d4236ebd9051d1dd603f358ea4402b27985d9f4be008c87861",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 15.606498084031045
+    },
+    {
+      "name": "batch-025",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 155.5062661250122,
+      "face_psnr_db": 18.110823426281232,
+      "face_lpips": 0.09943097829818726,
+      "raw_background_psnr_db": 16.346263947697615,
+      "mean_keypoint_error_px": 0.6344757512528306,
+      "max_keypoint_error_px": 0.8290865492251527,
+      "translation_xy_px": [
+        2.292543411254883,
+        27.388364672660828
+      ],
+      "similarity_scale": 0.9836616316821752,
+      "similarity_rotation_deg": 0.1465963257807936,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "e5f1d323507b3353b605c0ee3ac9c113e1e23f7ab2035cab9cb3a78a591a0c4d",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 17.325835667084903
+    },
+    {
+      "name": "batch-026",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 144.4813333749771,
+      "face_psnr_db": 18.42675904758201,
+      "face_lpips": 0.09358365088701248,
+      "raw_background_psnr_db": 19.011281649421566,
+      "mean_keypoint_error_px": 0.6542348049638783,
+      "max_keypoint_error_px": 0.844228115194799,
+      "translation_xy_px": [
+        1.4281768798828125,
+        5.029317855834961
+      ],
+      "similarity_scale": 1.033699808421259,
+      "similarity_rotation_deg": -0.9406972849849592,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "220afb3f8e264e0705118f959671b1b31d054a3651d846d1758027876c5a4cd2",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 14.617178415879607
+    },
+    {
+      "name": "batch-027",
+      "focus": "print",
+      "passed": false,
+      "rejections": [
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 142.3506272500381,
+      "face_psnr_db": 14.277052307417366,
+      "face_lpips": 0.28541815280914307,
+      "raw_background_psnr_db": 16.42087125001362,
+      "mean_keypoint_error_px": 2.3164570572372027,
+      "max_keypoint_error_px": 3.241648255467547,
+      "translation_xy_px": [
+        1.5654144287109375,
+        7.168252944946289
+      ],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": -3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "645aedda98f2cbfaff017375048034a7d29d7eee990945d2776d9aa03c6e92e1",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "Visible light halo/seam artifact around the beard and jawline contour in the composite, indicating an imperfect mask edge at the face boundary; the surrounding background and shirt lighting otherwise blend acceptably."
+      },
+      "judge_seconds": 23.282204082701355
+    },
+    {
+      "name": "batch-028",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 84.73927666712552,
+      "face_psnr_db": 19.88954050059901,
+      "face_lpips": 0.12023937702178955,
+      "raw_background_psnr_db": 18.480248331940995,
+      "mean_keypoint_error_px": 1.2529988771681857,
+      "max_keypoint_error_px": 1.5174460003473333,
+      "translation_xy_px": [
+        -6.151691436767578,
+        0.1577911376953125
+      ],
+      "similarity_scale": 1.022186447190286,
+      "similarity_rotation_deg": 0.8813567834726591,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "1a2247f7645b5cef90c76e3bc75133f2c58870e07a94a059d37e8af052ae3974",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 13.165744917001575
+    },
+    {
+      "name": "batch-029",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 73.85464675026014,
+      "face_psnr_db": 24.230885502707768,
+      "face_lpips": 0.04488056153059006,
+      "raw_background_psnr_db": 13.16388194713208,
+      "mean_keypoint_error_px": 0.3945809582247806,
+      "max_keypoint_error_px": 0.48586847280337336,
+      "translation_xy_px": [
+        -0.2756767272949219,
+        0.38255030910175947
+      ],
+      "similarity_scale": 0.9873413132474033,
+      "similarity_rotation_deg": 1.1133555827370123,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "8bcbe50373a6c890a840bc3f96f12f26a884f2d0c5cff1d46a87e88cf99d9b7c",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 12.404028750024736
+    },
+    {
+      "name": "batch-030",
+      "focus": "print",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 70.12527550011873,
+      "face_psnr_db": 19.38525964010611,
+      "face_lpips": 0.1277458518743515,
+      "raw_background_psnr_db": 18.91123437122068,
+      "mean_keypoint_error_px": 0.6899190717898671,
+      "max_keypoint_error_px": 0.7921058518976809,
+      "translation_xy_px": [
+        -2.8606796264648438,
+        -8.445402463277162
+      ],
+      "similarity_scale": 1.0130521526772096,
+      "similarity_rotation_deg": 0.3446304537172386,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "3868f2c9b58d99765cd06141a1bc3cf7761c5628e278adfde548754da1d96251",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 14.480620625428855
+    },
+    {
+      "name": "batch-031",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 130.61217924999073,
+      "face_psnr_db": 18.19528886298967,
+      "face_lpips": 0.2700628936290741,
+      "raw_background_psnr_db": 18.905636856242708,
+      "mean_keypoint_error_px": 1.6360475173094864,
+      "max_keypoint_error_px": 1.86224251240272,
+      "translation_xy_px": [
+        -4.5080108642578125,
+        12.58117389678955
+      ],
+      "similarity_scale": 1.0273460431287522,
+      "similarity_rotation_deg": 0.520638812021428,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "791d4defeff5032232aa2912468ddfeddce95727dc528fee3b3dad8828872e89",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 14.354588666930795
+    },
+    {
+      "name": "batch-032",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 77.32103958306834,
+      "face_psnr_db": 16.57671147365118,
+      "face_lpips": 0.1270037442445755,
+      "raw_background_psnr_db": 13.700105609552935,
+      "mean_keypoint_error_px": 1.4036931445551268,
+      "max_keypoint_error_px": 2.0999313193216085,
+      "translation_xy_px": [
+        4.509498596191406,
+        0.047037601470947266
+      ],
+      "similarity_scale": 0.9311290845090495,
+      "similarity_rotation_deg": -3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "5c31692485c3d93ec776090048532e2afb17e622eefd17f3d4df89f9c98e08e2",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 12.714108124841005
+    },
+    {
+      "name": "batch-033",
+      "focus": "print",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 154.68029529228806,
+      "face_psnr_db": 20.661235870905372,
+      "face_lpips": 0.11641523241996765,
+      "raw_background_psnr_db": 13.789240741208083,
+      "mean_keypoint_error_px": 1.3426181088903713,
+      "max_keypoint_error_px": 1.6114293374869983,
+      "translation_xy_px": [
+        -1.3113555908203125,
+        31.382071197032957
+      ],
+      "similarity_scale": 1.0146280718768514,
+      "similarity_rotation_deg": -1.716766939633668,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "c3c931e7155938a6ea478df76937433b07d5bf336199912130ae049ccc89c5e2",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 18.358624584041536
+    },
+    {
+      "name": "batch-034",
+      "focus": "long_to_short",
+      "passed": false,
+      "rejections": [
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 57.99527004174888,
+      "face_psnr_db": 19.272671999754706,
+      "face_lpips": 0.06985651701688766,
+      "raw_background_psnr_db": 14.325147737093054,
+      "mean_keypoint_error_px": 1.4971453484591828,
+      "max_keypoint_error_px": 2.2098431505879246,
+      "translation_xy_px": [
+        -1.8168067932128906,
+        0.6108958621819909
+      ],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "ae07a31a50df97d23cc2fc1c199c8d45a273f1c78a57a40756c30aed3989d594",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "合成图存在明显接缝与遮罩痕迹：面部周围可见一圈生硬的抠图轮廓边（下巴/脸颊处有描边），上衣下摆与黑色下装交界处出现一条平直的横向硬边及浅色条带，左侧挎包附近有发白的涂抹块，光影过渡不自然。旧米色羽绒服与毛领已去除，短袖polo领型与袖长（露臂短袖）与图二一致，无文字印花，身份与姿态保持。"
+      },
+      "judge_seconds": 36.06534391688183
+    },
+    {
+      "name": "batch-035",
+      "focus": "high_to_crew",
+      "passed": false,
+      "rejections": [
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 55.57244545919821,
+      "face_psnr_db": 26.073226310611098,
+      "face_lpips": 0.16957657039165497,
+      "raw_background_psnr_db": 19.86151599419292,
+      "mean_keypoint_error_px": 0.9357189128633783,
+      "max_keypoint_error_px": 1.3222075309160908,
+      "translation_xy_px": [
+        -0.284454345703125,
+        3.0097131729125977
+      ],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": -0.9453109650274465,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "0a9aa6a5e8383a58a45007baf7bf931dd2a1c13cb5892fff5d5d0e8980738368",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "合成图腰部与裤子的衔接处存在可见的横向拼接缝，过渡生硬；此外左手腕出现原图中不存在的手表，属于无中生有的添加物，光影与原图环境不够融合。"
+      },
+      "judge_seconds": 18.337525165639818
+    },
+    {
+      "name": "batch-036",
+      "focus": "print",
+      "passed": false,
+      "rejections": [
+        "flash_old_garment_erased",
+        "flash_sleeve_and_collar_match",
+        "flash_natural_lighting_and_seam"
+      ],
+      "render_seconds": 141.74636254180223,
+      "face_psnr_db": 20.690679674144018,
+      "face_lpips": 0.15360429883003235,
+      "raw_background_psnr_db": 15.220149317512949,
+      "mean_keypoint_error_px": 1.5049153620477655,
+      "max_keypoint_error_px": 2.1320060190970427,
+      "translation_xy_px": [
+        1.8589553833007812,
+        -4.013279378414154
+      ],
+      "similarity_scale": 0.9258071516941095,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "179127c33dd76c4528b0d02d60688d4248500e7c69f7af56d9df21fb244710e5",
+      "judge": {
+        "old_garment_erased": false,
+        "sleeve_and_collar_match": false,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "原衣物未完全清除：左臂（画面左侧）仍残留原橄榄绿衬衫的迷彩袖，且原衬衫上的三枚 I VOTED 徽章被保留并搬到新黑衣上，属于旧衣元素残留。目标为黑色长袖，但合成图袖子未呈现对应的黑色长袖（露出迷彩），袖型不符。此外左下角迷彩与黑衣接缝生硬、边缘可见，光影衔接不自然。"
+      },
+      "judge_seconds": 15.678604332730174
+    },
+    {
+      "name": "batch-037",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 141.34565975004807,
+      "face_psnr_db": 19.08094809665767,
+      "face_lpips": 0.13825514912605286,
+      "raw_background_psnr_db": 16.922744328749705,
+      "mean_keypoint_error_px": 0.5803061553497099,
+      "max_keypoint_error_px": 0.8110913906054149,
+      "translation_xy_px": [
+        -1.8086013793945312,
+        -0.4446284870306556
+      ],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": 2.50776911603876,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "6209cc43ce4db3d599239382a847663f01bedd11500915098cffb2372cb20c8f",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 14.253203209023923
+    },
+    {
+      "name": "batch-038",
+      "focus": "high_to_crew",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 119.74748200038448,
+      "face_psnr_db": 22.324958686959686,
+      "face_lpips": 0.11997949331998825,
+      "raw_background_psnr_db": 17.72378280039697,
+      "mean_keypoint_error_px": 0.5077364971758729,
+      "max_keypoint_error_px": 0.6272824173034454,
+      "translation_xy_px": [
+        0.9715576171875,
+        2.377924362818419
+      ],
+      "similarity_scale": 1.0488645789728792,
+      "similarity_rotation_deg": 0.7965907050247246,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "030a9b1cbaa00af298e1050cacb770d42011b09c6a264a57908f90a941153f69",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 14.742076499853283
+    },
+    {
+      "name": "batch-039",
+      "focus": "print",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 73.67406099988148,
+      "face_psnr_db": 17.0704425854773,
+      "face_lpips": 0.1717965304851532,
+      "raw_background_psnr_db": 10.384847804697742,
+      "mean_keypoint_error_px": 0.7541903909666071,
+      "max_keypoint_error_px": 0.872553093930375,
+      "translation_xy_px": [
+        3.5110015869140625,
+        3.4080182413260047
+      ],
+      "similarity_scale": 0.92,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "4e01ea66f905471ab5a294c0efcbafeb4b2798d014ea34e09cebd80f112ff799",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 16.197737667243928
+    },
+    {
+      "name": "batch-040",
+      "focus": "long_to_short",
+      "passed": true,
+      "rejections": [],
+      "render_seconds": 144.73312250012532,
+      "face_psnr_db": 17.325203672747612,
+      "face_lpips": 0.09354858845472336,
+      "raw_background_psnr_db": 17.936623732838697,
+      "mean_keypoint_error_px": 0.736020345613113,
+      "max_keypoint_error_px": 0.9171840797059619,
+      "translation_xy_px": [
+        0.5314064025878906,
+        2.489227294921875
+      ],
+      "similarity_scale": 0.9726237006035053,
+      "similarity_rotation_deg": 1.993493090495067,
+      "face_alpha_max": 0.0,
+      "aligned_sha256": "019ebc2f22256adab55e8251c982d9e8bf53818c12bf4f9330e53773c3ad8105",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "judge_seconds": 22.901447374839336
+    }
+  ],
+  "mean_render_seconds": 105.06035442921566,
+  "mean_judge_seconds": 18.55238224688219,
+  "mean_mean_keypoint_error_px": 1.0179776585951839
+}

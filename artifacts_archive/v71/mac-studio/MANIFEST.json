@@ -1,0 +1,114 @@
+{
+  "status": "awaiting_visual_signoff",
+  "total": 110,
+  "target": 110,
+  "target_reached": true,
+  "by_supervision": {
+    "trajectory": 48,
+    "endpoint_rgb": 62
+  },
+  "by_category": {
+    "long_sleeve_tee": 8,
+    "tshirt": 47,
+    "knitwear": 5,
+    "polo": 17,
+    "jacket_coat": 5,
+    "shirt_blouse": 17,
+    "hoodie_sweatshirt": 8,
+    "tank_top": 3
+  },
+  "accepted_u1pro_seeds": 13,
+  "accepted_u1pro_batch": 49,
+  "endpoint_by_focus": {
+    "long_to_short": 27,
+    "high_to_crew": 18,
+    "print": 17
+  },
+  "batch_by_focus": {
+    "long_to_short": 22,
+    "high_to_crew": 15,
+    "print": 12
+  },
+  "isolation": {
+    "pairs": 110,
+    "distinct_person_groups": 102,
+    "dev_metadata_records": 18,
+    "heldout_metadata_records": 44,
+    "heldout_image_reads": 0,
+    "person_phash_max_excluded": 8,
+    "garment_phash_max_excluded": 5
+  },
+  "training_started": false,
+  "editor": "sensenova-u1-pro",
+  "judge": "sensenova-6.8-flash",
+  "scales_hw": [
+    [
+      864,
+      576
+    ],
+    [
+      576,
+      384
+    ]
+  ],
+  "student_steps": 3,
+  "base_fashn_sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a",
+  "fast_adapter": {
+    "path": "artifacts_archive/v60/checkpoints/fashn_v15_fast_lora_m5_576x384.safetensors",
+    "rope_scale": 1.5
+  },
+  "provenance_archive": {
+    "sha256": "20cdbbdbc0fe0275815359f1262980f8713e71d12fb9796674ba3cf43981c63f",
+    "path": "artifacts_archive/v71/u1pro-batch80/qc-artifacts.tar.zst"
+  },
+  "files": {
+    "training-manifest.jsonl": {
+      "sha256": "579e13af6ddd617128462ce02b101d3383428c0f40a6a54946baf79e6069fe35",
+      "bytes": 565973
+    },
+    "shards/fashn-001-012.tar.zst": {
+      "sha256": "b52a04b9646fce4bea3c4f88845a407e999c0e723d2f24032e2d5f6564224f8c",
+      "bytes": 166424948
+    },
+    "shards/fashn-013-024.tar.zst": {
+      "sha256": "2998db9f90d5422f2543361f1371e2585120fd0f5e8fc715f1ba168a53d7c368",
+      "bytes": 163420386
+    },
+    "shards/fashn-025-036.tar.zst": {
+      "sha256": "0f1cd09d04bc4aa3f91dec49fabb3b45681d58012a9c60e04ac9fd46a930c648",
+      "bytes": 160168276
+    },
+    "shards/fashn-037-048.tar.zst": {
+      "sha256": "1300e3cdabf93f7b05b5171e66fea2cced636439354119b509f3ef13030fb695",
+      "bytes": 168248854
+    },
+    "shards/u1pro-batch-001-012.tar.zst": {
+      "sha256": "7cd097d801132d76b64980ed00c048ca3d469b5bcc4bb23ec1ef30395e962384",
+      "bytes": 77366984
+    },
+    "shards/u1pro-batch-013-024.tar.zst": {
+      "sha256": "7dcfda4b8752398d4d12561dbe58c31da89b8703ffa79e0c8087ba5c1afdf2b9",
+      "bytes": 82412252
+    },
+    "shards/u1pro-batch-025-036.tar.zst": {
+      "sha256": "bf9f98399ecad5208d305ec5de01bafde97c46bb799fb4e5c8107ccdb8d389e5",
+      "bytes": 75463946
+    },
+    "shards/u1pro-batch-037-048.tar.zst": {
+      "sha256": "a994891ce447956d2806fdc940dff65fbe4c2de4d889aa408b8c5f339a8b6941",
+      "bytes": 81411470
+    },
+    "shards/u1pro-batch-049-049.tar.zst": {
+      "sha256": "e9bb8e2e652e84ca8794aab40cbf11f5f6833afb53c787f0d031eff5cc2e0568",
+      "bytes": 6940338
+    },
+    "shards/u1pro-seeds-001-012.tar.zst": {
+      "sha256": "4ea92c4748b94c5243684799d7195150402c3ffe50bcbedb7352b9fd064bdd29",
+      "bytes": 66247276
+    },
+    "shards/u1pro-seeds-013-013.tar.zst": {
+      "sha256": "e6a97f87b00c7431e1f2e8331bbdface97038bf7df5ab17551d8b912061da157",
+      "bytes": 5244180
+    }
+  }
+}

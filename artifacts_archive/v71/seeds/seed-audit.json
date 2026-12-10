@@ -1,0 +1,440 @@
+{
+  "gate": {
+    "anchor_indices": [
+      2,
+      5,
+      0
+    ],
+    "similarity_scale": [
+      0.92,
+      1.08
+    ],
+    "mean_residual_max_px": 4.0,
+    "max_residual_max_px": 6.5,
+    "face_alpha_max": 0.0,
+    "foreground_dilation_px": 24,
+    "background_feather_px": 10,
+    "flash_fields": [
+      "old_garment_erased",
+      "sleeve_and_collar_match",
+      "print_and_text_faithful",
+      "identity_and_pose_intact",
+      "natural_lighting_and_seam"
+    ]
+  },
+  "cases": [
+    {
+      "name": "pilot-001",
+      "focus": "long_to_short",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 19.316744918637102,
+      "face_lpips": 0.10376984626054764,
+      "raw_background_psnr_db": 21.751463739161565,
+      "mean_keypoint_error_px": 0.6266507645363322,
+      "max_keypoint_error_px": 0.7827579982828344,
+      "translation_xy_px": [
+        -1.3330672184626167,
+        -5.9137656688690186
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0156772416963693,
+      "similarity_rotation_deg": 1.7978796029601058,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-002",
+      "focus": "high_to_crew",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 20.368483599958896,
+      "face_lpips": 0.11374823749065399,
+      "raw_background_psnr_db": 18.776063994892823,
+      "mean_keypoint_error_px": 0.5669307049241473,
+      "max_keypoint_error_px": 0.7111083270186309,
+      "translation_xy_px": [
+        -5.442173779010773,
+        -1.8754286766052246
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0374246531708815,
+      "similarity_rotation_deg": -0.8440527289524608,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-003",
+      "focus": "print",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 21.002327733943446,
+      "face_lpips": 0.08463582396507263,
+      "raw_background_psnr_db": 17.02485636826671,
+      "mean_keypoint_error_px": 0.6935283006656535,
+      "max_keypoint_error_px": 0.8493101618021748,
+      "translation_xy_px": [
+        -1.8239268859227877,
+        1.910649617513016
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0670327118636531,
+      "similarity_rotation_deg": 0.5817353192088616,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-004",
+      "focus": "long_to_short",
+      "judge": {
+        "old_garment_erased": false,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "原格纹连衣裙的下摆/裙装部分在合成图中仍残留于腰部以下，未被红色T恤完全替换；同时颈部与肩线处可见明显的肤色拼接接缝，过渡不自然。"
+      },
+      "flash_approved": false,
+      "passed": false
+    },
+    {
+      "name": "pilot-005",
+      "focus": "print",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": false,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": "胸前字母颜色不一致：目标上衣中'avito.tech'为金色/暖白色渐变，合成图中呈现为冷白色/银色，色相不符。"
+      },
+      "flash_approved": false,
+      "passed": false
+    },
+    {
+      "name": "pilot-006",
+      "focus": "high_to_crew",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 17.08611379880065,
+      "face_lpips": 0.19669657945632935,
+      "raw_background_psnr_db": 15.244582559525806,
+      "mean_keypoint_error_px": 1.4278187795970514,
+      "max_keypoint_error_px": 1.732655812634743,
+      "translation_xy_px": [
+        11.939180374145508,
+        -0.7409939765930176
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0244048876569771,
+      "similarity_rotation_deg": -2.196530767994423,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-007",
+      "focus": "long_to_short",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 18.481360256709515,
+      "face_lpips": 0.08353651314973831,
+      "raw_background_psnr_db": 14.738185513519822,
+      "mean_keypoint_error_px": 0.5138858810550969,
+      "max_keypoint_error_px": 0.767734163479661,
+      "translation_xy_px": [
+        0.6696661313374932,
+        -4.985848248004913
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0435263062605802,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-008",
+      "focus": "print",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 19.98588292550293,
+      "face_lpips": 0.09047844260931015,
+      "raw_background_psnr_db": 18.200770732877668,
+      "mean_keypoint_error_px": 0.9933242895455425,
+      "max_keypoint_error_px": 1.1456566041019423,
+      "translation_xy_px": [
+        6.60284960269928,
+        0.8792811632156372
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0002807523764397,
+      "similarity_rotation_deg": -0.14498994662510462,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-009",
+      "focus": "long_to_short",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 15.725992750340769,
+      "face_lpips": 0.0934310182929039,
+      "raw_background_psnr_db": 15.735931258539564,
+      "mean_keypoint_error_px": 0.5525677349761838,
+      "max_keypoint_error_px": 0.7130760548793676,
+      "translation_xy_px": [
+        -1.6347604493300025,
+        5.29941201210022
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0320683297153566,
+      "similarity_rotation_deg": -2.032155621348368,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-010",
+      "focus": "high_to_crew",
+      "judge": {
+        "old_garment_erased": false,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": false,
+        "failure_reason": "A dark residual artifact is visible at the right side of the neck/jaw area (near the ear), consistent with an un-erased remnant of the original black blazer collar or striped shirt collar. Additionally, a visible seam/edge discontinuity is present at the neck junction where the new t-shirt meets the skin, indicating incomplete cleanup of the old garment silhouette."
+      },
+      "flash_approved": false,
+      "passed": false
+    },
+    {
+      "name": "pilot-011",
+      "focus": "print",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 15.749144554491652,
+      "face_lpips": 0.11143911629915237,
+      "raw_background_psnr_db": 11.928181574226958,
+      "mean_keypoint_error_px": 0.9123299287546122,
+      "max_keypoint_error_px": 1.0720972319864213,
+      "translation_xy_px": [
+        3.914411813020706,
+        -5.761007487773895
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0680470377388918,
+      "similarity_rotation_deg": 1.9910591910187743,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-012",
+      "focus": "long_to_short",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 18.41782111831258,
+      "face_lpips": 0.11610644310712814,
+      "raw_background_psnr_db": 15.5819031730668,
+      "mean_keypoint_error_px": 2.397119408310799,
+      "max_keypoint_error_px": 3.240085656076578,
+      "translation_xy_px": [
+        2.0180625915527344,
+        3.1395186980565484
+      ],
+      "rejections": [],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-013",
+      "focus": "high_to_crew",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 25.218846550368216,
+      "face_lpips": 0.15001130104064941,
+      "raw_background_psnr_db": 18.613154972720825,
+      "mean_keypoint_error_px": 1.4975032343845676,
+      "max_keypoint_error_px": 1.9614212905637354,
+      "translation_xy_px": [
+        -0.9174137711524963,
+        3.7667266130447388
+      ],
+      "rejections": [],
+      "similarity_scale": 1.018022717772747,
+      "similarity_rotation_deg": 0.7897701889085486,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-014",
+      "focus": "print",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 12.708654697037938,
+      "face_lpips": 0.26031428575515747,
+      "raw_background_psnr_db": 19.360235243054124,
+      "mean_keypoint_error_px": 1.0627008106179134,
+      "max_keypoint_error_px": 1.3568573235016588,
+      "translation_xy_px": [
+        4.476971626281738,
+        11.440104742844909
+      ],
+      "rejections": [],
+      "similarity_scale": 0.93629817637103,
+      "similarity_rotation_deg": -0.17998422278887785,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-015",
+      "focus": "long_to_short",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 23.11138769571221,
+      "face_lpips": 0.0957859605550766,
+      "raw_background_psnr_db": 16.03140358703994,
+      "mean_keypoint_error_px": 1.101376753698215,
+      "max_keypoint_error_px": 1.6453324013444772,
+      "translation_xy_px": [
+        -1.2057311733563552,
+        -0.1433049837748257
+      ],
+      "rejections": [],
+      "similarity_scale": 1.08,
+      "similarity_rotation_deg": 3.0000000000000004,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    },
+    {
+      "name": "pilot-016",
+      "focus": "print",
+      "judge": {
+        "old_garment_erased": true,
+        "sleeve_and_collar_match": true,
+        "print_and_text_faithful": true,
+        "identity_and_pose_intact": true,
+        "natural_lighting_and_seam": true,
+        "failure_reason": ""
+      },
+      "flash_approved": true,
+      "passed": true,
+      "face_psnr_db": 18.254115052219987,
+      "face_lpips": 0.07773265242576599,
+      "raw_background_psnr_db": 17.66973046860746,
+      "mean_keypoint_error_px": 0.3224058560613084,
+      "max_keypoint_error_px": 0.3988646015187507,
+      "translation_xy_px": [
+        -2.646061380704225,
+        -0.39265918731689453
+      ],
+      "rejections": [],
+      "similarity_scale": 1.0706689198080543,
+      "similarity_rotation_deg": -1.8734015281362848,
+      "face_alpha_max": 0.0,
+      "signed_face_pixel_changes": 0
+    }
+  ],
+  "signed": 13,
+  "accepted": 13,
+  "by_focus": {
+    "long_to_short": 5,
+    "high_to_crew": 3,
+    "print": 5
+  }
+}

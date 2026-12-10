@@ -98,3 +98,13 @@ curl -fsS http://127.0.0.1:8769/health
 
 [发布回执](artifacts_archive/v70/m5-v70b-overnight/release.json)
 <!-- v70b-overnight:end -->
+
+<!-- v71-batch80:start -->
+## V7.1 U1 Pro 难例与 Mac Studio 训练包
+
+人工签核的 13 对样本经双眼和鼻尖重新配准后全部入库。新增 80 对候选经 U1 Pro 生成与 Flash 五项审图，合格 49 对。训练包合计 110 对，含 48 对 FASHN 原生轨迹及 62 对 U1 Pro 终点监督。达到 110 对的备包目标。
+
+两种监督均提供 864×576 和 576×384 画布的条件与身份保护。训练待视觉签核后启动。开发集与封存集按来源组、SHA-256 和感知哈希核验，封存服饰图像读取数为 0。
+
+[训练包与复验命令](artifacts_archive/v71/mac-studio/README.md) · [训练集清单](artifacts_archive/v71/mac-studio/MANIFEST.json) · [种子复核](artifacts_archive/v71/seeds/seed-audit.json) · [80 对审图回执](artifacts_archive/v71/u1pro-batch80/batch-summary.json)
+<!-- v71-batch80:end -->
