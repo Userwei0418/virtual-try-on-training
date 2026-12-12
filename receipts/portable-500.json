@@ -1,0 +1,12 @@
+{
+  "pairs": 500,
+  "base_pairs": 250,
+  "extra_canvases": 500,
+  "readback": 503,
+  "manifest_sha256": "ffcd2115a0c43863ace2a495e5770122c1c8a2aeb53270b90b7ac5980804258b",
+  "base_sha256": "f37365c5376e2c23534c38816780389587ab897d5ffb3d6a45ebb7ec31062388",
+  "file": "v72-portable-251-500.tar",
+  "bytes": 732764160,
+  "sha256": "421f76a5afb4875f246f6be2763944b3d869c9c92861ba545b1b8ad52465aef7",
+  "heldout_image_reads": 0
+}

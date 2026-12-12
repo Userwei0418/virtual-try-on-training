@@ -1,0 +1,20 @@
+{
+  "loaded": {
+    "(576, 384)": 500,
+    "(864, 576)": 500
+  },
+  "supervision": {
+    "trajectory": 48,
+    "endpoint_rgb": 452
+  },
+  "batch_sizes": [
+    1,
+    2
+  ],
+  "supplement_files": 208,
+  "heldout_image_reads": 0,
+  "training_started": false,
+  "pairs": 500,
+  "manifest_sha256": "ffcd2115a0c43863ace2a495e5770122c1c8a2aeb53270b90b7ac5980804258b",
+  "base_sha256": "d6cd38286885bc29fa487ea9383f80ffeb95862e7747c630d42c5d3c05bdd35a"
+}

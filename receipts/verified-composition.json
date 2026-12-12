@@ -1,0 +1,50 @@
+{
+  "base": {
+    "total": 250,
+    "garments": 180,
+    "source_images": 206,
+    "categories": {
+      "long_sleeve_tee": 19,
+      "tshirt": 53,
+      "knitwear": 30,
+      "polo": 25,
+      "jacket_coat": 36,
+      "shirt_blouse": 38,
+      "hoodie_sweatshirt": 26,
+      "tank_top": 23
+    }
+  },
+  "added": {
+    "total": 250,
+    "garments": 116,
+    "source_images": 132,
+    "categories": {
+      "long_sleeve_tee": 32,
+      "shirt_blouse": 49,
+      "knitwear": 31,
+      "tank_top": 28,
+      "tshirt": 11,
+      "jacket_coat": 32,
+      "polo": 53,
+      "hoodie_sweatshirt": 14
+    }
+  },
+  "current": {
+    "total": 500,
+    "garments": 198,
+    "source_images": 244,
+    "categories": {
+      "long_sleeve_tee": 51,
+      "tshirt": 64,
+      "knitwear": 61,
+      "polo": 78,
+      "jacket_coat": 68,
+      "shirt_blouse": 87,
+      "hoodie_sweatshirt": 40,
+      "tank_top": 51
+    }
+  },
+  "remaining": 0,
+  "heldout_image_reads": 0,
+  "extension_sha256": "c6b17b6e01ff08f99fccb0fd4a48edc4305c4e980fb4f439a6d980ee2a1aea2a"
+}

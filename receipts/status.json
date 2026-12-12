@@ -1,0 +1,13 @@
+{
+  "historical_recovered": 8,
+  "completed": 670,
+  "auto_pass": 245,
+  "excluded_geometry": 2,
+  "repaired": 97,
+  "reviewed": 305,
+  "pending": 0,
+  "approved": 250,
+  "total": 500,
+  "target": 500,
+  "heldout_image_reads": 0
+}
